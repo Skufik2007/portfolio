@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2f46ae23ed4bee44b43266a240889c7, type: 3}
+  m_Name: LocationConfig_Forest
+  m_EditorClassIdentifier: SnowTD.Runtime::SnowTD.Core.LocationConfig
+  displayName: "\u041B\u0435\u0441\u043D\u043E\u0439 \u0445\u0443\u0442\u043E\u0440"
+  minNightsBeforeLeave: 3
+  startingCargo:
+  - type: 0
+    amount: 60
+  - type: 1
+    amount: 20
+  - type: 2
+    amount: 10
+  - type: 3
+    amount: 5
+  - type: 4
+    amount: 200
+  - type: 6
+    amount: 3
+  - type: 7
+    amount: 8
+  caravanLoadPerPerson: 30
+  hordeMultiplier: 1
+  arenaSize: 64
+  nextStop: "\u0414\u043E\u0440\u043E\u0433\u0430 \u043D\u0430 \u0421\u0435\u0432\u0435\u0440\u0441\u043A"

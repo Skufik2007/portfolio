@@ -1,0 +1,9 @@
+{
+  "comment": "Закрытые локации: открываются наградой задания (rewards.unlockLocation). lockedUntilQuest — для подсказки в выборе рейда; grandfatherQuests — задания, при начатом/выполненном любом из которых старый сейв получает доступ сразу (миграция).",
+  "locations": {
+    "bunker": {
+      "lockedUntilQuest": "q_qm_7",
+      "grandfatherQuests": ["q_gs_5", "q_qm_6", "q_rm_5"]
+    }
+  }
+}

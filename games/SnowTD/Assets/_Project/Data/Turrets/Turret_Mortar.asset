@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eefc0a17c5d101a428ff54f6d3632afb, type: 3}
+  m_Name: Turret_Mortar
+  m_EditorClassIdentifier: SnowTD.Runtime::SnowTD.Defense.TurretDefinition
+  displayName: "\u041F\u0435\u0445\u043E\u0442\u043D\u044B\u0439 \u043C\u0438\u043D\u043E\u043C\u0451\u0442"
+  icon: {fileID: 21300000, guid: cf35ee31b44db694694c8e1a58a985b1, type: 3}
+  baseSprite: {fileID: 21300000, guid: 192ab71b5a8d1f94fa8ca8a01c096b68, type: 3}
+  gunSprite: {fileID: 21300000, guid: 93c543b5abb95624caa34c196e6aa81b, type: 3}
+  baseSize: 0
+  gunSize: 0
+  footprint: {x: 1, y: 1}
+  colliderRadius: 0.4
+  maxHealth: 250
+  surface:
+    armorClass: 2
+    thickness: 3
+    isFlesh: 0
+  fireSound: 6
+  fireKind: 1
+  minRange: 6
+  range: 30
+  turnSpeed: 120
+  aimTolerance: 6
+  warmupSeconds: 2
+  burstCount: 1
+  burstInterval: 0.15
+  cooldownSeconds: 4
+  spreadDegrees: 0.5
+  ammo: {fileID: 0}
+  muzzleVelocity: 90
+  damageMultiplier: 1
+  muzzleOffset: 0.35
+  shellSprite: {fileID: 21300000, guid: cd85b426feef90740aa517a8e87d6287, type: 3}
+  shellDamage: 110
+  shellRadius: 2.6
+  shellPenetration: 2
+  shellFlightSeconds: 2.4
+  scatterRadius: 1.8
+  pelletsPerShot: 1
+  pelletSpreadDegrees: 0
+  knockback: 0
+  flameConeDegrees: 40
+  flameDamage: 14
+  igniteSeconds: 4
+  beamConeDegrees: 22
+  beamSlowFactor: 0.6
+  requiresPower: 0
+  ammoResource: 4
+  ammoCapacity: 40
+  ammoPerShot: 4
+  defaultPriority: 0
+  maxLevel: 3
+  upgradeCost:
+  - type: 1
+    amount: 12
+  - type: 3
+    amount: 3
+  upgradeDamage: 0.25
+  upgradeRange: 0.1
+  upgradeHealth: 0.3
+  upgradeCooldown: 0.12
+  noiseRadius: 30
+  cameraShake: 0.15
+  recoilDistance: 0.1
+  muzzleFlashColor: {r: 1, g: 0.75, b: 0.4, a: 0.95}

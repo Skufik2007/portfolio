@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 293f3581b22bf7041b2ec4585eda1a83, type: 3}
+  m_Name: Grenade_Flash
+  m_EditorClassIdentifier: SnowTD.Runtime::SnowTD.Combat.GrenadeDefinition
+  displayName: "\u0421\u0432\u0435\u0442\u043E\u0448\u0443\u043C\u043E\u0432\u0430\u044F"
+  kind: 2
+  tint: {r: 0.85, g: 0.85, b: 0.8, a: 1}
+  fuseSeconds: 1.6
+  detonateOnImpact: 0
+  maxThrowDistance: 11
+  flightDamping: 2.2
+  bounciness: 0.45
+  radius: 6
+  damage: 120
+  penetration: 1.5
+  stunSeconds: 4
+  areaSeconds: 8
+  areaDamagePerSecond: 18
+  igniteSeconds: 4
+  cameraShake: 0.3
+  noiseRadius: 45

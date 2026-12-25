@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Услуги и цены | Автосервис Мотор 24</title>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.tabs{border-bottom:1px solid var(--line);background:#fff}
+.tabs .wrap{display:flex;gap:8px;padding:18px 0}
+.tabs a{padding:10px 20px;border-radius:30px;background:var(--bg);font-weight:500;font-size:14px}
+.tabs a.on{background:var(--ink);color:#fff}
+.cat{display:grid;grid-template-columns:380px 1fr;gap:56px;padding:70px 0;border-bottom:1px solid var(--line)}
+.cat:last-child{border:0}
+.cat .im{height:300px;border-radius:16px;overflow:hidden}
+.cat h2{font-family:"Russo One";font-weight:400;font-size:32px;color:var(--ink);margin:16px 0 8px}
+.cat .d{color:var(--mute);font-size:15px}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--mute);font-weight:600;padding:0 0 12px;border-bottom:2px solid var(--ink)}
+th:last-child,td:last-child{text-align:right}
+td{padding:17px 0;border-bottom:1px solid var(--line);font-size:15px}
+td small{display:block;color:var(--mute);font-size:13px}
+td b{font-size:17px;color:var(--ink);white-space:nowrap}
+td .t{color:var(--mute);font-size:14px;white-space:nowrap}
+.hit{display:inline-block;background:var(--red);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:4px;margin-left:8px;vertical-align:middle}
+.note{background:var(--bg);border-radius:16px;padding:28px 32px;display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin:10px 0 90px}
+.note>div{display:flex;gap:14px}
+.note i{flex:none;width:44px;height:44px;border-radius:10px;background:#fff;display:grid;place-items:center}
+.note svg{width:22px;height:22px;stroke:var(--red);fill:none;stroke-width:2}
+.note b{display:block;color:var(--ink)}
+.note span{color:var(--mute);font-size:14px}
+</style>
+<link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+<div class="top"><div class="wrap"><span>ул. Промышленная, 24 · Пн-Вс 8:00-21:00</span><span>Гарантия на все работы <b>12 месяцев</b></span></div></div>
+<header><div class="wrap">
+  <a class="logo" href="index.html"><i><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></i><span><b>МОТОР 24</b><span>автосервис полного цикла</span></span></a>
+  <nav><a href="index.html">Главная</a><a class="on" href="services.html">Услуги и цены</a><a href="about.html">О сервисе</a><a href="about.html#contacts">Контакты</a></nav>
+  <div class="hc"><div class="ph"><b>+7 (999) 000-00-00</b>звоните с 8:00 до 21:00</div><a class="btn btn-r" href="#form">Записаться</a></div>
+</div></header>
+
+<div class="phead" style="background-image:url('https://images.unsplash.com/photo-1767681092416-bccf9410bda4?w=2000&q=80&auto=format&fit=crop')"><div class="wrap">
+  <div class="crumbs">Главная / <b>Услуги и цены</b></div>
+  <h1>Услуги и цены</h1>
+  <p>Цены указаны за работу для легковых автомобилей. Точную стоимость назовём после диагностики и согласуем до начала ремонта.</p>
+</div></div>
+
+<div class="tabs"><div class="wrap"><a class="on" href="#">Все услуги</a><a href="#">Диагностика</a><a href="#">ТО</a><a href="#">Двигатель</a><a href="#">Ходовая</a><a href="#">Шиномонтаж</a><a href="#">Электрика</a></div></div>
+
+<div class="wrap">
+  <div class="cat">
+    <div><div class="im"><img src="https://images.unsplash.com/photo-1771340012378-3c86cb649193?w=800&q=80&auto=format&fit=crop" alt=""></div><h2>Диагностика</h2><p class="d">Сканер дилерского уровня и опытные диагносты. Заключение выдаём на руки.</p></div>
+    <table><tr><th>Услуга</th><th>Время</th><th>Цена</th></tr>
+      <tr><td>Компьютерная диагностика<span class="hit">ХИТ</span><small>все электронные блоки</small></td><td class="t">30 мин</td><td><b>1 200 ₽</b></td></tr>
+      <tr><td>Диагностика ходовой<small>подвеска и рулевое управление</small></td><td class="t">40 мин</td><td><b>900 ₽</b></td></tr>
+      <tr><td>Проверка перед покупкой<small>полный осмотр автомобиля с отчётом</small></td><td class="t">1,5 ч</td><td><b>3 500 ₽</b></td></tr>
+      <tr><td>Эндоскопия цилиндров<small>без разборки двигателя</small></td><td class="t">40 мин</td><td><b>1 500 ₽</b></td></tr>
+    </table>
+  </div>
+  <div class="cat">
+    <div><div class="im"><img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=800&q=80&auto=format&fit=crop" alt=""></div><h2>Техническое обслуживание</h2><p class="d">По регламенту производителя с отметкой в сервисной книжке.</p></div>
+    <table><tr><th>Услуга</th><th>Время</th><th>Цена</th></tr>
+      <tr><td>Замена масла и фильтра<span class="hit">ХИТ</span><small>двигатель, с проверкой уровней</small></td><td class="t">30 мин</td><td><b>от 800 ₽</b></td></tr>
+      <tr><td>ТО-1 по регламенту<small>масло, фильтры, осмотр по 30 пунктам</small></td><td class="t">1,5 ч</td><td><b>от 2 500 ₽</b></td></tr>
+      <tr><td>Замена тормозной жидкости<small>с прокачкой системы</small></td><td class="t">40 мин</td><td><b>1 200 ₽</b></td></tr>
+      <tr><td>Замена масла в АКПП<small>частичная или аппаратная</small></td><td class="t">1 ч</td><td><b>от 2 200 ₽</b></td></tr>
+    </table>
+  </div>
+  <div class="cat">
+    <div><div class="im"><img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=800&q=80&auto=format&fit=crop" alt=""></div><h2>Двигатель и ходовая</h2><p class="d">Оригинальные запчасти или проверенные аналоги на выбор.</p></div>
+    <table><tr><th>Услуга</th><th>Время</th><th>Цена</th></tr>
+      <tr><td>Замена ремня ГРМ<small>с роликами и помпой</small></td><td class="t">3 ч</td><td><b>от 4 900 ₽</b></td></tr>
+      <tr><td>Замена тормозных колодок<small>передняя или задняя ось</small></td><td class="t">40 мин</td><td><b>от 1 000 ₽</b></td></tr>
+      <tr><td>Замена амортизаторов<small>за пару, одна ось</small></td><td class="t">1,5 ч</td><td><b>от 2 800 ₽</b></td></tr>
+      <tr><td>Развал-схождение<small>3D-стенд, обе оси</small></td><td class="t">40 мин</td><td><b>1 800 ₽</b></td></tr>
+    </table>
+  </div>
+  <div class="cat">
+    <div><div class="im"><img src="https://images.unsplash.com/photo-1645445522156-9ac06bc7a767?w=800&q=80&auto=format&fit=crop" alt=""></div><h2>Шиномонтаж</h2><p class="d">Без записи в будни, по записи в сезон. Хранение шин в тёплом складе.</p></div>
+    <table><tr><th>Услуга</th><th>Радиус</th><th>Цена</th></tr>
+      <tr><td>Сезонная замена колёс<small>снятие, установка, балансировка</small></td><td class="t">R13-R16</td><td><b>1 600 ₽</b></td></tr>
+      <tr><td>Сезонная замена колёс<small>снятие, установка, балансировка</small></td><td class="t">R17-R20</td><td><b>2 400 ₽</b></td></tr>
+      <tr><td>Ремонт прокола<small>жгут или грибок</small></td><td class="t">любой</td><td><b>от 400 ₽</b></td></tr>
+      <tr><td>Хранение шин<small>комплект, сезон</small></td><td class="t">любой</td><td><b>3 000 ₽</b></td></tr>
+    </table>
+  </div>
+  <div class="note">
+    <div><i><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></i><div><b>Цена фиксируется</b><span>Смету согласуем до начала работ</span></div></div>
+    <div><i><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></i><div><b>Гарантия 12 месяцев</b><span>На работы и запчасти из нашего склада</span></div></div>
+    <div><i><svg viewBox="0 0 24 24"><path d="M20 12H4M14 6l6 6-6 6"/></svg></i><div><b>Свои запчасти</b><span>Можно привезти, установим с гарантией на работу</span></div></div>
+  </div>
+</div>
+
+<div class="wrap" id="form">
+  <div class="cta">
+    <div><h2>Не нашли нужную услугу?</h2><p>Опишите проблему, и мастер-приёмщик перезвонит, подскажет причину и назовёт стоимость ремонта.</p></div>
+    <div class="f"><input placeholder="Ваше имя"><input placeholder="Телефон"><select class="w2"><option>Марка и модель автомобиля</option></select><a class="btn btn-d" href="#">Получить расчёт</a></div>
+  </div>
+</div>
+
+<footer><div class="wrap">
+  <div><div class="logo"><i><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></i><span><b>МОТОР 24</b></span></div><p style="margin-top:16px">Автосервис полного цикла.<br>Ремонт любой сложности с гарантией.</p></div>
+  <div><h4>Услуги</h4><ul><li>Диагностика</li><li>ТО</li><li>Ремонт двигателя</li><li>Шиномонтаж</li></ul></div>
+  <div><h4>Клиентам</h4><ul><li>Цены</li><li>Акции</li><li>Гарантия</li><li>Отзывы</li></ul></div>
+  <div><h4>Контакты</h4><p>ул. Промышленная, 24<br>+7 (999) 000-00-00<br>Пн-Вс 8:00-21:00</p></div>
+  <div class="cp"><span>© 2026 Автосервис «Мотор 24»</span><span>Политика конфиденциальности</span></div>
+</div></footer>
+<script src="mobile.js"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+{
+  "comment": "Реплики Бена и его отряда (немецкий). Ситуация → 2–4 варианта. de — текст, ru — перевод (показывается только с настройкой «Перевод реплик»). Кто говорит: speaker = squad | ben | any (по умолчанию any). quiet — тихо (слышно только рядом). Интервалы — в bosses.json (voice.minIntervalPerSpeakerSec / minIntervalGroupSec).",
+  "language": "de",
+  "situations": {
+    "contact": [
+      { "de": "Kontakt!", "ru": "Контакт!" },
+      { "de": "Feind gesichtet!", "ru": "Враг обнаружен!" },
+      { "de": "Kontakt vorne!", "ru": "Контакт впереди!" },
+      { "de": "Da ist er!", "ru": "Вот он!" }
+    ],
+    "suspicious": [
+      { "de": "Bewegung!", "ru": "Движение!" },
+      { "de": "Was war das?", "ru": "Что это было?" }
+    ],
+    "lost": [
+      { "de": "Wo ist er?", "ru": "Где он?" },
+      { "de": "Ziel verloren.", "ru": "Цель потеряна." },
+      { "de": "Kein Sichtkontakt.", "ru": "Нет визуального контакта." }
+    ],
+    "grenade": [
+      { "de": "Granate!", "ru": "Граната!" },
+      { "de": "Granate raus!", "ru": "Граната пошла!" },
+      { "de": "Splitter raus!", "ru": "Осколочная пошла!" }
+    ],
+    "flashbang": [
+      { "de": "Blendgranate!", "ru": "Светошумовая!" },
+      { "de": "Blender raus!", "ru": "Светошумовая пошла!" }
+    ],
+    "smoke": [
+      { "de": "Nebel!", "ru": "Дым!" },
+      { "de": "Nebelgranate raus!", "ru": "Дымовая пошла!" }
+    ],
+    "panzerfaust": [
+      { "de": "Panzerfaust!", "ru": "Гранатомёт!" },
+      { "de": "Achtung, Panzerfaust!", "ru": "Внимание, гранатомёт!" },
+      { "de": "Panzerfaust, Deckung!", "ru": "Гранатомёт, в укрытие!" }
+    ],
+    "reload": [
+      { "de": "Ich lade nach!", "ru": "Перезаряжаюсь!" },
+      { "de": "Nachladen!", "ru": "Перезарядка!" },
+      { "de": "Magazin leer!", "ru": "Магазин пуст!" }
+    ],
+    "noAmmo": [
+      { "de": "Keine Munition!", "ru": "Нет патронов!" },
+      { "de": "Bin leer!", "ru": "Пустой!" },
+      { "de": "Brauche Munition!", "ru": "Нужны патроны!" }
+    ],
+    "flankLeft": [
+      { "de": "Links flankieren!", "ru": "Обходи слева!" },
+      { "de": "Links rum!", "ru": "Слева в обход!" }
+    ],
+    "flankRight": [
+      { "de": "Rechts umgehen!", "ru": "Обходи справа!" },
+      { "de": "Rechts rum!", "ru": "Справа в обход!" }
+    ],
+    "cover": [
+      { "de": "Deckung!", "ru": "В укрытие!" },
+      { "de": "Gib mir Feuerschutz!", "ru": "Прикрой меня!" },
+      { "de": "Feuerschutz!", "ru": "Прикрытие огнём!" }
+    ],
+    "advance": [
+      { "de": "Vorwärts!", "ru": "Вперёд!" },
+      { "de": "Los, los, los!", "ru": "Пошли, пошли, пошли!" },
+      { "de": "Rein da!", "ru": "Заходим!" }
+    ],
+    "hurt": [
+      { "de": "Ich bin getroffen!", "ru": "Я ранен!" },
+      { "de": "Sanitäter!", "ru": "Медик!" },
+      { "de": "Verdammt, getroffen!", "ru": "Чёрт, попали!" }
+    ],
+    "manDown": [
+      { "de": "Mann am Boden!", "ru": "Человек упал!" },
+      { "de": "Wir haben einen verloren!", "ru": "Потеряли одного!" },
+      { "de": "Er ist tot!", "ru": "Он мёртв!" }
+    ],
+    "fakeRetreat": [
+      { "de": "Rückzug!", "ru": "Отступаем!" },
+      { "de": "Zurückfallen!", "ru": "Отходим!" },
+      { "de": "Absetzen!", "ru": "Отрываемся!" }
+    ],
+    "silence": [
+      { "de": "Ruhe.", "ru": "Тихо.", "quiet": true },
+      { "de": "Leise jetzt.", "ru": "Теперь тихо.", "quiet": true },
+      { "de": "Keinen Laut.", "ru": "Ни звука.", "quiet": true }
+    ],
+    "sweep": [
+      { "de": "Sichern!", "ru": "Держать сектор!" },
+      { "de": "Raum gesichert.", "ru": "Комната чиста." },
+      { "de": "Sauber.", "ru": "Чисто." }
+    ],
+    "check": [
+      { "de": "Ich seh nach.", "ru": "Я проверю." },
+      { "de": "Gib mir Deckung, ich geh nachsehen.", "ru": "Прикрой, я проверю." }
+    ],
+    "holdExits": [
+      { "de": "Ausgänge sichern!", "ru": "Держать выходы!" },
+      { "de": "Keiner kommt raus.", "ru": "Никто не выйдет." }
+    ],
+    "regroup": [
+      { "de": "Umgruppieren!", "ru": "Перегруппироваться!" },
+      { "de": "Sammeln!", "ru": "Собраться!" }
+    ],
+    "blinded": [
+      { "de": "Ich bin geblendet!", "ru": "Я ослеплён!" },
+      { "de": "Nachtsicht weg!", "ru": "ПНВ засвечен!" }
+    ],
+    "idle": [
+      { "de": "Alles ruhig.", "ru": "Всё тихо.", "quiet": true },
+      { "de": "Weiter.", "ru": "Дальше.", "quiet": true },
+      { "de": "Augen auf.", "ru": "Смотреть в оба.", "quiet": true }
+    ],
+    "benOrder": [
+      { "de": "Holt ihn euch.", "ru": "Взять его.", "speaker": "ben" },
+      { "de": "Erledigt ihn.", "ru": "Прикончите его.", "speaker": "ben" },
+      { "de": "Schnappt ihn euch.", "ru": "Возьмите его.", "speaker": "ben" }
+    ],
+    "benActivate": [
+      { "de": "Jetzt bin ich dran.", "ru": "Теперь моя очередь.", "speaker": "ben" },
+      { "de": "Dann eben ich.", "ru": "Значит, я сам.", "speaker": "ben" }
+    ],
+    "benHunt": [
+      { "de": "Ich sehe dich…", "ru": "Я тебя вижу…", "speaker": "ben", "quiet": true },
+      { "de": "Du kannst nicht entkommen.", "ru": "Тебе не уйти.", "speaker": "ben", "quiet": true },
+      { "de": "Ich höre dich atmen.", "ru": "Я слышу, как ты дышишь.", "speaker": "ben", "quiet": true }
+    ],
+    "benHurt": [
+      { "de": "Nicht schlecht…", "ru": "Неплохо…", "speaker": "ben" },
+      { "de": "Nicht übel.", "ru": "Недурно.", "speaker": "ben" }
+    ]
+  }
+}

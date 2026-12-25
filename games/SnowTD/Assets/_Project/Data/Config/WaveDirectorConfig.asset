@@ -1,0 +1,97 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b656b03421d7aa43b345647099a90c6, type: 3}
+  m_Name: WaveDirectorConfig
+  m_EditorClassIdentifier: SnowTD.Runtime::SnowTD.Waves.WaveDirectorConfig
+  entries:
+  - type: {fileID: 11400000, guid: 5ba9dbd2b52eb224db826e8d1905e1bb, type: 2}
+    cost: 1
+    weight: 10
+    minNight: 1
+    special: 0
+  - type: {fileID: 11400000, guid: f782dc2b7313db945a95ac0a9af35a5d, type: 2}
+    cost: 1.5
+    weight: 3
+    minNight: 1
+    special: 0
+  - type: {fileID: 11400000, guid: 85fdd245851826e4e9e2954161f23dbf, type: 2}
+    cost: 2
+    weight: 4
+    minNight: 1
+    special: 0
+  - type: {fileID: 11400000, guid: 6ebb098a79b38534d86ab5c5cd8e3847, type: 2}
+    cost: 4
+    weight: 1.5
+    minNight: 1
+    special: 1
+  - type: {fileID: 11400000, guid: 01f318969247c7146a3cd57567ba2848, type: 2}
+    cost: 5
+    weight: 2
+    minNight: 2
+    special: 1
+  - type: {fileID: 11400000, guid: 40b385e07ecda2c499033badcc50ca2b, type: 2}
+    cost: 8
+    weight: 1
+    minNight: 3
+    special: 1
+  - type: {fileID: 11400000, guid: 63e34454f69f63c40aa8662fd4ca8ec6, type: 2}
+    cost: 4
+    weight: 1.5
+    minNight: 2
+    special: 1
+  - type: {fileID: 11400000, guid: 25984b9994b0bec499a3137fef32d0c9, type: 2}
+    cost: 4
+    weight: 1.2
+    minNight: 2
+    special: 1
+  - type: {fileID: 11400000, guid: dcbef0d81418e4a4e9a5aadfe75f3e26, type: 2}
+    cost: 3
+    weight: 1.5
+    minNight: 1
+    special: 1
+  - type: {fileID: 11400000, guid: c8b07e3a412771143823c1f5a93620a9, type: 2}
+    cost: 3
+    weight: 2
+    minNight: 2
+    special: 1
+  - type: {fileID: 11400000, guid: 97c62701b4b163b44aba57ab484e9fd5, type: 2}
+    cost: 6
+    weight: 1
+    minNight: 3
+    special: 1
+  - type: {fileID: 11400000, guid: fb2f6f866407ea44d881e6e0cfaa128d, type: 2}
+    cost: 5
+    weight: 1
+    minNight: 2
+    special: 1
+  baseBudget: 30
+  budgetPerNight: 11
+  finalNightMultiplier: 1.6
+  locationMultiplier: 1
+  difficulty: 1
+  easyMultiplier: 0.7
+  nightmareMultiplier: 1.5
+  wavesPerNight: 3
+  waveShape:
+  - 0.22
+  - 0.33
+  - 0.45
+  leadIn: 0.08
+  tail: 0.25
+  minDirections: 2
+  maxDirections: 4
+  maxPerWave: 80
+  warningSeconds: 12
+  arrivalSeconds: 6
+  edgeBand: 3
+  frontHalfWidth: 0.2
+  secondLifeOnEasy: 1

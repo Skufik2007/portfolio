@@ -1,0 +1,102 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4546892de30e3b74fbaeecd8c1826a3f, type: 3}
+  m_Name: Zombie_Miner
+  m_EditorClassIdentifier: SnowTD.Runtime::SnowTD.AI.ZombieDefinition
+  displayName: "\u0428\u0430\u0445\u0442\u0451\u0440"
+  look:
+    body: 1
+    head: 1
+    hairs: 01000000020000000400000000000000
+    beardChance: 0.25
+    beanieChance: 0
+    bloody: 1
+    cloths:
+    - {r: 0.37254903, g: 0.3529412, b: 0.30588236, a: 1}
+    skins:
+    - {r: 0.6627451, g: 0.70980394, b: 0.6039216, a: 1}
+    hairColors:
+    - {r: 0.23137255, g: 0.22745098, b: 0.1882353, a: 1}
+    hatColors:
+    - {r: 0.41960785, g: 0.18039216, b: 0.14901961, a: 1}
+  figureScale: 1
+  zombieLook:
+    bodies: 01000000
+    femaleHeadChance: 0
+    gear: 2
+    glowing: 0
+    bumps: 0
+    albino: 0
+    maxStains: 2
+  maxHealth: 120
+  surface:
+    armorClass: 0
+    thickness: 1.2
+    isFlesh: 1
+  radius: 0.32
+  mass: 0.8
+  bloodColor: {r: 0.38, g: 0.07, b: 0.05, a: 0.85}
+  wanderSpeed: 0.6
+  moveSpeed: 0.9
+  chaseSpeed: 1.3
+  panicSpeed: 2.4
+  turnSpeed: 240
+  crawlSpeedMultiplier: 0.45
+  sightRange: 9
+  sightFov: 140
+  hearing: 1
+  memorySeconds: 6
+  attackDamage: 12
+  attackInterval: 1.2
+  attackRange: 0.75
+  structureDamage: 20
+  hitWeights:
+    head: 0.18
+    torso: 0.57
+    legs: 0.25
+  headMultiplier: 3
+  headshotKillDamage: 20
+  legMultiplier: 0.6
+  legCrippleDamage: 45
+  startsCrawling: 0
+  special: 4
+  deathBlastRadius: 2.2
+  deathBlastDamage: 35
+  toxicSeconds: 5
+  toxicDamagePerSecond: 6
+  screamRadius: 30
+  screamCooldown: 15
+  screamDuration: 1.2
+  screamRageRadius: 8
+  suitHealth: 320
+  helmetHealth: 160
+  shieldHealth: 420
+  shieldArc: 110
+  suitAbsorb: 0.85
+  digDamageMultiplier: 4
+  empRadius: 4
+  empSeconds: 6
+  empInterval: 3
+  retchRadius: 3
+  retchSeconds: 1.6
+  retchCooldown: 12
+  doorOpenSeconds: 8
+  fuseDistance: 1.3
+  fuseSeconds: 0.9
+  spitRange: 14
+  spitMinRange: 3
+  spitInterval: 4
+  spitDamage: 16
+  spitRadius: 1.2
+  spitFlightSeconds: 1.3
+  gooSeconds: 6
+  gooSlow: 0.45

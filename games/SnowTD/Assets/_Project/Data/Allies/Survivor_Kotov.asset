@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 127079a1c8acd53428b8261c958e949e, type: 3}
+  m_Name: Survivor_Kotov
+  m_EditorClassIdentifier: SnowTD.Runtime::SnowTD.Allies.AllyDefinition
+  displayName: "\u0421\u0435\u0440\u0433\u0435\u0439 \u041A\u043E\u0442\u043E\u0432"
+  look:
+    body: 2
+    head: 0
+    hair: 1
+    beard: 1
+    beanie: 1
+    bloody: 0
+    cloth: {r: 0.3529412, g: 0.41960785, b: 0.24313726, a: 1}
+    skin: {r: 0.8784314, g: 0.6901961, b: 0.5411765, a: 1}
+    hairColor: {r: 0.41960785, g: 0.2901961, b: 0.16470589, a: 1}
+    hatColor: {r: 0.24313726, g: 0.3529412, b: 0.47843137, a: 1}
+  weapon: {fileID: 11400000, guid: a7c9c36f810138e4f9fdd369b46a70d0, type: 2}
+  ammo: {fileID: 11400000, guid: f9960677cc89f68498f90ea5e629705b, type: 2}
+  skill: 1
+  trait: 3
+  maxHealth: 120
+  moveSpeed: 2.8
+  sightRange: 14
+  reserveRounds: 40
+  buildSpeed: 0.8
+  repairPerSecond: 40
+  refillPerSecond: 18
+  healPerSecond: 12
+  temporary: 0
+  defaultOrder: 0

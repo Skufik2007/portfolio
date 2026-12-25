@@ -1,0 +1,254 @@
+[
+ {
+  "name": "Biomes O' Plenty",
+  "slug": "biomes-o-plenty",
+  "title": "Biomes O' Plenty",
+  "id": "HXF82T3G",
+  "neoforge": "21.1.0.14",
+  "fabric": "21.1.0.14",
+  "forge": "21.1.0.14"
+ },
+ {
+  "name": "Geophilic",
+  "slug": "geophilic",
+  "title": "Geophilic",
+  "id": "hl5OLM95",
+  "neoforge": "3.7",
+  "fabric": "3.7",
+  "forge": "3.7"
+ },
+ {
+  "name": "Vanilla Backport",
+  "slug": "vanillabackport",
+  "title": "Vanilla Backport",
+  "id": "6xwxDTgf",
+  "neoforge": "1.2.2",
+  "fabric": "1.2.2",
+  "forge": null
+ },
+ {
+  "name": "Tectonic",
+  "slug": "tectonic",
+  "title": "Tectonic",
+  "id": "lWDHr9jE",
+  "neoforge": "3.0.28-neoforge-21.1",
+  "fabric": "3.0.28-fabric-21.1",
+  "forge": null
+ },
+ {
+  "name": "Climate Rivers",
+  "slug": "climate-rivers",
+  "title": "Climate Rivers",
+  "id": "DzZWws4q",
+  "neoforge": "v21.1.3-1.21.1-NeoForge",
+  "fabric": "v21.1.3-1.21.1-Fabric",
+  "forge": null
+ },
+ {
+  "name": "Snow Under Trees",
+  "slug": "snow-under-trees",
+  "title": "Snow Under Trees",
+  "id": "Q3vyMuj2",
+  "neoforge": "v1.7",
+  "fabric": null,
+  "forge": null
+ },
+ {
+  "name": "Simple Snowy Fix",
+  "slug": "simple-snowy-fix-forge-fabric",
+  "title": "Simple Snowy Fix (Forge / Fabric)",
+  "id": "3WP3HZRG",
+  "neoforge": "2.2.1",
+  "fabric": "2.2.1",
+  "forge": "2.2.1"
+ },
+ {
+  "name": "Biome Dither",
+  "slug": "biome-dither",
+  "title": "Pufferfish's Biome Dither",
+  "id": "xlybdB0E",
+  "neoforge": "1.0.0",
+  "fabric": "1.0.0",
+  "forge": null
+ },
+ {
+  "name": "Biome Music",
+  "slug": "biome-music",
+  "title": "Biome Music",
+  "id": "9noypaID",
+  "neoforge": null,
+  "fabric": "1.2",
+  "forge": null
+ },
+ {
+  "name": "YUNG's Cave Biomes",
+  "slug": "yungs-cave-biomes",
+  "title": "YUNG's Cave Biomes",
+  "id": "cs7iGVq1",
+  "neoforge": "1.21.1-NeoForge-3.1.1",
+  "fabric": "1.21.1-Fabric-3.1.1",
+  "forge": null
+ },
+ {
+  "name": "Galosphere",
+  "slug": "galosphere",
+  "title": "Galosphere",
+  "id": "Kn7xyQ1v",
+  "neoforge": "1.21.1-1.5.5",
+  "fabric": "1.21.1-1.5.4",
+  "forge": null
+ },
+ {
+  "name": "Deeper and Darker",
+  "slug": "deeperdarker",
+  "title": "Deeper and Darker",
+  "id": "fnAffV0n",
+  "neoforge": "1.4.1-neoforge-1.21.1",
+  "fabric": "2.0.0s-beta.4+1.21.1",
+  "forge": null
+ },
+ {
+  "name": "The Undergarden",
+  "slug": "the-undergarden",
+  "title": "The Undergarden",
+  "id": "Ejfl5qDL",
+  "neoforge": "0.9.7",
+  "fabric": null,
+  "forge": null
+ },
+ {
+  "name": "Jaden's Nether Expansion",
+  "slug": "jadens-nether-expansion",
+  "title": "Jaden's Nether Expansion",
+  "id": "v3UlehfS",
+  "neoforge": "2.4.1",
+  "fabric": null,
+  "forge": null
+ },
+ {
+  "name": "Gardens of the Dead",
+  "slug": "gardens-of-the-dead",
+  "title": "Gardens of the Dead",
+  "id": "lg1TPRFm",
+  "neoforge": "5.0.2",
+  "fabric": "5.0.2",
+  "forge": null
+ },
+ {
+  "name": "Bygone Nether",
+  "slug": "bygone-nether",
+  "title": "Bygone Nether",
+  "id": "kt3BLgXB",
+  "neoforge": "1.4.0",
+  "fabric": "1.4.0",
+  "forge": "1.4.0"
+ },
+ {
+  "name": "Hearths",
+  "slug": "hearths",
+  "title": "Hearths",
+  "id": "XCIMrYn0",
+  "neoforge": "1.0.5",
+  "fabric": "1.0.5",
+  "forge": "1.0.5"
+ },
+ {
+  "name": "Soulful Nether",
+  "slug": "soulfulnether",
+  "title": "Soulful Nether",
+  "id": "kVLbclwX",
+  "neoforge": null,
+  "fabric": null,
+  "forge": null
+ },
+ {
+  "name": "Better End",
+  "slug": "yungs-better-end-island",
+  "title": "YUNG's Better End Island",
+  "id": "2BwBOmBQ",
+  "neoforge": "1.21.1-NeoForge-3.1.2",
+  "fabric": "1.21.1-Fabric-3.1.2",
+  "forge": "1.21.1-Forge-3.1.2"
+ },
+ {
+  "name": "YUNG's Better End Island",
+  "slug": "yungs-better-end-island",
+  "title": "YUNG's Better End Island",
+  "id": "2BwBOmBQ",
+  "neoforge": "1.21.1-NeoForge-3.1.2",
+  "fabric": "1.21.1-Fabric-3.1.2",
+  "forge": "1.21.1-Forge-3.1.2"
+ },
+ {
+  "name": "The Aether",
+  "slug": "aether",
+  "title": "The Aether",
+  "id": "YhmgMVyu",
+  "neoforge": "1.21.1-1.5.10-neoforge",
+  "fabric": "1.21.1-1.5.11-fabric",
+  "forge": null
+ },
+ {
+  "name": "Aether Redux",
+  "slug": "the-aether-redux",
+  "title": "The Aether: Redux",
+  "id": "khv3WzAS",
+  "neoforge": null,
+  "fabric": null,
+  "forge": null
+ },
+ {
+  "name": "Deep Aether",
+  "slug": "deep-aether",
+  "title": "Deep Aether",
+  "id": "gcHIih5B",
+  "neoforge": "1.21.1-1.1.5.1",
+  "fabric": null,
+  "forge": null
+ },
+ {
+  "name": "Blue Skies",
+  "slug": "blue-skies",
+  "title": "Blue Skies",
+  "id": "DOSy3C4M",
+  "neoforge": null,
+  "fabric": null,
+  "forge": null
+ },
+ {
+  "name": "TerraBlender",
+  "slug": "terrablender",
+  "title": "TerraBlender",
+  "id": "kkmrDlKT",
+  "neoforge": "4.1.0.8",
+  "fabric": "4.1.0.8",
+  "forge": "4.1.0.8"
+ },
+ {
+  "name": "AeroBlender",
+  "slug": "aeroblender",
+  "title": "AeroBlender",
+  "id": "1eaq94ok",
+  "neoforge": "1.0.0",
+  "fabric": null,
+  "forge": null
+ },
+ {
+  "name": "Lithostitched",
+  "slug": "lithostitched",
+  "title": "Lithostitched",
+  "id": "XaDC71GB",
+  "neoforge": "1.8.1-neoforge-21.1",
+  "fabric": "1.8.1-fabric-21.1",
+  "forge": null
+ },
+ {
+  "name": "Nature's Compass",
+  "slug": "natures-compass",
+  "title": "Nature's Compass",
+  "id": "fPetb5Kh",
+  "neoforge": "1.21.1-3.4.0-neoforge",
+  "fabric": "1.21.1-2.6.0-fabric",
+  "forge": "1.21.1-1.11.7-forge"
+ }
+]

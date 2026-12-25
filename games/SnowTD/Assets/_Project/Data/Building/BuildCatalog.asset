@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 995e5327de23ffd41a6cd0440cd042d7, type: 3}
+  m_Name: BuildCatalog
+  m_EditorClassIdentifier: SnowTD.Runtime::SnowTD.Building.BuildCatalog
+  items:
+  - {fileID: 11400000, guid: 821e29bf917a8074ab9eb1b4c8b4d93e, type: 2}
+  - {fileID: 11400000, guid: 07f628ff0b1b5614a8e09aaedfc24648, type: 2}
+  - {fileID: 11400000, guid: 644c8008da8249a4b80517bcc6ddd28b, type: 2}
+  - {fileID: 11400000, guid: 890a0129b11c3824eb20c2086be10002, type: 2}
+  - {fileID: 11400000, guid: bfb62fa0dea09014e85e5d09de9bf1b7, type: 2}
+  - {fileID: 11400000, guid: bd03361a7b07530449298e2d0c8bc93e, type: 2}
+  - {fileID: 11400000, guid: e2941b9b874c313428a402c8214383a3, type: 2}
+  - {fileID: 11400000, guid: 6e2662a2f928a86449ae1d1232413844, type: 2}
+  - {fileID: 11400000, guid: 033b53ce5183e1b43a948ac9c79f21a8, type: 2}
+  - {fileID: 11400000, guid: 1451dcbc8c85014408f6128783320a80, type: 2}
+  - {fileID: 11400000, guid: 70b661930d3db004995377677d4292ca, type: 2}
+  - {fileID: 11400000, guid: 08b95d438eed1ac48ba33fc761267436, type: 2}
+  - {fileID: 11400000, guid: 57d4e39929327cd40bb24c36e3ad06d0, type: 2}
+  - {fileID: 11400000, guid: e125962277d34994cad9a6464ea7c2b5, type: 2}
+  - {fileID: 11400000, guid: 46dfc6ff7344ef24fa8adebac55c35ff, type: 2}
+  - {fileID: 11400000, guid: 76efa2052a31a0e4a95f48788bc3f203, type: 2}
+  - {fileID: 11400000, guid: 1b707fda1b0fe73419ccdb7558c84f27, type: 2}
+  - {fileID: 11400000, guid: 62c6c50aa8b367848ac8f2550e633a1b, type: 2}
+  - {fileID: 11400000, guid: 758e53324e83fea41a440543e5fb61ac, type: 2}
+  - {fileID: 11400000, guid: 268592da2a000cf418081a49043c3e78, type: 2}
+  - {fileID: 11400000, guid: 9c9a40f2790c7e24b909e9b3b4be8626, type: 2}

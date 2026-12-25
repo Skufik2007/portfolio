@@ -1,0 +1,62 @@
+[
+  {
+    "light": "assault",
+    "medium": "assault",
+    "heavy": "field"
+  },
+  {
+    "light": "field",
+    "medium": "field",
+    "heavy": "expedition"
+  },
+  {
+    "light": "assault",
+    "medium": "field",
+    "heavy": "field"
+  },
+  {
+    "light": "assault",
+    "medium": "assault",
+    "heavy": "field"
+  },
+  {
+    "light": "assault",
+    "medium": "expedition",
+    "heavy": "assault"
+  },
+  {
+    "light": "expedition",
+    "medium": "assault",
+    "heavy": "expedition"
+  },
+  {
+    "light": "field",
+    "medium": "assault",
+    "heavy": "assault"
+  },
+  {
+    "light": "field",
+    "medium": "field",
+    "heavy": "assault"
+  },
+  {
+    "light": "field",
+    "medium": "expedition",
+    "heavy": "field"
+  },
+  {
+    "light": "assault",
+    "medium": "expedition",
+    "heavy": "field"
+  },
+  {
+    "light": "expedition",
+    "medium": "field",
+    "heavy": "field"
+  },
+  {
+    "light": "field",
+    "medium": "field",
+    "heavy": "assault"
+  }
+]

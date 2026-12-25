@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ровно: калькулятор ремонта квартиры</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=PT+Mono&family=Sofia+Sans+Extra+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--alu:#dfe3e4;--alu2:#cbd1d3;--sheet:#fbfcfb;--ink:#171c1e;--mute:#5a6468;--line:#b9c1c4;--vial:#d3ec1c;--vial2:#a9c400;--red:#c4301c}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font:400 16px/1.5 "Golos Text",sans-serif;color:var(--ink);background:var(--alu)}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:68px}
+.logo{font:800 32px/1 "Sofia Sans Extra Condensed","Golos Text",sans-serif;display:flex;align-items:center;gap:12px}
+.logo i{width:52px;height:18px;border-radius:9px;background:linear-gradient(#eefb8a,var(--vial) 45%,var(--vial2));position:relative;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.logo i:after{content:"";position:absolute;left:18px;top:4px;width:16px;height:9px;border-radius:50%;background:rgba(255,255,255,.75);box-shadow:0 0 0 1px rgba(23,28,30,.35)}
+header span{color:var(--mute);font-size:15px}
+.top{padding:12px 0 30px}
+h1{font:800 clamp(44px,6.4vw,82px)/.92 "Sofia Sans Extra Condensed","Golos Text",sans-serif;letter-spacing:-.01em;max-width:18ch;text-wrap:balance}
+.top p{max-width:46ch;color:var(--mute);margin-top:16px;font-size:17px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:28px;align-items:start;padding:36px 0 80px}
+.block{background:var(--sheet);border-radius:6px;padding:26px;margin-bottom:16px}
+h2{font:800 30px/1 "Sofia Sans Extra Condensed","Golos Text",sans-serif;margin-bottom:18px}
+.plan{display:block;width:100%;height:auto;background:var(--sheet)}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.row b{font:800 40px/1 "Sofia Sans Extra Condensed","Golos Text",sans-serif}
+.row b small{font-size:22px}
+/* The slider is a spirit level: liquid, scale marks and a bubble. */
+.level{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:14px 0 8px;border-radius:22px;cursor:grab;
+ background:repeating-linear-gradient(90deg,rgba(23,28,30,.32) 0 1px,transparent 1px calc((100% - 1px)/18)) 0 100%/100% 11px no-repeat,linear-gradient(#f2fca6,var(--vial) 42%,var(--vial2));
+ box-shadow:inset 0 0 0 2px var(--ink),inset 0 9px 10px -6px rgba(255,255,255,.9)}
+.level::-webkit-slider-thumb{-webkit-appearance:none;width:62px;height:27px;border-radius:50%;background:radial-gradient(60% 45% at 50% 28%,#fff,rgba(255,255,255,.55) 70%);border:1.5px solid rgba(23,28,30,.55);box-shadow:0 3px 7px rgba(80,96,0,.45)}
+.level::-moz-range-thumb{width:62px;height:27px;border-radius:50%;background:rgba(255,255,255,.75);border:1.5px solid rgba(23,28,30,.55)}
+.ends{display:flex;justify-content:space-between;font:14px "PT Mono";color:var(--mute)}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.step{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:6px;padding:10px 10px 10px 16px}
+.step div{display:flex;align-items:center;gap:4px}
+.step output{min-width:30px;text-align:center;font-weight:700;font-size:18px}
+.step button{width:40px;height:40px;border:0;border-radius:5px;background:var(--alu);font-size:22px;line-height:1;cursor:pointer}
+.step button:hover{background:var(--alu2)}
+.step button:disabled{opacity:.35;cursor:default}
+.kinds{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pick{position:relative;display:block;cursor:pointer}
+.pick input{position:absolute;opacity:0;inset:0}
+.pick>span{display:block;height:100%;border:1.5px solid var(--line);border-radius:6px;padding:16px;transition:border-color .15s,background .15s}
+.pick:hover>span{border-color:var(--ink)}
+.pick input:checked+span{border-color:var(--ink);background:var(--ink);color:#fff}
+.pick input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
+.pick strong{display:block;font-size:17px;margin-bottom:6px}
+.pick em{display:block;font:14px/1.45 "Golos Text";color:var(--mute)}
+.pick input:checked+span em{color:#c6cdd0}
+.pick u{display:block;text-decoration:none;font:15px "PT Mono";margin-top:12px}
+.pick input:checked+span u{color:var(--vial)}
+.home{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.opt{display:flex;align-items:center;gap:14px;padding:13px 0;border-top:1px solid var(--alu);cursor:pointer}
+.opt:nth-child(-n+2){border-top:0}
+.opt input{-webkit-appearance:none;appearance:none;flex:none;width:46px;height:24px;border-radius:12px;background:var(--alu2);position:relative;cursor:pointer;transition:background .15s}
+.opt input:after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .15s}
+.opt input:checked{background:var(--vial);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.opt input:checked:after{transform:translateX(22px);background:var(--ink)}
+.opt span{flex:1;line-height:1.3}
+.opt small{font:14px "PT Mono";color:var(--mute);white-space:nowrap}
+/* Estimate sheet */
+.est{position:sticky;top:20px;background:#fff;padding:26px 26px 40px;font-family:"PT Mono",monospace;font-size:14.5px;filter:drop-shadow(0 14px 22px rgba(23,28,30,.16));
+ clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),95% 100%,90% calc(100% - 12px),85% 100%,80% calc(100% - 12px),75% 100%,70% calc(100% - 12px),65% 100%,60% calc(100% - 12px),55% 100%,50% calc(100% - 12px),45% 100%,40% calc(100% - 12px),35% 100%,30% calc(100% - 12px),25% 100%,20% calc(100% - 12px),15% 100%,10% calc(100% - 12px),5% 100%,0 calc(100% - 12px))}
+.est h2{margin-bottom:4px}
+.est .meta{color:var(--mute);padding-bottom:14px;border-bottom:1.5px dashed var(--line);margin-bottom:6px}
+.est li{list-style:none;display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:9px 0;border-bottom:1px solid #edf0f0}
+.est li.new{animation:print .35s ease-out}
+@keyframes print{from{background:var(--vial)}to{background:transparent}}
+.est li small{grid-column:1;color:var(--mute);font-size:13px}
+.est li b{font-weight:400;white-space:nowrap}
+.total{display:flex;justify-content:space-between;align-items:flex-end;margin:18px 0 4px}
+.total span{font-size:15px}
+.total b{font:800 54px/.9 "Sofia Sans Extra Condensed","Golos Text",sans-serif;white-space:nowrap}
+.facts{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;padding-bottom:16px}
+.btn{display:block;width:100%;border:0;border-radius:6px;background:var(--red);color:#fff;font:600 17px "Golos Text";padding:17px;cursor:pointer}
+.btn:hover{background:#a92714}
+.btn:disabled{opacity:.6}
+.est form{display:grid;gap:12px;font-family:"Golos Text"}
+.est form label{font-size:14px;color:var(--mute)}
+.est form input:not([type=checkbox]){display:block;width:100%;height:50px;border:1.5px solid var(--line);border-radius:6px;padding:0 14px;margin-top:4px;font-size:17px;color:var(--ink);background:#fff}
+.bad input:not([type=checkbox]){border-color:var(--red)!important}
+[data-error],[data-fail]{display:block;color:var(--red);font-size:13.5px}
+.agree{display:flex;gap:10px;align-items:flex-start}
+.agree input{width:18px;height:18px;margin-top:1px;accent-color:var(--ink)}
+.done{font-family:"Golos Text";border:1.5px solid var(--ink);border-radius:6px;padding:18px}
+.done strong{font:800 28px/1 "Sofia Sans Extra Condensed","Golos Text",sans-serif;display:block;margin-bottom:6px}
+[hidden]{display:none!important}
+.bar{display:none}
+@media(max-width:1020px){.grid{grid-template-columns:1fr}.est{position:static}}
+@media(max-width:640px){
+ .wrap{padding:0 16px}header span{display:none}.top{padding:0 0 22px}
+ .block{padding:18px}.kinds,.opts,.steps{grid-template-columns:1fr}.opt:nth-child(2){border-top:1px solid var(--alu)}
+ .home{gap:8px}.grid{padding:26px 0 110px}.est{padding:22px 18px 38px}.total b{font-size:46px}
+ .bar{display:flex;position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:#fff;padding:12px 16px;align-items:center;justify-content:space-between;z-index:5}
+ .bar b{font:800 32px/1 "Sofia Sans Extra Condensed","Golos Text",sans-serif}.bar small{display:block;font-size:13px;color:#c6cdd0}
+ .bar a{background:var(--vial);color:var(--ink);font-weight:600;text-decoration:none;border-radius:6px;padding:12px 18px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="logo"><i></i>Ровно</div><span>Ремонт квартир под ключ, договор и смета до начала работ</span></div></header>
+
+<div class="wrap">
+ <div class="grid">
+  <form id="calc" onsubmit="return false">
+   <div class="top">
+    <h1>Сколько стоит ремонт вашей квартиры</h1>
+    <p>Двигайте уровень и отмечайте работы. План и смета пересчитываются сразу, по строкам.</p>
+   </div>
+   <section class="block">
+    <svg class="plan" id="plan" viewBox="0 0 680 430" role="img" aria-label="Примерный план квартиры"></svg>
+    <div class="row" style="margin-top:18px"><label for="area">Площадь квартиры</label><b><span id="areaOut">54</span> <small>м²</small></b></div>
+    <input class="level" type="range" id="area" min="20" max="200" value="54">
+    <div class="ends"><span>20 м²</span><span>200 м²</span></div>
+    <div class="steps">
+     <div class="step"><span id="lr">Комнаты</span><div><button type="button" data-step="rooms" data-d="-1" aria-label="Меньше комнат">−</button><output id="rooms" aria-labelledby="lr">2</output><button type="button" data-step="rooms" data-d="1" aria-label="Больше комнат">+</button></div></div>
+     <div class="step"><span id="lb">Санузлы</span><div><button type="button" data-step="baths" data-d="-1" aria-label="Меньше санузлов">−</button><output id="baths" aria-labelledby="lb">1</output><button type="button" data-step="baths" data-d="1" aria-label="Больше санузлов">+</button></div></div>
+    </div>
+   </section>
+
+   <section class="block">
+    <h2>Какой нужен ремонт</h2>
+    <div class="kinds">
+     <label class="pick"><input type="radio" name="kind" value="cosmetic"><span><strong>Косметический</strong><em>Обои, покраска, ламинат, плинтусы</em><u>4 900 ₽/м²</u></span></label>
+     <label class="pick"><input type="radio" name="kind" value="capital" checked><span><strong>Капитальный</strong><em>Стяжка, штукатурка, сантехника, отделка</em><u>10 900 ₽/м²</u></span></label>
+     <label class="pick"><input type="radio" name="kind" value="design"><span><strong>Дизайнерский</strong><em>По проекту, скрытые двери, сложный свет</em><u>17 500 ₽/м²</u></span></label>
+    </div>
+    <div class="home">
+     <label class="pick"><input type="radio" name="home" value="new" checked><span><strong>Новостройка</strong><em>Голый бетон, демонтаж не нужен</em></span></label>
+     <label class="pick"><input type="radio" name="home" value="old"><span><strong>Вторичное жильё</strong><em>Сначала снимаем старую отделку</em></span></label>
+    </div>
+   </section>
+
+   <section class="block"><h2>Добавить в смету</h2><div class="opts" id="opts"></div></section>
+  </form>
+
+  <aside class="est" id="est">
+   <h2>Смета</h2>
+   <div class="meta" id="meta"></div>
+   <ul id="lines"></ul>
+   <div class="total"><span>Итого</span><b id="sum" aria-live="polite"></b></div>
+   <div class="facts"><span id="perm"></span><span id="term"></span></div>
+   <button class="btn" type="button" id="open">Зафиксировать цену</button>
+   <form id="lead" hidden>
+    <div data-field><label>Имя<input name="name" autocomplete="name"></label><span data-error></span></div>
+    <div data-field><label>Телефон<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__"></label><span data-error></span></div>
+    <div data-field><label class="agree"><input type="checkbox" name="agree" checked><span>Согласен на обработку персональных данных</span></label><span data-error></span></div>
+    <button class="btn" type="submit">Отправить смету мастеру</button><span data-fail></span>
+   </form>
+   <div class="done" id="done" hidden role="status"></div>
+  </aside>
+ </div>
+</div>
+<div class="bar"><div><small>Итого</small><b id="sumBar"></b></div><a href="#est">Смета</a></div>
+
+<script src="../common/lead.js"></script>
+<script>
+const RATE = { cosmetic: ['Косметический ремонт', 4900, 3, 30], capital: ['Капитальный ремонт', 10900, 8, 15], design: ['Дизайнерский ремонт', 17500, 11, 12] };
+const OPTS = [
+  ['electric', 'Электрика с нуля', s => [s.area, 'м²', 1400]],
+  ['warm', 'Тёплый пол: кухня и санузлы', s => [s.baths * 4 + 10, 'м²', 2900]],
+  ['ceil', 'Натяжные потолки', s => [s.area, 'м²', 950]],
+  ['project', 'Дизайн-проект', s => [s.area, 'м²', 1800]],
+  ['mat', 'Чистовые материалы', s => [s.area, 'м²', 6500]],
+  ['trash', 'Вывоз мусора', () => [1, 'раз', 18000]],
+];
+const state = { area: 54, rooms: 2, baths: 1, kind: 'capital', home: 'new', on: new Set(['electric', 'trash']) };
+const $ = id => document.getElementById(id);
+
+$('opts').innerHTML = OPTS.map(([k, t]) => `<label class="opt"><input type="checkbox" data-opt="${k}"${state.on.has(k) ? ' checked' : ''}><span>${t}</span><small data-price="${k}"></small></label>`).join('');
+
+function estimate(s) {
+  const [title, rate] = RATE[s.kind], rows = [];
+  if (s.home === 'old') rows.push(['old', 'Демонтаж старой отделки', s.area, 'м²', 1100]);
+  rows.push(['base', title, s.area, 'м²', rate]);
+  rows.push(['bath', 'Санузел под ключ', s.baths, 'шт', s.kind === 'cosmetic' ? 45000 : s.kind === 'capital' ? 98000 : 150000]);
+  if (s.rooms > 1) rows.push(['walls', 'Дополнительные стены и углы', s.rooms - 1, 'комн.', 18000]);
+  for (const [k, t, f] of OPTS) if (s.on.has(k)) { const [q, u, p] = f(s); rows.push([k, k === 'project' && s.kind === 'design' ? t + ', входит' : t, q, u, k === 'project' && s.kind === 'design' ? 0 : p]); }
+  const total = rows.reduce((a, r) => a + r[2] * r[4], 0);
+  const weeks = Math.round(RATE[s.kind][2] + s.area / RATE[s.kind][3] + (s.home === 'old' ? 1 : 0));
+  return { rows, total, weeks };
+}
+
+/* Schematic plan: rooms are packed into a rectangle by their area (squarified treemap). */
+function pack(items, x, y, w, h, out = []) {
+  if (!items.length) return out;
+  const total = items.reduce((a, i) => a + i.s, 0), short = Math.min(w, h), k = w * h / total;
+  let row = [], best = Infinity;
+  const worst = r => { const sum = r.reduce((a, i) => a + i.s, 0) * k, side = sum / short; return Math.max(...r.map(i => { const l = i.s * k / side; return Math.max(l / side, side / l); })); };
+  let i = 0;
+  while (i < items.length) { const t = worst([...row, items[i]]); if (row.length && t > best) break; row.push(items[i++]); best = t; }
+  const side = row.reduce((a, r) => a + r.s, 0) * k / short;
+  let p = w >= h ? y : x;
+  for (const r of row) { const l = r.s * k / side; out.push(w >= h ? { ...r, x, y: p, w: side, h: l } : { ...r, x: p, y, w: l, h: side }); p += l; }
+  return w >= h ? pack(items.slice(i), x + side, y, w - side, h, out) : pack(items.slice(i), x, y + side, w, h - side, out);
+}
+function drawPlan(s) {
+  const bath = Math.min(5, Math.max(3, s.area * .07)), kitchen = Math.max(6, s.area * .17), hall = Math.max(3, s.area * .1);
+  const left = s.area - bath * s.baths - kitchen - hall, wts = [1.3, 1, .9, .85, .8].slice(0, s.rooms), sw = wts.reduce((a, b) => a + b);
+  const items = [...wts.map((v, i) => ({ n: s.rooms === 1 ? 'Комната' : i ? 'Комната ' + (i + 1) : 'Гостиная', s: left * v / sw })), { n: 'Кухня', s: kitchen }, { n: 'Прихожая', s: hall }, ...Array.from({ length: s.baths }, () => ({ n: 'Санузел', s: bath, wet: 1 }))].sort((a, b) => b.s - a.s);
+  const W = 560, H = 330, X = 62, Y = 34, wm = Math.sqrt(s.area * W / H), hm = s.area / wm;
+  const R = pack(items, X, Y, W, H), f = n => n.toFixed(1).replace('.', ',');
+  let g = `<defs><pattern id="tile" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M14 0H0V14" fill="none" stroke="#c3cccf"/></pattern></defs>`;
+  for (const r of R) {
+    g += `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="${r.wet ? 'url(#tile)' : '#fff'}" stroke="#171c1e" stroke-width="5"/>`;
+  }
+  for (const r of R) {
+    // door gap on an inner wall, window on an outer wall
+    const inR = r.x + r.w < X + W - 2, inB = r.y + r.h < Y + H - 2, d = 30;
+    if (r.wet && r.y > Y + 2) { const x0 = r.x + r.w / 2 - 15, y0 = r.y; g += `<path d="M${x0} ${y0}h${d}" stroke="#fff" stroke-width="7"/><path d="M${x0} ${y0}v${d}a${d} ${d} 0 0 0 ${d} -${d}" fill="none" stroke="#7d888c" stroke-width="1.3"/>`; }
+    else if (inR && r.h > 46) { const y0 = r.y + r.h - 40, x0 = r.x + r.w; g += `<path d="M${x0} ${y0}v${d}" stroke="#fff" stroke-width="7"/><path d="M${x0} ${y0}h-${d}a${d} ${d} 0 0 0 ${d} ${d}" fill="none" stroke="#7d888c" stroke-width="1.3"/>`; }
+    else if (inB && r.w > 46) { const x0 = r.x + 10, y0 = r.y + r.h; g += `<path d="M${x0} ${y0}h${d}" stroke="#fff" stroke-width="7"/><path d="M${x0} ${y0}v-${d}a${d} ${d} 0 0 1 ${d} ${d}" fill="none" stroke="#7d888c" stroke-width="1.3"/>`; }
+    else if (r.x > X + 2 && r.h > 46) { const y0 = r.y + 10; g += `<path d="M${r.x} ${y0}v${d}" stroke="#fff" stroke-width="7"/><path d="M${r.x} ${y0}h${d}a${d} ${d} 0 0 1 -${d} ${d}" fill="none" stroke="#7d888c" stroke-width="1.3"/>`; }
+    if (r.n === 'Прихожая') { // entrance
+      if (!inB) { const x0 = r.x + 12; g += `<path d="M${x0} ${Y + H}h34" stroke="#fff" stroke-width="7"/><path d="M${x0 + 17} ${Y + H - 7}l-8 13h16z" fill="#c4301c"/>`; }
+      else if (!inR) { const y0 = r.y + 12; g += `<path d="M${X + W} ${y0}v34" stroke="#fff" stroke-width="7"/><path d="M${X + W - 7} ${y0 + 17}l13 -8v16z" fill="#c4301c"/>`; }
+    }
+    if (!r.wet && r.n !== 'Прихожая') {
+      const win = (x, y, w, h) => g += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff" stroke="#171c1e" stroke-width="1.5"/>`;
+      if (r.y < Y + 2 && r.w > 60) win(r.x + r.w * .3, Y - 4, r.w * .4, 8);
+      else if (r.y + r.h > Y + H - 2 && r.w > 60) win(r.x + r.w * .3, Y + H - 4, r.w * .4, 8);
+      else if (r.x < X + 2 && r.h > 60) win(X - 4, r.y + r.h * .3, 8, r.h * .4);
+      else if (r.x + r.w > X + W - 2 && r.h > 60) win(X + W - 4, r.y + r.h * .3, 8, r.h * .4);
+    }
+    const fs = r.w < 84 ? 13 : 16;
+    g += `<text x="${r.x + r.w / 2}" y="${r.y + r.h / 2 - 2}" text-anchor="middle" font-family="Golos Text" font-size="${fs}" font-weight="600" fill="#171c1e"${r.wet ? ' stroke="#fff" stroke-width="5" paint-order="stroke"' : ''}>${r.n}</text><text x="${r.x + r.w / 2}" y="${r.y + r.h / 2 + 17}" text-anchor="middle" font-family="PT Mono" font-size="${fs - 1}" fill="#5a6468"${r.wet ? ' stroke="#fff" stroke-width="5" paint-order="stroke"' : ''}>${f(r.s)} м²</text>`;
+  }
+  const dim = '#7d888c';
+  g += `<g stroke="${dim}" stroke-width="1.2"><path d="M${X} ${Y + H + 28}h${W}M${X} ${Y + H + 20}v16M${X + W} ${Y + H + 20}v16M30 ${Y}v${H}M22 ${Y}h16M22 ${Y + H}h16"/></g>
+   <text x="${X + W / 2}" y="${Y + H + 50}" text-anchor="middle" font-family="PT Mono" font-size="15" fill="#171c1e">${f(wm)} м</text>
+   <text transform="translate(18 ${Y + H / 2}) rotate(-90)" text-anchor="middle" font-family="PT Mono" font-size="15" fill="#171c1e">${f(hm)} м</text>`;
+  $('plan').innerHTML = g;
+}
+
+let shown = new Set();
+function render() {
+  const s = state, e = estimate(s), num = n => n.toLocaleString('ru-RU');
+  $('areaOut').textContent = s.area; $('rooms').textContent = s.rooms; $('baths').textContent = s.baths;
+  document.querySelectorAll('[data-step]').forEach(b => { const v = s[b.dataset.step] + +b.dataset.d; b.disabled = v < 1 || v > (b.dataset.step === 'rooms' ? 5 : 3); });
+  for (const [k, , f] of OPTS) { const [q, , p] = f(s); document.querySelector(`[data-price=${k}]`).textContent = k === 'project' && s.kind === 'design' ? 'входит' : '+' + rub(q * p); }
+  $('lines').innerHTML = e.rows.map(r => `<li class="${shown.size && !shown.has(r[0]) ? 'new' : ''}"><span>${r[1]}</span><b>${r[4] ? rub(r[2] * r[4]) : '0 ₽'}</b><small>${num(r[2])} ${r[3]} × ${num(r[4])} ₽</small></li>`).join('');
+  shown = new Set(e.rows.map(r => r[0]));
+  $('meta').textContent = `от ${new Date().toLocaleDateString('ru-RU')}, ${s.area} м², ${s.home === 'new' ? 'новостройка' : 'вторичное жильё'}`;
+  $('sum').textContent = $('sumBar').textContent = rub(e.total);
+  $('perm').textContent = rub(e.total / s.area) + ' за м²';
+  $('term').textContent = `срок ${e.weeks} ${plural(e.weeks, 'неделя', 'недели', 'недель')}`;
+  drawPlan(s);
+}
+
+$('area').addEventListener('input', e => { state.area = +e.target.value; render(); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-step]'); if (b) { state[b.dataset.step] += +b.dataset.d; render(); } });
+$('calc').addEventListener('change', e => {
+  const t = e.target;
+  if (t.type === 'radio') state[t.name] = t.value;
+  if (t.dataset.opt) t.checked ? state.on.add(t.dataset.opt) : state.on.delete(t.dataset.opt);
+  render();
+});
+$('open').onclick = () => { $('open').hidden = true; $('lead').hidden = false; $('lead').elements.name.focus(); };
+Lead.bind($('lead'), () => { const e = estimate(state); return { total: e.total, weeks: e.weeks, area: state.area, rooms: state.rooms, baths: state.baths, kind: state.kind, home: state.home, options: [...state.on] }; }, lead => {
+  $('lead').hidden = true; $('done').hidden = false;
+  $('done').innerHTML = `<strong>Смета сохранена</strong>Цена ${rub(lead.total)} держится 14 дней. Мастер позвонит на ${lead.phone} и договорится о замере.`;
+});
+render();
+</script>
+</body>
+</html>

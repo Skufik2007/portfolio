@@ -1,0 +1,188 @@
+{
+  "comment": "Ключи к конкретным дверям карты (property key у двери в Tiled). uses — число использований.",
+  "items": [
+    {
+      "id": "key_hunter_shed",
+      "name": "Ключ от сарая охотника",
+      "short": "Сарай",
+      "w": 1,
+      "h": 1,
+      "weight": 0.02,
+      "price": 12000,
+      "rarity": 2,
+      "color": "#8a7a3a",
+      "key": {
+        "uses": 20
+      }
+    },
+    {
+      "id": "key_church_crypt",
+      "name": "Ключ от склепа церкви",
+      "short": "Склеп",
+      "w": 1,
+      "h": 1,
+      "weight": 0.02,
+      "price": 34000,
+      "rarity": 3,
+      "color": "#6a5a3a",
+      "key": {
+        "uses": 15
+      }
+    },
+    {
+      "id": "key_shop_storage",
+      "name": "Ключ от склада сельпо",
+      "short": "Сельпо",
+      "w": 1,
+      "h": 1,
+      "weight": 0.02,
+      "price": 18000,
+      "rarity": 2,
+      "color": "#7a6a4a",
+      "key": {
+        "uses": 20
+      }
+    },
+    {
+      "id": "key_medpunkt",
+      "name": "Ключ от медпункта",
+      "short": "Медп",
+      "w": 1,
+      "h": 1,
+      "weight": 0.02,
+      "price": 42000,
+      "rarity": 3,
+      "color": "#8a3a3a",
+      "key": {
+        "uses": 20
+      }
+    },
+    {
+      "id": "key_gas_garage",
+      "name": "Ключ от гаража АЗС",
+      "short": "Гараж",
+      "w": 1,
+      "h": 1,
+      "weight": 0.02,
+      "price": 16000,
+      "rarity": 2,
+      "color": "#6a6a6a",
+      "key": {
+        "uses": 25
+      }
+    },
+    {
+      "id": "key_station_chief",
+      "name": "Ключ от кабинета начальника станции",
+      "short": "Нач.ст",
+      "w": 1,
+      "h": 1,
+      "weight": 0.02,
+      "price": 38000,
+      "rarity": 3,
+      "color": "#4a5a7a",
+      "key": {
+        "uses": 15
+      }
+    },
+    {
+      "id": "key_warehouse3",
+      "name": "Ключ от склада №3",
+      "short": "Скл.3",
+      "w": 1,
+      "h": 1,
+      "weight": 0.02,
+      "price": 52000,
+      "rarity": 3,
+      "color": "#5a6a4a",
+      "key": {
+        "uses": 15
+      }
+    },
+    {
+      "id": "key_factory_lab",
+      "name": "Ключ-карта лаборатории завода",
+      "short": "Лаб",
+      "w": 1,
+      "h": 1,
+      "weight": 0.01,
+      "price": 120000,
+      "rarity": 5,
+      "color": "#3a6a8a",
+      "key": {
+        "uses": 10
+      }
+    },
+    {
+      "id": "key_director",
+      "name": "Ключ от кабинета директора",
+      "short": "Дир",
+      "w": 1,
+      "h": 1,
+      "weight": 0.02,
+      "price": 88000,
+      "rarity": 4,
+      "color": "#8a6a2a",
+      "key": {
+        "uses": 10
+      }
+    },
+    {
+      "id": "key_server",
+      "name": "Ключ от серверной",
+      "short": "Серв",
+      "w": 1,
+      "h": 1,
+      "weight": 0.02,
+      "price": 76000,
+      "rarity": 4,
+      "color": "#2a5a5a",
+      "key": {
+        "uses": 10
+      }
+    },
+    {
+      "id": "key_bunker_armory",
+      "name": "Ключ от арсенала «Объекта-12»",
+      "short": "Арсен",
+      "w": 1,
+      "h": 1,
+      "weight": 0.02,
+      "price": 95000,
+      "rarity": 4,
+      "color": "#6a3a3a",
+      "key": {
+        "uses": 10
+      }
+    },
+    {
+      "id": "key_bunker_command",
+      "name": "Ключ-карта командного центра «Объекта-12»",
+      "short": "КЦ",
+      "w": 1,
+      "h": 1,
+      "weight": 0.01,
+      "price": 110000,
+      "rarity": 5,
+      "color": "#3a3a6a",
+      "key": {
+        "uses": 8
+      }
+    },
+    {
+      "id": "key_bunker_entrance",
+      "name": "Ключ от гермодвери «Объекта-12»",
+      "short": "Герм",
+      "w": 1,
+      "h": 1,
+      "weight": 0.05,
+      "price": 120000,
+      "rarity": 4,
+      "color": "#5a6a4a",
+      "desc": "Открывает входную гермодверь бункера «Объект-12». Директор носит его вместе с конвертом на «сделку»; после неё — изредка, если у вас такого ключа нет.",
+      "key": {
+        "uses": 10
+      }
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "comment": "Стартовый набор новой игры. Опции предмета: count, withDefaults (модули и магазин по умолчанию), fillAmmo (зарядить патроном), chambered, durFrac.",
+  "equipment": {
+    "primary": { "id": "w_ak545", "withDefaults": true, "fillAmmo": "a_545_ps", "chambered": true, "durFrac": 0.85 },
+    "holster": { "id": "w_pl14", "withDefaults": true, "fillAmmo": "a_9_pso", "chambered": true },
+    "melee": { "id": "ml_knife" },
+    "rig": { "id": "rig_chest" },
+    "backpack": { "id": "bp_torba" },
+    "secure": { "id": "sc_alpha" },
+    "armor": { "id": "ar_soft2", "durFrac": 0.9 },
+    "helmet": { "id": "hm_ssh68" },
+    "armband": { "id": "arm_blue" }
+  },
+  "rig": [
+    { "id": "mag_545_30", "fillAmmo": "a_545_ps" },
+    { "id": "mag_545_30", "fillAmmo": "a_545_ps" },
+    { "id": "mag_pl14_15", "fillAmmo": "a_9_pso" },
+    { "id": "med_bandage" }
+  ],
+  "pockets": [
+    { "id": "med_ai3" },
+    { "id": "med_tourniquet" },
+    { "id": "f_water" },
+    { "id": "gr_rgn" }
+  ],
+  "secure": [
+    { "id": "money_k", "count": 15000 }
+  ],
+  "stash": [
+    { "id": "money_k", "count": 250000 },
+    { "id": "money_usd", "count": 200 },
+    { "id": "w_ko366", "withDefaults": true, "fillAmmo": "a_366_fmj" },
+    { "id": "w_pd12", "withDefaults": true, "fillAmmo": "a_12_buck" },
+    { "id": "mag_366_10" },
+    { "id": "a_545_ps", "count": 60 },
+    { "id": "a_545_ps", "count": 60 },
+    { "id": "a_545_sp", "count": 60 },
+    { "id": "a_9_pso", "count": 50 },
+    { "id": "a_366_fmj", "count": 40 },
+    { "id": "a_12_buck", "count": 20 },
+    { "id": "a_12_slug", "count": 10 },
+    { "id": "mag_545_30" },
+    { "id": "mag_545_30" },
+    { "id": "rig_lisa" },
+    { "id": "bp_school" },
+    { "id": "med_salva" },
+    { "id": "med_bandage", "count": 1 },
+    { "id": "med_bandage", "count": 1 },
+    { "id": "med_splint" },
+    { "id": "med_analgin" },
+    { "id": "f_tushenka" },
+    { "id": "f_galety" },
+    { "id": "f_water" },
+    { "id": "gr_smoke" },
+    { "id": "gr_flare" },
+    { "id": "tac_light" },
+    { "id": "sc_dot" },
+    { "id": "hp_sluh" },
+    { "id": "case_wallet" }
+  ]
+}

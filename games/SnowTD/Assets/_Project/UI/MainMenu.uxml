@@ -1,0 +1,29 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="SnowTD.uss" />
+    <ui:VisualElement class="screen menu-bg">
+        <ui:VisualElement name="main-panel" class="panel">
+            <ui:Label text="СНЕЖНОЕ" class="title" />
+            <ui:Label text="рабочее название · путь к военной базе" class="subtitle" />
+            <ui:Label name="save-problem" text="" class="menu-warning" style="display: none;" />
+            <ui:Button name="continue" text="Продолжить" class="menu-button" style="display: none;" />
+            <ui:Label name="continue-info" text="" class="hint menu-note" style="display: none;" />
+            <ui:Button name="play-forest" text="Лесной хутор" class="menu-button" />
+            <ui:Label text="Начало пути к Северску: разбейте лагерь, переживите три ночи, идите дальше" class="hint" />
+            <ui:Button name="play-test" text="Тестовый полигон" class="menu-button" />
+            <ui:Button name="settings" text="Настройки" class="menu-button" />
+            <ui:Button name="quit" text="Выход" class="menu-button" />
+            <ui:Label text="WASD — движение · мышь — прицел · Shift — бег · C — присесть · Q/E — выглянуть · ПКМ — прицелиться · Esc — пауза" class="hint" />
+        </ui:VisualElement>
+        <ui:VisualElement name="confirm-panel" class="panel" style="display: none;">
+            <ui:Label text="Новый путь?" class="title" />
+            <ui:Label name="confirm-text" text="" class="hint menu-confirm" />
+            <ui:Button name="confirm-new" text="Начать заново" class="menu-button" />
+            <ui:Button name="confirm-back" text="Назад" class="menu-button" />
+        </ui:VisualElement>
+        <ui:VisualElement name="settings-panel" class="panel" style="display: none;">
+            <ui:Label text="Настройки" class="title" />
+            <ui:VisualElement name="volume" class="volume" />
+            <ui:Button name="settings-back" text="Назад" class="menu-button" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

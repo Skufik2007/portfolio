@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>О ресторане и бронирование | Угли</title>
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.nums{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:20px;margin-top:-50px;position:relative;background:var(--bg2)}
+.nums div{padding:30px;text-align:center;border-right:1px solid var(--line)}
+.nums div:last-child{border:0}
+.nums b{font-family:Prata,serif;font-weight:400;font-size:40px;color:var(--acc);display:block}
+.nums span{color:var(--mute);font-size:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.two h2{font-family:Prata,serif;font-weight:400;font-size:44px;line-height:1.15;margin:14px 0 20px}
+.two p{color:var(--mute);margin-bottom:14px;font-size:17px}
+.two .ph{height:520px;border-radius:20px;overflow:hidden}
+.halls{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.hl .im{height:300px;border-radius:18px;overflow:hidden}
+.hl h3{font-family:Prata,serif;font-weight:400;font-size:24px;margin-top:16px}
+.hl p{color:var(--mute);font-size:15px}
+.hl b{color:var(--acc);font-weight:600;font-size:14px}
+.map{display:grid;grid-template-columns:1.4fr 1fr;gap:22px;margin-top:22px}
+.map .m{height:320px;border-radius:20px;overflow:hidden;position:relative;background:#211b16}
+.map .m:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#2c241e 2px,transparent 2px),linear-gradient(90deg,#2c241e 2px,transparent 2px);background-size:56px 56px}
+.map .m:after{content:"";position:absolute;left:0;right:0;top:62%;height:70px;background:#1d2a2e;transform:skewY(-6deg)}
+.map .pin{position:absolute;left:48%;top:36%;z-index:2;background:var(--acc);color:#fff;border-radius:30px;padding:10px 18px;font-weight:600;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.map .pin:after{content:"";position:absolute;left:24px;bottom:-8px;border:8px solid transparent;border-top-color:var(--acc);border-bottom:0}
+.map .ct{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:34px}
+.map .ct div{padding:12px 0;border-bottom:1px solid var(--line)}
+.map .ct div:last-child{border:0}
+.map .ct small{color:var(--mute);display:block;font-size:13px}
+</style>
+<link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+<header class="solid"><div class="wrap">
+  <a class="logo" href="index.html">Угли<small>ресторан</small></a>
+  <nav><a href="index.html">Главная</a><a href="menu.html">Меню</a><a class="on" href="about.html">О нас</a><a href="#book">Бронирование</a></nav>
+  <a class="btn btn-a" href="#book">Забронировать стол</a>
+</div></header>
+
+<div class="phead" style="background-image:url('https://images.unsplash.com/photo-1559339352-11d035aa65de?w=2000&q=80&auto=format&fit=crop')"><div class="wrap">
+  <div class="k">О ресторане</div>
+  <h1>Огонь, люди и вид на реку</h1>
+  <p>Рассказываем, кто мы, как готовим и где нас найти.</p>
+</div></div>
+
+<div class="wrap"><div class="nums">
+  <div><b>2019</b><span>год открытия</span></div>
+  <div><b>80</b><span>мест в зале</span></div>
+  <div><b>14</b><span>поваров на кухне</span></div>
+  <div><b>120</b><span>вин в карте</span></div>
+</div></div>
+
+<section><div class="wrap two">
+  <div class="ph"><img src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?w=900&q=80&auto=format&fit=crop" alt=""></div>
+  <div>
+    <div class="k">Шеф-повар</div>
+    <h2>Максим Орлов: «Огонь не прощает спешки»</h2>
+    <p>Максим 15 лет работал на кухнях Москвы и Тбилиси, а потом вернулся в родной город, чтобы открыть ресторан, в котором хотелось бы ужинать самому.</p>
+    <p>Его принцип простой: хороший продукт, правильный огонь и ничего лишнего на тарелке. Каждое утро он сам выбирает мясо и рыбу у поставщиков.</p>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="sh"><div class="orn k">Пространства</div><h2>Залы для любого повода</h2></div>
+  <div class="halls">
+    <div class="hl"><div class="im"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=700&q=80&auto=format&fit=crop" alt=""></div><h3>Основной зал</h3><p>Открытая кухня, мягкий свет и живая музыка по пятницам.</p><b>до 60 гостей</b></div>
+    <div class="hl"><div class="im"><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=700&q=80&auto=format&fit=crop" alt=""></div><h3>Веранда у воды</h3><p>Летняя терраса с пледами и видом на закат.</p><b>до 40 гостей</b></div>
+    <div class="hl"><div class="im"><img src="https://images.unsplash.com/photo-1551632436-cbf8dd35adfa?w=700&q=80&auto=format&fit=crop" alt=""></div><h3>Каминный зал</h3><p>Для банкетов, дней рождения и деловых ужинов.</p><b>до 20 гостей</b></div>
+  </div>
+</div></section>
+
+<section id="book" style="padding-top:0"><div class="wrap">
+  <div class="book">
+    <div><div class="k">Бронирование</div><h2>Забронируйте стол</h2><p>Подтвердим бронь по телефону в течение 15 минут. Депозит не требуется.</p></div>
+    <div class="f"><input placeholder="Имя"><input placeholder="Телефон"><select><option>2 гостя</option></select><input class="w2" placeholder="Дата: 14 декабря"><select><option>19:30</option></select><a class="btn btn-a w3" href="#">Забронировать</a></div>
+  </div>
+  <div class="map">
+    <div class="m"><div class="pin">Ресторан «Угли»</div></div>
+    <div class="ct">
+      <div><small>Адрес</small>Набережная, 3, вход со стороны реки</div>
+      <div><small>Телефон</small>+7 (999) 000-00-00</div>
+      <div><small>Часы работы</small>Пн-Чт 12:00-00:00, Пт-Вс 12:00-02:00</div>
+      <div><small>Парковка</small>Бесплатно для гостей ресторана</div>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div><div class="logo">Угли<small>ресторан</small></div><p style="margin-top:14px">Ресторан открытого огня<br>на набережной</p></div>
+  <div><h4>Адрес</h4><p>Набережная, 3<br>парковка для гостей</p></div>
+  <div><h4>Часы работы</h4><p>Пн-Чт 12:00-00:00<br>Пт-Вс 12:00-02:00</p></div>
+  <div><h4>Бронирование</h4><p>+7 (999) 000-00-00<br>банкеты и события</p></div>
+  <div class="cp"><span>© 2026 Ресторан «Угли»</span><span>Политика конфиденциальности</span></div>
+</div></footer>
+<script src="mobile.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "comment": "Опыт и уровни. Суммарный опыт для уровня L = levelBase × (L−1)^levelExp. runThrough: выход раньше minutes минут и с опытом меньше maxXp — предметы не получают метку FIR.",
+  "levelBase": 1000,
+  "levelExp": 1.55,
+  "maxLevel": 50,
+  "xp": {
+    "kill": { "wild": 90, "raider": 280, "guard": 450, "boss": 1600, "pmc": 400, "dummy": 0 },
+    "headshotMult": 1.5,
+    "containerSearched": 15,
+    "bodySearched": 30,
+    "examine": 25,
+    "questItem": 60,
+    "survived": 350,
+    "survivedPerMinute": 10,
+    "runthrough": 80,
+    "diedPerMinute": 3
+  },
+  "runThrough": { "minutes": 7, "maxXp": 250 },
+  "fleaUnlockLevel": 10
+}

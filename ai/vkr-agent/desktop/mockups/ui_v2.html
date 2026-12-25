@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Единое окно: мокап интерфейса</title>
+<style>
+  :root {
+    --bg: #f3f4f6; --surface: #fff; --surface-alt: #f8f9fb; --border: #dde1e7; --text: #1d2430;
+    --muted: #687385; --accent: #2f6fed; --accent-soft: #e8effd; --warn-bg: #fff7e3; --warn-border: #efc56b;
+    --warn-text: #7a5300; --ok: #2e9d5b; --bad: #d64545; --rail: #1e2532; --rail-text: #b9c2cf;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #c9ced6; font: 13px/1.45 "Segoe UI", system-ui, sans-serif; color: var(--text); }
+  .switch { display: flex; gap: 8px; align-items: center; padding: 10px 16px; font-size: 12px; color: #333; }
+  .switch button { border: 1px solid #8a94a3; background: #fff; border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+  .switch button.on { background: var(--text); color: #fff; border-color: var(--text); }
+  .win { width: 1366px; height: 800px; margin: 0 16px 24px; background: var(--bg); display: grid;
+         grid-template-columns: 76px 1fr 470px; grid-template-rows: 60px 1fr 26px; border: 1px solid #9aa3b0;
+         box-shadow: 0 10px 30px rgba(0,0,0,.18); overflow: hidden; }
+  .rail { grid-row: 1 / 4; background: var(--rail); display: flex; flex-direction: column; align-items: center; padding-top: 12px; gap: 6px; }
+  .rail div { width: 62px; padding: 8px 0; border-radius: 8px; color: var(--rail-text); text-align: center; font-size: 11px; }
+  .rail div b { display: block; font-size: 18px; font-weight: 400; }
+  .rail .on { background: #2b3444; color: #fff; }
+  .head { grid-column: 2 / 4; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 20px; }
+  .head h1 { margin: 0; font-size: 15px; } .head small { color: var(--muted); }
+  .work { display: flex; flex-direction: column; border-right: 1px solid var(--border); min-width: 0; }
+  .tabs { display: flex; background: var(--surface-alt); border-bottom: 1px solid var(--border); padding: 0 8px; }
+  .tab { padding: 9px 14px; color: var(--muted); display: flex; gap: 8px; align-items: center; }
+  .tab.on { color: var(--text); border-bottom: 2px solid var(--accent); background: var(--surface); }
+  .sys { font-size: 10px; padding: 1px 7px; border-radius: 9px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .sys.c1 { background: #fdf1e2; color: #a35c00; }
+  .addr { display: flex; gap: 10px; align-items: center; padding: 7px 12px; background: var(--surface); border-bottom: 1px solid var(--border); }
+  .addr .url { flex: 1; border: 1px solid var(--border); border-radius: 16px; padding: 4px 12px; color: var(--muted); display: flex; gap: 8px; }
+  .addr .url b { color: var(--text); font-weight: 600; }
+  .page { flex: 1; overflow: hidden; background: #f6f7f9; }
+  .hero { background: #1f7a3d; color: #fff; text-align: center; padding: 34px 20px; }
+  .hero h2 { margin: 0 0 6px; font-size: 26px; } .hero .btn { display: inline-block; margin-top: 12px; background: #fff; color: #1f7a3d; padding: 8px 18px; border-radius: 20px; font-weight: 600; }
+  .draft { outline: 3px dashed #f08a24; outline-offset: 4px; }
+  .card { background: #fff; border: 1px solid var(--border); border-radius: 12px; margin: 14px auto; width: 70%; padding: 12px 18px; }
+  .card h3 { margin: 0 0 6px; color: #1f7a3d; font-size: 15px; }
+  .banner { position: absolute; }
+  .c1page { padding: 18px; }
+  .c1page table { width: 100%; border-collapse: collapse; background: #fff; }
+  .c1page td, .c1page th { border: 1px solid var(--border); padding: 6px 8px; text-align: left; }
+  .c1page th { background: #fdf6e8; }
+  /* ассистент */
+  .chat { display: flex; flex-direction: column; background: var(--surface); min-height: 0; }
+  .chat-h { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+  .chat-h b { font-size: 14px; } .pill { font-size: 11px; border: 1px solid var(--border); border-radius: 10px; padding: 2px 9px; color: var(--muted); }
+  .msgs { flex: 1; overflow: auto; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+  .me { align-self: flex-end; background: var(--accent); color: #fff; padding: 8px 12px; border-radius: 14px 14px 4px 14px; max-width: 80%; }
+  .steps { border-left: 2px solid var(--border); padding-left: 10px; display: flex; flex-direction: column; gap: 4px; }
+  .step { color: var(--muted); }
+  .step::before { content: "✓ "; color: var(--ok); font-weight: 700; }
+  .step.route::before { content: "→ "; color: var(--accent); }
+  details { color: var(--muted); font-size: 11px; }
+  details summary { cursor: pointer; color: var(--accent); }
+  details pre { margin: 4px 0 0; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; font: 11px Consolas, monospace; white-space: pre-wrap; color: var(--text); }
+  .confirm { border: 1px solid var(--accent); border-radius: 12px; padding: 12px 14px; }
+  .confirm .t { font-weight: 600; } .confirm .s { color: var(--muted); margin-bottom: 8px; }
+  .diff { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin-bottom: 8px; }
+  .row { display: grid; grid-template-columns: 92px 1fr; border-top: 1px solid var(--border); }
+  .row:first-child { border-top: 0; }
+  .row .k { background: var(--surface-alt); padding: 7px 8px; color: var(--muted); font-size: 12px; }
+  .row .v { padding: 6px 10px; display: flex; flex-direction: column; gap: 3px; }
+  .old { color: var(--bad); text-decoration: line-through; text-decoration-color: rgba(214,69,69,.6); }
+  .new { color: var(--ok); font-weight: 600; }
+  .old::before { content: "− "; text-decoration: none; display: inline-block; } .new::before { content: "+ "; }
+  .sw { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-right: 6px; border: 1px solid rgba(0,0,0,.15); }
+  .touch { font-size: 12px; color: var(--muted); padding: 6px 10px; background: var(--surface-alt); }
+  .touch span { display: inline-block; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 0 7px; margin: 2px 3px 0 0; color: var(--text); }
+  .warn { background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn-text); border-radius: 8px; padding: 8px 10px; margin-bottom: 10px; }
+  .warn b { display: block; margin-bottom: 2px; }
+  .btns { display: flex; gap: 8px; } .btns div { padding: 7px 16px; border-radius: 6px; border: 1px solid var(--border); }
+  .btns .go { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .hints { border-top: 1px solid var(--border); padding: 8px 14px; }
+  .hints .lbl { font-size: 11px; color: var(--muted); margin-bottom: 5px; }
+  .hints .lbl b { color: var(--text); }
+  .chip { display: inline-block; border: 1px solid var(--border); border-radius: 12px; padding: 3px 10px; margin: 0 4px 5px 0; font-size: 12px; }
+  .input { display: flex; gap: 8px; padding: 0 14px 12px; }
+  .input div { flex: 1; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; color: var(--muted); }
+  .input span { width: 38px; border-radius: 8px; background: var(--accent); }
+  .status { grid-column: 2 / 4; background: var(--surface); border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 16px; padding: 4px 16px; font-size: 12px; }
+  .status i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); margin-right: 5px; }
+  .note { position: relative; }
+  .num { display: inline-flex; width: 18px; height: 18px; border-radius: 50%; background: #e0457b; color: #fff; font-size: 11px; font-weight: 700; align-items: center; justify-content: center; margin-right: 4px; flex: none; }
+  .legend { margin: 0 16px 10px; font-size: 12px; color: #333; display: flex; gap: 18px; flex-wrap: wrap; }
+  .hide { display: none !important; }
+</style>
+</head>
+<body>
+<div class="switch">Состояние мокапа:
+  <button id="bSite" class="on" onclick="show('site')">Открыт сайт</button>
+  <button id="b1c" onclick="show('1c')">Открыта 1С</button>
+  <label style="margin-left:12px"><input type="checkbox" id="marks" checked onchange="document.body.classList.toggle('nomarks',!this.checked)"> номера пунктов</label>
+</div>
+<div class="legend">
+  <span><span class="num">1</span>шаги агента человеческим языком, техника под «подробнее»</span>
+  <span><span class="num">4</span>вкладка с названием системы вместо адреса</span>
+  <span><span class="num">5</span>подсказки по открытой системе</span>
+  <span><span class="num">7</span>«было → стало» как сравнение, образцы цвета</span>
+</div>
+
+<div class="win">
+  <div class="rail">
+    <div class="on"><b>◎</b>Браузер</div><div><b>▤</b>Документы</div><div><b>⌗</b>Карта</div>
+    <div><b>▥</b>Отчёты</div><div><b>⚙</b>Системы</div><div><b>↺</b>Журнал</div>
+  </div>
+  <div class="head"><h1>Единое окно</h1><small>Браузер · 1С «Автосервис» · документы · сайт</small></div>
+
+  <!-- рабочая область -->
+  <div class="work">
+    <div class="tabs">
+      <div class="tab">Системы</div>
+      <div class="tab on S"><span class="num m">4</span>Сайт автосервиса <span class="sys">сайт</span> ×</div>
+      <div class="tab on C hide"><span class="num m">4</span>Заказ-наряды <span class="sys c1">1С</span> ×</div>
+      <div class="tab">+</div>
+    </div>
+    <div class="addr">← → ⟳
+      <div class="url S"><b>Сайт автосервиса</b> 127.0.0.1:8767 / index.html · <span style="color:#f08a24">предпросмотр, не применено</span></div>
+      <div class="url C hide"><b>1С «Автосервис»</b> Документы › Заказ-наряды</div>
+    </div>
+    <div class="page S">
+      <div class="hero draft"><h2>Автосервис «Подшипник»</h2>Ремонт и обслуживание легковых автомобилей в Туле<br><span class="btn">Записаться на сервис</span></div>
+      <div class="card"><h3>Услуги</h3>Замена масла · Компьютерная диагностика · Шиномонтаж · Ремонт подвески · Развал-схождение</div>
+      <div class="card"><h3>О нас</h3>Работаем с 2012 года. Шесть постов, гарантия на работы 6 месяцев.</div>
+    </div>
+    <div class="page C c1page hide">
+      <table><tr><th>Номер</th><th>Дата</th><th>Клиент</th><th>Статус</th><th>Сумма, ₽</th></tr>
+        <tr><td>00000000031</td><td>21.11.2026</td><td>Иванов П.А.</td><td>В работе</td><td>7 400</td></tr>
+        <tr><td>00000000030</td><td>20.11.2026</td><td>Петрова О.В.</td><td>Выполнен</td><td>3 200</td></tr>
+        <tr><td>00000000029</td><td>19.11.2026</td><td>Васильева Е.С.</td><td>Открыт</td><td>9 100</td></tr></table>
+    </div>
+  </div>
+
+  <!-- ассистент -->
+  <div class="chat">
+    <div class="chat-h"><b>Ассистент</b><span class="pill">ждёт подтверждения</span></div>
+    <div class="msgs S">
+      <div class="me">Сделай основной цвет сайта зелёным</div>
+      <div class="steps"><span class="num m">1</span>
+        <div class="step route">Запрос к сайту (открыт во вкладке)</div>
+        <div class="step">Нашла стили сайта: style.css</div>
+        <div class="step">Основной цвет сейчас тёмно-синий #1b3a6b</div>
+        <details><summary>подробнее: 3 обращения к сайту</summary>
+<pre>site_search_system_map("цвета стили основной цвет") → найдено: 1
+site_describe_object("style.css") → карточка
+site_read(style.css: --accent, --accent-soft) → переменные</pre></details>
+      </div>
+      <div>Основной цвет задаёт переменная <code>--accent</code>. Она красит не только шапку, но и кнопку, заголовки разделов и рамку акции. Вот что изменится:</div>
+      <div class="confirm">
+        <div class="t">Требуется подтверждение · правка сайта</div>
+        <div class="s">Изменить стили · style.css</div>
+        <div class="diff"><span class="num m" style="margin:6px">7</span>
+          <div class="row"><div class="k">основной цвет<br><small>--accent</small></div>
+            <div class="v"><span class="old"><span class="sw" style="background:#1b3a6b"></span>#1b3a6b тёмно-синий</span>
+              <span class="new"><span class="sw" style="background:#1f7a3d"></span>#1f7a3d зелёный</span></div></div>
+          <div class="touch">Затронет: <span>шапка (фон)</span><span>кнопка (текст)</span><span>рамка акции</span><span>заголовки разделов</span></div>
+        </div>
+        <div class="warn"><b>Проверяющий (GigaChat): с предупреждением</b>• Цвет поменяется и у кнопки, заголовков и рамки акции, не только у шапки.</div>
+        <div class="btns"><div class="go">Выполнить</div><div>Отменить</div><div style="border:0;color:var(--muted)">предпросмотр во вкладке ↖</div></div>
+      </div>
+    </div>
+    <div class="msgs C hide">
+      <div class="me">Оформи заказ-наряд Васильевой на замену масла</div>
+      <div class="steps"><span class="num m">1</span>
+        <div class="step route">Запрос к 1С «Автосервис»</div>
+        <div class="step">Клиент: Васильева Е.С., автомобиль В555АВ71, долг 9 100 ₽</div>
+        <div class="step">Услуги: замена моторного масла, замена масляного фильтра</div>
+        <div class="step">На складе: масло 5W-40 (12 шт.), фильтр масляный (4 шт.)</div>
+        <details><summary>подробнее: 4 обращения к 1С</summary>
+<pre>find_client("Васильева") → долг_всего: 9100, долги: 2
+get_services("замена масла") → услуги: 2
+get_parts_stock("масло 5W-40") → запчасти: 1
+get_parts_stock("фильтр масляный") → запчасти: 1</pre></details>
+      </div>
+      <div class="confirm">
+        <div class="t">Требуется подтверждение · запись в 1С</div>
+        <div class="s">Создать заказ-наряд</div>
+        <div class="diff"><span class="num m" style="margin:6px">7</span>
+          <div class="row"><div class="k">клиент</div><div class="v"><span class="new">Васильева Елена Сергеевна</span></div></div>
+          <div class="row"><div class="k">автомобиль</div><div class="v"><span class="new">В555АВ71</span></div></div>
+          <div class="row"><div class="k">услуги</div><div class="v"><span class="new">Замена моторного масла</span><span class="new">Замена масляного фильтра</span></div></div>
+          <div class="row"><div class="k">запчасти</div><div class="v"><span class="new">Масло 5W-40, 4 л × 1</span><span class="new">Фильтр масляный × 1</span></div></div>
+        </div>
+        <div class="warn"><b>Проверяющий (GigaChat): с предупреждением</b>• У клиента долг 9 100 ₽ по двум заказ-нарядам.</div>
+        <div class="btns"><div class="go">Выполнить</div><div>Отменить</div></div>
+      </div>
+    </div>
+    <div class="hints">
+      <div class="lbl S"><span class="num m">5</span>Подсказки для <b>сайта</b> (открыт во вкладке)</div>
+      <div class="S"><span class="chip">Поменяй часы работы</span><span class="chip">Скрой акцию</span><span class="chip">Добавь раздел с фото-заглушками</span><span class="chip">Верни последнее изменение</span></div>
+      <div class="lbl C hide"><span class="num m">5</span>Подсказки для <b>1С «Автосервис»</b> (открыта во вкладке)</div>
+      <div class="C hide"><span class="chip">Сколько передних колодок на складе?</span><span class="chip">Оформи заказ-наряд</span><span class="chip">Кто должен больше всех?</span><span class="chip">Выгрузи должников в Excel</span></div>
+    </div>
+    <div class="input"><div>Напишите, что нужно сделать…</div><span></span></div>
+  </div>
+  <div class="status"><span><i></i>1С</span><span><i></i>Сайт</span><span><i></i>Маршрутизатор</span><span><i></i>GigaChat</span></div>
+</div>
+<style>.nomarks .num { display: none; }</style>
+<script>
+  function show(which) {
+    const site = which === 'site';
+    document.querySelectorAll('.S').forEach(e => e.classList.toggle('hide', !site));
+    document.querySelectorAll('.C').forEach(e => e.classList.toggle('hide', site));
+    document.getElementById('bSite').classList.toggle('on', site);
+    document.getElementById('b1c').classList.toggle('on', !site);
+  }
+</script>
+</body>
+</html>

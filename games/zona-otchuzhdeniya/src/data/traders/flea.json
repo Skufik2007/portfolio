@@ -1,0 +1,21 @@
+{
+  "comment": "Барахолка: дрейф цен (каждые driftEveryMin минут, лог-нормальный шаг driftSd, границы minMult..maxMult), предложения ботов (обновление, число предметов, наценка), комиссия (baseFee + overpriceFee × превышение цены над рынком), насыщение (saturationStep: каждый выставленный лот снижает рыночный множитель предмета; восстанавливается дрейфом и возвратом к 1 со скоростью reversion за шаг), minLevel — уровень игрока, с которого открыта барахолка, шанс продажи лота за шаг sellStepMin = sellBase × (рынок/цена)^sellExp.",
+  "driftEveryMin": 5,
+  "driftSd": 0.035,
+  "reversion": 0.01,
+  "minMult": 0.7,
+  "maxMult": 1.45,
+  "offersEveryMin": 10,
+  "offerDefs": 90,
+  "offerMarkup": [0.92, 1.45],
+  "baseFee": 0.08,
+  "overpriceFee": 0.05,
+  "sellStepMin": 2,
+  "sellBase": 0.28,
+  "sellExp": 3,
+  "listingHours": 6,
+  "maxListings": 10,
+  "minLevel": 10,
+  "saturationStep": 0.05,
+  "sellers": ["Кот_из_Зоны", "Сталевар", "Дядя_Миша", "Хомяк", "Ржавый", "Тень", "Барсук", "Лесник", "Контрабас", "Шахтёр"]
+}

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 544d69a55730f6d46b7ac5637c03fc7c, type: 3}
+  m_Name: CameraConfig
+  m_EditorClassIdentifier: SnowTD.Runtime::SnowTD.World.CameraConfig
+  orthographicSize: 7.5
+  followSmoothTime: 0.12
+  idleLookAhead: 0.15
+  aimLookAhead: 0.45
+  maxLookAhead: 6
+  shakeMaxOffset: 0.6
+  shakeMaxAngle: 2.5
+  shakeFrequency: 22
+  shakeDecay: 1.6

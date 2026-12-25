@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Расписание и тренеры | Пульс</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,500;0,800;0,900;1,800;1,900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.days{display:flex;gap:10px;margin-bottom:26px}
+.days a{padding:12px 22px;border-radius:30px;border:1px solid var(--line);font-weight:600;font-size:14px;color:var(--mute)}
+.days a.on{background:var(--lime);border-color:var(--lime);color:#0d0e10}
+.sched{display:grid;grid-template-columns:110px repeat(4,1fr);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.sched>div{padding:16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:96px}
+.sched .hd{background:var(--card);font-weight:700;min-height:auto;font-size:14px;color:var(--mute);text-transform:uppercase;letter-spacing:1px}
+.sched .tm{font-family:Rubik;font-weight:800;font-size:20px;background:var(--bg2)}
+.cl{border-radius:14px;padding:12px 14px;height:100%}
+.cl b{display:block;font-size:15px}
+.cl span{font-size:13px;opacity:.8}
+.c1{background:rgba(200,255,46,.14);border-left:3px solid var(--lime)}
+.c2{background:rgba(120,150,255,.14);border-left:3px solid #7f97ff}
+.c3{background:rgba(255,120,170,.13);border-left:3px solid #ff7aa9}
+.c4{background:rgba(255,190,90,.13);border-left:3px solid #ffbe5a}
+.legend{display:flex;gap:24px;margin-top:20px;color:var(--mute);font-size:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:8px;vertical-align:-1px}
+.coach{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.co{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.co .im{height:360px}
+.co .tx{padding:24px 26px}
+.co b{font-family:Rubik;font-weight:800;text-transform:uppercase;font-size:22px}
+.co .r{color:var(--lime);font-weight:700;font-size:14px;margin:4px 0 12px}
+.co p{color:var(--mute);font-size:14px}
+.co .tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.co .tg span{border:1px solid var(--line);border-radius:20px;padding:4px 12px;font-size:12px;color:#c2c6cd}
+</style>
+<link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+<header class="solid"><div class="wrap">
+  <a class="logo" href="index.html"><i></i>ПУЛЬС</a>
+  <nav><a href="index.html">Клуб</a><a class="on" href="schedule.html">Расписание и тренеры</a><a href="prices.html">Абонементы</a><a href="prices.html#contacts">Контакты</a></nav>
+  <a class="btn btn-l" href="index.html#trial">Пробная тренировка</a>
+</div></header>
+
+<div class="phead" style="background-image:url('https://images.unsplash.com/photo-1623874514711-0f321325f318?w=2000&q=80&auto=format&fit=crop')"><div class="wrap">
+  <div class="k">Групповые программы</div>
+  <h1>Расписание <em>и тренеры</em></h1>
+  <p>Более 40 групповых занятий в неделю. Вход на групповые входит в любой абонемент, запись через приложение клуба.</p>
+</div></div>
+
+<section><div class="wrap">
+  <div class="days"><a class="on" href="#">Пн</a><a href="#">Вт</a><a href="#">Ср</a><a href="#">Чт</a><a href="#">Пт</a><a href="#">Сб</a><a href="#">Вс</a></div>
+  <div class="sched">
+    <div class="hd">Время</div><div class="hd">Зал 1</div><div class="hd">Зал 2</div><div class="hd">Студия</div><div class="hd">Ринг</div>
+    <div class="tm">07:00</div><div><div class="cl c1"><b>Функционал</b><span>Дарья · 55 мин</span></div></div><div></div><div><div class="cl c3"><b>Утренняя йога</b><span>Елена · 60 мин</span></div></div><div></div>
+    <div class="tm">10:00</div><div></div><div><div class="cl c2"><b>Пилатес</b><span>Ольга · 55 мин</span></div></div><div><div class="cl c3"><b>Растяжка</b><span>Елена · 50 мин</span></div></div><div></div>
+    <div class="tm">12:30</div><div><div class="cl c1"><b>Круговая</b><span>Ксения · 45 мин</span></div></div><div></div><div></div><div><div class="cl c4"><b>Бокс для всех</b><span>Игорь · 60 мин</span></div></div>
+    <div class="tm">18:00</div><div><div class="cl c1"><b>Кроссфит</b><span>Дарья · 60 мин</span></div></div><div><div class="cl c2"><b>Здоровая спина</b><span>Максим · 50 мин</span></div></div><div><div class="cl c3"><b>Хатха-йога</b><span>Елена · 75 мин</span></div></div><div><div class="cl c4"><b>Кикбоксинг</b><span>Игорь · 60 мин</span></div></div>
+    <div class="tm">19:30</div><div><div class="cl c1"><b>HIIT</b><span>Артём · 45 мин</span></div></div><div><div class="cl c2"><b>Пилатес</b><span>Ольга · 55 мин</span></div></div><div><div class="cl c3"><b>Стретчинг</b><span>Елена · 50 мин</span></div></div><div></div>
+  </div>
+  <div class="legend"><span><i style="background:var(--lime)"></i>Силовые и функционал</span><span><i style="background:#7f97ff"></i>Mind &amp; Body</span><span><i style="background:#ff7aa9"></i>Йога и растяжка</span><span><i style="background:#ffbe5a"></i>Единоборства</span></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="sh"><div><div class="k">Команда</div><h2>Тренеры <em>клуба</em></h2></div><p>Все тренеры сертифицированы, средний стаж 7 лет. Первая персональная тренировка бесплатно.</p></div>
+  <div class="coach">
+    <div class="co"><div class="im"><img src="https://images.unsplash.com/photo-1611672585731-fa10603fb9e0?w=700&q=80&auto=format&fit=crop" alt=""></div><div class="tx"><b>Артём Волков</b><div class="r">Мастер-тренер · стаж 10 лет</div><p>Помогает набрать мышечную массу и поставить технику базовых упражнений.</p><div class="tg"><span>Силовой тренинг</span><span>HIIT</span><span>Питание</span></div></div></div>
+    <div class="co"><div class="im"><img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?w=700&q=80&auto=format&fit=crop" alt=""></div><div class="tx"><b>Ксения Лебедева</b><div class="r">Персональный тренер · 6 лет</div><p>Специалист по снижению веса и тренировкам для новичков.</p><div class="tg"><span>Похудение</span><span>Круговые</span><span>Новичкам</span></div></div></div>
+    <div class="co"><div class="im"><img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=700&q=80&auto=format&fit=crop" alt=""></div><div class="tx"><b>Максим Орехов</b><div class="r">Персональный тренер · 8 лет</div><p>Пауэрлифтинг и восстановление после травм спины и коленей.</p><div class="tg"><span>Пауэрлифтинг</span><span>Реабилитация</span></div></div></div>
+    <div class="co"><div class="im"><img src="https://images.unsplash.com/photo-1548690312-e3b507d8c110?w=700&q=80&auto=format&fit=crop" alt=""></div><div class="tx"><b>Дарья Миронова</b><div class="r">Групповые программы · 5 лет</div><p>Ведёт кроссфит и функционал, умеет зарядить группу энергией.</p><div class="tg"><span>Кроссфит</span><span>Функционал</span></div></div></div>
+    <div class="co"><div class="im"><img src="https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?w=700&q=80&auto=format&fit=crop" alt=""></div><div class="tx"><b>Елена Тихонова</b><div class="r">Инструктор йоги · 9 лет</div><p>Хатха-йога, растяжка и дыхательные практики для любого уровня.</p><div class="tg"><span>Йога</span><span>Стретчинг</span></div></div></div>
+    <div class="co"><div class="im"><img src="https://images.unsplash.com/photo-1704223523169-52feeed90365?w=700&q=80&auto=format&fit=crop" alt=""></div><div class="tx"><b>Игорь Белов</b><div class="r">Тренер по боксу · 12 лет</div><p>Бокс и кикбоксинг для взрослых, постановка удара с нуля.</p><div class="tg"><span>Бокс</span><span>Кикбоксинг</span></div></div></div>
+  </div>
+</div></section>
+
+<div class="wrap">
+  <div class="trial">
+    <div><h2>Не знаете, с чего начать?</h2><p>Запишитесь на бесплатную вводную тренировку: тренер подберёт направление и расписание под вашу цель.</p></div>
+    <div class="f"><input placeholder="Ваше имя"><input placeholder="Телефон"><a class="btn" href="#">Записаться на пробную</a></div>
+  </div>
+</div>
+
+<footer><div class="wrap">
+  <div><div class="logo"><i></i>ПУЛЬС</div><p style="margin-top:14px">Фитнес-клуб 24/7<br>для тех, кто любит двигаться</p></div>
+  <div><h4>Клуб</h4><p>Направления<br>Тренеры<br>Расписание</p></div>
+  <div><h4>Клиентам</h4><p>Абонементы<br>Заморозка<br>Правила клуба</p></div>
+  <div><h4>Контакты</h4><p>пр. Спортивный, 7<br>+7 (999) 000-00-00<br>Открыто 24/7</p></div>
+  <div class="cp"><span>© 2026 Фитнес-клуб «Пульс»</span><span>Политика конфиденциальности</span></div>
+</div></footer>
+<script src="mobile.js"></script>
+</body>
+</html>

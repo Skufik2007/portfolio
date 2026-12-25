@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Светлица: калькулятор пластиковых окон</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--wall:#d9e2e7;--panel:#fff;--ink:#0e2a3b;--mute:#54707f;--line:#c6d3da;--sun:#ffc531;--deep:#0f4c75;--bad:#b3261e}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font:400 16px/1.45 Commissioner,sans-serif;color:var(--ink);background:var(--wall)}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 500px;min-height:100vh}
+.scene{position:sticky;top:0;height:100vh;min-height:620px;overflow:hidden}
+.scene>svg{position:absolute;inset:0;width:100%;height:100%}
+.brand{position:absolute;left:32px;top:26px;z-index:2}
+.brand b{font-weight:800;font-size:22px;letter-spacing:-.02em}
+.brand span{display:block;color:var(--mute);font-size:15px}
+.hot{cursor:pointer}
+.hot:hover .hl{opacity:.22}
+.tip{position:absolute;left:32px;bottom:26px;background:var(--panel);border-radius:8px;padding:10px 14px;font-size:15px;color:var(--mute);max-width:36ch}
+.tip.warn{color:var(--bad);font-weight:600}
+.panel{background:var(--panel);padding:30px 36px 40px}
+h1{font-weight:800;font-size:40px;line-height:1.02;letter-spacing:-.035em;margin-bottom:22px}
+h2{font-weight:700;font-size:17px;margin:24px 0 10px}
+.dim{display:grid;grid-template-columns:86px 1fr 96px;gap:14px;align-items:center;margin-bottom:8px}
+.dim input[type=number]{height:44px;border:1.5px solid var(--line);border-radius:7px;text-align:center;font-weight:600;font-size:18px;width:100%;-moz-appearance:textfield}
+.dim input::-webkit-inner-spin-button{display:none}
+input[type=range]{-webkit-appearance:none;appearance:none;height:36px;width:100%;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:34px;margin-top:-15px;background:var(--sun);border:2.5px solid var(--ink);border-radius:3px}
+input[type=range]::-moz-range-track{height:4px;background:var(--ink)}
+input[type=range]::-moz-range-thumb{width:12px;height:30px;background:var(--sun);border:2.5px solid var(--ink);border-radius:3px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+.seg label{cursor:pointer;position:relative}
+.seg input{position:absolute;opacity:0}
+.seg span{display:block;height:100%;border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;line-height:1.25;font-weight:600}
+.seg small{display:block;font-weight:400;color:var(--mute);font-size:14px;margin-top:2px}
+.seg label:hover span{border-color:var(--ink)}
+.seg input:checked+span{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);background:#eef4f7}
+.seg input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
+.seg i{display:block;height:26px;border-radius:4px;margin-bottom:7px;box-shadow:inset 0 0 0 1px rgba(14,42,59,.22)}
+.adds{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px}
+.adds label{display:flex;gap:10px;align-items:center;padding:7px 0;cursor:pointer}
+.adds input{width:21px;height:21px;accent-color:var(--deep);flex:none}
+.adds small{margin-left:auto;color:var(--mute);font-size:14.5px;white-space:nowrap}
+.sum{display:flex;justify-content:space-between;align-items:flex-end;border-top:3px solid var(--ink);margin-top:22px;padding-top:16px}
+.sum b{font-weight:800;font-size:42px;line-height:1;letter-spacing:-.04em;white-space:nowrap}
+.sum span{color:var(--mute);line-height:1.3}
+.btn{display:block;width:100%;border:0;border-radius:8px;background:var(--deep);color:#fff;font-weight:600;font-size:17px;padding:16px;margin-top:16px;cursor:pointer}
+.btn:hover{background:#0b3b5b}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.sun{background:var(--sun);color:var(--ink)}.btn.sun:hover{background:#ffd566}
+.list{list-style:none;margin-top:8px}
+.list li{display:grid;grid-template-columns:44px 1fr auto 34px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.list svg{width:44px;height:40px}
+.list b{font-weight:600}.list small{display:block;color:var(--mute);font-size:14px}
+.list .p{font-weight:600;white-space:nowrap}
+.list button{width:34px;height:34px;border:0;background:none;border-radius:6px;font-size:22px;line-height:1;cursor:pointer;color:var(--mute)}
+.list button:hover{background:#eef4f7;color:var(--bad)}
+form.lead{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+form.lead label{font-size:14.5px;color:var(--mute)}
+form.lead input:not([type=checkbox]){display:block;width:100%;height:50px;border:1.5px solid var(--line);border-radius:8px;padding:0 14px;font-size:17px;margin-top:3px;color:var(--ink)}
+form.lead .full{grid-column:1/-1}
+.agree{display:flex;gap:10px}.agree input{width:18px;height:18px;accent-color:var(--deep)}
+.bad input{border-color:var(--bad)!important}
+[data-error],[data-fail]{display:block;color:var(--bad);font-size:14px}
+.done{margin-top:18px;background:var(--sun);border-radius:8px;padding:18px}
+.done b{display:block;font-size:21px;font-weight:800;letter-spacing:-.02em}
+@media(max-width:1060px){.app{grid-template-columns:1fr}.scene{height:54vh;min-height:420px;z-index:2}}
+@media(max-width:640px){
+ .scene{height:330px;min-height:0;box-shadow:0 8px 20px rgba(14,42,59,.18)}.brand{left:16px;top:auto;bottom:10px}.brand span{display:none}.brand b{font-size:18px}.tip{display:none}.tip.warn{display:block;left:10px;right:10px;bottom:8px;font-size:14px;max-width:none}
+ .panel{padding:20px 16px 30px}h1{font-size:31px;margin-bottom:16px}.dim{grid-template-columns:62px 1fr 78px;gap:10px}
+ .seg span{padding:8px 8px;font-size:15px}.seg small{font-size:12.5px}.adds{grid-template-columns:1fr}.sum b{font-size:36px}form.lead{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="app">
+ <div class="scene"><div class="brand"><b>Светлица</b><span>Окна от замера до монтажа</span></div>
+  <svg id="scene" viewBox="0 0 780 760" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Чертёж окна"></svg>
+  <div class="tip" id="tip" role="status"></div></div>
+ <div class="panel">
+  <h1>Соберите своё окно</h1>
+  <form id="f" onsubmit="return false">
+   <div class="dim"><label for="w">Ширина</label><input type="range" id="w" data-dim="w" min="500" max="2700" step="10" aria-label="Ширина, мм"><input type="number" data-num="w" min="500" max="2700" step="10" aria-label="Ширина числом, мм"></div>
+   <div class="dim"><label for="h">Высота</label><input type="range" id="h" data-dim="h" min="500" max="2200" step="10" aria-label="Высота, мм"><input type="number" data-num="h" min="500" max="2200" step="10" aria-label="Высота числом, мм"></div>
+   <h2>Створки</h2><div class="seg" id="n"></div>
+   <h2>Профиль</h2><div class="seg" id="prof"></div>
+   <h2>Цвет рамы</h2><div class="seg" id="color"></div>
+   <h2>Комплектация</h2><div class="adds" id="adds"></div>
+  </form>
+  <div class="sum"><span>Это окно<br><span id="area"></span></span><b id="price" aria-live="polite"></b></div>
+  <button class="btn" id="add" type="button">Добавить в заказ</button>
+  <div id="order" hidden><h2>Ваш заказ</h2><ul class="list" id="list"></ul><div class="sum"><span id="cnt"></span><b id="all"></b></div>
+   <form class="lead" id="lead"><div data-field><label>Имя<input name="name" autocomplete="name"></label><span data-error></span></div><div data-field><label>Телефон<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__"></label><span data-error></span></div><div data-field class="full"><label class="agree"><input type="checkbox" name="agree" checked><span>Согласен на обработку персональных данных</span></label><span data-error></span></div><button class="btn sun full" style="margin:0" type="submit">Вызвать замерщика</button><span data-fail class="full"></span></form>
+   <div id="done"></div></div>
+ </div>
+</div>
+<script src="../common/lead.js"></script>
+<script>
+const PROF = { p58: ['58 мм', 'Дача, лоджия', 6900], p70: ['70 мм', 'Тёплая квартира', 8900], p82: ['82 мм', 'Шумная улица', 11900] };
+const COLOR = { white: ['Белый', '#fcfdfd', '#b9c5cb'], graph: ['Антрацит', '#3b4247', '#1f2427'], oak: ['Дуб', '#b77a3a', '#7f4f1e'], mahog: ['Махагон', '#6e2f25', '#43170f'] };
+const TYPES = { fix: 'глухая', turn: 'поворотная', tilt: 'поворотно-откидная' }, NEXT = { fix: 'turn', turn: 'tilt', tilt: 'fix' };
+const ADDS = { sill: ['Подоконник', w => (w.w + 100) / 1000 * 1450], drip: ['Отлив', w => w.w / 1000 * 650], net: ['Сетка', w => w.s.filter(t => t !== 'fix').length * 1300], slope: ['Откосы', w => (w.w + 2 * w.h) / 1000 * 1900], mount: ['Монтаж', w => Math.max(5500, w.w * w.h / 1e6 * 3200)] };
+const W = { w: 1450, h: 1400, s: ['fix', 'tilt'], prof: 'p70', color: 'white', on: ['sill', 'mount'] };
+const order = [], $ = id => document.getElementById(id), nf = n => n.toLocaleString('ru-RU');
+
+function price(w) {
+  const m2 = w.w * w.h / 1e6;
+  let p = m2 * PROF[w.prof][2] + w.s.reduce((a, t) => a + { fix: 0, turn: 2900, tilt: 4300 }[t], 0);
+  if (w.color !== 'white') p *= 1.22;
+  return Math.round((p + w.on.reduce((a, k) => a + ADDS[k][1](w), 0)) / 10) * 10;
+}
+function problem(w) {
+  const sw = w.w / w.s.length;
+  if (sw < 400) return 'Створки получаются уже 40 см. Уберите одну или сделайте окно шире.';
+  if (w.s.some(t => t !== 'fix') && sw > 900) return 'Открывающаяся створка шире 90 см провиснет. Добавьте створку или сделайте её глухой.';
+  return '';
+}
+
+const LAND = `<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fb7e6"/><stop offset=".62" stop-color="#cfe9f5"/><stop offset="1" stop-color="#ffe9b8"/></linearGradient>`;
+const land = (x, y, w, h) => `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 600 560" preserveAspectRatio="xMidYMax slice"><rect width="600" height="560" fill="url(#sky)"/><circle cx="452" cy="196" r="44" fill="#fff4cf"/><path d="M60 150q14-26 42-18 14-30 48-18 34-6 38 22 26 0 24 20H52q-6-4 8-6z" fill="#fff" opacity=".85"/><path d="M0 398q90-60 190-26t190-20 220 14v194H0z" fill="#a9cdb0"/><g fill="#8fb0c4"><path d="M40 470V330h74v140zM128 470V292h60v178zM470 470V312h82v158z"/></g><g fill="#e9f3f7" opacity=".8">${[...Array(5)].map((_, r) => [50, 70, 90, 138, 160, 482, 504, 526].map(c => `<rect x="${c}" y="${342 + r * 22}" width="10" height="11"/>`).join('')).join('')}</g><path d="M0 470q60-50 130-20t120-10 130 6 110-14 110 26v102H0z" fill="#5f9c6b"/><path d="M230 470c-34 0-44-34-26-52-8-34 22-52 42-36 22-14 50 6 42 34 20 20 6 54-24 54z" fill="#3f7d50"/><path d="M243 520v-80" stroke="#5a4632" stroke-width="8"/></svg>`;
+
+function draw() {
+  const w = W, k = Math.min(520 / w.w, 430 / w.h, .31), ww = w.w * k, hh = w.h * k, X = 390 - ww / 2 - 14, Y = 128 + (430 - hh) / 2, [, c, e] = COLOR[w.color];
+  const fr = 58 * k, sf = 72 * k, n = w.s.length, sw = (ww - fr) / n, on = a => w.on.includes(a), wood = w.color === 'oak' || w.color === 'mahog', fill = wood ? 'url(#wood)' : c;
+  let g = `<defs>${LAND}<pattern id="wood" width="60" height="16" patternUnits="userSpaceOnUse"><rect width="60" height="16" fill="${c}"/><path d="M0 4q15-4 30 0t30 0M0 11q20 4 34 0t26 1" stroke="${e}" stroke-opacity=".45" fill="none"/></pattern><pattern id="net" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M4 0H0V4" fill="none" stroke="#0e2a3b" stroke-opacity=".34" stroke-width=".7"/></pattern></defs>
+  <rect x="-400" y="-300" width="1600" height="1400" fill="#d9e2e7"/><path d="M-400 716h1600v400h-1600z" fill="#b98d5f"/><path d="M-400 700h1600v18h-1600z" fill="#f4f8fa"/>`;
+  // radiator
+  const ry = Y + hh + 52, rh = Math.min(118, 690 - ry);
+  if (rh > 50) g += `<g fill="#f7fafb" stroke="#b4c3cb">${[...Array(9)].map((_, i) => `<rect x="${X + ww / 2 - 99 + i * 22}" y="${ry}" width="19" height="${rh}" rx="8"/>`).join('')}</g>`;
+  if (on('slope')) g += `<rect x="${X - 20}" y="${Y - 20}" width="${ww + 40}" height="${hh + 20}" fill="#f6fafb" stroke="#c0ced5"/>`;
+  g += `<rect x="${X}" y="${Y}" width="${ww}" height="${hh}" fill="${fill}" stroke="${e}" stroke-width="1.6"/>`;
+  g += `<clipPath id="gl">${w.s.map((t, i) => { const x = X + fr / 2 + i * sw, b = t === 'fix' ? fr * .55 : fr * .35 + sf; return `<rect x="${x + b}" y="${Y + fr / 2 + b}" width="${sw - 2 * b}" height="${hh - fr - 2 * b}"/>`; }).join('')}</clipPath><g clip-path="url(#gl)">${land(X, Y, ww, hh)}<path d="M${X + ww * .1} ${Y + hh}L${X + ww * .52} ${Y}h${ww * .1}L${X + ww * .2} ${Y + hh}zM${X + ww * .26} ${Y + hh}L${X + ww * .68} ${Y}h${ww * .03}L${X + ww * .29} ${Y + hh}z" fill="#fff" opacity=".2"/></g>`;
+  w.s.forEach((t, i) => {
+    const x = X + fr / 2 + i * sw, y = Y + fr / 2, h = hh - fr, o = fr * .35, b = t === 'fix' ? fr * .55 : o + sf, gx = x + b, gy = y + b, gw = sw - 2 * b, gh = h - 2 * b, hingeR = n > 1 && i === n - 1;
+    g += `<g class="hot" data-sash="${i}" role="button" tabindex="0" aria-label="Створка ${i + 1}: ${TYPES[t]}. Нажмите, чтобы сменить">`;
+    if (t !== 'fix') {
+      g += `<path fill-rule="evenodd" d="M${x + o} ${y + o}h${sw - 2 * o}v${h - 2 * o}h-${sw - 2 * o}zM${gx} ${gy}v${gh}h${gw}v-${gh}z" fill="${fill}" stroke="${e}" stroke-width="1.4"/>`;
+      if (on('net')) g += `<rect x="${gx}" y="${gy}" width="${gw}" height="${gh}" fill="url(#net)"/>`;
+      // opening symbols: the apex shows the side that opens
+      const hs = hingeR ? gx : gx + gw, hg = hingeR ? gx + gw : gx;
+      g += `<path d="M${hg} ${gy}L${hs} ${gy + gh / 2}L${hg} ${gy + gh}" fill="none" stroke="#0e2a3b" stroke-width="1.5"/>`;
+      if (t === 'tilt') g += `<path d="M${gx} ${gy + gh}L${gx + gw / 2} ${gy}L${gx + gw} ${gy + gh}" fill="none" stroke="#0e2a3b" stroke-width="1.5" stroke-dasharray="7 5"/>`;
+      const hx = hingeR ? x + o + sf / 2 : x + sw - o - sf / 2, hy = y + h / 2;
+      g += `<rect x="${hx - 3.5}" y="${hy - 9}" width="7" height="18" rx="2" fill="#e4eaed" stroke="#6c7f8a"/><rect x="${hx - 3}" y="${hy - 2}" width="6" height="34" rx="3" fill="#f7fafb" stroke="#6c7f8a"/>`;
+    } else g += `<rect x="${gx}" y="${gy}" width="${gw}" height="${gh}" fill="none" stroke="${e}" stroke-width="1.6"/>`;
+    if (i) g += `<rect x="${x - fr * .32}" y="${y}" width="${fr * .64}" height="${h}" fill="${fill}" stroke="${e}" stroke-width="1.2"/>`;
+    g += `<rect class="hl" x="${x}" y="${y}" width="${sw}" height="${h}" fill="#ffc531" opacity="0"/></g>`;
+  });
+  if (on('sill')) {
+    const sy = Y + hh, q = Math.max(.62, k / .3), cx = X + ww * .2, cy = sy + 3;
+    g += `<rect x="${X - 34}" y="${sy}" width="${ww + 68}" height="15" rx="2" fill="#fbfdfd" stroke="#aebdc5"/><path d="M${X - 28} ${sy + 15}h${ww + 56}v7H${X - 28}z" fill="#0e2a3b" opacity=".1"/>
+    <g transform="translate(${cx} ${cy}) scale(${q})" fill="#1d2329"><path d="M-30 0c-4-30 2-52 20-58 20-6 36 16 34 58z"/><path d="M-14-52c-14-8-16-30-4-40l2-16 13 10c4-1 8-1 11 0l12-10 2 17c10 11 7 32-8 39z"/><path d="M22-4c24 4 40-6 38-24-1-10-12-10-12-2 0 10-10 16-24 14z"/></g>
+    <g transform="translate(${X + ww * .86} ${sy}) scale(${q})"><path d="M-19-36h38l-5 36h-28z" fill="#c9553a"/><path d="M-22-44h44v10h-44z" fill="#b34a31"/><path d="M0-44c-4-26-26-28-30-48 20 0 28 14 30 26 0-22 8-40 26-46 4 24-10 38-24 50 10-8 22-8 30-4-8 14-20 20-32 22z" fill="#3f7d50"/></g>`;
+  }
+  // dimensions
+  const dl = (a, b, t, x, y, r) => `<path d="${a}" stroke="#0e2a3b" stroke-width="1.3" fill="none"/>${b}<text x="${x}" y="${y}" ${r ? `transform="rotate(-90 ${x} ${y})"` : ''} text-anchor="middle" font-family="Commissioner" font-weight="700" font-size="${r === 0 ? 15 : 19}" fill="#0e2a3b">${t}</text>`;
+  const ty = Y - (on('slope') ? 42 : 26), tx = X + ww + (on('sill') ? 58 : 34);
+  g += dl(`M${X} ${ty}h${ww}M${X} ${ty - 8}v16M${X + ww} ${ty - 8}v16`, '', nf(w.w), X + ww / 2, ty - 10) + dl(`M${tx} ${Y}v${hh}M${tx - 8} ${Y}h16M${tx - 8} ${Y + hh}h16`, '', nf(w.h), tx + 24, Y + hh / 2, 1);
+  $('scene').innerHTML = g;
+}
+const mini = w => { const r = Math.min(40 / w.w, 36 / w.h), a = w.w * r, b = w.h * r, x = 22 - a / 2, y = 20 - b / 2; return `<svg viewBox="0 0 44 40" aria-hidden="true"><rect x="${x}" y="${y}" width="${a}" height="${b}" fill="#cfe9f5" stroke="${w.color === 'white' ? '#54707f' : COLOR[w.color][1]}" stroke-width="3"/>${w.s.slice(1).map((_, i) => `<path d="M${x + a / w.s.length * (i + 1)} ${y}v${b}" stroke="${w.color === 'white' ? '#54707f' : COLOR[w.color][1]}" stroke-width="2.4"/>`).join('')}</svg>`; };
+
+function render(full) {
+  const p = price(W), bad = problem(W);
+  document.querySelectorAll('[data-dim]').forEach(i => i.value = W[i.dataset.dim]);
+  document.querySelectorAll('[data-num]').forEach(i => { if (document.activeElement !== i) i.value = W[i.dataset.num]; });
+  if (full) {
+    $('n').innerHTML = [1, 2, 3].map(n => `<label><input type="radio" name="n" value="${n}"${W.s.length === n ? ' checked' : ''}><span>${['Одна', 'Две', 'Три'][n - 1]}</span></label>`).join('');
+    $('prof').innerHTML = Object.keys(PROF).map(k => `<label><input type="radio" name="prof" value="${k}"${W.prof === k ? ' checked' : ''}><span>${PROF[k][0]}<small>${PROF[k][1]}</small></span></label>`).join('');
+    $('color').innerHTML = Object.keys(COLOR).map(k => `<label><input type="radio" name="color" value="${k}"${W.color === k ? ' checked' : ''}><span><i style="background:${COLOR[k][1]}"></i>${COLOR[k][0]}</span></label>`).join('');
+    $('adds').innerHTML = Object.keys(ADDS).map(k => `<label><input type="checkbox" name="on" value="${k}"${W.on.includes(k) ? ' checked' : ''}>${ADDS[k][0]}<small data-a="${k}"></small></label>`).join('');
+  }
+  for (const k in ADDS) document.querySelector(`[data-a=${k}]`).textContent = '+' + rub(Math.round(ADDS[k][1](W) / 10) * 10);
+  $('price').textContent = rub(p); $('area').textContent = (W.w * W.h / 1e6).toFixed(2).replace('.', ',') + ' м²';
+  $('tip').textContent = bad || 'Нажмите на створку: глухая, поворотная, поворотно-откидная';
+  $('tip').classList.toggle('warn', !!bad); $('add').disabled = !!bad;
+  draw();
+}
+function renderOrder() {
+  $('order').hidden = !order.length;
+  $('list').innerHTML = order.map((w, i) => `<li>${mini(w)}<span><b>${nf(w.w)} × ${nf(w.h)}</b><small>${w.s.length} ${plural(w.s.length, 'створка', 'створки', 'створок')}, ${PROF[w.prof][0]}, ${COLOR[w.color][0].toLowerCase()}</small></span><span class="p">${rub(price(w))}</span><button type="button" data-del="${i}" aria-label="Убрать окно ${i + 1}">×</button></li>`).join('');
+  $('cnt').textContent = `${order.length} ${plural(order.length, 'окно', 'окна', 'окон')}, доставка бесплатно`;
+  $('all').textContent = rub(order.reduce((a, w) => a + price(w), 0));
+}
+const cycle = i => { W.s[i] = NEXT[W.s[i]]; render(); document.querySelector(`[data-sash="${i}"]`).focus({ preventScroll: true }); };
+$('scene').addEventListener('click', e => { const g = e.target.closest('[data-sash]'); if (g) cycle(+g.dataset.sash); });
+$('scene').addEventListener('keydown', e => { const g = e.target.closest('[data-sash]'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); cycle(+g.dataset.sash); } });
+$('f').addEventListener('input', e => {
+  const t = e.target, d = t.dataset.dim || t.dataset.num;
+  if (d) { const v = +t.value; if (v >= +t.min && v <= +t.max) { W[d] = v; render(); } return; }
+  if (t.name === 'n') { const n = +t.value, base = { 1: ['tilt'], 2: ['fix', 'tilt'], 3: ['turn', 'fix', 'tilt'] }[n]; W.s = base; }
+  else if (t.name === 'on') W.on = [...document.querySelectorAll('[name=on]:checked')].map(i => i.value);
+  else W[t.name] = t.value;
+  render();
+});
+$('f').addEventListener('focusout', e => { if (e.target.dataset.num) render(); });
+$('add').onclick = () => { order.push(structuredClone(W)); renderOrder(); };
+$('list').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (b) { order.splice(+b.dataset.del, 1); renderOrder(); } });
+Lead.bind($('lead'), () => ({ windows: order, total: order.reduce((a, w) => a + price(w), 0) }), lead => { $('lead').hidden = true; $('lead').style.display = 'none'; $('done').innerHTML = `<div class="done" role="status"><b>Замерщик приедет бесплатно</b>Позвоним на ${lead.phone} и выберем удобный день.</div>`; });
+render(1);
+</script>
+</body>
+</html>

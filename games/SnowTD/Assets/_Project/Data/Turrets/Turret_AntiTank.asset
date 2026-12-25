@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eefc0a17c5d101a428ff54f6d3632afb, type: 3}
+  m_Name: Turret_AntiTank
+  m_EditorClassIdentifier: SnowTD.Runtime::SnowTD.Defense.TurretDefinition
+  displayName: "\u041F\u0440\u043E\u0442\u0438\u0432\u043E\u0442\u0430\u043D\u043A\u043E\u0432\u0430\u044F
+    \u043F\u0443\u0448\u043A\u0430"
+  icon: {fileID: 21300000, guid: e530de3941c9f53459d3ee21660eca9c, type: 3}
+  baseSprite: {fileID: 21300000, guid: 341120b533494334c8e72494b5be62aa, type: 3}
+  gunSprite: {fileID: 21300000, guid: 5d751084e86e4ec4782aa1edb2913b27, type: 3}
+  baseSize: 0
+  gunSize: 0
+  footprint: {x: 2, y: 2}
+  colliderRadius: 0.8
+  maxHealth: 750
+  surface:
+    armorClass: 4
+    thickness: 6
+    isFlesh: 0
+  fireSound: 5
+  fireKind: 0
+  minRange: 2
+  range: 22
+  turnSpeed: 60
+  aimTolerance: 2
+  warmupSeconds: 1
+  burstCount: 1
+  burstInterval: 0.15
+  cooldownSeconds: 3
+  spreadDegrees: 0.4
+  ammo: {fileID: 11400000, guid: 904f05e17049ba342b813d084466c89f, type: 2}
+  muzzleVelocity: 90
+  damageMultiplier: 1
+  muzzleOffset: 1.25
+  shellSprite: {fileID: 0}
+  shellDamage: 120
+  shellRadius: 2.5
+  shellPenetration: 2
+  shellFlightSeconds: 2.2
+  scatterRadius: 1.5
+  pelletsPerShot: 1
+  pelletSpreadDegrees: 0
+  knockback: 0
+  flameConeDegrees: 40
+  flameDamage: 14
+  igniteSeconds: 4
+  beamConeDegrees: 22
+  beamSlowFactor: 0.6
+  requiresPower: 0
+  ammoResource: 4
+  ammoCapacity: 30
+  ammoPerShot: 1
+  defaultPriority: 0
+  maxLevel: 3
+  upgradeCost:
+  - type: 1
+    amount: 15
+  - type: 3
+    amount: 4
+  upgradeDamage: 0.25
+  upgradeRange: 0.1
+  upgradeHealth: 0.3
+  upgradeCooldown: 0.12
+  noiseRadius: 40
+  cameraShake: 0.35
+  recoilDistance: 0.25
+  muzzleFlashColor: {r: 1, g: 0.75, b: 0.4, a: 0.95}

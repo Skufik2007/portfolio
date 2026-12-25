@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Номера и цены | Сосновый берег</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.filt{background:#fff;border-bottom:1px solid var(--line)}
+.filt>.wrap{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.filt .t{display:flex;gap:8px}
+.filt .t a{padding:10px 20px;border:1px solid var(--line);font-size:14px;font-weight:500}
+.filt .t a.on{background:var(--pine);border-color:var(--pine);color:#fff}
+.filt>.wrap>span{color:var(--mute);font-size:14px}
+.room{display:grid;grid-template-columns:1.25fr 1fr;gap:60px;padding:80px 0;border-bottom:1px solid var(--line);align-items:center}
+.room.rev{grid-template-columns:1fr 1.25fr}
+.room.rev>.gal{order:2}
+.gal{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:210px 210px;gap:10px}
+.gal>div{overflow:hidden}
+.gal>div:first-child{grid-row:span 2}
+.room .k{display:block}
+.room h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:50px;line-height:1.05;margin:12px 0 16px}
+.room p{color:var(--mute)}
+.ft{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;margin:24px 0 28px;font-size:15px}
+.ft>span{display:flex;gap:10px;align-items:center}
+.ft svg{width:18px;height:18px;stroke:var(--amber);fill:none;stroke-width:1.6;flex:none}
+.pb{display:flex;align-items:center;justify-content:space-between;background:#fff;padding:20px 24px;border:1px solid var(--line)}
+.pb small{display:block;color:var(--mute);font-size:13px}
+.pb b{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:34px;color:var(--pine);line-height:1.1}
+.tbl{margin:90px 0 0}
+.tbl h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:50px;margin:12px 0 30px}
+table{width:100%;border-collapse:collapse;background:#fff}
+th{background:var(--pine);color:#fff;text-align:left;font-weight:600;font-size:13px;letter-spacing:1px;text-transform:uppercase;padding:18px 24px}
+td{padding:18px 24px;border-bottom:1px solid var(--line);font-size:15px}
+td:first-child{font-weight:600}
+td.h{color:var(--amber);font-weight:700}
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin:40px 0 110px}
+.rules>div{border-top:2px solid var(--amber);padding-top:18px}
+.rules b{display:block;font-size:16px}
+.rules span{color:var(--mute);font-size:14px}
+</style>
+<link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+<header class="solid"><div class="wrap">
+  <a class="logo" href="index.html"><svg viewBox="0 0 34 34"><path d="M17 3l9 13h-5l7 10H6l7-10H8z"/><path d="M17 26v6"/></svg><span><b>Сосновый берег</b><small>загородный отель</small></span></a>
+  <nav><a href="index.html">Отель</a><a class="on" href="rooms.html">Номера и цены</a><a href="services.html">Услуги</a><a href="services.html#contacts">Контакты</a></nav>
+  <a class="btn btn-a" href="#">Забронировать</a>
+</div></header>
+
+<div class="phead" style="background-image:url('https://images.unsplash.com/photo-1626884258692-95f1b5302f67?w=2000&q=80&auto=format&fit=crop')"><div class="wrap">
+  <div class="k">Размещение</div>
+  <h1>Номера и цены</h1>
+  <p>В стоимость входят завтрак, парковка, прокат сапов, велосипедов и лыж. Цены указаны за ночь для двух гостей.</p>
+</div></div>
+
+<div class="filt"><div class="wrap">
+  <div class="t"><a class="on" href="#">Все</a><a href="#">Номера в главном корпусе</a><a href="#">Домики</a><a href="#">С собакой</a></div>
+  <span>4 категории · 24 номера</span>
+</div></div>
+
+<div class="wrap">
+  <div class="room">
+    <div class="gal">
+      <div><img src="https://images.unsplash.com/photo-1774280954999-9758f11f3d41?w=900&q=80&auto=format&fit=crop" alt=""></div>
+      <div><img src="https://images.unsplash.com/photo-1765547090903-348b711f0eee?w=500&q=80&auto=format&fit=crop" alt=""></div>
+      <div><img src="https://images.unsplash.com/photo-1601919297600-8ffbfd160d2d?w=500&q=80&auto=format&fit=crop" alt=""></div>
+    </div>
+    <div>
+      <span class="k">Главный корпус</span>
+      <h2>Стандарт с видом на лес</h2>
+      <p>Уютный номер с балконом в кроны сосен. Ортопедические матрасы, льняное бельё и чайная станция с местными травами.</p>
+      <div class="ft">
+        <span><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18"/></svg>24 м²</span>
+        <span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>до 2 гостей</span>
+        <span><svg viewBox="0 0 24 24"><path d="M3 18h18M5 18V9h14v9"/></svg>кровать king size</span>
+        <span><svg viewBox="0 0 24 24"><path d="M4 20V10l8-6 8 6v10"/></svg>балкон</span>
+      </div>
+      <div class="pb"><div><small>от</small><b>6 500 ₽</b></div><a class="btn btn-p" href="#">Выбрать даты</a></div>
+    </div>
+  </div>
+
+  <div class="room rev">
+    <div class="gal">
+      <div><img src="https://images.unsplash.com/photo-1761039265583-9489b4246454?w=900&q=80&auto=format&fit=crop" alt=""></div>
+      <div><img src="https://images.unsplash.com/photo-1749137598854-0593dd8675c4?w=500&q=80&auto=format&fit=crop" alt=""></div>
+      <div><img src="https://images.unsplash.com/photo-1571743603761-0012dad9514c?w=500&q=80&auto=format&fit=crop" alt=""></div>
+    </div>
+    <div>
+      <span class="k">Главный корпус</span>
+      <h2>Люкс с панорамой озера</h2>
+      <p>Угловой номер с окнами в пол и террасой над водой. Отдельная гостиная зона, ванна у окна и кофемашина.</p>
+      <div class="ft">
+        <span><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18"/></svg>42 м²</span>
+        <span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>до 3 гостей</span>
+        <span><svg viewBox="0 0 24 24"><path d="M3 18h18M5 18V9h14v9"/></svg>гостиная зона</span>
+        <span><svg viewBox="0 0 24 24"><path d="M4 20V10l8-6 8 6v10"/></svg>терраса у воды</span>
+      </div>
+      <div class="pb"><div><small>от</small><b>11 900 ₽</b></div><a class="btn btn-p" href="#">Выбрать даты</a></div>
+    </div>
+  </div>
+
+  <div class="room">
+    <div class="gal">
+      <div><img src="https://images.unsplash.com/photo-1723663561534-9b129f182785?w=900&q=80&auto=format&fit=crop" alt=""></div>
+      <div><img src="https://images.unsplash.com/photo-1691784330966-c493d1c89e8a?w=500&q=80&auto=format&fit=crop" alt=""></div>
+      <div><img src="https://images.unsplash.com/photo-1758861356142-546a3822ab1a?w=500&q=80&auto=format&fit=crop" alt=""></div>
+    </div>
+    <div>
+      <span class="k">Отдельный домик</span>
+      <h2>Домик A-frame</h2>
+      <p>Двухуровневый дом с камином и спальней под треугольной крышей. Своя веранда с мангалом, до озера 80 метров.</p>
+      <div class="ft">
+        <span><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18"/></svg>55 м²</span>
+        <span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>до 4 гостей</span>
+        <span><svg viewBox="0 0 24 24"><path d="M3 18h18M5 18V9h14v9"/></svg>2 спальни</span>
+        <span><svg viewBox="0 0 24 24"><path d="M4 20V10l8-6 8 6v10"/></svg>камин и мангал</span>
+      </div>
+      <div class="pb"><div><small>от</small><b>15 500 ₽</b></div><a class="btn btn-p" href="#">Выбрать даты</a></div>
+    </div>
+  </div>
+
+  <div class="room rev">
+    <div class="gal">
+      <div><img src="https://images.unsplash.com/photo-1786821964352-52e026d358f1?w=900&q=80&auto=format&fit=crop" alt=""></div>
+      <div><img src="https://images.unsplash.com/photo-1576354302919-96748cb8299e?w=500&q=80&auto=format&fit=crop" alt=""></div>
+      <div><img src="https://images.unsplash.com/photo-1565357938981-b9201b389eaa?w=500&q=80&auto=format&fit=crop" alt=""></div>
+    </div>
+    <div>
+      <span class="k">Отдельный домик</span>
+      <h2>Дом на воде</h2>
+      <p>Самый уединённый вариант: дом на понтоне в тихой бухте. Панорамные окна, печь и собственный пирс для купания.</p>
+      <div class="ft">
+        <span><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18"/></svg>38 м²</span>
+        <span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>до 2 гостей</span>
+        <span><svg viewBox="0 0 24 24"><path d="M3 18h18M5 18V9h14v9"/></svg>кровать king size</span>
+        <span><svg viewBox="0 0 24 24"><path d="M4 20V10l8-6 8 6v10"/></svg>свой пирс</span>
+      </div>
+      <div class="pb"><div><small>от</small><b>18 900 ₽</b></div><a class="btn btn-p" href="#">Выбрать даты</a></div>
+    </div>
+  </div>
+
+  <div class="tbl">
+    <div class="k">Сезонные цены</div>
+    <h2>Стоимость за ночь</h2>
+    <table>
+      <tr><th>Категория</th><th>Будни</th><th>Выходные</th><th>Праздники</th><th>Доп. место</th></tr>
+      <tr><td>Стандарт с видом на лес</td><td>6 500 ₽</td><td>7 900 ₽</td><td class="h">9 500 ₽</td><td>1 500 ₽</td></tr>
+      <tr><td>Люкс с панорамой озера</td><td>11 900 ₽</td><td>13 900 ₽</td><td class="h">16 500 ₽</td><td>2 000 ₽</td></tr>
+      <tr><td>Домик A-frame</td><td>15 500 ₽</td><td>18 500 ₽</td><td class="h">22 000 ₽</td><td>2 000 ₽</td></tr>
+      <tr><td>Дом на воде</td><td>18 900 ₽</td><td>21 900 ₽</td><td class="h">25 000 ₽</td><td>нет</td></tr>
+    </table>
+  </div>
+  <div class="rules">
+    <div><b>Заезд с 14:00</b><span>Выезд до 12:00, поздний выезд по запросу</span></div>
+    <div><b>Завтрак включён</b><span>Шведская линия с 8:00 до 11:00</span></div>
+    <div><b>Дети до 5 лет</b><span>Проживают бесплатно без доп. места</span></div>
+    <div><b>Бесплатная отмена</b><span>За 7 дней до заезда</span></div>
+  </div>
+</div>
+
+<footer><div class="wrap">
+  <div><div class="logo"><svg viewBox="0 0 34 34"><path d="M17 3l9 13h-5l7 10H6l7-10H8z"/><path d="M17 26v6"/></svg><span><b>Сосновый берег</b><small>загородный отель</small></span></div><p style="margin-top:18px">Отдых у лесного озера<br>в 90 км от города</p></div>
+  <div><h4>Отель</h4><p>Номера и домики<br>Баня и СПА<br>Ресторан</p></div>
+  <div><h4>Гостям</h4><p>Бронирование<br>Правила проживания<br>Подарочные сертификаты</p></div>
+  <div><h4>Контакты</h4><p>д. Сосновка, ул. Озёрная, 1<br>+7 (999) 000-00-00<br>Ресепшен 24/7</p></div>
+  <div class="cp"><span>© 2026 Загородный отель «Сосновый берег»</span><span>Политика конфиденциальности</span></div>
+</div></footer>
+<script src="mobile.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 127079a1c8acd53428b8261c958e949e, type: 3}
+  m_Name: Radio_Trooper
+  m_EditorClassIdentifier: SnowTD.Runtime::SnowTD.Allies.AllyDefinition
+  displayName: "\u0428\u0442\u0443\u0440\u043C\u043E\u0432\u0438\u043A"
+  look:
+    body: 1
+    head: 0
+    hair: 0
+    beard: 0
+    beanie: 1
+    bloody: 0
+    cloth: {r: 0.2901961, g: 0.3529412, b: 0.22745098, a: 1}
+    skin: {r: 0.8509804, g: 0.654902, b: 0.49411765, a: 1}
+    hairColor: {r: 0.1764706, g: 0.14117648, b: 0.11764706, a: 1}
+    hatColor: {r: 0.24313726, g: 0.2901961, b: 0.22745098, a: 1}
+  weapon: {fileID: 11400000, guid: 9a4119acb863c244e9f26b6bb577e0cc, type: 2}
+  ammo: {fileID: 11400000, guid: 00d314a989d750a4c9c6b6a6dbdb84b5, type: 2}
+  skill: 0
+  trait: 0
+  maxHealth: 120
+  moveSpeed: 3
+  sightRange: 14
+  reserveRounds: 150
+  buildSpeed: 0.8
+  repairPerSecond: 40
+  refillPerSecond: 18
+  healPerSecond: 12
+  temporary: 1
+  defaultOrder: 0

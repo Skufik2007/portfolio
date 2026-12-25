@@ -1,0 +1,1541 @@
+{
+  "comment": "Торговцы. loyalty — требования уровней (уровень игрока, потрачено у торговца, репутация) и множители цен. buys — что скупает (категории/теги) и за какую долю цены. assortment — товары: level (уровень лояльности), stock (запас на цикл), markup (наценка к базовой цене) или barter (обмен на предметы), unlock — открывается квестом. restockMinutes — период обновления (реальные минуты).",
+  "restockMinutes": 45,
+  "traders": [
+    {
+      "id": "doctor",
+      "name": "Фельдшер",
+      "fullName": "Нина Петровна, фельдшер",
+      "portrait": "✚",
+      "desc": "Бывшая фельдшерица районной больницы. Лекарства, перевязка, еда. Не задаёт лишних вопросов.",
+      "loyalty": [
+        {
+          "level": 1,
+          "spent": 0,
+          "rep": 0,
+          "buyMult": 1,
+          "sellMult": 0.55
+        },
+        {
+          "level": 5,
+          "spent": 250000,
+          "rep": 0.15,
+          "buyMult": 0.95,
+          "sellMult": 0.58
+        },
+        {
+          "level": 12,
+          "spent": 900000,
+          "rep": 0.35,
+          "buyMult": 0.9,
+          "sellMult": 0.61
+        },
+        {
+          "level": 20,
+          "spent": 2500000,
+          "rep": 0.6,
+          "buyMult": 0.85,
+          "sellMult": 0.64
+        }
+      ],
+      "buys": {
+        "categories": [
+          "medical",
+          "food"
+        ],
+        "tags": [
+          "medsupply"
+        ],
+        "mult": 1,
+        "specialty": {
+          "label": "лекарства и медрасходники",
+          "categories": [
+            "medical"
+          ],
+          "tags": [
+            "medsupply"
+          ],
+          "sellMult": [0.85, 0.9, 0.95, 1]
+        }
+      },
+      "services": [
+        "heal"
+      ],
+      "assortment": [
+        {
+          "item": "med_bandage",
+          "level": 1,
+          "stock": 10,
+          "markup": 1.15
+        },
+        {
+          "item": "med_tourniquet",
+          "level": 1,
+          "stock": 6,
+          "markup": 1.15
+        },
+        {
+          "item": "med_ai3",
+          "level": 1,
+          "stock": 6,
+          "markup": 1.15
+        },
+        {
+          "item": "med_analgin",
+          "level": 1,
+          "stock": 6,
+          "markup": 1.15
+        },
+        {
+          "item": "med_splint",
+          "level": 1,
+          "stock": 5,
+          "markup": 1.15
+        },
+        {
+          "item": "f_water",
+          "level": 1,
+          "stock": 10,
+          "markup": 1.1
+        },
+        {
+          "item": "f_galety",
+          "level": 1,
+          "stock": 10,
+          "markup": 1.1
+        },
+        {
+          "item": "f_tushenka",
+          "level": 1,
+          "stock": 8,
+          "markup": 1.1
+        },
+        {
+          "item": "med_salva",
+          "level": 2,
+          "stock": 4,
+          "markup": 1.2
+        },
+        {
+          "item": "med_morphine",
+          "level": 2,
+          "stock": 3,
+          "markup": 1.2,
+          "unlock": "q_doc_2"
+        },
+        {
+          "item": "f_juice",
+          "level": 2,
+          "stock": 6,
+          "markup": 1.1
+        },
+        {
+          "item": "f_energy",
+          "level": 2,
+          "stock": 6,
+          "markup": 1.1
+        },
+        {
+          "item": "f_fish",
+          "level": 2,
+          "stock": 6,
+          "markup": 1.1
+        },
+        {
+          "item": "med_surgery",
+          "level": 3,
+          "stock": 2,
+          "markup": 1.25
+        },
+        {
+          "item": "med_surgery_big",
+          "level": 4,
+          "stock": 1,
+          "markup": 1.3
+        },
+        {
+          "item": "med_medved",
+          "level": 3,
+          "stock": 2,
+          "markup": 1.25
+        },
+        {
+          "item": "f_irp",
+          "level": 3,
+          "stock": 4,
+          "markup": 1.15
+        },
+        {
+          "item": "stim_krov",
+          "level": 3,
+          "stock": 2,
+          "barter": [
+            {
+              "id": "b_saline",
+              "count": 2
+            },
+            {
+              "id": "b_syringe",
+              "count": 3
+            }
+          ],
+          "unlock": "q_doc_4"
+        },
+        {
+          "item": "stim_ryvok",
+          "level": 4,
+          "stock": 2,
+          "markup": 1.3
+        },
+        {
+          "item": "stim_sila",
+          "level": 4,
+          "stock": 2,
+          "markup": 1.3
+        },
+        {
+          "item": "case_med",
+          "level": 4,
+          "stock": 1,
+          "barter": [
+            {
+              "id": "b_meds_pack",
+              "count": 4
+            },
+            {
+              "id": "b_antiseptic",
+              "count": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gunsmith",
+      "name": "Кузнец",
+      "fullName": "Григорий «Кузнец»",
+      "portrait": "⚒",
+      "desc": "Оружейник с золотыми руками и дурным характером. Стволы, модули, магазины, ремонт оружия.",
+      "loyalty": [
+        {
+          "level": 1,
+          "spent": 0,
+          "rep": 0,
+          "buyMult": 1,
+          "sellMult": 0.5
+        },
+        {
+          "level": 6,
+          "spent": 350000,
+          "rep": 0.2,
+          "buyMult": 0.95,
+          "sellMult": 0.53
+        },
+        {
+          "level": 14,
+          "spent": 1300000,
+          "rep": 0.4,
+          "buyMult": 0.9,
+          "sellMult": 0.56
+        },
+        {
+          "level": 22,
+          "spent": 3500000,
+          "rep": 0.65,
+          "buyMult": 0.85,
+          "sellMult": 0.6
+        }
+      ],
+      "buys": {
+        "categories": [
+          "weapon",
+          "mod",
+          "magazine",
+          "ammo"
+        ],
+        "tags": [],
+        "mult": 1,
+        "specialty": {
+          "label": "оружие, модули, магазины",
+          "categories": [
+            "weapon",
+            "mod",
+            "magazine"
+          ],
+          "tags": [],
+          "sellMult": [0.85, 0.9, 0.95, 1]
+        }
+      },
+      "services": [
+        "repairWeapon"
+      ],
+      "assortment": [
+        {
+          "item": "w_pl14",
+          "level": 1,
+          "stock": 3,
+          "markup": 1.2
+        },
+        {
+          "item": "w_ko366",
+          "level": 1,
+          "stock": 2,
+          "markup": 1.2
+        },
+        {
+          "item": "w_pd12",
+          "level": 1,
+          "stock": 2,
+          "markup": 1.2
+        },
+        {
+          "item": "mag_pl14_15",
+          "level": 1,
+          "stock": 8,
+          "markup": 1.15
+        },
+        {
+          "item": "mag_366_5",
+          "level": 1,
+          "stock": 6,
+          "markup": 1.15
+        },
+        {
+          "item": "mag_366_10",
+          "level": 1,
+          "stock": 4,
+          "markup": 1.15
+        },
+        {
+          "item": "mz_fh_545",
+          "level": 1,
+          "stock": 4,
+          "markup": 1.15
+        },
+        {
+          "item": "gr_vert",
+          "level": 1,
+          "stock": 3,
+          "markup": 1.15
+        },
+        {
+          "item": "sc_dot",
+          "level": 1,
+          "stock": 3,
+          "markup": 1.15
+        },
+        {
+          "item": "tac_light",
+          "level": 1,
+          "stock": 4,
+          "markup": 1.15
+        },
+        {
+          "item": "tac_light_p",
+          "level": 1,
+          "stock": 3,
+          "markup": 1.15
+        },
+        {
+          "item": "a_9_pso",
+          "level": 1,
+          "stock": 200,
+          "markup": 1.1
+        },
+        {
+          "item": "a_12_buck",
+          "level": 1,
+          "stock": 100,
+          "markup": 1.1
+        },
+        {
+          "item": "a_366_fmj",
+          "level": 1,
+          "stock": 120,
+          "markup": 1.1
+        },
+        {
+          "item": "mz_supp_9",
+          "level": 1,
+          "stock": 2,
+          "markup": 1.2,
+          "unlock": "q_gs_1"
+        },
+        {
+          "item": "w_ak545",
+          "level": 2,
+          "stock": 2,
+          "markup": 1.2
+        },
+        {
+          "item": "w_pp9",
+          "level": 2,
+          "stock": 2,
+          "markup": 1.2
+        },
+        {
+          "item": "w_p17",
+          "level": 2,
+          "stock": 2,
+          "markup": 1.2
+        },
+        {
+          "item": "mag_545_30",
+          "level": 2,
+          "stock": 10,
+          "markup": 1.15
+        },
+        {
+          "item": "mag_pp9_20",
+          "level": 2,
+          "stock": 6,
+          "markup": 1.15
+        },
+        {
+          "item": "mag_pp9_30",
+          "level": 2,
+          "stock": 4,
+          "markup": 1.15
+        },
+        {
+          "item": "mag_p17_17",
+          "level": 2,
+          "stock": 6,
+          "markup": 1.15
+        },
+        {
+          "item": "mz_comp_545",
+          "level": 2,
+          "stock": 2,
+          "markup": 1.2
+        },
+        {
+          "item": "hg_ak_rail",
+          "level": 2,
+          "stock": 2,
+          "markup": 1.2
+        },
+        {
+          "item": "st_ak_fold",
+          "level": 2,
+          "stock": 2,
+          "markup": 1.2
+        },
+        {
+          "item": "sc_holo",
+          "level": 2,
+          "stock": 2,
+          "markup": 1.2
+        },
+        {
+          "item": "tac_laser",
+          "level": 2,
+          "stock": 2,
+          "markup": 1.2
+        },
+        {
+          "item": "gr_angle",
+          "level": 2,
+          "stock": 2,
+          "markup": 1.2
+        },
+        {
+          "item": "a_545_ps",
+          "level": 2,
+          "stock": 240,
+          "markup": 1.1
+        },
+        {
+          "item": "a_12_slug",
+          "level": 2,
+          "stock": 60,
+          "markup": 1.1
+        },
+        {
+          "item": "a_9_t",
+          "level": 2,
+          "stock": 100,
+          "markup": 1.1
+        },
+        {
+          "item": "w_ak762",
+          "level": 3,
+          "stock": 2,
+          "markup": 1.2
+        },
+        {
+          "item": "w_vb54",
+          "level": 3,
+          "stock": 2,
+          "markup": 1.2
+        },
+        {
+          "item": "w_sv556",
+          "level": 3,
+          "stock": 1,
+          "markup": 1.25
+        },
+        {
+          "item": "mag_762_30",
+          "level": 3,
+          "stock": 8,
+          "markup": 1.15
+        },
+        {
+          "item": "mag_556_30",
+          "level": 3,
+          "stock": 8,
+          "markup": 1.15
+        },
+        {
+          "item": "mag_556_20",
+          "level": 3,
+          "stock": 6,
+          "markup": 1.15
+        },
+        {
+          "item": "mag_545_45",
+          "level": 3,
+          "stock": 3,
+          "markup": 1.2
+        },
+        {
+          "item": "mz_comp_762",
+          "level": 3,
+          "stock": 2,
+          "markup": 1.2,
+          "unlock": "q_gs_3"
+        },
+        {
+          "item": "mz_comp_556",
+          "level": 3,
+          "stock": 2,
+          "markup": 1.2,
+          "unlock": "q_gs_3"
+        },
+        {
+          "item": "mz_supp_545",
+          "level": 3,
+          "stock": 1,
+          "markup": 1.25
+        },
+        {
+          "item": "mz_supp_762",
+          "level": 3,
+          "stock": 1,
+          "markup": 1.25
+        },
+        {
+          "item": "hg_ak_tac",
+          "level": 3,
+          "stock": 2,
+          "markup": 1.2
+        },
+        {
+          "item": "hg_556_mlok",
+          "level": 3,
+          "stock": 2,
+          "markup": 1.2
+        },
+        {
+          "item": "st_ak_tac",
+          "level": 3,
+          "stock": 2,
+          "markup": 1.2
+        },
+        {
+          "item": "gr_tac",
+          "level": 3,
+          "stock": 2,
+          "markup": 1.2
+        },
+        {
+          "item": "sc_po4",
+          "level": 3,
+          "stock": 2,
+          "markup": 1.2
+        },
+        {
+          "item": "tac_combo",
+          "level": 3,
+          "stock": 2,
+          "markup": 1.2
+        },
+        {
+          "item": "a_762_ps",
+          "level": 3,
+          "stock": 200,
+          "markup": 1.1
+        },
+        {
+          "item": "a_556_fmj",
+          "level": 3,
+          "stock": 200,
+          "markup": 1.1
+        },
+        {
+          "item": "a_54r_lps",
+          "level": 3,
+          "stock": 80,
+          "markup": 1.1
+        },
+        {
+          "item": "a_545_pp",
+          "level": 3,
+          "stock": 120,
+          "markup": 1.15
+        },
+        {
+          "item": "sc_8x",
+          "level": 4,
+          "stock": 1,
+          "markup": 1.25,
+          "unlock": "q_gs_4"
+        },
+        {
+          "item": "mz_supp_556",
+          "level": 4,
+          "stock": 1,
+          "markup": 1.25
+        },
+        {
+          "item": "mz_supp_54r",
+          "level": 4,
+          "stock": 1,
+          "markup": 1.25
+        },
+        {
+          "item": "st_556_prs",
+          "level": 4,
+          "stock": 1,
+          "markup": 1.25
+        },
+        {
+          "item": "st_vb_tac",
+          "level": 4,
+          "stock": 1,
+          "markup": 1.25
+        },
+        {
+          "item": "mag_556_60",
+          "level": 4,
+          "stock": 2,
+          "markup": 1.25
+        },
+        {
+          "item": "a_556_ss",
+          "level": 4,
+          "stock": 180,
+          "markup": 1.15
+        },
+        {
+          "item": "a_556_ap",
+          "level": 4,
+          "stock": 60,
+          "markup": 1.2
+        },
+        {
+          "item": "a_762_bp",
+          "level": 4,
+          "stock": 120,
+          "markup": 1.2
+        },
+        {
+          "item": "a_54r_snb",
+          "level": 4,
+          "stock": 40,
+          "markup": 1.25
+        },
+        {
+          "item": "a_545_bs",
+          "level": 4,
+          "stock": 60,
+          "barter": [
+            {
+              "id": "b_gunpowder",
+              "count": 2
+            },
+            {
+              "id": "b_bolts",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "item": "key_bunker_armory",
+          "level": 3,
+          "stock": 1,
+          "markup": 1.3,
+          "unlock": "q_gs_5"
+        }
+      ]
+    },
+    {
+      "id": "quartermaster",
+      "name": "Старшина",
+      "fullName": "Старшина Волков",
+      "portrait": "★",
+      "desc": "Бывший начальник склада части, которая ушла из района. Броня, разгрузки, рюкзаки, гранаты. Страхует снаряжение — дёшево, но не быстро.",
+      "loyalty": [
+        {
+          "level": 1,
+          "spent": 0,
+          "rep": 0,
+          "buyMult": 1,
+          "sellMult": 0.5
+        },
+        {
+          "level": 5,
+          "spent": 300000,
+          "rep": 0.15,
+          "buyMult": 0.95,
+          "sellMult": 0.53
+        },
+        {
+          "level": 13,
+          "spent": 1200000,
+          "rep": 0.35,
+          "buyMult": 0.9,
+          "sellMult": 0.56
+        },
+        {
+          "level": 21,
+          "spent": 3000000,
+          "rep": 0.6,
+          "buyMult": 0.85,
+          "sellMult": 0.6
+        }
+      ],
+      "buys": {
+        "categories": [
+          "armor",
+          "helmet",
+          "rig",
+          "backpack",
+          "grenade",
+          "headphones",
+          "face",
+          "ammo"
+        ],
+        "tags": [],
+        "mult": 1,
+        "specialty": {
+          "label": "броня, шлемы, разгрузки, рюкзаки",
+          "categories": [
+            "armor",
+            "helmet",
+            "rig",
+            "backpack"
+          ],
+          "tags": [],
+          "sellMult": [0.85, 0.9, 0.95, 1]
+        }
+      },
+      "services": [
+        "insurance",
+        "repairArmor"
+      ],
+      "insurance": {
+        "priceMult": 0.12,
+        "returnGameHours": 6
+      },
+      "assortment": [
+        {
+          "item": "ar_soft2",
+          "level": 1,
+          "stock": 3,
+          "markup": 1.15
+        },
+        {
+          "item": "hm_ssh68",
+          "level": 1,
+          "stock": 3,
+          "markup": 1.15
+        },
+        {
+          "item": "rig_chest",
+          "level": 1,
+          "stock": 3,
+          "markup": 1.15
+        },
+        {
+          "item": "bp_torba",
+          "level": 1,
+          "stock": 3,
+          "markup": 1.15
+        },
+        {
+          "item": "bp_school",
+          "level": 1,
+          "stock": 3,
+          "markup": 1.15
+        },
+        {
+          "item": "gr_rgn",
+          "level": 1,
+          "stock": 6,
+          "markup": 1.15
+        },
+        {
+          "item": "gr_smoke",
+          "level": 1,
+          "stock": 6,
+          "markup": 1.15
+        },
+        {
+          "item": "a_545_sp",
+          "level": 1,
+          "stock": 240,
+          "markup": 1.1
+        },
+        {
+          "item": "a_762_hp",
+          "level": 1,
+          "stock": 200,
+          "markup": 1.1
+        },
+        {
+          "item": "a_9_ep",
+          "level": 1,
+          "stock": 200,
+          "markup": 1.1
+        },
+        {
+          "item": "ar_strazh3",
+          "level": 2,
+          "stock": 2,
+          "markup": 1.2
+        },
+        {
+          "item": "hm_kiver3",
+          "level": 2,
+          "stock": 2,
+          "markup": 1.2
+        },
+        {
+          "item": "rig_lisa",
+          "level": 2,
+          "stock": 2,
+          "markup": 1.2
+        },
+        {
+          "item": "bp_tourist",
+          "level": 2,
+          "stock": 2,
+          "markup": 1.2
+        },
+        {
+          "item": "arig_razved3",
+          "level": 2,
+          "stock": 2,
+          "markup": 1.2
+        },
+        {
+          "item": "gr_f1",
+          "level": 2,
+          "stock": 4,
+          "markup": 1.2
+        },
+        {
+          "item": "gr_flash",
+          "level": 2,
+          "stock": 4,
+          "markup": 1.2
+        },
+        {
+          "item": "a_545_t",
+          "level": 2,
+          "stock": 180,
+          "markup": 1.1
+        },
+        {
+          "item": "a_762_ps",
+          "level": 2,
+          "stock": 180,
+          "markup": 1.1
+        },
+        {
+          "item": "ar_modul4",
+          "level": 3,
+          "stock": 2,
+          "markup": 1.2
+        },
+        {
+          "item": "ar_korund4",
+          "level": 3,
+          "stock": 2,
+          "markup": 1.2
+        },
+        {
+          "item": "hm_sfera4",
+          "level": 3,
+          "stock": 2,
+          "markup": 1.2
+        },
+        {
+          "item": "rig_beta",
+          "level": 3,
+          "stock": 2,
+          "markup": 1.2
+        },
+        {
+          "item": "bp_assault",
+          "level": 3,
+          "stock": 2,
+          "markup": 1.2
+        },
+        {
+          "item": "arig_shturm4",
+          "level": 3,
+          "stock": 2,
+          "markup": 1.2
+        },
+        {
+          "item": "a_762_t",
+          "level": 3,
+          "stock": 120,
+          "markup": 1.15
+        },
+        {
+          "item": "ar_granit5",
+          "level": 4,
+          "stock": 1,
+          "markup": 1.25
+        },
+        {
+          "item": "hm_zabralo5",
+          "level": 4,
+          "stock": 1,
+          "markup": 1.25
+        },
+        {
+          "item": "rig_alpha",
+          "level": 4,
+          "stock": 1,
+          "markup": 1.25
+        },
+        {
+          "item": "bp_mountain",
+          "level": 4,
+          "stock": 1,
+          "markup": 1.25
+        },
+        {
+          "item": "arig_heavy5",
+          "level": 4,
+          "stock": 1,
+          "markup": 1.25,
+          "unlock": "q_qm_4"
+        },
+        {
+          "item": "nvg_sova",
+          "level": 4,
+          "stock": 1,
+          "markup": 1.3,
+          "unlock": "q_qm_5"
+        },
+        {
+          "item": "ar_bastion6",
+          "level": 4,
+          "stock": 1,
+          "barter": [
+            {
+              "id": "v_goldbar",
+              "count": 1
+            },
+            {
+              "id": "b_fuel",
+              "count": 1
+            },
+            {
+              "id": "rk_armor",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fence",
+      "name": "Барыга",
+      "fullName": "Жора Барыга",
+      "portrait": "¤",
+      "desc": "Скупает всё, что не прибито, и хлам — дороже других. Продаёт то, что сам купил, — случайный набор.",
+      "loyalty": [
+        {
+          "level": 1,
+          "spent": 0,
+          "rep": 0,
+          "buyMult": 1,
+          "sellMult": 0.4
+        },
+        {
+          "level": 4,
+          "spent": 150000,
+          "rep": 0.1,
+          "buyMult": 0.97,
+          "sellMult": 0.43
+        },
+        {
+          "level": 10,
+          "spent": 600000,
+          "rep": 0.25,
+          "buyMult": 0.94,
+          "sellMult": 0.46
+        },
+        {
+          "level": 18,
+          "spent": 2000000,
+          "rep": 0.45,
+          "buyMult": 0.9,
+          "sellMult": 0.5
+        }
+      ],
+      "buys": {
+        "categories": [
+          "*"
+        ],
+        "tags": [],
+        "mult": 1,
+        "specialty": {
+          "label": "бытовой хлам, инструменты, детали, топливо",
+          "categories": [],
+          "tags": [
+            "household",
+            "tools",
+            "parts",
+            "fuel"
+          ],
+          "sellMult": [0.85, 0.9, 0.95, 1]
+        }
+      },
+      "services": [],
+      "randomStock": {
+        "count": 14,
+        "maxRarity": 3,
+        "markup": 1.35,
+        "restockMinutes": 25
+      },
+      "assortment": []
+    },
+    {
+      "id": "radioman",
+      "name": "Радист",
+      "fullName": "Радист «Шорох»",
+      "portrait": "⌁",
+      "desc": "Сидит на связи со всем районом. Электроника, ключи, карты, наушники. Меняет валюту. Страхует — дорого, но быстро.",
+      "loyalty": [
+        {
+          "level": 1,
+          "spent": 0,
+          "rep": 0,
+          "buyMult": 1,
+          "sellMult": 0.55
+        },
+        {
+          "level": 6,
+          "spent": 300000,
+          "rep": 0.2,
+          "buyMult": 0.95,
+          "sellMult": 0.58
+        },
+        {
+          "level": 14,
+          "spent": 1100000,
+          "rep": 0.4,
+          "buyMult": 0.9,
+          "sellMult": 0.61
+        },
+        {
+          "level": 22,
+          "spent": 3000000,
+          "rep": 0.65,
+          "buyMult": 0.85,
+          "sellMult": 0.65
+        }
+      ],
+      "buys": {
+        "categories": [
+          "key",
+          "nvg",
+          "headphones",
+          "map",
+          "case"
+        ],
+        "tags": [
+          "electronics",
+          "intel"
+        ],
+        "mult": 1,
+        "specialty": {
+          "label": "электроника, ПНВ, ключи, наушники",
+          "categories": [
+            "nvg",
+            "key",
+            "headphones"
+          ],
+          "tags": [
+            "electronics"
+          ],
+          "sellMult": [0.85, 0.9, 0.95, 1]
+        }
+      },
+      "services": [
+        "insurance",
+        "exchange"
+      ],
+      "insurance": {
+        "priceMult": 0.2,
+        "returnGameHours": 2
+      },
+      "exchange": {
+        "USD": {
+          "buy": 132,
+          "sell": 112
+        },
+        "EUR": {
+          "buy": 149,
+          "sell": 126
+        }
+      },
+      "assortment": [
+        {
+          "item": "b_battery",
+          "level": 1,
+          "stock": 10,
+          "markup": 1.15
+        },
+        {
+          "item": "b_wires",
+          "level": 1,
+          "stock": 6,
+          "markup": 1.15
+        },
+        {
+          "item": "b_tape",
+          "level": 1,
+          "stock": 6,
+          "markup": 1.15
+        },
+        {
+          "item": "b_screwdriver",
+          "level": 1,
+          "stock": 4,
+          "markup": 1.15
+        },
+        {
+          "item": "map_zone_north",
+          "level": 1,
+          "stock": 3,
+          "markup": 1.1
+        },
+        {
+          "item": "gr_flare",
+          "level": 1,
+          "stock": 3,
+          "markup": 1.2
+        },
+        {
+          "item": "case_wallet",
+          "level": 1,
+          "stock": 2,
+          "markup": 1.2
+        },
+        {
+          "item": "key_gas_garage",
+          "level": 2,
+          "stock": 1,
+          "markup": 1.2
+        },
+        {
+          "item": "key_hunter_shed",
+          "level": 2,
+          "stock": 1,
+          "markup": 1.2
+        },
+        {
+          "item": "key_shop_storage",
+          "level": 2,
+          "stock": 1,
+          "markup": 1.2
+        },
+        {
+          "item": "b_radio",
+          "level": 2,
+          "stock": 2,
+          "markup": 1.2
+        },
+        {
+          "item": "hp_sluh",
+          "level": 2,
+          "stock": 2,
+          "markup": 1.2,
+          "unlock": "q_rm_1"
+        },
+        {
+          "item": "case_keys",
+          "level": 2,
+          "stock": 1,
+          "markup": 1.2
+        },
+        {
+          "item": "key_station_chief",
+          "level": 3,
+          "stock": 1,
+          "markup": 1.25
+        },
+        {
+          "item": "key_church_crypt",
+          "level": 3,
+          "stock": 1,
+          "markup": 1.25
+        },
+        {
+          "item": "key_medpunkt",
+          "level": 3,
+          "stock": 1,
+          "markup": 1.25
+        },
+        {
+          "item": "key_warehouse3",
+          "level": 3,
+          "stock": 1,
+          "markup": 1.25
+        },
+        {
+          "item": "hp_sluh_pro",
+          "level": 3,
+          "stock": 1,
+          "markup": 1.25
+        },
+        {
+          "item": "case_ammo",
+          "level": 3,
+          "stock": 1,
+          "markup": 1.25
+        },
+        {
+          "item": "key_director",
+          "level": 4,
+          "stock": 1,
+          "markup": 1.3
+        },
+        {
+          "item": "key_server",
+          "level": 4,
+          "stock": 1,
+          "markup": 1.3,
+          "unlock": "q_rm_3"
+        },
+        {
+          "item": "key_factory_lab",
+          "level": 4,
+          "stock": 1,
+          "barter": [
+            {
+              "id": "b_flash",
+              "count": 1
+            },
+            {
+              "id": "b_gpu",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": "nvg_sova",
+          "level": 4,
+          "stock": 1,
+          "markup": 1.3
+        },
+        {
+          "item": "case_items",
+          "level": 4,
+          "stock": 1,
+          "barter": [
+            {
+              "id": "v_icon",
+              "count": 1
+            },
+            {
+              "id": "v_goldwatch",
+              "count": 1
+            },
+            {
+              "id": "b_toolset",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": "sc_beta",
+          "level": 4,
+          "stock": 1,
+          "barter": [
+            {
+              "id": "v_goldwatch",
+              "count": 2
+            },
+            {
+              "id": "b_chips",
+              "count": 3
+            }
+          ]
+        },
+        {
+          "item": "sc_gamma",
+          "level": 4,
+          "stock": 1,
+          "barter": [
+            {
+              "id": "sc_beta",
+              "count": 1
+            },
+            {
+              "id": "v_goldbar",
+              "count": 2
+            },
+            {
+              "id": "b_gpu",
+              "count": 1
+            }
+          ],
+          "unlock": "q_rm_4"
+        },
+        {
+          "item": "map_bunker",
+          "level": 2,
+          "stock": 2,
+          "markup": 1.15
+        },
+        {
+          "item": "key_bunker_command",
+          "level": 4,
+          "stock": 1,
+          "barter": [
+            {
+              "id": "b_flash",
+              "count": 2
+            },
+            {
+              "id": "b_chips",
+              "count": 2
+            }
+          ],
+          "unlock": "q_qm_6"
+        }
+      ]
+    },
+    {
+      "id": "trophy",
+      "name": "Трофейщик",
+      "fullName": "Курт «Трофейщик»",
+      "portrait": "✠",
+      "desc": "Появился в лагере после того, как отряд Бена перестал выходить на связь. Натовское оружие и снаряжение — откуда, не спрашивай.",
+      "requiresBossKill": "boss_ben",
+      "loyalty": [
+        {
+          "level": 1,
+          "spent": 0,
+          "rep": 0,
+          "buyMult": 1,
+          "sellMult": 0.5
+        },
+        {
+          "level": 6,
+          "spent": 350000,
+          "rep": 0.2,
+          "buyMult": 0.95,
+          "sellMult": 0.53
+        },
+        {
+          "level": 14,
+          "spent": 1300000,
+          "rep": 0.4,
+          "buyMult": 0.9,
+          "sellMult": 0.56
+        },
+        {
+          "level": 22,
+          "spent": 3500000,
+          "rep": 0.65,
+          "buyMult": 0.85,
+          "sellMult": 0.6
+        }
+      ],
+      "buys": {
+        "categories": [
+          "weapon",
+          "mod",
+          "magazine",
+          "ammo"
+        ],
+        "tags": [],
+        "mult": 0.9,
+        "specialty": {
+          "label": "оружие, модули, магазины",
+          "categories": [
+            "weapon",
+            "mod",
+            "magazine"
+          ],
+          "tags": [],
+          "sellMult": [0.85, 0.9, 0.95, 1]
+        }
+      },
+      "services": [],
+      "assortment": [
+        {
+          "item": "w_mp5",
+          "level": 1,
+          "stock": 2,
+          "markup": 1.25
+        },
+        {
+          "item": "mag_mp5_30",
+          "level": 1,
+          "stock": 6,
+          "markup": 1.2
+        },
+        {
+          "item": "a_9_pso",
+          "level": 1,
+          "stock": 120,
+          "markup": 1.15
+        },
+        {
+          "item": "a_9_ap",
+          "level": 2,
+          "stock": 90,
+          "markup": 1.25
+        },
+        {
+          "item": "mag_mp5_50",
+          "level": 2,
+          "stock": 2,
+          "markup": 1.3
+        },
+        {
+          "item": "st_mp5_a3",
+          "level": 1,
+          "stock": 2,
+          "markup": 1.2
+        },
+        {
+          "item": "st_mp5_a2",
+          "level": 2,
+          "stock": 2,
+          "markup": 1.2
+        },
+        {
+          "item": "mz_supp_9",
+          "level": 2,
+          "stock": 2,
+          "markup": 1.3
+        },
+        {
+          "item": "w_g36",
+          "level": 1,
+          "stock": 2,
+          "markup": 1.25
+        },
+        {
+          "item": "mag_g36_30",
+          "level": 1,
+          "stock": 6,
+          "markup": 1.2
+        },
+        {
+          "item": "a_556_fmj",
+          "level": 1,
+          "stock": 150,
+          "markup": 1.15
+        },
+        {
+          "item": "a_556_ss",
+          "level": 2,
+          "stock": 120,
+          "markup": 1.2
+        },
+        {
+          "item": "mag_g36_100",
+          "level": 3,
+          "stock": 1,
+          "markup": 1.35
+        },
+        {
+          "item": "st_g36_fold",
+          "level": 1,
+          "stock": 2,
+          "markup": 1.2
+        },
+        {
+          "item": "mz_comp_556",
+          "level": 1,
+          "stock": 2,
+          "markup": 1.2
+        },
+        {
+          "item": "mz_fh_556",
+          "level": 1,
+          "stock": 2,
+          "markup": 1.2
+        },
+        {
+          "item": "w_aa12",
+          "level": 2,
+          "stock": 1,
+          "markup": 1.3
+        },
+        {
+          "item": "mag_aa12_8",
+          "level": 2,
+          "stock": 4,
+          "markup": 1.25
+        },
+        {
+          "item": "mag_aa12_20",
+          "level": 3,
+          "stock": 1,
+          "markup": 1.35
+        },
+        {
+          "item": "a_12_buck",
+          "level": 2,
+          "stock": 80,
+          "markup": 1.2
+        },
+        {
+          "item": "sc_holo",
+          "level": 2,
+          "stock": 2,
+          "markup": 1.25
+        },
+        {
+          "item": "sc_dot",
+          "level": 1,
+          "stock": 2,
+          "markup": 1.2
+        },
+        {
+          "item": "tac_ir",
+          "level": 3,
+          "stock": 1,
+          "markup": 1.35
+        }
+      ]
+    }
+  ],
+  "insurance": {
+    "baseReturnChance": 0.88,
+    "valueMalusPer100k": 0.06,
+    "raidMinuteMalus": 0.006,
+    "minChance": 0.2,
+    "gameTimeMult": 7
+  },
+  "repair": {
+    "weaponCostMult": 0.6,
+    "armorCostMult": 0.5,
+    "weaponMaxLoss": 0.03
+  }
+}

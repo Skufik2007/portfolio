@@ -1,0 +1,137 @@
+{
+  "comment": "Готовые комплекты снаряжения (вкладка «Персонаж» → «Комплекты»). Всё покупается у торговцев по их текущим ценам; комплект доступен, только если сейчас можно купить каждую его часть (лояльность, задания, наличие). weapons: mods — модули (штатные не докупаются), mag — какой магазин (по умолчанию штатный), mags — сколько магазинов всего, ammo/ammoCount — патроны (сначала заряжаются в магазины, остальное — в разгрузку), ammoExtra — второй тип патронов, добивает оставшиеся магазины. freeCooldownSec — комплект выдаётся бесплатно раз в столько секунд (вещи казённые, торговцы не покупают).",
+  "presets": [
+    {
+      "id": "p_vagrant",
+      "name": "Бродяга",
+      "tier": 1,
+      "freeCooldownSec": 300,
+      "desc": "Помповое ружьё с картечью, разгрузка и сумка. Выдаётся со склада бесплатно раз в 5 минут — казённое, торговцам не продать.",
+      "gear": { "rig": "rig_chest", "backpack": "bp_torba" },
+      "weapons": {
+        "primary": { "id": "w_pd12", "ammo": "a_12_buck", "ammoCount": 30 }
+      },
+      "items": [
+        { "id": "med_bandage", "count": 2 },
+        { "id": "med_ai3", "count": 1 },
+        { "id": "f_water", "count": 1 }
+      ]
+    },
+    {
+      "id": "p_stalker",
+      "name": "Сталкер",
+      "tier": 2,
+      "desc": "Карабин .366 с коллиматором, пистолет, мягкий бронежилет и каска. Уверенный старт для первых вылазок.",
+      "gear": { "armor": "ar_soft2", "helmet": "hm_ssh68", "rig": "rig_chest", "backpack": "bp_school" },
+      "weapons": {
+        "primary": { "id": "w_ko366", "mods": { "scope": "sc_dot" }, "mag": "mag_366_10", "mags": 3, "ammo": "a_366_fmj", "ammoCount": 60 },
+        "holster": { "id": "w_pl14", "mags": 2, "ammo": "a_9_ep", "ammoCount": 45 }
+      },
+      "items": [
+        { "id": "med_bandage", "count": 2 },
+        { "id": "med_tourniquet", "count": 1 },
+        { "id": "med_ai3", "count": 2 },
+        { "id": "med_analgin", "count": 1 },
+        { "id": "f_water", "count": 1 },
+        { "id": "gr_rgn", "count": 1 }
+      ]
+    },
+    {
+      "id": "p_fighter",
+      "name": "Боец",
+      "tier": 3,
+      "desc": "АК-545 с голографическим прицелом и фонарём, пистолет П-17, бронежилет 3-го класса и шлем «Кивер».",
+      "gear": { "armor": "ar_strazh3", "helmet": "hm_kiver3", "rig": "rig_lisa", "backpack": "bp_tourist" },
+      "weapons": {
+        "primary": { "id": "w_ak545", "mods": { "scope": "sc_holo", "tactical": "tac_light" }, "mags": 4, "ammo": "a_545_ps", "ammoCount": 150 },
+        "holster": { "id": "w_p17", "mags": 2, "ammo": "a_9_pso", "ammoCount": 40 }
+      },
+      "items": [
+        { "id": "med_salva", "count": 1 },
+        { "id": "med_ai3", "count": 2 },
+        { "id": "med_tourniquet", "count": 2 },
+        { "id": "med_splint", "count": 1 },
+        { "id": "med_analgin", "count": 1 },
+        { "id": "f_water", "count": 1 },
+        { "id": "gr_rgn", "count": 2 }
+      ]
+    },
+    {
+      "id": "p_assault",
+      "name": "Штурмовик",
+      "tier": 4,
+      "desc": "Полностью обвешенный АК-762 с глушителем, бронежилет и шлем 4-го класса, активные наушники, гранаты.",
+      "gear": { "armor": "ar_modul4", "helmet": "hm_sfera4", "rig": "rig_beta", "backpack": "bp_assault", "headphones": "hp_sluh_pro" },
+      "weapons": {
+        "primary": {
+          "id": "w_ak762",
+          "mods": { "handguard": "hg_ak_tac", "stock": "st_ak_tac", "grip": "gr_tac", "scope": "sc_holo", "tactical": "tac_combo", "muzzle": "mz_supp_762" },
+          "mags": 4,
+          "ammo": "a_762_ps",
+          "ammoCount": 150
+        },
+        "holster": { "id": "w_p17", "mags": 2, "ammo": "a_9_t", "ammoCount": 40 }
+      },
+      "items": [
+        { "id": "med_surgery", "count": 1 },
+        { "id": "med_salva", "count": 1 },
+        { "id": "med_tourniquet", "count": 2 },
+        { "id": "med_splint", "count": 1 },
+        { "id": "med_analgin", "count": 1 },
+        { "id": "f_water", "count": 1 },
+        { "id": "gr_f1", "count": 2 },
+        { "id": "gr_flash", "count": 1 }
+      ]
+    },
+    {
+      "id": "p_sniper",
+      "name": "Снайпер",
+      "tier": 5,
+      "desc": "Винтовка «Филин» с оптикой 8х и глушителем, бронебойные патроны, бесшумный ПП-9 на ближнюю дистанцию, большой рюкзак.",
+      "gear": { "armor": "ar_korund4", "helmet": "hm_sfera4", "rig": "rig_beta", "backpack": "bp_mountain", "headphones": "hp_sluh_pro" },
+      "weapons": {
+        "primary": { "id": "w_vb54", "mods": { "stock": "st_vb_tac", "scope": "sc_8x", "muzzle": "mz_supp_54r" }, "ammo": "a_54r_snb", "ammoCount": 40 },
+        "secondary": { "id": "w_pp9", "mods": { "muzzle": "mz_supp_9" }, "mag": "mag_pp9_30", "mags": 3, "ammo": "a_9_t", "ammoCount": 90 }
+      },
+      "items": [
+        { "id": "med_surgery", "count": 1 },
+        { "id": "med_salva", "count": 1 },
+        { "id": "med_tourniquet", "count": 2 },
+        { "id": "med_splint", "count": 1 },
+        { "id": "med_analgin", "count": 1 },
+        { "id": "f_water", "count": 1 },
+        { "id": "gr_smoke", "count": 2 }
+      ]
+    },
+    {
+      "id": "p_spetsnaz",
+      "name": "Спецназ",
+      "tier": 6,
+      "desc": "Лучшее, что продают в Зоне: ШВ-556 в полном обвесе с бронебойными патронами, бронежилет и шлем 5-го класса, прибор ночного видения, стимуляторы.",
+      "gear": { "armor": "ar_granit5", "helmet": "hm_zabralo5", "rig": "rig_alpha", "backpack": "bp_mountain", "headphones": "hp_sluh_pro", "face": "nvg_sova" },
+      "weapons": {
+        "primary": {
+          "id": "w_sv556",
+          "mods": { "handguard": "hg_556_mlok", "stock": "st_556_prs", "scope": "sc_po4", "muzzle": "mz_supp_556", "tactical": "tac_combo", "grip": "gr_tac" },
+          "mag": "mag_556_30",
+          "mags": 4,
+          "ammo": "a_556_ap",
+          "ammoCount": 60,
+          "ammoExtra": { "id": "a_556_ss", "count": 90 }
+        },
+        "holster": { "id": "w_p17", "mags": 3, "ammo": "a_9_t", "ammoCount": 51 }
+      },
+      "items": [
+        { "id": "med_surgery", "count": 1 },
+        { "id": "med_salva", "count": 2 },
+        { "id": "med_tourniquet", "count": 2 },
+        { "id": "med_splint", "count": 1 },
+        { "id": "stim_sila", "count": 1 },
+        { "id": "f_water", "count": 1 },
+        { "id": "gr_f1", "count": 3 },
+        { "id": "gr_flash", "count": 2 },
+        { "id": "gr_smoke", "count": 1 }
+      ]
+    }
+  ]
+}

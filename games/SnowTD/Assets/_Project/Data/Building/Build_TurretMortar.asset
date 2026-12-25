@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c6ce937666c5324c987ac5a7fd5d0d6, type: 3}
+  m_Name: Build_TurretMortar
+  m_EditorClassIdentifier: SnowTD.Runtime::SnowTD.Building.BuildableDefinition
+  displayName: "\u041C\u0438\u043D\u043E\u043C\u0451\u0442"
+  description: "\u041D\u0430\u0432\u0435\u0441\u043E\u043C \u0447\u0435\u0440\u0435\u0437
+    \u0441\u0442\u0435\u043D\u044B, 4 \u043F\u0430\u0442\u0440\u043E\u043D\u0430
+    \u043D\u0430 \u0432\u044B\u0441\u0442\u0440\u0435\u043B."
+  category: 1
+  icon: {fileID: 21300000, guid: cf35ee31b44db694694c8e1a58a985b1, type: 3}
+  cost:
+  - type: 1
+    amount: 20
+  - type: 3
+    amount: 4
+  buildSeconds: 8
+  footprint: {x: 1, y: 1}
+  rotatable: 0
+  wallTile: {fileID: 0}
+  prefab: {fileID: 4661225527320711980, guid: 20259405603128549ae49adfac8d60fc, type: 3}
+  repairCostFraction: 0.5
+  refundFraction: 0.5

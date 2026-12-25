@@ -1,0 +1,30 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="SnowTD.uss" />
+    <Style src="BuildHud.uss" />
+    <ui:VisualElement class="build-hud" picking-mode="Ignore">
+        <ui:VisualElement name="resources" class="resources" picking-mode="Ignore" />
+        <ui:Label name="builder-prompt" class="builder-prompt" picking-mode="Ignore" />
+
+        <ui:VisualElement name="build-panel" class="build-panel">
+            <ui:VisualElement class="build-head">
+                <ui:Label text="Строительство" class="build-title" />
+                <ui:VisualElement name="tabs" style="flex-direction: row;" />
+                <ui:VisualElement class="spacer" />
+                <ui:Button name="demolish" text="Снести" class="tab tool tool-danger" />
+                <ui:Button name="close" text="Закрыть [X]" class="tab tool" />
+            </ui:VisualElement>
+            <ui:VisualElement name="items" class="items" />
+            <ui:Label name="build-info" text="" class="build-info" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="inspector" class="inspector">
+            <ui:Label name="insp-title" text="" class="insp-title" />
+            <ui:Label name="insp-health" text="" class="insp-line" />
+            <ui:Label name="insp-ammo" text="" class="insp-line" />
+            <ui:Label name="insp-state" text="" class="insp-line" />
+            <ui:Button name="insp-priority" text="" class="insp-button" />
+            <ui:Button name="insp-power" text="" class="insp-button" />
+            <ui:Button name="insp-upgrade" text="" class="insp-button" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

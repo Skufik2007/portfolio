@@ -1,0 +1,817 @@
+{
+  "comment": "Бартерные предметы и ценности. tags используются торговцами (что скупают дороже), лут-таблицами и квестами. unknown — требует осмотра.",
+  "items": [
+    {
+      "id": "b_gpu",
+      "name": "Видеокарта",
+      "short": "Видео",
+      "w": 2,
+      "h": 1,
+      "weight": 0.9,
+      "price": 185000,
+      "rarity": 5,
+      "color": "#2a5a3a",
+      "tags": [
+        "electronics"
+      ],
+      "unknown": true
+    },
+    {
+      "id": "b_cpu",
+      "name": "Процессор",
+      "short": "ЦП",
+      "w": 1,
+      "h": 1,
+      "weight": 0.05,
+      "price": 24000,
+      "rarity": 3,
+      "color": "#6a6a5a",
+      "tags": [
+        "electronics"
+      ]
+    },
+    {
+      "id": "b_hdd",
+      "name": "Жёсткий диск",
+      "short": "HDD",
+      "w": 1,
+      "h": 1,
+      "weight": 0.5,
+      "price": 15000,
+      "rarity": 2,
+      "color": "#5a5f66",
+      "tags": [
+        "electronics"
+      ]
+    },
+    {
+      "id": "b_board",
+      "name": "Печатная плата",
+      "short": "Плата",
+      "w": 1,
+      "h": 1,
+      "weight": 0.1,
+      "price": 9500,
+      "rarity": 2,
+      "color": "#2a6a3a",
+      "tags": [
+        "electronics"
+      ]
+    },
+    {
+      "id": "b_wires",
+      "name": "Моток проводов",
+      "short": "Пров",
+      "w": 1,
+      "h": 1,
+      "weight": 0.3,
+      "price": 4200,
+      "rarity": 1,
+      "color": "#a0402a",
+      "tags": [
+        "electronics"
+      ]
+    },
+    {
+      "id": "b_radio",
+      "name": "Рация",
+      "short": "Рация",
+      "w": 1,
+      "h": 2,
+      "weight": 0.6,
+      "price": 22000,
+      "rarity": 3,
+      "color": "#3a3a3a",
+      "tags": [
+        "electronics"
+      ]
+    },
+    {
+      "id": "b_battery",
+      "name": "Батарейки",
+      "short": "Бат",
+      "w": 1,
+      "h": 1,
+      "weight": 0.1,
+      "price": 2500,
+      "rarity": 1,
+      "color": "#c0a02a",
+      "tags": [
+        "electronics"
+      ]
+    },
+    {
+      "id": "b_accum",
+      "name": "Аккумулятор",
+      "short": "Акк",
+      "w": 1,
+      "h": 2,
+      "weight": 1.2,
+      "price": 14000,
+      "rarity": 2,
+      "color": "#3a4a6a",
+      "tags": [
+        "electronics"
+      ]
+    },
+    {
+      "id": "b_capacitor",
+      "name": "Конденсаторы",
+      "short": "Конд",
+      "w": 1,
+      "h": 1,
+      "weight": 0.05,
+      "price": 5200,
+      "rarity": 2,
+      "color": "#3a5a8a",
+      "tags": [
+        "electronics"
+      ]
+    },
+    {
+      "id": "b_ram",
+      "name": "Модуль памяти",
+      "short": "ОЗУ",
+      "w": 1,
+      "h": 1,
+      "weight": 0.03,
+      "price": 11000,
+      "rarity": 2,
+      "color": "#2a4a2a",
+      "tags": [
+        "electronics"
+      ]
+    },
+    {
+      "id": "b_flash",
+      "name": "Флешка с данными",
+      "short": "Флеш",
+      "w": 1,
+      "h": 1,
+      "weight": 0.02,
+      "price": 38000,
+      "rarity": 4,
+      "color": "#4a4a8a",
+      "tags": [
+        "electronics",
+        "intel"
+      ],
+      "unknown": true
+    },
+    {
+      "id": "b_phone",
+      "name": "Сломанный телефон",
+      "short": "Тел",
+      "w": 1,
+      "h": 1,
+      "weight": 0.15,
+      "price": 7500,
+      "rarity": 2,
+      "color": "#2a2a2a",
+      "tags": [
+        "electronics"
+      ]
+    },
+    {
+      "id": "b_chips",
+      "name": "Микросхемы",
+      "short": "Микр",
+      "w": 1,
+      "h": 1,
+      "weight": 0.03,
+      "price": 13000,
+      "rarity": 3,
+      "color": "#3a6a4a",
+      "tags": [
+        "electronics"
+      ]
+    },
+    {
+      "id": "b_transformer",
+      "name": "Трансформатор",
+      "short": "Трансф",
+      "w": 2,
+      "h": 2,
+      "weight": 3.5,
+      "price": 21000,
+      "rarity": 3,
+      "color": "#5a4a3a",
+      "tags": [
+        "electronics"
+      ]
+    },
+    {
+      "id": "b_screwdriver",
+      "name": "Отвёртка",
+      "short": "Отв",
+      "w": 1,
+      "h": 1,
+      "weight": 0.15,
+      "price": 2800,
+      "rarity": 1,
+      "color": "#c0302a",
+      "tags": [
+        "tools"
+      ]
+    },
+    {
+      "id": "b_pliers",
+      "name": "Плоскогубцы",
+      "short": "Плоск",
+      "w": 1,
+      "h": 1,
+      "weight": 0.3,
+      "price": 3600,
+      "rarity": 1,
+      "color": "#a0302a",
+      "tags": [
+        "tools"
+      ]
+    },
+    {
+      "id": "b_wrench",
+      "name": "Гаечный ключ",
+      "short": "Гаеч",
+      "w": 1,
+      "h": 1,
+      "weight": 0.4,
+      "price": 4100,
+      "rarity": 1,
+      "color": "#8a8a8a",
+      "tags": [
+        "tools"
+      ]
+    },
+    {
+      "id": "b_tape",
+      "name": "Изолента",
+      "short": "Изол",
+      "w": 1,
+      "h": 1,
+      "weight": 0.05,
+      "price": 2200,
+      "rarity": 1,
+      "color": "#2a3a8a",
+      "tags": [
+        "tools",
+        "household"
+      ]
+    },
+    {
+      "id": "b_hammer",
+      "name": "Молоток",
+      "short": "Молот",
+      "w": 1,
+      "h": 2,
+      "weight": 0.7,
+      "price": 4500,
+      "rarity": 1,
+      "color": "#6a4a2a",
+      "tags": [
+        "tools"
+      ]
+    },
+    {
+      "id": "b_drill",
+      "name": "Дрель аккумуляторная",
+      "short": "Дрель",
+      "w": 2,
+      "h": 1,
+      "weight": 1.5,
+      "price": 26000,
+      "rarity": 3,
+      "color": "#2a5a8a",
+      "tags": [
+        "tools"
+      ]
+    },
+    {
+      "id": "b_saw",
+      "name": "Ножовка по металлу",
+      "short": "Ножов",
+      "w": 2,
+      "h": 1,
+      "weight": 0.5,
+      "price": 6200,
+      "rarity": 2,
+      "color": "#7a7a7a",
+      "tags": [
+        "tools"
+      ]
+    },
+    {
+      "id": "b_toolset",
+      "name": "Набор инструментов",
+      "short": "Набор",
+      "w": 2,
+      "h": 2,
+      "weight": 3,
+      "price": 38000,
+      "rarity": 3,
+      "color": "#8a2a2a",
+      "tags": [
+        "tools"
+      ]
+    },
+    {
+      "id": "b_matches",
+      "name": "Спички",
+      "short": "Спич",
+      "w": 1,
+      "h": 1,
+      "weight": 0.02,
+      "price": 900,
+      "rarity": 1,
+      "color": "#a07a3a",
+      "tags": [
+        "household"
+      ]
+    },
+    {
+      "id": "b_lighter",
+      "name": "Зажигалка",
+      "short": "Заж",
+      "w": 1,
+      "h": 1,
+      "weight": 0.03,
+      "price": 1800,
+      "rarity": 1,
+      "color": "#c04a2a",
+      "tags": [
+        "household"
+      ]
+    },
+    {
+      "id": "b_soap",
+      "name": "Мыло хозяйственное",
+      "short": "Мыло",
+      "w": 1,
+      "h": 1,
+      "weight": 0.2,
+      "price": 1500,
+      "rarity": 1,
+      "color": "#9a7a4a",
+      "tags": [
+        "household"
+      ]
+    },
+    {
+      "id": "b_toothpaste",
+      "name": "Зубная паста",
+      "short": "Паста",
+      "w": 1,
+      "h": 1,
+      "weight": 0.1,
+      "price": 1700,
+      "rarity": 1,
+      "color": "#e0e0f0",
+      "tags": [
+        "household"
+      ]
+    },
+    {
+      "id": "b_tp",
+      "name": "Туалетная бумага",
+      "short": "Бум",
+      "w": 1,
+      "h": 1,
+      "weight": 0.1,
+      "price": 1400,
+      "rarity": 1,
+      "color": "#e8e8e8",
+      "tags": [
+        "household"
+      ]
+    },
+    {
+      "id": "b_bleach",
+      "name": "Отбеливатель",
+      "short": "Отбел",
+      "w": 1,
+      "h": 2,
+      "weight": 1,
+      "price": 3800,
+      "rarity": 1,
+      "color": "#d0e0f0",
+      "tags": [
+        "household"
+      ]
+    },
+    {
+      "id": "b_candle",
+      "name": "Свечи",
+      "short": "Свечи",
+      "w": 1,
+      "h": 1,
+      "weight": 0.1,
+      "price": 1100,
+      "rarity": 1,
+      "color": "#e0d0a0",
+      "tags": [
+        "household"
+      ]
+    },
+    {
+      "id": "b_bulb",
+      "name": "Лампочка",
+      "short": "Лампа",
+      "w": 1,
+      "h": 1,
+      "weight": 0.05,
+      "price": 2300,
+      "rarity": 1,
+      "color": "#f0e0a0",
+      "tags": [
+        "household",
+        "electronics"
+      ]
+    },
+    {
+      "id": "b_cigs",
+      "name": "Сигареты «Полёт»",
+      "short": "Сигар",
+      "w": 1,
+      "h": 1,
+      "weight": 0.03,
+      "price": 2600,
+      "rarity": 1,
+      "color": "#a02a2a",
+      "tags": [
+        "household"
+      ]
+    },
+    {
+      "id": "b_coffee",
+      "name": "Банка кофе",
+      "short": "Кофе",
+      "w": 1,
+      "h": 1,
+      "weight": 0.2,
+      "price": 5200,
+      "rarity": 2,
+      "color": "#4a2a1a",
+      "tags": [
+        "household"
+      ]
+    },
+    {
+      "id": "v_chain",
+      "name": "Золотая цепочка",
+      "short": "Цепь",
+      "w": 1,
+      "h": 1,
+      "weight": 0.02,
+      "price": 36400,
+      "rarity": 3,
+      "color": "#d4a62a",
+      "tags": [
+        "valuables"
+      ],
+      "unknown": true
+    },
+    {
+      "id": "v_watch",
+      "name": "Наручные часы",
+      "short": "Часы",
+      "w": 1,
+      "h": 1,
+      "weight": 0.05,
+      "price": 19600,
+      "rarity": 2,
+      "color": "#8a8a8a",
+      "tags": [
+        "valuables"
+      ]
+    },
+    {
+      "id": "v_spoon",
+      "name": "Серебряная ложка",
+      "short": "Ложка",
+      "w": 1,
+      "h": 1,
+      "weight": 0.05,
+      "price": 12600,
+      "rarity": 2,
+      "color": "#c0c0c8",
+      "tags": [
+        "valuables"
+      ]
+    },
+    {
+      "id": "v_goldwatch",
+      "name": "Золотые часы",
+      "short": "Зол.ч",
+      "w": 1,
+      "h": 1,
+      "weight": 0.08,
+      "price": 100800,
+      "rarity": 4,
+      "color": "#e0b030",
+      "tags": [
+        "valuables"
+      ],
+      "unknown": true
+    },
+    {
+      "id": "v_coin",
+      "name": "Коллекционная монета",
+      "short": "Монета",
+      "w": 1,
+      "h": 1,
+      "weight": 0.01,
+      "price": 46200,
+      "rarity": 3,
+      "color": "#b08a3a",
+      "tags": [
+        "valuables"
+      ],
+      "unknown": true
+    },
+    {
+      "id": "v_icon",
+      "name": "Старинная икона",
+      "short": "Икона",
+      "w": 2,
+      "h": 2,
+      "weight": 1,
+      "price": 133000,
+      "rarity": 4,
+      "color": "#8a5a2a",
+      "tags": [
+        "valuables"
+      ],
+      "unknown": true
+    },
+    {
+      "id": "v_statuette",
+      "name": "Бронзовая статуэтка",
+      "short": "Статуэт",
+      "w": 1,
+      "h": 2,
+      "weight": 1.4,
+      "price": 57400,
+      "rarity": 3,
+      "color": "#8a6a3a",
+      "tags": [
+        "valuables"
+      ]
+    },
+    {
+      "id": "v_ring",
+      "name": "Кольцо с камнем",
+      "short": "Кольцо",
+      "w": 1,
+      "h": 1,
+      "weight": 0.01,
+      "price": 81200,
+      "rarity": 4,
+      "color": "#c03a6a",
+      "tags": [
+        "valuables"
+      ],
+      "unknown": true
+    },
+    {
+      "id": "v_goldbar",
+      "name": "Слиток золота",
+      "short": "Слиток",
+      "w": 1,
+      "h": 2,
+      "weight": 1,
+      "price": 448000,
+      "rarity": 5,
+      "color": "#f0c030",
+      "tags": [
+        "valuables"
+      ],
+      "unknown": true
+    },
+    {
+      "id": "b_fuel",
+      "name": "Канистра с топливом",
+      "short": "Топл",
+      "w": 2,
+      "h": 3,
+      "weight": 12,
+      "price": 45000,
+      "rarity": 3,
+      "color": "#8a2a1a",
+      "tags": [
+        "fuel"
+      ]
+    },
+    {
+      "id": "b_fuel_small",
+      "name": "Бак топлива малый",
+      "short": "Бак",
+      "w": 1,
+      "h": 2,
+      "weight": 5,
+      "price": 21000,
+      "rarity": 2,
+      "color": "#6a3a1a",
+      "tags": [
+        "fuel"
+      ]
+    },
+    {
+      "id": "b_oil",
+      "name": "Моторное масло",
+      "short": "Масло",
+      "w": 1,
+      "h": 2,
+      "weight": 1,
+      "price": 7800,
+      "rarity": 2,
+      "color": "#3a3a1a",
+      "tags": [
+        "fuel",
+        "parts"
+      ]
+    },
+    {
+      "id": "b_plug",
+      "name": "Свеча зажигания",
+      "short": "Свеча",
+      "w": 1,
+      "h": 1,
+      "weight": 0.05,
+      "price": 3900,
+      "rarity": 1,
+      "color": "#9a9a9a",
+      "tags": [
+        "parts"
+      ]
+    },
+    {
+      "id": "b_bolts",
+      "name": "Болты",
+      "short": "Болты",
+      "w": 1,
+      "h": 1,
+      "weight": 0.2,
+      "price": 2400,
+      "rarity": 1,
+      "color": "#7a7a7a",
+      "tags": [
+        "parts"
+      ]
+    },
+    {
+      "id": "b_nuts",
+      "name": "Гайки",
+      "short": "Гайки",
+      "w": 1,
+      "h": 1,
+      "weight": 0.2,
+      "price": 2200,
+      "rarity": 1,
+      "color": "#8a8a7a",
+      "tags": [
+        "parts"
+      ]
+    },
+    {
+      "id": "b_hose",
+      "name": "Шланг",
+      "short": "Шланг",
+      "w": 2,
+      "h": 1,
+      "weight": 0.6,
+      "price": 5500,
+      "rarity": 1,
+      "color": "#2a2a2a",
+      "tags": [
+        "parts"
+      ]
+    },
+    {
+      "id": "b_pipe",
+      "name": "Гофрированная труба",
+      "short": "Труба",
+      "w": 2,
+      "h": 1,
+      "weight": 0.8,
+      "price": 6800,
+      "rarity": 2,
+      "color": "#6a6a6a",
+      "tags": [
+        "parts"
+      ]
+    },
+    {
+      "id": "b_filter",
+      "name": "Воздушный фильтр",
+      "short": "Фильтр",
+      "w": 1,
+      "h": 2,
+      "weight": 0.5,
+      "price": 12500,
+      "rarity": 2,
+      "color": "#c0c0a0",
+      "tags": [
+        "parts"
+      ]
+    },
+    {
+      "id": "b_motor",
+      "name": "Электромотор",
+      "short": "Мотор",
+      "w": 2,
+      "h": 2,
+      "weight": 4,
+      "price": 34000,
+      "rarity": 3,
+      "color": "#4a5a6a",
+      "tags": [
+        "parts",
+        "electronics"
+      ]
+    },
+    {
+      "id": "b_gunpowder",
+      "name": "Порох «Сокол»",
+      "short": "Порох",
+      "w": 1,
+      "h": 2,
+      "weight": 0.5,
+      "price": 16000,
+      "rarity": 3,
+      "color": "#4a4a3a",
+      "tags": [
+        "parts"
+      ]
+    },
+    {
+      "id": "b_syringe",
+      "name": "Одноразовый шприц",
+      "short": "Шприц",
+      "w": 1,
+      "h": 1,
+      "weight": 0.01,
+      "price": 1700,
+      "rarity": 1,
+      "color": "#c0d0e0",
+      "tags": [
+        "medsupply"
+      ]
+    },
+    {
+      "id": "b_saline",
+      "name": "Физраствор",
+      "short": "Физр",
+      "w": 1,
+      "h": 2,
+      "weight": 0.5,
+      "price": 6400,
+      "rarity": 2,
+      "color": "#e0e8f0",
+      "tags": [
+        "medsupply"
+      ]
+    },
+    {
+      "id": "b_antiseptic",
+      "name": "Антисептик",
+      "short": "Антис",
+      "w": 1,
+      "h": 1,
+      "weight": 0.2,
+      "price": 3100,
+      "rarity": 1,
+      "color": "#6aa0c0",
+      "tags": [
+        "medsupply"
+      ]
+    },
+    {
+      "id": "b_meds_pack",
+      "name": "Упаковка лекарств",
+      "short": "Лекар",
+      "w": 1,
+      "h": 1,
+      "weight": 0.05,
+      "price": 4800,
+      "rarity": 2,
+      "color": "#e0e0e0",
+      "tags": [
+        "medsupply"
+      ]
+    },
+    {
+      "id": "v_cryptokey",
+      "name": "Аппаратный криптокошелёк",
+      "short": "Крипто",
+      "w": 1,
+      "h": 1,
+      "weight": 0.05,
+      "price": 189000,
+      "rarity": 4,
+      "color": "#3a6a8a",
+      "tags": [
+        "valuables",
+        "electronics"
+      ]
+    }
+  ]
+}

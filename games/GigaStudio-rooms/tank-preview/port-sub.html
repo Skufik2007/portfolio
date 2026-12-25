@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Подлодка: варианты</title>
+<style>
+  body { margin: 0; background: #12151a; color: #cfd6dc; font: 13px "Segoe UI", sans-serif; }
+  h1 { font-size: 17px; margin: 18px 24px 4px; color: #fff; }
+  .sub { margin: 0 24px 10px; color: #8b95a0; max-width: 1100px; }
+  .bar { margin: 0 24px 12px; display: flex; gap: 18px; flex-wrap: wrap; }
+  label { color: #aab3bd; cursor: pointer; }
+  .row { display: flex; flex-wrap: wrap; gap: 14px; margin: 0 24px 16px; }
+  .card { background: #1a1e24; border: 1px solid #2c333c; border-radius: 10px; overflow: hidden; width: 760px; max-width: 100%; }
+  .card h2 { margin: 10px 14px 0; font-size: 15px; color: #fff; }
+  .card p { margin: 4px 14px 12px; color: #9aa6b0; line-height: 1.45; }
+  canvas { display: block; width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<h1>Мини-босс «Подлодка»: три варианта модели</h1>
+<p class="sub">Масштаб 1:1, как в игре. Подлодка длиной 240 px, чтобы влезать в сухие доки (300×220 у старта и 220×280 у склада). Здесь показан док у старта. Цикл боя, 9 с: подлодка выходит из подземного шлюза (слева) под водой, виден только перископ с буруном. Потом круги на воде, всплытие, огонь палубным орудием по игроку и ракеты из шахт по красным меткам на суше. После этого погружение. Скажи букву, и я запишу выбор.</p>
+<div class="bar">
+  <label><input type="checkbox" id="weak" checked> Показать слабые места</label>
+  <label><input type="checkbox" id="anim" checked> Анимация</label>
+</div>
+<div class="row" id="cards"></div>
+<script>
+"use strict";
+const TAU = Math.PI * 2;
+const OL = "#101317";
+const CW = 760, CH = 420;
+const POOL = { x: 230, y: 100, w: 300, h: 220 };
+const SUBP = { x: 380, y: 210 }; // где всплывает
+let X;
+
+function rr(x, y, w, h, r) { X.beginPath(); X.roundRect(x, y, w, h, r); }
+function fs(fill, stroke, lw = 1.5) {
+  if (fill) { X.fillStyle = fill; X.fill(); }
+  if (stroke) { X.strokeStyle = stroke; X.lineWidth = lw; X.stroke(); }
+}
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const ease = (u) => u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+
+// маленькое палубное орудие
+function deckGun(x, y, aim, rec, R, L, col, twin = false) {
+  X.save(); X.translate(x, y); X.rotate(aim);
+  if (twin) for (const s of [-1, 1]) { rr(-2 - rec, s * 3.5 - 2, L, 4, 1); fs("#2a2f35", OL, 1.2); }
+  else { rr(-2 - rec, -2.8, L, 5.6, 1.5); fs("#2a2f35", OL, 1.2); X.fillStyle = "#14171a"; X.fillRect(L - 6 - rec, -3.8, 4, 7.6); }
+  X.beginPath(); X.arc(0, 0, R, 0, TAU); fs(col, OL, 1.8);
+  X.beginPath(); X.arc(0, 0, R - 3, Math.PI * 0.95, Math.PI * 1.6); X.strokeStyle = "rgba(255,255,255,.2)"; X.lineWidth = 2; X.stroke();
+  X.restore();
+}
+// люк ракетной шахты: open 0..1 (крышка откидывается вбок)
+function hatch(x, y, r, open, col) {
+  X.beginPath(); X.arc(x, y, r, 0, TAU); fs(open > 0 ? "#0a0b0d" : col, OL, 1.2);
+  if (open > 0) {
+    X.save(); X.translate(x, y - r); X.scale(1, 1 - open * 0.6);
+    X.beginPath(); X.arc(0, -r * open, r, 0, TAU); fs(col, OL, 1.2);
+    X.restore();
+    if (open > 0.5) { X.fillStyle = "#ff5a3a"; X.beginPath(); X.arc(x, y, r * 0.45, 0, TAU); X.fill(); } // головка ракеты
+  }
+}
+
+// ================= A «Дизельная» =================
+const A = {
+  name: "A. Дизельная",
+  desc: "Классическая дизельная подлодка: узкий тёмно-серый корпус, деревянный настил по палубе, рубка с двумя перископами. Перед рубкой палубное орудие, за рубкой четыре ракетные шахты в ряд, их крышки откидываются перед залпом. Строгий и узнаваемый силуэт, хорошо читается сверху.",
+  gun: { x: 70, y: 0, L: 30 }, hatches: [[-40, 0], [-56, 0], [-72, 0], [-88, 0]], sail: { x: 14, y: 0, r: 16 },
+  draw(t, aim, rec, open) {
+    X.beginPath();
+    X.moveTo(-122, 0); X.quadraticCurveTo(-112, -21, -70, -22); X.lineTo(78, -22); X.quadraticCurveTo(118, -18, 126, 0);
+    X.quadraticCurveTo(118, 18, 78, 22); X.lineTo(-70, 22); X.quadraticCurveTo(-112, 21, -122, 0); X.closePath();
+    fs("#3a4148", OL, 2.2);
+    X.strokeStyle = "rgba(255,255,255,.14)"; X.lineWidth = 2; X.beginPath(); X.moveTo(-100, -18); X.lineTo(80, -19); X.stroke();
+    // настил
+    rr(-104, -8, 196, 16, 4); fs("#5a4f40", OL, 1);
+    X.strokeStyle = "rgba(0,0,0,.3)"; X.lineWidth = 1; for (let x = -98; x < 92; x += 7) { X.beginPath(); X.moveTo(x, -8); X.lineTo(x, 8); X.stroke(); }
+    // рули на корме
+    for (const s of [-1, 1]) { X.beginPath(); X.moveTo(-108, s * 8); X.lineTo(-128, s * 20); X.lineTo(-124, s * 6); X.closePath(); fs("#2c3238", OL, 1.2); }
+    for (const [x, y] of this.hatches) hatch(x, y, 6.5, open, "#4a525a");
+    // рубка
+    rr(-6, -13, 46, 26, 12); fs("#2f353b", OL, 2);
+    X.fillStyle = "rgba(255,255,255,.15)"; X.fillRect(0, -11, 32, 3);
+    X.fillStyle = "#14171a"; X.beginPath(); X.arc(26, -4, 3.2, 0, TAU); X.arc(26, 5, 2.6, 0, TAU); X.fill();
+    rr(2, -5, 10, 10, 2); fs("#232830", OL, 1);
+    deckGun(this.gun.x, 0, aim, rec, 9, this.gun.L, "#4a525a");
+  },
+};
+
+// ================= B «Ракетоносец» =================
+const B = {
+  name: "B. Ракетоносец (выбран)",
+  desc: "Современная атомная лодка: широкий чёрный корпус с резиновым покрытием (сетка плиток), высокая рубка с горизонтальными рулями, крестообразная корма. За рубкой горб с шестью ракетными шахтами в два ряда. Орудие спрятано в носу: при всплытии башенка выдвигается из люка, при погружении убирается. Самая грозная на вид.",
+  gun: { x: 92, y: 0, L: 26 }, hatches: [[-70, -9], [-46, -9], [-22, -9], [-70, 9], [-46, 9], [-22, 9]], sail: { x: 40, y: 0, r: 18 },
+  draw(t, aim, rec, open, up) {
+    X.beginPath();
+    X.moveTo(-124, 0); X.bezierCurveTo(-118, -28, -80, -30, -50, -30); X.lineTo(70, -30); X.bezierCurveTo(108, -30, 124, -16, 126, 0);
+    X.bezierCurveTo(124, 16, 108, 30, 70, 30); X.lineTo(-50, 30); X.bezierCurveTo(-80, 30, -118, 28, -124, 0); X.closePath();
+    fs("#1d2126", OL, 2.2);
+    X.save(); X.clip();
+    X.strokeStyle = "rgba(255,255,255,.05)"; X.lineWidth = 1;
+    for (let x = -124; x < 126; x += 9) { X.beginPath(); X.moveTo(x, -30); X.lineTo(x, 30); X.stroke(); }
+    for (let y = -30; y < 30; y += 9) { X.beginPath(); X.moveTo(-124, y); X.lineTo(126, y); X.stroke(); }
+    X.restore();
+    X.strokeStyle = "rgba(255,255,255,.12)"; X.lineWidth = 2; X.beginPath(); X.moveTo(-90, -26); X.lineTo(90, -27); X.stroke();
+    // крестообразная корма
+    for (const s of [-1, 1]) { rr(-128, s * 14 - 3, 22, 6, 2); fs("#15181c", OL, 1.2); }
+    X.beginPath(); X.arc(-124, 0, 6, 0, TAU); fs("#2a2f35", OL, 1.2);
+    // горб с шахтами
+    rr(-86, -22, 82, 44, 10); fs("#262b31", OL, 1.6);
+    for (const [x, y] of this.hatches) hatch(x, y, 7, open, "#3a4048");
+    // рубка с рулями
+    for (const s of [-1, 1]) { X.beginPath(); X.moveTo(36, s * 10); X.lineTo(48, s * 34); X.lineTo(58, s * 34); X.lineTo(54, s * 10); X.closePath(); fs("#15181c", OL, 1.2); }
+    rr(24, -11, 46, 22, 11); fs("#14171b", OL, 2);
+    X.fillStyle = "rgba(255,255,255,.12)"; X.fillRect(30, -9, 32, 2.5);
+    X.fillStyle = "#3a4048"; X.beginPath(); X.arc(56, -3, 2.5, 0, TAU); X.arc(56, 4, 2.5, 0, TAU); X.fill();
+    // выдвижная башенка
+    const pop = clamp((up - 0.6) / 0.4, 0, 1);
+    rr(this.gun.x - 12, -12, 24, 24, 4); fs("#0e1013", OL, 1.2);
+    if (pop > 0) { X.save(); X.translate(this.gun.x, 0); X.scale(pop, pop); deckGun(0, 0, aim, rec, 9, this.gun.L, "#3a4048", true); X.restore(); }
+  },
+};
+
+// ================= C «Трофейная» =================
+const C = {
+  name: "C. Трофейная",
+  desc: "Старая ржавая лодка, переделанная в порту: корпус в разноцветных заплатах, по бортам кранцы из покрышек. На палубу приварена танковая башня с длинным стволом, за рубкой открытая пусковая рама с четырьмя ракетами (перед залпом рама поднимается). Рубка квадратная, обложена мешками. По духу родня Рейдеру и врагам Порта.",
+  gun: { x: 62, y: 0, L: 40 }, hatches: [[-50, -8], [-50, 8], [-80, -8], [-80, 8]], sail: { x: 6, y: 0, r: 16 },
+  draw(t, aim, rec, open) {
+    X.beginPath();
+    X.moveTo(-122, 0); X.lineTo(-104, -24); X.lineTo(84, -26); X.quadraticCurveTo(120, -20, 126, 0);
+    X.quadraticCurveTo(120, 20, 84, 26); X.lineTo(-104, 24); X.closePath();
+    fs("#6b3b2a", OL, 2.2);
+    X.save(); X.clip();
+    [["#7a5040", -90, -24, 40, 20], ["#556052", -40, 4, 36, 22], ["#5a6a72", 30, -24, 30, 18], ["#7a7040", 80, 6, 30, 20], ["#4a3028", -20, -24, 24, 14]].forEach(([c, x, y, w, h]) => {
+      X.fillStyle = c; X.fillRect(x, y, w, h);
+      X.fillStyle = "rgba(0,0,0,.35)"; for (const [dx, dy] of [[2, 2], [w - 4, 2], [2, h - 4], [w - 4, h - 4]]) X.fillRect(x + dx, y + dy, 2, 2);
+    });
+    X.fillStyle = "rgba(160,90,40,.3)"; for (let j = 0; j < 6; j++) { X.beginPath(); X.ellipse(-90 + j * 38, Math.sin(j * 4) * 12, 10, 5, j, 0, TAU); X.fill(); }
+    X.restore();
+    X.strokeStyle = "rgba(255,200,160,.14)"; X.lineWidth = 2; X.beginPath(); X.moveTo(-100, -21); X.lineTo(84, -23); X.stroke();
+    // кранцы-покрышки
+    for (const s of [-1, 1]) for (let x = -80; x < 90; x += 34) { X.beginPath(); X.ellipse(x, s * 25, 7, 4, 0, 0, TAU); fs("#151617", OL, 1); }
+    // пусковая рама с ракетами
+    const lift = open;
+    rr(-94, -18, 58, 36, 3); fs("#3a3530", OL, 1.4);
+    X.strokeStyle = "#8a8f94"; X.lineWidth = 1.5; for (const y of [-14, 14]) { X.beginPath(); X.moveTo(-92, y); X.lineTo(-38, y); X.stroke(); }
+    for (const [x, y] of this.hatches) {
+      X.save(); X.translate(x, y); X.scale(1 + lift * 0.15, 1 + lift * 0.15);
+      rr(-14, -3.5, 28, 7, 3); fs("#c9c2b0", OL, 1); X.fillStyle = "#c0392b"; X.fillRect(10, -3.5, 4, 7);
+      X.restore();
+    }
+    // квадратная рубка с мешками
+    rr(-14, -14, 40, 28, 3); fs("#5a4a3a", OL, 2);
+    X.fillStyle = "#8a7a5a"; for (let i = 0; i < 6; i++) { X.beginPath(); X.ellipse(-10 + i * 7, -15, 4.5, 3, 0, 0, TAU); X.fill(); X.beginPath(); X.ellipse(-10 + i * 7, 15, 4.5, 3, 0, 0, TAU); X.fill(); }
+    X.fillStyle = "#14171a"; X.beginPath(); X.arc(16, 0, 3, 0, TAU); X.fill();
+    // танковая башня
+    X.save(); X.translate(this.gun.x, 0); X.rotate(aim);
+    rr(-2 - rec, -3, this.gun.L, 6, 1.5); fs("#2f3a26", OL, 1.2); X.fillStyle = "#14171a"; X.fillRect(this.gun.L - 7 - rec, -4, 5, 8);
+    X.beginPath(); X.ellipse(0, 0, 14, 12, 0, 0, TAU); fs("#4f6b3a", OL, 2);
+    X.fillStyle = "#3f5530"; X.beginPath(); X.arc(-4, 0, 4, 0, TAU); X.fill();
+    X.restore();
+  },
+};
+
+// ---------- сцена ----------
+function water(t, r) {
+  X.fillStyle = "#0f2a3c"; X.fillRect(r.x, r.y, r.w, r.h);
+  X.save(); X.beginPath(); X.rect(r.x, r.y, r.w, r.h); X.clip();
+  X.strokeStyle = "rgba(120,180,220,.16)"; X.lineWidth = 1.5;
+  for (let y = r.y + 12; y < r.y + r.h; y += 18) { X.beginPath(); for (let x = r.x; x <= r.x + r.w; x += 10) { const yy = y + Math.sin(x * 0.04 + t * 1.5 + y) * 2.5; x === r.x ? X.moveTo(x, yy) : X.lineTo(x, yy); } X.stroke(); }
+  X.restore();
+}
+function ground() {
+  X.fillStyle = "#2a2d31"; X.fillRect(0, 0, CW, CH);
+  X.strokeStyle = "rgba(255,255,255,.035)"; X.lineWidth = 1;
+  for (let x = 0; x < CW; x += 40) { X.beginPath(); X.moveTo(x, 0); X.lineTo(x, CH); X.stroke(); }
+  for (let y = 0; y < CH; y += 40) { X.beginPath(); X.moveTo(0, y); X.lineTo(CW, y); X.stroke(); }
+  // контейнеры для масштаба
+  for (const [x, y, c] of [[40, 30, "#a8432f"], [620, 300, "#2f5f8a"], [600, 360, "#3e7a4a"]]) {
+    X.fillStyle = "rgba(0,0,0,.4)"; X.fillRect(x + 6, y + 6, 140, 58);
+    rr(x, y, 140, 58, 1.5); fs(c, OL, 1.5);
+    X.strokeStyle = "rgba(0,0,0,.25)"; X.lineWidth = 1.2; for (let k = x + 5; k < x + 140; k += 5) { X.beginPath(); X.moveTo(k, y + 2); X.lineTo(k, y + 56); X.stroke(); }
+  }
+}
+function poolFrame() {
+  const p = POOL;
+  X.fillStyle = "#4c5157";
+  X.fillRect(p.x - 14, p.y - 14, p.w + 28, 14); X.fillRect(p.x - 14, p.y + p.h, p.w + 28, 14);
+  X.fillRect(p.x - 14, p.y, 14, p.h); X.fillRect(p.x + p.w, p.y, 14, p.h);
+  // ворота подземного шлюза в левой стенке
+  X.fillStyle = "#0a0c0e"; X.fillRect(p.x - 14, p.y + 70, 14, 80);
+  for (let y = p.y + 70; y < p.y + 150; y += 12) { X.fillStyle = (y / 12) % 2 < 1 ? "#e0b52a" : "#16161a"; X.fillRect(p.x - 20, y, 6, 12); }
+  X.fillStyle = "#8b95a0"; X.font = "11px Segoe UI"; X.textAlign = "right"; X.textBaseline = "middle"; X.fillText("шлюз", p.x - 24, p.y + 110);
+}
+function tank(x, y, ang, r, col, tAng = 0) {
+  X.save(); X.translate(x, y); X.rotate(ang);
+  X.fillStyle = "rgba(0,0,0,.3)"; X.beginPath(); X.ellipse(3, 4, r * 1.6, r * 1.2, 0, 0, TAU); X.fill();
+  rr(-r * 1.55, -r * 1.15, r * 3.1, r * 0.5, 2); fs("#181b14", OL); rr(-r * 1.55, r * 0.65, r * 3.1, r * 0.5, 2); fs("#181b14", OL);
+  rr(-r * 1.4, -r * 0.78, r * 2.8, r * 1.56, 3); fs(col, OL, 1.5);
+  X.rotate(tAng);
+  rr(0, -r * 0.13, r * 1.9, r * 0.26, 1); fs("#3f5530", OL, 1);
+  X.beginPath(); X.arc(0, 0, r * 0.62, 0, TAU); fs("#6d8f4c", OL, 1.5);
+  X.restore();
+}
+function boom(x, y, R, q) {
+  const g = X.createRadialGradient(x, y, 0, x, y, R * (0.4 + q));
+  g.addColorStop(0, `rgba(255,240,170,${1 - q})`); g.addColorStop(0.5, `rgba(255,130,40,${0.8 * (1 - q)})`); g.addColorStop(1, "rgba(120,40,10,0)");
+  X.fillStyle = g; X.beginPath(); X.arc(x, y, R * (0.4 + q), 0, TAU); X.fill();
+}
+function tag(s, x, y, col) {
+  X.font = "bold 12px Segoe UI"; X.textAlign = "center"; X.textBaseline = "middle";
+  const w = X.measureText(s).width + 10;
+  X.fillStyle = "rgba(10,12,16,.82)"; X.fillRect(x - w / 2, y - 9, w, 18);
+  X.fillStyle = col; X.fillText(s, x, y);
+}
+
+// ---------- цикл: 9 с ----------
+const P = 9;
+const GUN_SHOTS = [4.4, 6.7, 7.1];
+const LAUNCH = 5.4, LAND = 6.5, MARK = 4.5;
+function demo(V) {
+  return (t) => {
+    const k = t % P, cyc = Math.floor(t / P);
+    ground();
+    water(t, POOL);
+    // игрок ездит по верху и справа от дока
+    const px = 600 + Math.sin(t * 0.5) * 110, py = 52 + Math.cos(t * 0.5) * 18;
+    // положение подлодки
+    let sx = SUBP.x, up = 0;
+    if (k < 2.5) sx = 130 + (SUBP.x - 130) * ease(k / 2.5);
+    if (k >= 3.5 && k < 4.1) up = (k - 3.5) / 0.6;
+    else if (k >= 4.1 && k < 7.6) up = 1;
+    else if (k >= 7.6 && k < 8.3) up = 1 - (k - 7.6) / 0.7;
+    if (k >= 8.3) sx = SUBP.x + (k - 8.3) / 0.7 * 220;
+    const sy = SUBP.y + (up > 0 ? Math.sin(t * 1.6) * 1.2 : 0);
+    const aim = Math.atan2(py - sy, px - (sx + V.gun.x));
+    let rec = 0;
+    for (const s of GUN_SHOTS) if (k - s >= 0 && k - s < 0.2) rec = (1 - (k - s) / 0.2) * 6;
+    const open = clamp((k - 4.7) / 0.5, 0, 1) * clamp((7.4 - k) / 0.4, 0, 1);
+    // подлодка внутри дока (обрезка по воде)
+    X.save(); X.beginPath(); X.rect(POOL.x, POOL.y, POOL.w, POOL.h); X.clip();
+    if (up > 0) { X.fillStyle = "rgba(0,0,0,.3)"; X.beginPath(); X.ellipse(sx + 5, sy + 7, 128, 30, 0, 0, TAU); X.fill(); }
+    X.save(); X.translate(sx, sy); X.scale(0.94 + 0.06 * up, 0.94 + 0.06 * up); V.draw(t, up > 0.9 ? aim : 0, rec, open, up); X.restore();
+    // вода поверх, пока лодка под водой
+    if (up < 1) {
+      // тёмный силуэт виден сквозь воду
+      X.fillStyle = `rgba(15,42,60,${0.62 * (1 - up)})`; X.fillRect(POOL.x, POOL.y, POOL.w, POOL.h);
+    }
+    // пена при всплытии и погружении
+    if (up > 0 && up < 1) { X.strokeStyle = `rgba(220,240,255,${0.7 * Math.sin(up * Math.PI)})`; X.lineWidth = 6; X.beginPath(); X.ellipse(sx, sy, 132, 36, 0, 0, TAU); X.stroke(); }
+    // перископ с буруном под водой
+    if (up === 0 && k < 3.5) {
+      const ex = sx + V.sail.x;
+      for (let i = 1; i < 6; i++) { X.strokeStyle = `rgba(210,235,255,${0.5 - i * 0.08})`; X.lineWidth = 2; X.beginPath(); X.moveTo(ex - i * 10, sy - i * 4); X.lineTo(ex, sy); X.lineTo(ex - i * 10, sy + i * 4); X.stroke(); }
+      X.fillStyle = "#2a2f35"; X.beginPath(); X.arc(ex, sy, 4, 0, TAU); X.fill(); X.strokeStyle = "#cfd6dc"; X.lineWidth = 1.5; X.stroke();
+    }
+    // круги перед всплытием
+    if (k >= 2.5 && k < 3.8) for (let i = 0; i < 3; i++) {
+      const r = 20 + (((k - 2.5) * 110 + i * 45) % 140);
+      X.strokeStyle = `rgba(200,240,255,${0.6 * (1 - r / 160)})`; X.lineWidth = 4; X.beginPath(); X.arc(SUBP.x, SUBP.y, r, 0, TAU); X.stroke();
+    }
+    X.restore();
+    poolFrame();
+    // метки ракет на суше у игрока
+    const targets = [[px - 70 + Math.sin(cyc * 3) * 30, py + 40], [px + 60, py + 30 + Math.cos(cyc * 5) * 20]];
+    if (k >= MARK && k < LAND) for (const [x, y] of targets) {
+      X.strokeStyle = `rgba(255,60,40,${0.6 + 0.4 * Math.sin(t * 18)})`; X.lineWidth = 3;
+      X.beginPath(); X.arc(x, y, 40, 0, TAU); X.stroke();
+      X.beginPath(); X.moveTo(x - 12, y); X.lineTo(x + 12, y); X.moveTo(x, y - 12); X.lineTo(x, y + 12); X.stroke();
+    }
+    // ракеты: взлёт из шахт, дуга, падение на метки
+    if (k >= LAUNCH && k < LAND) {
+      const u = (k - LAUNCH) / (LAND - LAUNCH);
+      targets.forEach(([tx, ty], i) => {
+        const [hx, hy] = V.hatches[i];
+        const x0 = sx + hx, y0 = sy + hy;
+        const x = x0 + (tx - x0) * u, y = y0 + (ty - y0) * u - Math.sin(u * Math.PI) * 90;
+        const s = 1 + Math.sin(u * Math.PI) * 0.8;
+        const nx = x0 + (tx - x0) * (u + 0.02), ny = y0 + (ty - y0) * (u + 0.02) - Math.sin((u + 0.02) * Math.PI) * 90;
+        const a = Math.atan2(ny - y, nx - x);
+        for (let j = 1; j < 7; j++) { X.fillStyle = `rgba(200,200,200,${0.35 - j * 0.045})`; X.beginPath(); X.arc(x - Math.cos(a) * j * 9, y - Math.sin(a) * j * 9, 4 + j * 1.5, 0, TAU); X.fill(); }
+        X.save(); X.translate(x, y); X.rotate(a); X.scale(s, s);
+        rr(-9, -2.5, 18, 5, 2.5); fs("#c9c2b0", OL, 1); X.fillStyle = "#c0392b"; X.fillRect(6, -2.5, 3, 5);
+        X.fillStyle = "rgba(255,180,60,.9)"; X.beginPath(); X.moveTo(-9, -2); X.lineTo(-16, 0); X.lineTo(-9, 2); X.fill();
+        X.restore();
+      });
+    }
+    if (k >= LAND && k < LAND + 0.35) for (const [x, y] of targets) boom(x, y, 46, (k - LAND) / 0.35);
+    // Mk.III для сравнения
+    tank(90, 320, 0, 22, "#6a8a44");
+    X.fillStyle = "#8b95a0"; X.font = "11px Segoe UI"; X.textAlign = "left"; X.textBaseline = "alphabetic"; X.fillText("Mk.III", 130, 352);
+    // палубное орудие
+    const gx = sx + V.gun.x, gy = sy;
+    for (const s of GUN_SHOTS) {
+      const age = k - s; if (age < 0 || up < 0.9) continue;
+      const mx = gx + Math.cos(aim) * V.gun.L, my = gy + Math.sin(aim) * V.gun.L;
+      const dist = Math.hypot(px - mx, py - my), travel = dist / 600;
+      if (age < travel) { const d = age * 600, x = mx + Math.cos(aim) * d, y = my + Math.sin(aim) * d; X.strokeStyle = "rgba(255,200,90,.5)"; X.lineWidth = 4; X.beginPath(); X.moveTo(x - Math.cos(aim) * 14, y - Math.sin(aim) * 14); X.lineTo(x, y); X.stroke(); X.fillStyle = "#ffd34d"; X.beginPath(); X.arc(x, y, 3.5, 0, TAU); X.fill(); }
+      else if (age < travel + 0.3) boom(mx + Math.cos(aim) * dist, my + Math.sin(aim) * dist, 22, (age - travel) / 0.3);
+      if (age < 0.07) boom(mx, my, 14, 0);
+    }
+    tank(px, py, Math.PI, 15, "#4f6b3a", Math.atan2(sy - py, sx - px) - Math.PI);
+    // слабые места
+    if (document.getElementById("weak").checked) {
+      if (up === 0 && k < 3.5) tag("перископ: попадание = всплытие", sx + V.sail.x, sy - 30, "#7fc8ff");
+      if (open > 0.5) {
+        X.strokeStyle = `rgba(255,150,40,${0.6 + 0.4 * Math.sin(t * 6)})`; X.lineWidth = 3; X.setLineDash([6, 5]);
+        const xs = V.hatches.map((h) => h[0]), ys = V.hatches.map((h) => h[1]);
+        X.strokeRect(sx + Math.min(...xs) - 18, sy + Math.min(...ys) - 18, Math.max(...xs) - Math.min(...xs) + 36, Math.max(...ys) - Math.min(...ys) + 36); X.setLineDash([]);
+        tag("открытые шахты x1.5", sx - 50, sy + 52, "#ff9628");
+      }
+      if (up === 1 && open === 0) tag("на поверхности: уязвима", sx, sy + 52, "#cfd6dc");
+    }
+    // подпись фазы
+    const ph = k < 2.5 ? "под водой идёт из шлюза" : k < 3.5 ? "круги на воде" : k < 4.1 ? "всплытие" : k < 7.6 ? "на поверхности: орудие и ракеты" : k < 8.3 ? "погружение" : "уходит под водой";
+    X.fillStyle = "rgba(10,12,16,.8)"; X.fillRect(8, CH - 30, 270, 22);
+    X.fillStyle = "#cfd6dc"; X.font = "12px Segoe UI"; X.textAlign = "left"; X.textBaseline = "middle"; X.fillText(`${k.toFixed(1)} с · ${ph}`, 16, CH - 19);
+  };
+}
+
+const cards = [];
+for (const V of [A, B, C]) {
+  const div = document.createElement("div"); div.className = "card";
+  div.innerHTML = `<canvas width="${CW}" height="${CH}"></canvas><h2>${V.name}</h2><p>${V.desc}</p>`;
+  document.getElementById("cards").appendChild(div);
+  cards.push({ draw: demo(V), c: div.querySelector("canvas") });
+}
+let tFrozen = 5.6;
+function frame(ms) {
+  const on = document.getElementById("anim").checked;
+  const t = on ? ms / 1000 : tFrozen;
+  if (on) tFrozen = t;
+  for (const { draw, c } of cards) { X = c.getContext("2d"); X.save(); draw(t); X.restore(); }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

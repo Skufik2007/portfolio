@@ -1,0 +1,108 @@
+<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet"><style>*{margin:0;padding:0;box-sizing:border-box}
+body{width:1500px;height:1000px;overflow:hidden;font-family:Manrope,sans-serif}
+.slide{position:relative;width:1500px;height:1000px;overflow:hidden;color:#e9edf3;
+ background:radial-gradient(900px 600px at 85% 10%,color-mix(in srgb,var(--a) 35%,transparent),transparent 70%),radial-gradient(700px 500px at 0% 100%,color-mix(in srgb,var(--a) 18%,transparent),transparent 70%),#10131a}
+.slide:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:26px 26px}
+.head{position:absolute;left:60px;top:58px;width:640px}
+.tag{display:inline-block;background:var(--a);color:#fff;font-weight:700;font-size:15px;padding:8px 16px;border-radius:30px}
+h1{font-size:54px;line-height:1.05;font-weight:800;letter-spacing:-1.5px;margin:22px 0 16px}
+.head p{font-size:18px;line-height:1.5;color:#aab3c2}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);border-radius:10px;padding:7px 13px;font-size:14px;font-weight:600}
+.win{position:absolute;background:#1b1f29;border:1px solid #2c3240;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.bar{height:38px;background:#232835;display:flex;align-items:center;gap:7px;padding:0 14px;border-bottom:1px solid #2c3240}
+.bar i{width:12px;height:12px;border-radius:50%;background:#ff5f57}
+.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
+.bar span{margin-left:12px;font-size:13px;color:#8d96a8;font-weight:600}
+.x1{right:50px;top:60px;width:720px;height:520px;background:#fff}
+.c1{left:50px;top:500px;width:800px;height:450px;z-index:2}
+.x1 .bar,.wide .bar{background:#1e6e43;border-color:#1e6e43}
+.x1 .bar span,.wide .bar span{color:#e5f3ea}
+.code{display:flex;font-family:"JetBrains Mono",monospace;font-size:14.5px;line-height:1.62;padding:16px 0}
+.code pre{white-space:pre;color:#d6dbe5}
+.code .ln{color:#4c5468;text-align:right;padding:0 18px 0 16px;user-select:none}
+.kw{color:#c792ea;font-style:normal}.st{color:#c3e88d;font-style:normal}.cm{color:#6a7590}.nu{color:#f78c6c;font-style:normal}.fn{color:#82aaff;font-style:normal}
+.xl{background:#fff;color:#1d2430;font-size:13.5px;height:calc(100% - 38px);position:relative;overflow:hidden}
+.xl table{border-collapse:collapse;table-layout:fixed}
+.xl td,.xl th{border:1px solid #dde1e6;padding:6px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:30px}
+.xl .cl td,.xl .cl th{background:#f2f4f6;color:#6b7380;font-weight:600;text-align:center;font-size:12px;height:24px}
+.xl .rn{width:40px;background:#f2f4f6;color:#6b7380;text-align:center;font-size:12px}
+.xl tr.h td:not(.rn){color:#fff;font-weight:700}
+.xl tr:nth-child(odd):not(.h):not(.cl) td:not(.rn){background:#f8fafc}
+.xf{position:absolute;left:0;right:0;bottom:0;height:34px;background:#f2f4f6;border-top:1px solid #dde1e6;display:flex;justify-content:space-between;align-items:center;padding:0 14px;font-size:12.5px;color:#6b7380}
+.tabs{display:flex;gap:4px}
+.tabs span{padding:6px 14px}
+.tabs span.on{background:#fff;color:#1e6e43;font-weight:700;border-bottom:2px solid #1e6e43}
+.full .lbl{position:absolute;left:60px;top:44px;font-size:24px;font-weight:700;max-width:1380px}
+.full .lbl:before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--a);margin-right:14px;vertical-align:2px}
+.full>.win{left:60px;right:60px;top:110px;bottom:50px}
+.two{position:absolute;left:60px;right:60px;top:110px;bottom:50px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.two>.win{position:relative}
+.term{font-family:"JetBrains Mono",monospace;font-size:14.5px;line-height:1.7;color:#cfd6e2;padding:18px 20px;white-space:pre;background:#0e1117;height:calc(100% - 38px)}
+.term .pr{color:#5fb3ff;font-weight:600}.term .ok{color:#7ee787;font-weight:600}
+.json{font-family:"JetBrains Mono",monospace;font-size:13.5px;line-height:1.6;color:#c3e88d;padding:18px 20px;white-space:pre-wrap;word-break:break-all}
+.chart{display:block;width:100%;height:calc(100% - 38px);object-fit:contain;background:#fff}
+</style></head><body><div class="slide full" style="--a:#8b4fd0"><div class="lbl">Код обхода страниц и готовый CSV для импорта в любую CRM или таблицу</div><div class="two"><div class="win "><div class="bar"><i></i><i></i><i></i><span>login_parser.py</span></div><div class="code"><pre class="ln">40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66</pre><pre><i class="kw">def</i> <i class="fn">main</i>():
+    ap = argparse.<i class="fn">ArgumentParser</i>()
+    ap.<i class="fn">add_argument</i>(<i class="st">&quot;--user&quot;</i>, required=<i class="kw">True</i>)
+    ap.<i class="fn">add_argument</i>(<i class="st">&quot;--password&quot;</i>, required=<i class="kw">True</i>)
+    args = ap.<i class="fn">parse_args</i>()
+
+    s = requests.<i class="fn">Session</i>()
+    s.headers[<i class="st">&quot;User-Agent&quot;</i>] = <i class="st">&quot;Mozilla/5.0 LoginParser/1.0&quot;</i>
+    <i class="fn">login</i>(s, args.user, args.password)
+
+    rows, cache, url = [], {}, <i class="st">f&quot;{BASE}/&quot;</i>
+    <i class="kw">while</i> url:
+        doc = html.<i class="fn">fromstring</i>(s.<i class="fn">get</i>(url, timeout=<i class="nu">20</i>).text)
+        <i class="kw">for</i> q <i class="kw">in</i> doc.<i class="fn">xpath</i>(<i class="st">&quot;//div[@class=&#x27;quote&#x27;]&quot;</i>):
+            a_url = BASE + q.<i class="fn">xpath</i>(<i class="st">&quot;string(.//a[contains(@href,&#x27;/author/&#x27;)]/@href)&quot;</i>)
+            info = <i class="fn">author_info</i>(s, a_url, cache)
+            rows.<i class="fn">append</i>({
+                <i class="st">&quot;Автор&quot;</i>: q.<i class="fn">xpath</i>(<i class="st">&quot;string(.//small[@class=&#x27;author&#x27;])&quot;</i>),
+                <i class="st">&quot;Дата рождения&quot;</i>: info[<i class="st">&quot;born&quot;</i>],
+                <i class="st">&quot;Место рождения&quot;</i>: info[<i class="st">&quot;place&quot;</i>],
+                <i class="st">&quot;Цитата&quot;</i>: q.<i class="fn">xpath</i>(<i class="st">&quot;string(.//span[@class=&#x27;text&#x27;])&quot;</i>).<i class="fn">strip</i>(<i class="st">&quot;“”&quot;</i>),
+                <i class="st">&quot;Теги&quot;</i>: <i class="st">&quot;, &quot;</i>.<i class="fn">join</i>(q.<i class="fn">xpath</i>(<i class="st">&quot;.//a[@class=&#x27;tag&#x27;]/text()&quot;</i>)),
+                <i class="st">&quot;Goodreads (после входа)&quot;</i>: q.<i class="fn">xpath</i>(<i class="st">&quot;string(.//a[contains(@href,&#x27;goodreads&#x27;)]/@href)&quot;</i>),
+            })
+        nxt = doc.<i class="fn">xpath</i>(<i class="st">&quot;//li[@class=&#x27;next&#x27;]/a/@href&quot;</i>)
+        url = BASE + nxt[<i class="nu">0</i>] <i class="kw">if</i> nxt <i class="kw">else</i> <i class="kw">None</i>
+        <i class="kw">print</i>(<i class="st">f&quot;\rquotes: {len(rows)}  authors: {len(cache)}&quot;</i>, end=<i class="st">&quot;&quot;</i>)</pre></div></div><div class="win "><div class="bar"><i></i><i></i><i></i><span>quotes_authors.csv</span></div><pre class=json>Автор;Дата рождения;Место рождения;Цитата;Теги;Goodreads (после входа)
+Albert Einstein;March 14, 1879;Ulm, Germany;The world as we have created it is a process of our thinking. It cannot be c
+J.K. Rowling;July 31, 1965;Yate, South Gloucestershire, England, The United Kingdom;It is our choices, Harry, that show 
+Albert Einstein;March 14, 1879;Ulm, Germany;There are only two ways to live your life. One is as though nothing is a mir
+Jane Austen;December 16, 1775;Steventon Rectory, Hampshire, The United Kingdom;The person, be it gentleman or lady, who 
+Marilyn Monroe;June 01, 1926;The United States;Imperfection is beauty, madness is genius and it&#x27;s better to be absolutel
+Albert Einstein;March 14, 1879;Ulm, Germany;Try not to become a man of success. Rather become a man of value.;adulthood,
+André Gide;November 22, 1869;Paris, France;It is better to be hated for what you are than to be loved for what you are n
+Thomas A. Edison;February 11, 1847;Milan, Ohio, The United States;I have not failed. I&#x27;ve just found 10,000 ways that wo
+Eleanor Roosevelt;October 11, 1884;The United States;&quot;A woman is like a tea bag; you never know how strong it is until i
+Steve Martin;August 14, 1945;Waco, Texas, The United States;A day without sunshine is like, you know, night.;humor, obvi
+Marilyn Monroe;June 01, 1926;The United States;This life is what you make it. No matter what, you&#x27;re going to mess up so</pre></div></div></div></body></html>

@@ -1,0 +1,92 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4e7546bcac73dd40b05b1d98d12da5c, type: 3}
+  m_Name: PawnSprites
+  m_EditorClassIdentifier: SnowTD.Runtime::SnowTD.Characters.PawnSpriteSet
+  bodies:
+  - {fileID: 21300000, guid: a70f2b442dd808a41bc8cbef9d6b4505, type: 3}
+  - {fileID: 21300000, guid: d0d288d8363d3e84d9b3fc78031b956c, type: 3}
+  - {fileID: 21300000, guid: e6576a446abb6544b918d6edd481072d, type: 3}
+  - {fileID: 21300000, guid: 5c9e2f2ca862e0d4b8dd18806e8178d4, type: 3}
+  - {fileID: 21300000, guid: 53165f26e62f8534191491f1671c80fe, type: 3}
+  - {fileID: 21300000, guid: 23fc2ebe3002a8a43986be4a7bc8c2e3, type: 3}
+  - {fileID: 21300000, guid: 5cdf75d3177f459438c1406711a26f42, type: 3}
+  - {fileID: 21300000, guid: 2ad91462ac019eb4a80679e99a92d49b, type: 3}
+  - {fileID: 21300000, guid: b79cac1a72d8191418e4b18f8be12bed, type: 3}
+  buckles:
+  - {fileID: 21300000, guid: c004e15f241f6c74a988f18ea58b690f, type: 3}
+  - {fileID: 21300000, guid: 9697007ad164e6944ab189d9b194583d, type: 3}
+  - {fileID: 21300000, guid: 01e179e367de5db428479a54485d2353, type: 3}
+  - {fileID: 21300000, guid: b5a3695a414ca7642a6bfecb9bbf3ca3, type: 3}
+  - {fileID: 21300000, guid: 36e9978456029da45911312f0867588a, type: 3}
+  - {fileID: 21300000, guid: 005f96c2d20043a43a0955578fa073be, type: 3}
+  blood:
+  - {fileID: 21300000, guid: b99ea2236cdad784d9e75b1bfac31f93, type: 3}
+  - {fileID: 21300000, guid: c4493d1b78e1e6a4ba758d8d3db08e8f, type: 3}
+  - {fileID: 21300000, guid: b821aa2ea4991924883a4ad141839b69, type: 3}
+  - {fileID: 21300000, guid: 02c479740984dc44b971515c04f46e28, type: 3}
+  - {fileID: 21300000, guid: 8d8bb5913d05cc84aaede68023bc2951, type: 3}
+  - {fileID: 21300000, guid: d27ec882a7651d7499e8787c8cb0ecc9, type: 3}
+  - {fileID: 21300000, guid: d301d477e1353544c8d91181fd0d1367, type: 3}
+  - {fileID: 21300000, guid: d0c6af29d83e6fe4c9804e23f1341f3f, type: 3}
+  - {fileID: 21300000, guid: d8fe75429d563d4498fbac0437f840c4, type: 3}
+  shadows:
+  - {fileID: 21300000, guid: 6a5a352073b03e141bbedda3e8a4332b, type: 3}
+  - {fileID: 21300000, guid: e9ea969e0e882ff4680fd103f2214df8, type: 3}
+  - {fileID: 21300000, guid: 05ebfbb241b65a641bec4b7bda2d256b, type: 3}
+  - {fileID: 21300000, guid: 0e86cc6cf2ca80445a31a607a4c88229, type: 3}
+  - {fileID: 21300000, guid: 57b7e87140f4840409207be0b0528450, type: 3}
+  - {fileID: 21300000, guid: cfd28c6751c7b7240b45cb8d0c66d38c, type: 3}
+  heads:
+  - {fileID: 21300000, guid: 980a83261bbd1434da8af206a5ede233, type: 3}
+  - {fileID: 21300000, guid: 41f544eb27b234f46a6f9d6006a8f596, type: 3}
+  - {fileID: 21300000, guid: 56a855739853b024faab14b781f8ce05, type: 3}
+  - {fileID: 21300000, guid: 1ea03441c3412de4f982305c777af2e0, type: 3}
+  - {fileID: 21300000, guid: 4e6d0220ee835a24b86094c6bcf3fde2, type: 3}
+  - {fileID: 21300000, guid: 3a87fbc998394784ebd38553c13cebdb, type: 3}
+  - {fileID: 21300000, guid: 05d7f437ddd0f8c44a7bbad00ddf06f0, type: 3}
+  - {fileID: 21300000, guid: b0af870f4094d4c46ac292af7ef1fdac, type: 3}
+  - {fileID: 21300000, guid: f4e25247d5cde0840a0baddca3d18535, type: 3}
+  hairs:
+  - {fileID: 21300000, guid: 6c3d331d4d79a1b4ba15c2c1f5d34613, type: 3}
+  - {fileID: 21300000, guid: 77db3bc2e288d154a9713455b923c124, type: 3}
+  - {fileID: 21300000, guid: ef1696991149c2a428a7acd8a1acda9b, type: 3}
+  - {fileID: 21300000, guid: 1e2b33d7c2b5a064ba913aaa6d898c33, type: 3}
+  - {fileID: 21300000, guid: 2c58719fb31421549b58d9e4ab710ba8, type: 3}
+  - {fileID: 21300000, guid: f1e46c2afb6126347a653a3c1e4cfd7d, type: 3}
+  - {fileID: 21300000, guid: 5bed5b1ecbcbcb044abb12fdccb12c17, type: 3}
+  - {fileID: 21300000, guid: 57c9445e20abbcf47aae59c0ee5ba86f, type: 3}
+  - {fileID: 21300000, guid: 5d3d0387e88714f4eb18502d8c5e31f0, type: 3}
+  - {fileID: 21300000, guid: 14a0d42b943637b44ae459d7dc785015, type: 3}
+  - {fileID: 21300000, guid: 0532845c55ed83e44872426efb043e9b, type: 3}
+  - {fileID: 21300000, guid: f12248a7498122d4784d412c71ff16da, type: 3}
+  beards:
+  - {fileID: 21300000, guid: f42e0c53de2edf64ebdd6aa68162f19b, type: 3}
+  - {fileID: 21300000, guid: b6e62d2bc6916b94c8c2cf6fbb4913f0, type: 3}
+  - {fileID: 21300000, guid: 205b43ac9cedc474fb6876f92088b16a, type: 3}
+  - {fileID: 21300000, guid: 50dc4468f6924a44eba6f798edd908bc, type: 3}
+  beanies:
+  - {fileID: 21300000, guid: 739835054e506be43bf7dba58a4843db, type: 3}
+  - {fileID: 21300000, guid: 27c561078c2e14a4fb45aa012348ce9a, type: 3}
+  - {fileID: 21300000, guid: d4b227f56ca42a149aac44e97cc78280, type: 3}
+  contactShadow: {fileID: 21300000, guid: f4d5d628a65a3cb4098544e5f17ac2d0, type: 3}
+  muzzleFlashes:
+  - {fileID: 21300000, guid: c809c50c3726c87408fd249d3c2d9db5, type: 3}
+  - {fileID: 21300000, guid: 1631598c468a4e8489d533d3a00574bd, type: 3}
+  - {fileID: 21300000, guid: 9e208db894bc4894f857d29acfec56b8, type: 3}
+  flashMaterial: {fileID: 2100000, guid: 99e2a54be0e44284586120aaffa1cd9f, type: 2}
+  tools:
+  - {fileID: 21300000, guid: 86d5e4b1c5f8162498ca9f57e15c149b, type: 3}
+  - {fileID: 21300000, guid: c21090f91b982364b8a508cf92bf3a16, type: 3}
+  - {fileID: 21300000, guid: cad85ca0c783b7c408e855c1d9302736, type: 3}
+  - {fileID: 21300000, guid: e81d55c1cafdbc44daaab3ba53599ddb, type: 3}
+  frameUnitsToWorld: 0.02

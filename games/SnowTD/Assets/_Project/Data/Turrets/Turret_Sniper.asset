@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eefc0a17c5d101a428ff54f6d3632afb, type: 3}
+  m_Name: Turret_Sniper
+  m_EditorClassIdentifier: SnowTD.Runtime::SnowTD.Defense.TurretDefinition
+  displayName: "\u0421\u043D\u0430\u0439\u043F\u0435\u0440\u0441\u043A\u0430\u044F
+    \u0442\u0443\u0440\u0435\u043B\u044C"
+  icon: {fileID: 21300000, guid: b123a63b07f0fa34e84539281e225d49, type: 3}
+  baseSprite: {fileID: 21300000, guid: b65388319c16e5548a0c68a05f03f5a8, type: 3}
+  gunSprite: {fileID: 21300000, guid: b123a63b07f0fa34e84539281e225d49, type: 3}
+  baseSize: 1.2
+  gunSize: 1.6
+  footprint: {x: 1, y: 1}
+  colliderRadius: 0.42
+  maxHealth: 220
+  surface:
+    armorClass: 2
+    thickness: 3
+    isFlesh: 0
+  fireSound: 5
+  fireKind: 0
+  minRange: 3
+  range: 26
+  turnSpeed: 70
+  aimTolerance: 1
+  warmupSeconds: 1.2
+  burstCount: 1
+  burstInterval: 0.15
+  cooldownSeconds: 2.4
+  spreadDegrees: 0.15
+  ammo: {fileID: 11400000, guid: 94f876dc8c4fc304099089f56c753417, type: 2}
+  muzzleVelocity: 110
+  damageMultiplier: 1.4
+  muzzleOffset: 0.8
+  shellSprite: {fileID: 0}
+  shellDamage: 120
+  shellRadius: 2.5
+  shellPenetration: 2
+  shellFlightSeconds: 2.2
+  scatterRadius: 1.5
+  pelletsPerShot: 1
+  pelletSpreadDegrees: 0
+  knockback: 0
+  flameConeDegrees: 40
+  flameDamage: 14
+  igniteSeconds: 4
+  beamConeDegrees: 22
+  beamSlowFactor: 0.6
+  requiresPower: 0
+  ammoResource: 4
+  ammoCapacity: 40
+  ammoPerShot: 1
+  defaultPriority: 2
+  maxLevel: 3
+  upgradeCost:
+  - type: 1
+    amount: 12
+  - type: 3
+    amount: 3
+  upgradeDamage: 0.25
+  upgradeRange: 0.1
+  upgradeHealth: 0.3
+  upgradeCooldown: 0.12
+  noiseRadius: 34
+  cameraShake: 0.1
+  recoilDistance: 0.14
+  muzzleFlashColor: {r: 1, g: 0.75, b: 0.4, a: 0.95}

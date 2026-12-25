@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Mk.III: три башни</title>
+<style>
+  body { margin: 0; background: #171a16; color: #cfd6c4; font: 13px "Segoe UI", sans-serif; }
+  h1 { font-size: 17px; margin: 18px 24px 4px; color: #fff; }
+  .sub { margin: 0 24px 14px; color: #8b9380; max-width: 1200px; }
+  .row { display: flex; flex-wrap: wrap; gap: 14px; margin: 0 24px 16px; }
+  .card { background: #20241c; border: 1px solid #333a2c; border-radius: 10px; overflow: hidden; width: 460px; }
+  .card h2 { margin: 10px 14px 0; font-size: 15px; color: #fff; }
+  .card p { margin: 4px 14px 8px; color: #9aa28e; }
+  .perk { color: #ffd34d; font-weight: 600; }
+  table { margin: 0 14px 12px; border-collapse: collapse; color: #aab29e; }
+  td, th { padding: 2px 14px 2px 0; text-align: left; font-weight: normal; }
+  th { color: #7d8573; }
+  td b { color: #e6ecd8; }
+  canvas { display: block; background: #2a2d31; }
+  .scale { margin: 0 24px 6px; color: #8b9380; }
+</style>
+</head>
+<body>
+<h1>Mk.III: корпуса после босса Промзоны</h1>
+<p class="sub">Общее для всех: третья, кормовая башня-автомат. Она сама бьёт ближайшего врага в заднем полукруге (жёлтый сектор) с 40% урона главной, как вторая башня Mk.II, только смотрит назад. Корпус длиннее, у каждого типа свой перк. Красные прицелы: цель передней башни и цель кормовой. Внизу Mk.II и Mk.III в игровом масштабе.</p>
+<div class="row" id="big"></div>
+<p class="scale">Игровой масштаб (модель x1.3 к хитбоксу): лёгкий, средний, тяжёлый, слева Mk.II, справа Mk.III</p>
+<div class="row"><div class="card" style="width:auto"><canvas id="cmp" width="1080" height="195"></canvas></div></div>
+<script>
+"use strict";
+const TAU = Math.PI * 2;
+const C = { b: "#5f7d3f", t: "#546f39", o: "#28371b", tr: "#181b14" };
+const LX = -0.55;
+const LY = -0.83;
+const BASE = { light: 22, medium: 25, heavy: 29 };
+// модель Mk.II рисуется крупнее хитбокса
+const MK2_VIS = 1.3;
+// где стоят башни: доля радиуса вдоль корпуса (главная сзади и выше, вторая спереди)
+const MK2_TURRETS = {
+    light: { main: -3 / 22, second: 10.6 / 22 },
+    medium: { main: -5.75 / 25, second: 10.9 / 25 },
+    heavy: { main: -8.3 / 29, second: 14 / 29 },
+};
+let X;
+let ROT = 0;
+let hw = 25;
+let hh = 18;
+const SC = {};
+function sh(c, k) {
+    k = Math.round(k * 20) / 20;
+    const key = c + k;
+    const hit = SC[key];
+    if (hit)
+        return hit;
+    const n = parseInt(c.slice(1), 16);
+    const v = [n >> 16, (n >> 8) & 255, n & 255].map((x) => Math.round(k > 0 ? x + (255 - x) * k : x * (1 + k)));
+    return (SC[key] = `rgb(${v.join(",")})`);
+}
+function rr(x, y, w, h, q) {
+    q = Math.min(q, w / 2, h / 2);
+    X.beginPath();
+    X.moveTo(x + q, y);
+    X.arcTo(x + w, y, x + w, y + h, q);
+    X.arcTo(x + w, y + h, x, y + h, q);
+    X.arcTo(x, y + h, x, y, q);
+    X.arcTo(x, y, x + w, y, q);
+    X.closePath();
+}
+function pg(a) {
+    X.beginPath();
+    X.moveTo(a[0], a[1]);
+    for (let i = 2; i < a.length; i += 2)
+        X.lineTo(a[i], a[i + 1]);
+    X.closePath();
+}
+function ci(x, y, q) {
+    X.beginPath();
+    X.arc(x, y, q, 0, TAU);
+}
+function fs(f, s, w) {
+    if (f) {
+        X.fillStyle = f;
+        X.fill();
+    }
+    if (s) {
+        X.strokeStyle = s;
+        X.lineWidth = w || 0.8;
+        X.stroke();
+    }
+}
+function cen(a) {
+    let x = 0;
+    let y = 0;
+    const n = a.length / 2;
+    for (let i = 0; i < n; i++) {
+        x += a[i * 2];
+        y += a[i * 2 + 1];
+    }
+    return [x / n, y / n];
+}
+// внешняя нормаль ребра k
+function nr(a, k) {
+    const n = a.length / 2;
+    const j = (k + 1) % n;
+    const ex = a[j * 2] - a[k * 2];
+    const ey = a[j * 2 + 1] - a[k * 2 + 1];
+    const l = Math.hypot(ex, ey) || 1;
+    const c = cen(a);
+    let nx = ey / l;
+    let ny = -ex / l;
+    if (nx * ((a[j * 2] + a[k * 2]) / 2 - c[0]) + ny * ((a[j * 2 + 1] + a[k * 2 + 1]) / 2 - c[1]) < 0) {
+        nx = -nx;
+        ny = -ny;
+    }
+    return [nx, ny];
+}
+// многоугольник, сдвинутый внутрь на d (наружу при d < 0)
+function ins(a, d) {
+    const n = a.length / 2;
+    const o = [];
+    for (let k = 0; k < n; k++) {
+        const p = nr(a, (k - 1 + n) % n);
+        const q = nr(a, k);
+        const f = d / (1 + p[0] * q[0] + p[1] * q[1]);
+        o.push(a[k * 2] - (p[0] + q[0]) * f, a[k * 2 + 1] - (p[1] + q[1]) * f);
+    }
+    return o;
+}
+function lit(x, y) {
+    const c = Math.cos(ROT);
+    const s = Math.sin(ROT);
+    return (x * c - y * s) * LX + (x * s + y * c) * LY;
+}
+// бронелист со скосами: каждая грань светлее или темнее по направлению к свету
+function box(o, d, c, lw = 0.8) {
+    const i = ins(o, d);
+    const n = o.length / 2;
+    for (let k = 0; k < n; k++) {
+        const j = (k + 1) % n;
+        const q = nr(o, k);
+        pg([o[k * 2], o[k * 2 + 1], o[j * 2], o[j * 2 + 1], i[j * 2], i[j * 2 + 1], i[k * 2], i[k * 2 + 1]]);
+        X.fillStyle = sh(c, lit(q[0], q[1]) * 0.34 - 0.06);
+        X.fill();
+    }
+    pg(i);
+    fs(c, "rgba(0,0,0,.28)", 0.3);
+    pg(o);
+    fs(0, C.o, lw);
+    return i;
+}
+function rbox(x, y, w, h, d, c) {
+    return box([x, y, x + w, y, x + w, y + h, x, y + h], d, c, 0.5);
+}
+function dome(x, y, q, c) {
+    ci(x, y, q);
+    fs(sh(c, -0.22), C.o, 0.7);
+    const a = Math.cos(-ROT);
+    const b = Math.sin(-ROT);
+    const lx = LX * a - LY * b;
+    const ly = LX * b + LY * a;
+    ci(x + lx * q * 0.14, y + ly * q * 0.14, q * 0.8);
+    fs(c);
+    ci(x + lx * q * 0.42, y + ly * q * 0.42, q * 0.22);
+    fs(sh(c, 0.2));
+}
+function bolt(x, y) {
+    ci(x, y, 0.42);
+    fs("#2a3420");
+    ci(x - 0.12, y - 0.12, 0.17);
+    fs("rgba(255,255,255,.35)");
+}
+function seam(x0, y0, x1, y1) {
+    X.lineWidth = 0.3;
+    X.strokeStyle = "rgba(0,0,0,.35)";
+    X.beginPath();
+    X.moveTo(x0, y0);
+    X.lineTo(x1, y1);
+    X.stroke();
+    X.strokeStyle = "rgba(255,255,255,.12)";
+    X.beginPath();
+    X.moveTo(x0 + 0.35, y0 + 0.35);
+    X.lineTo(x1 + 0.35, y1 + 0.35);
+    X.stroke();
+}
+function grill(x, y, w, h, n) {
+    rr(x, y, w, h, 0.5);
+    fs("#1c2117", C.o, 0.4);
+    X.strokeStyle = "#4c5a3a";
+    X.lineWidth = 0.35;
+    X.beginPath();
+    for (let i = 1; i < n; i++) {
+        if (w >= h) {
+            const v = x + (w * i) / n;
+            X.moveTo(v, y + 0.4);
+            X.lineTo(v, y + h - 0.4);
+        }
+        else {
+            const v = y + (h * i) / n;
+            X.moveTo(x + 0.4, v);
+            X.lineTo(x + w - 0.4, v);
+        }
+    }
+    X.stroke();
+}
+function hatch(x, y, q, c) {
+    ci(x, y, q);
+    fs(sh(c, 0.06), C.o, 0.5);
+    ci(x, y, q * 0.7);
+    fs(0, "rgba(0,0,0,.3)", 0.3);
+    rr(x - q - 0.5, y - 0.7, 1.2, 1.4, 0.3);
+    fs("#3a4530");
+    X.strokeStyle = "#2a3420";
+    X.lineWidth = 0.45;
+    X.beginPath();
+    X.moveTo(x + q * 0.25, y - q * 0.35);
+    X.lineTo(x + q * 0.25, y + q * 0.35);
+    X.stroke();
+}
+function cup(x, y, q, c) {
+    ci(x, y, q);
+    fs(sh(c, -0.15), C.o, 0.5);
+    for (let i = 0; i < 7; i++) {
+        const a = (i / 7) * TAU;
+        X.save();
+        X.translate(x + Math.cos(a) * q * 0.8, y + Math.sin(a) * q * 0.8);
+        X.rotate(a);
+        X.fillStyle = "#1b2a30";
+        X.fillRect(-0.35, -0.6, 0.7, 1.2);
+        X.fillStyle = "rgba(150,210,230,.7)";
+        X.fillRect(0.05, -0.45, 0.25, 0.9);
+        X.restore();
+    }
+    dome(x, y, q * 0.6, c);
+}
+function gun(x, y, L, w, k, fl, br) {
+    X.save();
+    X.translate(x - k, y);
+    const bc = "#3b4a2c";
+    rr(0, -w * 0.8, L * 0.16, w * 1.6, w * 0.3);
+    fs(sh(bc, -0.1), C.o, 0.4);
+    rr(0, -w / 2, L, w, w * 0.2);
+    fs(bc, C.o, 0.4);
+    const q = lit(0, -1) > 0 ? -1 : 1;
+    X.strokeStyle = "rgba(255,255,255,.2)";
+    X.lineWidth = w * 0.18;
+    X.beginPath();
+    X.moveTo(L * 0.17, q * w * 0.22);
+    X.lineTo(L * 0.95, q * w * 0.22);
+    X.stroke();
+    rr(L * 0.5, -w * 0.68, L * 0.13, w * 1.36, w * 0.3);
+    fs(sh(bc, 0.05), C.o, 0.35);
+    if (br) {
+        rr(L - w * 1.1, -w * 0.85, w * 1.5, w * 1.7, 0.3);
+        fs("#262d1f", C.o, 0.35);
+        X.fillStyle = "#0d0f0b";
+        X.fillRect(L - w * 0.75, -w * 0.85, w * 0.22, w * 1.7);
+        X.fillRect(L - w * 0.15, -w * 0.85, w * 0.22, w * 1.7);
+    }
+    if (fl > 0) {
+        const e = L + w * (br ? 1 : 0.6);
+        X.fillStyle = "rgba(255,200,100,.9)";
+        pg([e, -w * 1.1, e + w * 4.5, 0, e, w * 1.1]);
+        X.fill();
+        ci(e + w * 0.4, 0, w * 0.75);
+        fs("rgba(255,250,220,.95)");
+    }
+    X.restore();
+}
+function fan(x, y, q, a) {
+    ci(x, y, q);
+    fs("#2b2f27", C.o, 0.6);
+    X.strokeStyle = "#c9a227";
+    X.lineWidth = q * 0.13;
+    for (let i = 0; i < 8; i += 2) {
+        X.beginPath();
+        X.arc(x, y, q * 0.86, (i / 8) * TAU, ((i + 1) / 8) * TAU);
+        X.stroke();
+    }
+    ci(x, y, q * 0.72);
+    fs("#101210");
+    X.save();
+    X.translate(x, y);
+    X.rotate(a);
+    X.fillStyle = "rgba(175,185,160,.5)";
+    for (let i = 0; i < 6; i++) {
+        X.rotate(TAU / 6);
+        pg([0, -q * 0.08, q * 0.7, -q * 0.22, q * 0.7, q * 0.06]);
+        X.fill();
+    }
+    X.restore();
+    X.strokeStyle = "#4a5040";
+    X.lineWidth = 0.35;
+    X.beginPath();
+    X.moveTo(x - q * 0.72, y);
+    X.lineTo(x + q * 0.72, y);
+    X.moveTo(x, y - q * 0.72);
+    X.lineTo(x, y + q * 0.72);
+    X.stroke();
+    ci(x, y, q * 0.45);
+    fs(0, "#4a5040", 0.3);
+    ci(x, y, q * 0.18);
+    fs("#6d7464", C.o, 0.3);
+    for (let i = 0; i < 4; i++) {
+        const b = (i / 4) * TAU + 0.4;
+        bolt(x + Math.cos(b) * q * 0.98, y + Math.sin(b) * q * 0.98);
+    }
+}
+// юбка воздушной подушки из сегментов, дышит
+function skirt(o, d, t) {
+    const dd = d * (1 + Math.sin(t * 9) * 0.07);
+    const s = ins(o, -dd);
+    const n = o.length / 2;
+    pg(s);
+    fs("#23271f", C.o, 0.6);
+    X.strokeStyle = "#0e100c";
+    X.lineWidth = 0.35;
+    X.beginPath();
+    for (let k = 0; k < n; k++) {
+        const j = (k + 1) % n;
+        const q = nr(o, k);
+        const ex = o[j * 2] - o[k * 2];
+        const ey = o[j * 2 + 1] - o[k * 2 + 1];
+        const L = Math.hypot(ex, ey);
+        for (let u = 1.2; u < L; u += 2.2) {
+            const px = o[k * 2] + (ex * u) / L;
+            const py = o[k * 2 + 1] + (ey * u) / L;
+            X.moveTo(px, py);
+            X.lineTo(px + q[0] * dd * 0.95, py + q[1] * dd * 0.95);
+        }
+    }
+    X.stroke();
+}
+function trk(x0, x1, y, w, ph) {
+    rr(x0, y - w / 2, x1 - x0, w, w * 0.35);
+    fs(C.tr, C.o, 0.5);
+    X.save();
+    X.clip();
+    const p = w * 0.36;
+    const o = ((ph % p) + p) % p;
+    for (let x = x0 - p + o; x < x1; x += p) {
+        X.fillStyle = "#2d3127";
+        X.fillRect(x, y - w / 2 + 0.35, p * 0.62, w - 0.7);
+        X.fillStyle = "#454a3e";
+        X.fillRect(x, y - w / 2 + 0.35, p * 0.14, w - 0.7);
+        X.fillStyle = "#5b6052";
+        X.fillRect(x + p * 0.2, y - 0.45, p * 0.25, 0.9);
+    }
+    X.restore();
+}
+function exh(x, y) {
+    rr(x - 2, y - 1.4, 4, 2.8, 0.6);
+    fs("#2b2a26", C.o, 0.4);
+    ci(x - 0.8, y, 0.8);
+    fs("#0b0b0a");
+}
+function lamp(x, y) {
+    rr(x - 1, y - 1.3, 2, 2.6, 0.5);
+    fs("#2b3322", C.o, 0.3);
+    ci(x + 0.3, y, 0.8);
+    fs("#fff0b8");
+}
+function ant(x, y, L, t) {
+    ci(x, y, 0.7);
+    fs("#2a2f24", C.o, 0.25);
+    const sw = Math.sin(t * 2.3 + x) * 2.2;
+    X.strokeStyle = "#15180f";
+    X.lineWidth = 0.35;
+    X.beginPath();
+    X.moveTo(x, y);
+    X.quadraticCurveTo(x - L * 0.5, y + sw * 0.3, x - L, y + sw);
+    X.stroke();
+}
+function camo(i) {
+    X.save();
+    pg(i);
+    X.clip();
+    const blobs = [
+        [-0.5, -0.4, 0.35, 0.2, 0.4, 0],
+        [0.15, 0.35, 0.3, 0.17, -0.3, 0],
+        [0.6, -0.5, 0.25, 0.15, 0.6, 1],
+        [-0.2, 0.62, 0.3, 0.16, 0.2, 1],
+        [-0.78, 0.3, 0.2, 0.25, 0, 0],
+        [0.3, -0.1, 0.15, 0.1, 0.9, 1],
+    ];
+    for (const b of blobs) {
+        X.beginPath();
+        X.ellipse(b[0] * hw, b[1] * hh, b[2] * hw, b[3] * hh, b[4], 0, TAU);
+        X.fillStyle = b[5] ? "rgba(150,140,90,.28)" : "rgba(32,46,20,.4)";
+        X.fill();
+    }
+    X.restore();
+}
+function cable(x0, x1, y) {
+    X.lineCap = "round";
+    X.beginPath();
+    X.moveTo(x0, y);
+    for (let x = x0; x <= x1; x += 1)
+        X.lineTo(x, y + Math.sin(x * 0.6) * 0.35);
+    X.strokeStyle = "#2c2820";
+    X.lineWidth = 0.9;
+    X.stroke();
+    X.setLineDash([0.5, 0.5]);
+    X.strokeStyle = "#6a5f4c";
+    X.lineWidth = 0.3;
+    X.stroke();
+    X.setLineDash([]);
+    X.lineCap = "butt";
+}
+function tool(x, y, L) {
+    rr(x, y - 0.45, L, 0.9, 0.4);
+    fs("#7a5a36", C.o, 0.2);
+    rr(x + L, y - 1.1, 2.6, 2.2, 0.4);
+    fs("#6f746a", C.o, 0.25);
+}
+function links(x, y, n) {
+    for (let k = 0; k < n; k++) {
+        rr(x, y + k * 2.9, 2.3, 2.6, 0.4);
+        fs("#2d3127", C.o, 0.25);
+        X.fillStyle = "#4a4f42";
+        X.fillRect(x + 0.3, y + k * 2.9 + 1.1, 1.7, 0.4);
+    }
+}
+function barbette(x, q, bolts) {
+    ci(x, 0, q);
+    fs(sh(C.b, -0.18), C.o, 0.5);
+    if (bolts)
+        for (let k = 0; k < 10; k++)
+            bolt(x + Math.cos((k / 10) * TAU) * (q - 0.8), Math.sin((k / 10) * TAU) * (q - 0.8));
+}
+// «Скат»: плоский корпус, четыре вентилятора на пилонах
+function hoverHull(t) {
+    const o = [-hw, -hh * 0.55, -hw * 0.55, -hh * 0.95, hw * 0.45, -hh * 0.7, hw + 3, -hh * 0.2, hw + 3, hh * 0.2, hw * 0.45, hh * 0.7, -hw * 0.55, hh * 0.95, -hw, hh * 0.55];
+    for (const y of [-1, 1])
+        for (const px of [hw * 0.5, -hw * 0.6])
+            rbox(px - 1.5, Math.min(y * hh * 0.6, y * (hh + 1.5)), 3, hh * 0.4 + 1.5, 0.5, sh(C.b, -0.08));
+    skirt(o, 3, t);
+    const i = box(o, 2.2, C.b);
+    camo(i);
+    for (const y of [-1, 1])
+        for (const px of [hw * 0.5, -hw * 0.6])
+            fan(px, y * (hh + 1.5), 5.4, t * 28 * y * (px > 0 ? 1 : -1));
+    grill(-hw * 0.82, -4, 4, 8, 6);
+    seam(hw * 0.15, -hh * 0.5, hw * 0.15, hh * 0.5);
+    lamp(hw + 1.8, -2);
+    lamp(hw + 1.8, 2);
+    exh(-hw + 0.5, -hh * 0.4);
+    exh(-hw + 0.5, hh * 0.4);
+    barbette(-3, 9.6, true);
+}
+const oM = () => [-hw + 1, -hh + 5.6, hw - 6, -hh + 5.6, hw + 1.5, -hh + 10, hw + 1.5, hh - 10, hw - 6, hh - 5.6, -hw + 1, hh - 5.6];
+// «Тандем»: классический корпус, экраны, задняя башня выше передней
+function vetHull(ph, t) {
+    for (const y of [-1, 1])
+        trk(-hw - 1, hw + 1, y * (hh - 3.2), 6.6, ph);
+    box(oM(), 2.6, C.b);
+    seam(hw - 6, -hh + 8, hw - 6, hh - 8);
+    const n = 5;
+    const sw = (2 * hw - 8) / n;
+    for (const y of [-1, 1]) {
+        for (let k = 0; k < n; k++) {
+            const x0 = -hw + 3 + k * sw;
+            rbox(x0, y < 0 ? -hh - 0.3 : hh - 6.1, sw - 0.4, 6.4, 0.7, sh(C.b, -0.03));
+            bolt(x0 + 1, y * (hh - 3));
+            bolt(x0 + sw - 1.4, y * (hh - 3));
+        }
+        lamp(hw - 1.2, y * (hh - 8.6));
+        exh(-hw + 1.4, y * (hh - 9.6));
+    }
+    links(hw - 3.4, -5.7, 4);
+    grill(-hw + 3.2, -7, 6.5, 14, 7);
+    cable(-hw + 12, hw - 12, -hh + 7.4);
+    tool(-hw + 12, hh - 7.6, 10);
+    ant(-hw + 2.5, -hh + 8, 10, t);
+    barbette(-5.75, 10, false);
+}
+const oH = () => [-hw + 1, -hh + 9.4, hw - 7, -hh + 9.4, hw + 2, -hh + 14, hw + 2, hh - 14, hw - 7, hh - 9.4, -hw + 1, hh - 9.4];
+// «Линкор»: четыре гусеничных модуля, радар, две тяжёлые башни в линию
+function fortHull(ph, t) {
+    for (const y of [-1, 1])
+        for (const d of [hh - 2.8, hh - 8.4]) {
+            trk(-hw - 1, -1, y * d, 5.4, ph);
+            trk(1, hw + 1, y * d, 5.4, ph);
+        }
+    box(oH(), 3, C.b, 0.9);
+    const n = 6;
+    const sw = (2 * hw - 6) / n;
+    for (const y of [-1, 1]) {
+        for (let k = 0; k < n; k++) {
+            const x0 = -hw + 2 + k * sw;
+            rbox(x0, y < 0 ? -hh - 0.3 : hh - 5.6, sw - 0.4, 5.9, 0.7, sh(C.b, -0.03));
+            bolt(x0 + 1, y * (hh - 2.7));
+            bolt(x0 + sw - 1.4, y * (hh - 2.7));
+        }
+        lamp(hw - 0.5, y * (hh - 11.6));
+        exh(-hw + 1.6, y * (hh - 12.4));
+    }
+    grill(-hw + 3, -6, 6, 12, 7);
+    links(hw - 5, -6.2, 5);
+    X.save();
+    X.translate(-hw + 6, -9);
+    X.rotate(t * 2);
+    rr(-3, -0.6, 6, 1.2, 0.4);
+    fs("#6f746a", C.o, 0.3);
+    X.restore();
+    ci(-hw + 6, -9, 1);
+    fs("#3a3f36", C.o, 0.3);
+    barbette(-8.3, 11.4, false);
+}
+// турели второй башни (локальные оси: ствол по +x)
+function tAc(k, f) {
+    gun(4, -1.7, 13, 1.1, k, f, true);
+    gun(4, 1.7, 13, 1.1, k * 0.7, f, true);
+    box([-6, -4.6, 2, -5.3, 5.6, -3, 5.6, 3, 2, 5.3, -6, 4.6], 1.3, C.t);
+    rbox(-4.8, -6.3, 3.6, 1.6, 0.4, "#4a4e3c");
+    rbox(0.2, 3.3, 2.4, 1.5, 0.3, "#3a4530");
+    X.fillStyle = "rgba(150,210,230,.8)";
+    X.fillRect(1.8, 3.6, 0.5, 0.9);
+    hatch(-2.6, 0, 1.8, C.t);
+}
+function tRound(k, f) {
+    X.save();
+    X.scale(0.82, 0.82);
+    gun(7, 0, 20, 2.1, k, f, false);
+    rbox(-10.8, -3.6, 3, 7.2, 0.5, "#6b5a3a");
+    X.save();
+    X.scale(1.15, 1);
+    dome(0, 0, 7.5, C.t);
+    X.restore();
+    rbox(5.4, -3, 3.6, 6, 0.8, sh(C.t, -0.04));
+    for (const y of [-1, 1]) {
+        ci(3.5, y * 6.3, 0.55);
+        fs("#262d1f", C.o, 0.2);
+        ci(2.4, y * 6.8, 0.55);
+        fs("#262d1f", C.o, 0.2);
+    }
+    cup(-2, -3, 2.4, C.t);
+    hatch(-2.4, 3.2, 1.9, C.t);
+    X.fillStyle = "rgba(235,232,215,.85)";
+    X.fillRect(-6.5, -1.2, 1, 2.4);
+    X.restore();
+}
+function tHeavy(k, f, t) {
+    X.save();
+    X.scale(0.78, 0.78);
+    gun(10, 0, 22, 3, k, f, true);
+    box([-13, -8, 5, -9.2, 11.5, -5.5, 11.5, 5.5, 5, 9.2, -13, 8, -15, 4, -15, -4], 2.2, C.t, 0.9);
+    rbox(9.5, -4.6, 4.2, 9.2, 1, sh(C.t, -0.05));
+    rbox(1.5, -10.8, 3.2, 1.8, 0.4, sh(C.t, -0.1));
+    rbox(1.5, 9, 3.2, 1.8, 0.4, sh(C.t, -0.1));
+    grill(-13.5, -3, 2.6, 6, 4);
+    cup(-5, -4.2, 3, C.t);
+    hatch(-5, 4.4, 2.2, C.t);
+    for (const y of [-1, 1])
+        for (let i = 0; i < 4; i++) {
+            ci(6 + i * 1.1, y * (7.9 - i * 0.6), 0.55);
+            fs("#262d1f", C.o, 0.2);
+        }
+    X.fillStyle = "rgba(235,232,215,.85)";
+    X.fillRect(-9.5, -8.6, 1.3, 1.8);
+    X.fillRect(-9.5, 6.8, 1.3, 1.8);
+    for (const p of [[2, -6], [2, 6], [-10, -6], [-10, 6], [8, 0]])
+        bolt(p[0], p[1]);
+    ant(-11, -6, 10, t);
+    X.restore();
+}
+// корпус главной башни из превью без ствола: ствол рисует код орудия
+function hexBody(t, mantlet) {
+    rr(-13, -5, 4.6, 10, 0.8);
+    fs("#2a3020", C.o, 0.4);
+    X.strokeStyle = "#4b5a38";
+    X.lineWidth = 0.3;
+    X.beginPath();
+    for (let i = 1; i < 4; i++) {
+        X.moveTo(-13 + i * 1.15, -4.6);
+        X.lineTo(-13 + i * 1.15, 4.6);
+    }
+    X.moveTo(-13, 0);
+    X.lineTo(-8.4, 0);
+    X.stroke();
+    box([-9, -5.5, -5, -7.5, 3, -7.5, 8.5, -3.5, 8.5, 3.5, 3, 7.5, -5, 7.5, -9, 5.5], 1.7, C.t);
+    if (mantlet)
+        rbox(6.4, -3.3, 4, 6.6, 0.9, sh(C.t, -0.05));
+    for (const y of [-1, 1])
+        for (let i = 0; i < 3; i++) {
+            ci(4.4 + i * 1.1, y * (6.4 - i * 0.55), 0.5);
+            fs("#262d1f", C.o, 0.2);
+        }
+    X.fillStyle = "rgba(235,232,215,.85)";
+    X.fillRect(-7, -7.1, 1.1, 1.6);
+    X.fillRect(-7, 5.5, 1.1, 1.6);
+    cup(-3.2, -3.4, 2.7, C.t);
+    hatch(-3, 3.5, 2, C.t);
+    rbox(1.4, -6.7, 2.6, 1.6, 0.4, "#3a4530");
+    X.fillStyle = "rgba(150,210,230,.8)";
+    X.fillRect(3.3, -6.5, 0.6, 1.2);
+    bolt(5, -1.8);
+    bolt(5, 1.8);
+    bolt(-7.6, 0);
+    ant(-8, 4.6, 9, t);
+}
+function heavyBody(t, mantlet) {
+    box([-13, -8, 5, -9.2, 11.5, -5.5, 11.5, 5.5, 5, 9.2, -13, 8, -15, 4, -15, -4], 2.2, C.t, 0.9);
+    if (mantlet)
+        rbox(9.5, -4.6, 4.2, 9.2, 1, sh(C.t, -0.05));
+    rbox(1.5, -10.8, 3.2, 1.8, 0.4, sh(C.t, -0.1));
+    rbox(1.5, 9, 3.2, 1.8, 0.4, sh(C.t, -0.1));
+    grill(-13.5, -3, 2.6, 6, 4);
+    cup(-5, -4.2, 3, C.t);
+    hatch(-5, 4.4, 2.2, C.t);
+    for (const y of [-1, 1])
+        for (let i = 0; i < 4; i++) {
+            ci(6 + i * 1.1, y * (7.9 - i * 0.6), 0.55);
+            fs("#262d1f", C.o, 0.2);
+        }
+    X.fillStyle = "rgba(235,232,215,.85)";
+    X.fillRect(-9.5, -8.6, 1.3, 1.8);
+    X.fillRect(-9.5, 6.8, 1.3, 1.8);
+    for (const p of [[2, -6], [2, 6], [-10, -6], [-10, 6]])
+        bolt(p[0], p[1]);
+    ant(-11, -6, 10, t);
+}
+function setup(ctx, kind, r, rot) {
+    X = ctx;
+    ROT = rot;
+    const b = BASE[kind];
+    hw = b * 1.15;
+    hh = b * 0.82;
+    ctx.scale(r / b, r / b);
+}
+// корпус Mk.II; ctx уже повёрнут по корпусу (hull — мировой угол корпуса, нужен для света)
+function drawMk2Hull(ctx, kind, r, hull, treadPhase, time) {
+    ctx.save();
+    setup(ctx, kind, r, hull);
+    const ph = -treadPhase * (BASE[kind] / r);
+    if (kind === "light")
+        hoverHull(time);
+    else if (kind === "medium")
+        vetHull(ph, time);
+    else
+        fortHull(ph, time);
+    ctx.restore();
+}
+// вторая (автоматическая) башня; ctx повёрнут по корпусу, turret2 — мировой угол башни
+function drawMk2Turret2(ctx, kind, r, hull, turret2, recoil, flash, time) {
+    ctx.save();
+    setup(ctx, kind, r, hull);
+    const b = BASE[kind];
+    const x = MK2_TURRETS[kind].second * b;
+    const q = kind === "light" ? 5.6 : kind === "medium" ? 7.6 : 10;
+    ci(x + 0.6, 0.9, q);
+    fs("rgba(0,0,0,.32)");
+    ci(x, 0, q * 0.82);
+    fs("#1e2419");
+    ctx.translate(x, 0);
+    ctx.rotate(turret2 - hull);
+    ROT = turret2;
+    if (kind === "light")
+        tAc(recoil, flash);
+    else if (kind === "medium")
+        tRound(recoil, flash);
+    else
+        tHeavy(recoil, flash, time);
+    ctx.restore();
+}
+// главная башня Mk.II: ctx уже повёрнут по башне (turret — мировой угол, для света)
+function drawMk2MainBody(ctx, kind, r, turret, time, mantlet) {
+    ctx.save();
+    setup(ctx, kind, r, turret);
+    if (kind === "light") {
+        ctx.scale(1.02, 1.02);
+        hexBody(time, mantlet);
+    }
+    else if (kind === "medium")
+        hexBody(time, mantlet);
+    else {
+        ctx.scale(0.88, 0.88);
+        heavyBody(time, mantlet);
+    }
+    ctx.restore();
+}
+// ===== Mk.III: три башни (главная в центре, передняя, кормовая-автомат) =====
+const BASE3 = { light: 25, medium: 29, heavy: 33 };
+const MK3_VIS = 1.3;
+// где стоят башни, в единицах базового радиуса
+const T3 = {
+  light: { main: -2, front: 16, rear: -24 },
+  medium: { main: -3, front: 20, rear: -27 },
+  heavy: { main: -4, front: 25, rear: -32 },
+};
+function setup3(ctx, kind, rot) {
+  X = ctx;
+  ROT = rot;
+  const b = BASE3[kind];
+  hw = b * 1.3;
+  hh = b * 0.82;
+}
+// отметка поколения: жёлтая полоса и три белые черты
+function tierMark(x) {
+  X.fillStyle = "rgba(201,162,39,.85)";
+  X.fillRect(x - 1.2, -hh * 0.5, 2.4, hh);
+  X.fillStyle = "rgba(235,232,215,.9)";
+  for (let i = 0; i < 3; i++) X.fillRect(x + 2.4 + i * 1.5, -2.2, 0.8, 4.4);
+}
+
+function hoverHull3(t) {
+  const o = [-hw, -hh * 0.55, -hw * 0.6, -hh * 0.95, hw * 0.45, -hh * 0.75, hw + 3, -hh * 0.22, hw + 3, hh * 0.22, hw * 0.45, hh * 0.75, -hw * 0.6, hh * 0.95, -hw, hh * 0.55];
+  const FX = [hw * 0.55, -hw * 0.05, -hw * 0.65];
+  for (const y of [-1, 1]) for (const px of FX) rbox(px - 1.5, Math.min(y * hh * 0.6, y * (hh + 1.5)), 3, hh * 0.4 + 1.5, 0.5, sh(C.b, -0.08));
+  skirt(o, 3, t);
+  const i = box(o, 2.2, C.b);
+  camo(i);
+  for (const y of [-1, 1]) FX.forEach((px, k) => fan(px, y * (hh + 1.5), 5.4, t * 28 * y * (k % 2 ? -1 : 1)));
+  grill(hw * 0.2, -3.5, 3.5, 7, 5);
+  seam(hw * 0.38, -hh * 0.5, hw * 0.38, hh * 0.5);
+  seam(-hw * 0.42, -hh * 0.5, -hw * 0.42, hh * 0.5);
+  lamp(hw + 1.8, -2);
+  lamp(hw + 1.8, 2);
+  exh(-hw + 0.5, -hh * 0.4);
+  exh(-hw + 0.5, hh * 0.4);
+  tierMark(-hw * 0.5 + 2);
+  const p = T3.light;
+  barbette(p.main, 9.6, true);
+  barbette(p.front, 6.2, false);
+  barbette(p.rear, 6.2, false);
+}
+
+function vetHull3(ph, t) {
+  for (const y of [-1, 1]) trk(-hw - 1, hw + 1, y * (hh - 3.2), 6.6, ph);
+  const i = box(oM(), 2.6, C.b);
+  camo(i);
+  seam(hw - 6, -hh + 8, hw - 6, hh - 8);
+  seam(-hw * 0.45, -hh + 8, -hw * 0.45, hh - 8);
+  const n = 7;
+  const sw = (2 * hw - 8) / n;
+  for (const y of [-1, 1]) {
+    for (let k = 0; k < n; k++) {
+      const x0 = -hw + 3 + k * sw;
+      rbox(x0, y < 0 ? -hh - 0.3 : hh - 6.1, sw - 0.4, 6.4, 0.7, sh(C.b, -0.03));
+      bolt(x0 + 1, y * (hh - 3));
+      bolt(x0 + sw - 1.4, y * (hh - 3));
+    }
+    lamp(hw - 1.2, y * (hh - 8.6));
+    exh(-hw + 1.4, y * (hh - 9.6));
+  }
+  links(hw - 3.4, -5.7, 4);
+  cable(-hw + 14, hw - 14, -hh + 7.4);
+  tool(-hw + 14, hh - 7.6, 12);
+  ant(-hw * 0.45 + 3, hh - 8.5, 10, t);
+  tierMark(-hw * 0.45 - 4);
+  const p = T3.medium;
+  barbette(p.main, 10.4, false);
+  barbette(p.front, 7.8, false);
+  barbette(p.rear, 7.2, true);
+}
+
+function fortHull3(ph, t) {
+  const seg = [[-hw - 1, -hw / 3 - 1], [-hw / 3 + 1, hw / 3 - 1], [hw / 3 + 1, hw + 1]];
+  for (const y of [-1, 1]) for (const d of [hh - 2.8, hh - 8.4]) for (const [a, b] of seg) trk(a, b, y * d, 5.4, ph);
+  const i = box(oH(), 3, C.b, 0.9);
+  camo(i);
+  // цельный бронеборт поверх обоих рядов гусениц; траки видны только спереди и сзади
+  const fx0 = -hw + 3, fx1 = hw - 4, fw = 10;
+  const n = 6;
+  const sw = (fx1 - fx0) / n;
+  for (const y of [-1, 1]) {
+    const y0 = y < 0 ? -hh - 0.3 : hh - fw + 0.3;
+    box([fx0 + 2, y0, fx1 - 2, y0, fx1, y0 + 2, fx1, y0 + fw - 2, fx1 - 2, y0 + fw, fx0 + 2, y0 + fw, fx0, y0 + fw - 2, fx0, y0 + 2], 1.4, sh(C.b, -0.04), 0.6);
+    for (let k = 1; k < n; k++) seam(fx0 + k * sw, y0 + 1.2, fx0 + k * sw, y0 + fw - 1.2);
+    for (let k = 0; k < n; k++) {
+      bolt(fx0 + k * sw + 1.6, y * (hh - 1.6));
+      bolt(fx0 + (k + 1) * sw - 1.6, y * (hh - 1.6));
+    }
+    lamp(hw - 0.5, y * (hh - 11.6));
+    exh(-hw + 1.6, y * (hh - 12.4));
+  }
+  links(hw - 5, -6.2, 5);
+  grill(hw * 0.27, -5, 5, 10, 6);
+  // радар между главной и кормовой
+  X.save();
+  X.translate(-hw * 0.47, -hh + 12);
+  X.rotate(t * 2);
+  rr(-3.4, -0.6, 6.8, 1.2, 0.4);
+  fs("#6f746a", C.o, 0.3);
+  X.restore();
+  ci(-hw * 0.47, -hh + 12, 1);
+  fs("#3a3f36", C.o, 0.3);
+  // якорь-лебёдка у кормы (перк «Якорь»)
+  rbox(-hw + 3, -3.2, 4.5, 6.4, 0.6, "#3a3f36");
+  X.strokeStyle = "#8a8f84"; X.lineWidth = 0.5;
+  for (let k = -2.6; k < 3; k += 1) { X.beginPath(); X.moveTo(-hw + 3.4, k); X.lineTo(-hw + 7.1, k + 0.5); X.stroke(); }
+  tierMark(-hw * 0.47 + 6);
+  const p = T3.heavy;
+  barbette(p.main, 12, true);
+  barbette(p.front, 10, false);
+  barbette(p.rear, 8.2, false);
+}
+
+// малая башня на корпусе: x — позиция, a — мировой угол, kind — тип турели
+function smallTurret(x, a, type, sc, rec, fl, t) {
+  ci(x + 0.6, 0.9, 7 * sc);
+  fs("rgba(0,0,0,.32)");
+  X.save();
+  X.translate(x, 0);
+  X.rotate(a - ROT_HULL);
+  const prev = ROT;
+  ROT = a;
+  X.scale(sc, sc);
+  if (type === "ac") tAc(rec, fl);
+  else if (type === "round") tRound(rec, fl);
+  else tHeavy(rec, fl, t);
+  ROT = prev;
+  X.restore();
+}
+let ROT_HULL = 0;
+
+const LOOK3 = {
+  light: { hull: (ph, t) => hoverHull3(t), front: ["ac", 1], rear: ["ac", 0.85], main: (t) => { X.scale(1.02, 1.02); hexBody(t, true); }, gunL: 20, gunW: 2.1 },
+  medium: { hull: vetHull3, front: ["round", 1], rear: ["ac", 1], main: (t) => hexBody(t, true), gunL: 23, gunW: 2.4 },
+  heavy: { hull: fortHull3, front: ["heavy", 1], rear: ["round", 0.9], main: (t) => { X.scale(0.92, 0.92); heavyBody(t, true); }, gunL: 25, gunW: 3.1 },
+};
+
+// полный танк Mk.III в единицах базы; ctx в центре танка
+function drawMk3(ctx, kind, s) {
+  const L = LOOK3[kind];
+  const p = T3[kind];
+  ctx.save();
+  ctx.rotate(s.hull);
+  setup3(ctx, kind, s.hull);
+  ROT_HULL = s.hull;
+  X.fillStyle = "rgba(0,0,0,0.3)";
+  rr(-hw + 4, -hh + 6, hw * 2, hh * 2, 6);
+  X.fill();
+  L.hull(s.ph, s.time);
+  smallTurret(p.front, s.front, L.front[0], L.front[1], s.frec || 0, s.ffl || 0, s.time);
+  smallTurret(p.rear, s.rear, L.rear[0], L.rear[1], s.rrec || 0, s.rfl || 0, s.time);
+  // главная
+  X.save();
+  X.translate(p.main, 0);
+  X.rotate(s.main - s.hull);
+  ROT = s.main;
+  X.scale(0.95, 0.95);
+  L.main(s.time);
+  gun(8, 0, L.gunL, L.gunW, s.mrec || 0, s.mfl || 0, true);
+  X.restore();
+  ctx.restore();
+}
+
+// Mk.II для сравнения (как в игре, только ствол упрощён)
+function drawMk2(ctx, kind, s) {
+  const b = BASE[kind];
+  ctx.save();
+  ctx.rotate(s.hull);
+  ctx.fillStyle = "rgba(0,0,0,0.3)";
+  ctx.beginPath(); ctx.roundRect(-b * 1.15 + 4, -b * 0.82 + 6, b * 2.3, b * 1.64, 6); ctx.fill();
+  drawMk2Hull(ctx, kind, b, s.hull, s.ph, s.time);
+  drawMk2Turret2(ctx, kind, b, s.hull, s.front, 0, 0, s.time);
+  ctx.restore();
+  ctx.save();
+  const off = MK2_TURRETS[kind].main * b;
+  ctx.translate(Math.cos(s.hull) * off, Math.sin(s.hull) * off);
+  ctx.scale(0.86, 0.86);
+  ctx.rotate(s.main);
+  drawMk2MainBody(ctx, kind, b, s.main, s.time, true);
+  ROT = s.main;
+  gun(8, 0, kind === "heavy" ? 24 : 20, kind === "heavy" ? 3 : 2.1, 0, 0, true);
+  ctx.restore();
+}
+
+// ===== страница =====
+const INFO = {
+  light: {
+    name: "Ховер-III «Скат»", perk: "Глиссер", perkText: "Над водой и мелью скользит без замедления и может стрелять с глубокой воды. Сохраняет два заряда рывка.",
+    rows: [["ХП", 115, 150], ["Скорость", 225, 235], ["Радиус", 22, 25], ["Слоты", 3, 4], ["Рывок, с", 2.1, 1.9], ["Таран", 50, 65]],
+  },
+  medium: {
+    name: "Ветеран-III «Триада»", perk: "Перехват", perkText: "Входящий урон −15% (было −12%). Кормовая башня раз в 5 с сбивает торпеду, ракету или снаряд, летящий в танк сзади.",
+    rows: [["ХП", 145, 190], ["Скорость", 185, 190], ["Радиус", 25, 29], ["Слоты", 4, 5], ["Рывок, с", 3.0, 2.7], ["Таран", 75, 95]],
+  },
+  heavy: {
+    name: "Крепость-III «Линкор»", perk: "Якорь", perkText: "Не сдвигается: трос буксира, магнит, отбрасывание и РАСПИЛ не тащат танк. Урон от взрывов −40% (было −30%), щит +1.",
+    rows: [["ХП", 200, 260], ["Скорость", 150, 155], ["Радиус", 29, 33], ["Слоты", 5, 6], ["Рывок, с", 3.8, 3.5], ["Таран", 117, 150]],
+  },
+};
+
+const cards = [];
+for (const kind of ["light", "medium", "heavy"]) {
+  const I = INFO[kind];
+  const div = document.createElement("div");
+  div.className = "card";
+  const rows = I.rows.map(([n, a, b]) => `<tr><td>${n}</td><td>${a}</td><td><b>${b}</b></td></tr>`).join("");
+  div.innerHTML = `<canvas width="460" height="300"></canvas><h2>${I.name}</h2>
+    <p><span class="perk">${I.perk}:</span> ${I.perkText}</p>
+    <table><tr><th></th><th>Mk.II</th><th>Mk.III</th></tr>${rows}</table>`;
+  document.getElementById("big").appendChild(div);
+  cards.push({ kind, c: div.querySelector("canvas"), s: { main: 0, front: 0, rear: Math.PI, cd: 0, rrec: 0, rfl: 0, tracer: null } });
+}
+
+function angTo(a, b) { let d = (b - a) % TAU; if (d > Math.PI) d -= TAU; if (d < -Math.PI) d += TAU; return d; }
+
+function ground(ctx, w, h) {
+  ctx.fillStyle = "#2a2d31"; ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = "rgba(255,255,255,.035)"; ctx.lineWidth = 1;
+  for (let x = 0; x < w; x += 32) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+  for (let y = 0; y < h; y += 32) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+}
+
+let last = 0;
+function frame(ms) {
+  const t = ms / 1000;
+  const dt = Math.min(0.05, t - last);
+  last = t;
+  for (const cd of cards) {
+    const { kind, c, s } = cd;
+    const ctx = c.getContext("2d");
+    ground(ctx, c.width, c.height);
+    const b = BASE3[kind];
+    const U = 330 / (2 * b * 1.3 + 30);
+    const cx = c.width / 2, cy = c.height / 2;
+    s.hull = -0.25 + Math.sin(t * 0.35) * 0.35;
+    s.time = t;
+    s.ph = t * 8;
+    // цели: впереди и сзади, медленно ходят по кругу
+    const fa = s.hull + Math.sin(t * 0.7) * 0.9;
+    const ra = s.hull + Math.PI + Math.sin(t * 0.9 + 1) * 1.1;
+    const fx = cx + Math.cos(fa) * 190, fy = cy + Math.sin(fa) * 125;
+    const rx = cx + Math.cos(ra) * 190, ry = cy + Math.sin(ra) * 125;
+    s.main = s.hull + Math.sin(t * 0.5) * 0.6;
+    s.front += angTo(s.front, Math.atan2(fy - cy, fx - cx)) * Math.min(1, dt * 5);
+    s.rear += angTo(s.rear, Math.atan2(ry - cy, rx - cx)) * Math.min(1, dt * 5);
+    // сектор кормовой башни
+    const rp = T3[kind].rear * U;
+    const rcx = cx + Math.cos(s.hull) * rp, rcy = cy + Math.sin(s.hull) * rp;
+    ctx.fillStyle = "rgba(255,211,77,.07)";
+    ctx.beginPath(); ctx.moveTo(rcx, rcy); ctx.arc(rcx, rcy, 220, s.hull + Math.PI / 2, s.hull + Math.PI * 1.5); ctx.closePath(); ctx.fill();
+    // стрельба кормовой
+    s.cd -= dt;
+    if (s.rrec > 0) s.rrec = Math.max(0, s.rrec - 6 * dt);
+    if (s.rfl > 0) s.rfl -= dt;
+    if (s.cd <= 0) { s.cd = 0.9; s.rrec = 1.6; s.rfl = 0.07; s.tracer = { k: 0, x0: rcx, y0: rcy, x1: rx, y1: ry }; }
+    for (const [x, y] of [[fx, fy], [rx, ry]]) {
+      ctx.strokeStyle = "rgba(255,80,60,.8)"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(x, y, 12, 0, TAU); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x - 6, y); ctx.lineTo(x + 6, y); ctx.moveTo(x, y - 6); ctx.lineTo(x, y + 6); ctx.stroke();
+    }
+    ctx.save(); ctx.translate(cx, cy); ctx.scale(U, U); drawMk3(ctx, kind, s); ctx.restore();
+    if (s.tracer) {
+      const tr = s.tracer;
+      tr.k += dt * 4;
+      if (tr.k < 1) {
+        const x = tr.x0 + (tr.x1 - tr.x0) * tr.k, y = tr.y0 + (tr.y1 - tr.y0) * tr.k;
+        ctx.fillStyle = "#ffd34d"; ctx.beginPath(); ctx.arc(x, y, 3, 0, TAU); ctx.fill();
+      } else s.tracer = null;
+    }
+  }
+  // игровой масштаб: Mk.II и Mk.III по парам
+  const c = document.getElementById("cmp");
+  const ctx = c.getContext("2d");
+  ground(ctx, c.width, c.height);
+  ["light", "medium", "heavy"].forEach((kind, i) => {
+    const x2 = 90 + i * 340, x3 = x2 + 150, y = 100;
+    const s = { hull: 0, main: 0, front: 0, rear: Math.PI, time: t, ph: t * 8 };
+    ctx.save(); ctx.translate(x2, y); ctx.scale(MK2_VIS * BASE[kind] / BASE[kind], MK2_VIS); drawMk2(ctx, kind, s); ctx.restore();
+    ctx.save(); ctx.translate(x3, y); ctx.scale(MK3_VIS, MK3_VIS); drawMk3(ctx, kind, s); ctx.restore();
+    ctx.fillStyle = "#8b95a0"; ctx.font = "12px Segoe UI"; ctx.textAlign = "center";
+    ctx.fillText("Mk.II", x2, 180); ctx.fillStyle = "#ffd34d"; ctx.fillText("Mk.III", x3, 180);
+  });
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eefc0a17c5d101a428ff54f6d3632afb, type: 3}
+  m_Name: Turret_Shotgun
+  m_EditorClassIdentifier: SnowTD.Runtime::SnowTD.Defense.TurretDefinition
+  displayName: "\u0414\u0440\u043E\u0431\u043E\u0432\u0430\u044F \u0442\u0443\u0440\u0435\u043B\u044C"
+  icon: {fileID: 21300000, guid: 65f99f8e7404c954ab3a502ee6601dde, type: 3}
+  baseSprite: {fileID: 21300000, guid: b65388319c16e5548a0c68a05f03f5a8, type: 3}
+  gunSprite: {fileID: 21300000, guid: 65f99f8e7404c954ab3a502ee6601dde, type: 3}
+  baseSize: 1.2
+  gunSize: 1.4
+  footprint: {x: 1, y: 1}
+  colliderRadius: 0.42
+  maxHealth: 280
+  surface:
+    armorClass: 2
+    thickness: 3
+    isFlesh: 0
+  fireSound: 6
+  fireKind: 0
+  minRange: 0
+  range: 7
+  turnSpeed: 180
+  aimTolerance: 8
+  warmupSeconds: 0.2
+  burstCount: 1
+  burstInterval: 0.15
+  cooldownSeconds: 1.1
+  spreadDegrees: 1
+  ammo: {fileID: 11400000, guid: f9960677cc89f68498f90ea5e629705b, type: 2}
+  muzzleVelocity: 60
+  damageMultiplier: 1
+  muzzleOffset: 0.6
+  shellSprite: {fileID: 0}
+  shellDamage: 120
+  shellRadius: 2.5
+  shellPenetration: 2
+  shellFlightSeconds: 2.2
+  scatterRadius: 1.5
+  pelletsPerShot: 8
+  pelletSpreadDegrees: 22
+  knockback: 1.2
+  flameConeDegrees: 40
+  flameDamage: 14
+  igniteSeconds: 4
+  beamConeDegrees: 22
+  beamSlowFactor: 0.6
+  requiresPower: 0
+  ammoResource: 4
+  ammoCapacity: 60
+  ammoPerShot: 1
+  defaultPriority: 0
+  maxLevel: 3
+  upgradeCost:
+  - type: 1
+    amount: 8
+  - type: 3
+    amount: 2
+  upgradeDamage: 0.25
+  upgradeRange: 0.1
+  upgradeHealth: 0.3
+  upgradeCooldown: 0.12
+  noiseRadius: 24
+  cameraShake: 0.08
+  recoilDistance: 0.1
+  muzzleFlashColor: {r: 1, g: 0.75, b: 0.4, a: 0.95}

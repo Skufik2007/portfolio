@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Кузница Историй</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.22.10/babel.min.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+
+    // Main App Component
+    function App() {
+      const [isLoggedIn, setIsLoggedIn] = useState(false);
+      const [currentPage, setCurrentPage] = useState('home');
+      const [comments, setComments] = useState([]);
+      const [newComment, setNewComment] = useState('');
+      const [userRating, setUserRating] = useState('');
+      const [userViews, setUserViews] = useState('');
+
+      // Load comments from localStorage
+      useEffect(() => {
+        const storedComments = JSON.parse(localStorage.getItem('comments') || '[]');
+        setComments(storedComments);
+      }, []);
+
+      // Save comments to localStorage
+      useEffect(() => {
+        localStorage.setItem('comments', JSON.stringify(comments));
+      }, [comments]);
+
+      // Handle comment submission
+      const handleCommentSubmit = (e) => {
+        e.preventDefault();
+        if (newComment.trim()) {
+          const newCommentObj = {
+            id: Date.now(),
+            username: 'Пользователь', // Placeholder; replace with actual user data
+            text: newComment,
+            date: new Date().toLocaleDateString('ru-RU'),
+            likes: 0,
+            dislikes: 0,
+          };
+          setComments([...comments, newCommentObj]);
+          setNewComment('');
+        }
+      };
+
+      // Handle login/logout
+      const handleLogin = () => setIsLoggedIn(true);
+      const handleLogout = () => setIsLoggedIn(false);
+
+      // Navigation handler
+      const navigate = (page) => setCurrentPage(page);
+
+      // Render different pages
+      const renderPage = () => {
+        switch (currentPage) {
+          case 'home':
+            return <HomePage navigate={navigate} isLoggedIn={isLoggedIn} />;
+          case 'story':
+            return (
+              <StoryPage
+                navigate={navigate}
+                isLoggedIn={isLoggedIn}
+                comments={comments}
+                newComment={newComment}
+                setNewComment={setNewComment}
+                handleCommentSubmit={handleCommentSubmit}
+                userRating={userRating}
+                setUserRating={setUserRating}
+                userViews={userViews}
+                setUserViews={setUserViews}
+              />
+            );
+          case 'login':
+            return <LoginPage navigate={navigate} handleLogin={handleLogin} />;
+          case 'signup':
+            return <SignUpPage navigate={navigate} />;
+          case 'rate':
+            return <RatePage navigate={navigate} />;
+          default:
+            return <HomePage navigate={navigate} isLoggedIn={isLoggedIn} />;
+        }
+      };
+
+      return (
+        <div className="min-h-screen bg-gray-100">
+          <NavBar isLoggedIn={isLoggedIn} navigate={navigate} handleLogout={handleLogout} />
+          {renderPage()}
+        </div>
+      );
+    }
+
+    // Navigation Bar Component
+    function NavBar({ isLoggedIn, navigate, handleLogout }) {
+      return (
+        <nav className="bg-blue-600 text-white p-4 flex justify-between items-center">
+          <div className="text-2xl font-bold">Кузница Историй</div>
+          <div className="flex space-x-4">
+            {!isLoggedIn ? (
+              <>
+                <button onClick={() => navigate('login')} className="hover:underline">Войти</button>
+                <button onClick={() => navigate('signup')} className="hover:underline">Зарегистрироваться</button>
+              </>
+            ) : (
+              <div className="flex items-center space-x-4">
+                <div className="flex items-center space-x-2">
+                  <span className="bg-gray-300 text-gray-800 rounded-full w-8 h-8 flex items-center justify-center">П</span>
+                  <span>Пользователь</span>
+                </div>
+                <div className="relative group">
+                  <button className="hover:underline">Меню</button>
+                  <div className="absolute hidden group-hover:block bg-white text-black shadow-md rounded mt-2">
+                    <button onClick={() => navigate('profile')} className="block px-4 py-2 hover:bg-gray-100 w-full text-left">Профиль</button>
+                    <button onClick={() => navigate('mystories')} className="block px-4 py-2 hover:bg-gray-100 w-full text-left">Мои истории</button>
+                    <button onClick={() => navigate('settings')} className="block px-4 py-2 hover:bg-gray-100 w-full text-left">Настройки</button>
+                    <button onClick={handleLogout} className="block px-4 py-2 hover:bg-gray-100 w-full text-left">Выйти</button>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        </nav>
+      );
+    }
+
+    // Home Page Component
+    function HomePage({ navigate, isLoggedIn }) {
+      const stories = [
+        { title: 'Затерянный город Зорат', genres: ['Приключения', 'Фэнтези'], description: 'Авантюрист находит карту, ведущую к легендарному городу, спрятанному в джунглях.' },
+        { title: 'Неоновые мечты', genres: ['Фантастика', 'Детектив'], description: 'Киберпанковская детективная история в дистопическом будущем, где воспоминания можно покупать и продавать.' },
+        { title: 'Шепот во тьме', genres: ['Ужасы', 'Триллер'], description: 'Психологический хоррор о писателе, который переезжает в дом с тревожным прошлым.' },
+        { title: 'Заводная принцесса', genres: ['Романтика', 'Стимпанк'], description: 'Стимпанковская романтика об изобретателе, влюбившемся в автоматона с загадочным прошлым.' },
+        { title: 'Ученик алхимика', genres: ['Фэнтези', 'Детектив'], description: 'Молодой ученик обнаруживает секретную формулу своего мастера для вечной жизни, но какой ценой?' },
+        { title: 'Последнее послание', genres: ['Фантастика', 'Триллер'], description: 'Триллер о путешествиях во времени, где человек получает послание от своего будущего я, предупреждающее о надвигающейся катастрофе.' },
+      ];
+
+      return (
+        <div className="container mx-auto p-4">
+          <h2 className="text-2xl font-bold mb-4">Избранные интерактивные истории</h2>
+          {isLoggedIn && (
+            <div className="mb-4">
+              <button className="bg-blue-600 text-white px-4 py-2 rounded">Загрузить историю</button>
+            </div>
+          )}
+          <div className="mb-4">
+            <label className="mr-2">Сортировать по:</label>
+            <select className="border rounded p-2">
+              <option>Самые популярные</option>
+              <option>Высший рейтинг</option>
+              <option>Больше всего просмотров</option>
+              <option>Новейшие</option>
+            </select>
+          </div>
+          <div className="mb-4">
+            {['Все', 'Приключения', 'Фэнтези', 'Детектив', 'Романтика', 'Фантастика', 'Ужасы'].map((genre) => (
+              <button key={genre} className="mr-2 px-4 py-2 bg-gray-200 rounded hover:bg-gray-300">{genre}</button>
+            ))}
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {stories.map((story) => (
+              <div key={story.title} className="border rounded p-4 bg-white shadow">
+                <button onClick={() => navigate('story')} className="text-xl font-bold mb-2 hover:underline">{story.title}</button>
+                <p className="mb-2">{story.description}</p>
+                <div className="flex space-x-2">
+                  {story.genres.map((genre) => (
+                    <span key={genre} className="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm">{genre}</span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="flex justify-center space-x-2 mt-4">
+            {[1, 2, 3].map((page) => (
+              <button key={page} className="px-4 py-2 bg-gray-200 rounded hover:bg-gray-300">{page}</button>
+            ))}
+          </div>
+        </div>
+      );
+    }
+
+    // Story Page Component
+    function StoryPage({ navigate, isLoggedIn, comments, newComment, setNewComment, handleCommentSubmit, userRating, setUserRating, userViews, setUserViews }) {
+      return (
+        <div className="container mx-auto p-4">
+          <button onClick={() => navigate('home')} className="mb-4 text-blue-600 hover:underline">Назад к историям</button>
+          <div className="border rounded p-4 bg-white shadow">
+            <h1 className="text-2xl font-bold mb-2">Затерянный город Зорат</h1>
+            <div className="flex items-center mb-2">
+              <input
+                type="number"
+                min="0"
+                max="5"
+                step="0.1"
+                value={userRating}
+                onChange={(e) => setUserRating(e.target.value)}
+                placeholder="Введите рейтинг (0-5)"
+                className="border rounded p-2 mr-2 w-32"
+              />
+              <input
+                type="number"
+                min="0"
+                value={userViews}
+                onChange={(e) => setUserViews(e.target.value)}
+                placeholder="Введите просмотры"
+                className="border rounded p-2 w-32"
+              />
+            </div>
+            <div className="flex space-x-2 mb-2">
+              <span className="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm">Приключения</span>
+              <span className="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm">Фэнтези</span>
+            </div>
+            <div className="flex items-center mb-2">
+              <span className="bg-gray-300 text-gray-800 rounded-full w-8 h-8 flex items-center justify-center mr-2">Д</span>
+              <span>ДжонДоу42 • Опубликовано 15 июня 2023</span>
+            </div>
+            <h2 className="text-xl font-bold mb-2">Об этой истории</h2>
+            <p className="mb-4">
+              "Затерянный город Зорат" — это интерактивное приключение, где вы играете за археолога, который находит древнюю карту, ведущую к легендарному городу, спрятанному глубоко в джунглях Амазонки. Ваши выборы определят, раскроете ли вы секреты города, станете жертвой его ловушек или частью его темной истории.
+            </p>
+            <h2 className="text-xl font-bold mb-2">Особенности</h2>
+            <ul className="list-disc pl-5 mb-4">
+              <li>Множество концовок в зависимости от ваших выборов</li>
+              <li>Глубокая проработка мира с детальными описаниями</li>
+              <li>Элементы решения головоломок</li>
+              <li>Отношения с персонажами, влияющие на сюжет</li>
+              <li>Примерно 45-60 минут игрового процесса</li>
+            </ul>
+            <h2 className="text-xl font-bold mb-2">Предупреждения о содержании</h2>
+            <p className="mb-4">Эта история содержит темы исследования, древних проклятий и легкой опасности. Подходит для возраста 13+.</p>
+            <a href="2.html" className="bg-blue-600 text-white px-4 py-2 rounded mb-4 inline-block">Играть в историю</a>
+            {isLoggedIn && (
+              <>
+                <h2 className="text-xl font-bold mb-2">Оставить комментарий</h2>
+                <form onSubmit={handleCommentSubmit} className="mb-4">
+                  <div className="flex items-center">
+                    <span className="bg-gray-300 text-gray-800 rounded-full w-8 h-8 flex items-center justify-center mr-2">П</span>
+                    <textarea
+                      value={newComment}
+                      onChange={(e) => setNewComment(e.target.value)}
+                      placeholder="Напишите ваш комментарий..."
+                      className="border rounded p-2 flex-grow"
+                      rows="3"
+                    ></textarea>
+                  </div>
+                  <button type="submit" className="bg-blue-600 text-white px-4 py-2 rounded mt-2">Опубликовать комментарий</button>
+                </form>
+              </>
+            )}
+            <h2 className="text-xl font-bold mb-2">Комментарии ({comments.length})</h2>
+            {comments.length > 0 ? (
+              comments.map((comment) => (
+                <div key={comment.id} className="border-t pt-2 mb-2">
+                  <div className="flex items-center">
+                    <span className="bg-gray-300 text-gray-800 rounded-full w-8 h-8 flex items-center justify-center mr-2">{comment.username[0]}</span>
+                    <span>{comment.username} • {comment.date}</span>
+                  </div>
+                  <p className="mt-1">{comment.text}</p>
+                  <div className="flex space-x-4 mt-1">
+                    <button className="text-gray-600 hover:text-blue-600">{comment.likes} Нравится</button>
+                    <button className="text-gray-600 hover:text-blue-600">{comment.dislikes} Не нравится</button>
+                  </div>
+                </div>
+              ))
+            ) : (
+              <p>Комментариев пока нет. Будьте первым, кто оставит комментарий!</p>
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    // Login Page Component
+    function LoginPage({ navigate, handleLogin }) {
+      return (
+        <div className="container mx-auto p-4 max-w-md">
+          <h2 className="text-2xl font-bold mb-4">Войти</h2>
+          <form>
+            <input type="email" placeholder="Электронная почта" className="border rounded p-2 mb-2 w-full" />
+            <input type="password" placeholder="Пароль" className="border rounded p-2 mb-2 w-full" />
+            <a href="#" className="text-blue-600 hover:underline mb-2 block">Забыли пароль?</a>
+            <button type="button" onClick={handleLogin} className="bg-blue-600 text-white px-4 py-2 rounded w-full">Войти</button>
+          </form>
+          <p className="mt-4">
+            Нет аккаунта? <button onClick={() => navigate('signup')} className="text-blue-600 hover:underline">Зарегистрироваться</button>
+          </p>
+        </div>
+      );
+    }
+
+    // Sign Up Page Component
+    function SignUpPage({ navigate }) {
+      return (
+        <div className="container mx-auto p-4 max-w-md">
+          <h2 className="text-2xl font-bold mb-4">Создать аккаунт</h2>
+          <form>
+            <input type="text" placeholder="Имя пользователя" className="border rounded p-2 mb-2 w-full" />
+            <input type="email" placeholder="Электронная почта" className="border rounded p-2 mb-2 w-full" />
+            <input type="password" placeholder="Пароль" className="border rounded p-2 mb-2 w-full" />
+            <p className="text-sm text-gray-600 mb-2">Используйте 8 или более символов, включая буквы, цифры и символы</p>
+            <button type="submit" className="bg-blue-600 text-white px-4 py-2 rounded w-full">Зарегистрироваться</button>
+          </form>
+          <p className="mt-4">
+            Уже есть аккаунт? <button onClick={() => navigate('login')} className="text-blue-600 hover:underline">Войти</button>
+          </p>
+        </div>
+      );
+    }
+
+    // Rate Page Component
+    function RatePage({ navigate }) {
+      return (
+        <div className="container mx-auto p-4 max-w-md">
+          <h2 className="text-2xl font-bold mb-4">Оценить эту историю</h2>
+          <form>
+            <div className="flex mb-4">
+              {[1, 2, 3, 4, 5].map((star) => (
+                <button key={star} type="button" className="text-2xl text-gray-300 hover:text-yellow-400">★</button>
+              ))}
+            </div>
+            <textarea placeholder="Ваш отзыв (необязательно)" className="border rounded p-2 mb-2 w-full" rows="4"></textarea>
+            <button type="submit" className="bg-blue-600 text-white px-4 py-2 rounded w-full">Отправить оценку</button>
+          </form>
+        </div>
+      );
+    }
+
+    // Render the app
+    ReactDOM.render(<App />, document.getElementById('root'));
+  </script>
+</body>
+</html>

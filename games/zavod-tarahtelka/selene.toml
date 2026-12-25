@@ -1,0 +1,3 @@
+std = "roblox"
+# Generate the Roblox standard library once into roblox.yml and never auto-update it.
+roblox-std-source = "pinned"

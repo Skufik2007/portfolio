@@ -1,0 +1,46 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="SnowTD.uss" />
+    <Style src="WorldHud.uss" />
+    <ui:VisualElement class="world-hud" picking-mode="Ignore">
+        <ui:VisualElement class="clock" picking-mode="Ignore">
+            <ui:Label name="phase" text="ДЕНЬ 1" class="clock-phase" />
+            <ui:Label name="phase-sub" text="" class="clock-sub" />
+            <ui:VisualElement class="core-row" picking-mode="Ignore">
+                <ui:Label text="Ядро" class="core-label" />
+                <ui:VisualElement class="core-bar"><ui:VisualElement name="core-fill" class="core-fill" /></ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="feed" class="feed" picking-mode="Ignore" />
+        <ui:Label name="wave-north" class="wave-mark wave-north" />
+        <ui:Label name="wave-south" class="wave-mark wave-south" />
+        <ui:Label name="wave-east" class="wave-mark wave-east" />
+        <ui:Label name="wave-west" class="wave-mark wave-west" />
+        <ui:VisualElement name="hint-card" class="hint-card" picking-mode="Ignore">
+            <ui:VisualElement class="hint-head" picking-mode="Ignore">
+                <ui:Label name="hint-topic" text="" class="hint-topic" picking-mode="Ignore" />
+                <ui:Label name="hint-hide" text="" class="hint-hide" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:Label name="hint-text" text="" class="hint-text" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="demo-overlay" class="end-overlay">
+            <ui:VisualElement class="end-panel demo-panel">
+                <ui:Label text="ДОРОГА НА СЕВЕРСК" class="end-title" />
+                <ui:Label name="demo-text" text="" class="end-reason demo-text" />
+                <ui:VisualElement name="demo-stats" class="demo-stats" />
+                <ui:Label name="demo-thanks" text="Это конец демо. Спасибо, что прошли его!" class="demo-thanks" />
+                <ui:Button name="demo-new" text="Новый путь" class="menu-button" />
+                <ui:Button name="demo-menu" text="В главное меню" class="menu-button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="end-overlay" class="end-overlay">
+            <ui:VisualElement class="end-panel">
+                <ui:Label name="end-title" text="" class="end-title" />
+                <ui:Label name="end-reason" text="" class="end-reason" />
+                <ui:Label name="end-stats" text="" class="end-stats" />
+                <ui:Button name="end-continue" text="Вернуться к последнему рассвету" class="menu-button" style="display: none;" />
+                <ui:Button name="end-retry" text="Начать заново" class="menu-button" />
+                <ui:Button name="end-menu" text="В главное меню" class="menu-button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

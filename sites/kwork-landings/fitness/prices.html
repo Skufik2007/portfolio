@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Абонементы и цены | Пульс</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,500;0,800;0,900;1,800;1,900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.pl{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:36px 32px;display:flex;flex-direction:column}
+.pl.best{background:var(--lime);color:#0d0e10;border-color:var(--lime);transform:translateY(-14px)}
+.pl .nm{font-family:Rubik;font-weight:800;text-transform:uppercase;font-size:24px}
+.pl .ds{font-size:14px;opacity:.7;margin-top:4px}
+.pl .pr{font-family:Rubik;font-weight:900;font-size:54px;line-height:1;margin:28px 0 4px;letter-spacing:-2px}
+.pl .pr small{font-size:18px;font-weight:500;letter-spacing:0}
+.pl .pm{font-size:14px;opacity:.7}
+.pl ul{list-style:none;margin:26px 0 30px;flex:1}
+.pl li{padding:11px 0;border-top:1px solid var(--line);font-size:15px;display:flex;gap:10px}
+.pl.best li{border-color:rgba(0,0,0,.15)}
+.pl li:before{content:"✓";font-weight:800;color:var(--lime)}
+.pl.best li:before{color:#0d0e10}
+.pl .btn{width:100%}
+.pl.best .btn{background:#0d0e10;color:#fff}
+.pl .hit{align-self:flex-start;background:#0d0e10;color:var(--lime);font-size:12px;font-weight:700;padding:4px 12px;border-radius:20px;margin-bottom:14px}
+.extra{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ex{border:1px solid var(--line);border-radius:20px;padding:26px}
+.ex b{display:block;font-size:17px}
+.ex p{color:var(--mute);font-size:14px;margin:6px 0 16px}
+.ex span{font-family:Rubik;font-weight:800;font-size:24px;color:var(--lime)}
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.ct .im{border-radius:26px;overflow:hidden;height:440px}
+.ct .info{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:44px}
+.ct .info h2{font-family:Rubik;font-weight:800;text-transform:uppercase;font-size:40px;line-height:1;margin:14px 0 26px}
+.ct .info div{display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid var(--line)}
+.ct .info div span{color:var(--mute)}
+.ct .info div b{font-weight:600}
+</style>
+<link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+<header class="solid"><div class="wrap">
+  <a class="logo" href="index.html"><i></i>ПУЛЬС</a>
+  <nav><a href="index.html">Клуб</a><a href="schedule.html">Расписание и тренеры</a><a class="on" href="prices.html">Абонементы</a><a href="#contacts">Контакты</a></nav>
+  <a class="btn btn-l" href="index.html#trial">Пробная тренировка</a>
+</div></header>
+
+<div class="phead" style="background-image:url('https://images.unsplash.com/photo-1576678927484-cc907957088c?w=2000&q=80&auto=format&fit=crop')"><div class="wrap">
+  <div class="k">Цены</div>
+  <h1>Абонементы <em>без переплат</em></h1>
+  <p>Никаких скрытых платежей и обязательных допуслуг. Можно оплатить частями без процентов.</p>
+</div></div>
+
+<section><div class="wrap">
+  <div class="plans">
+    <div class="pl"><div class="nm">Старт</div><div class="ds">Чтобы попробовать</div><div class="pr">3 900 <small>₽</small></div><div class="pm">1 месяц</div><ul><li>Тренажёрный зал и кардио</li><li>Групповые занятия</li><li>Вводная тренировка</li><li>Доступ с 7:00 до 23:00</li></ul><a class="btn btn-o" href="#">Купить</a></div>
+    <div class="pl best"><div class="hit">ВЫБОР 70% КЛИЕНТОВ</div><div class="nm">Год 24/7</div><div class="ds">Максимум выгоды</div><div class="pr">29 900 <small>₽</small></div><div class="pm">12 месяцев · 2 490 ₽ в месяц</div><ul><li>Все зоны клуба круглосуточно</li><li>Безлимит групповых занятий</li><li>3 персональные тренировки</li><li>Заморозка до 60 дней</li><li>Гостевые визиты для друга</li></ul><a class="btn" href="#">Купить со скидкой</a></div>
+    <div class="pl"><div class="nm">Полгода</div><div class="ds">Для уверенного старта</div><div class="pr">17 900 <small>₽</small></div><div class="pm">6 месяцев · 2 980 ₽ в месяц</div><ul><li>Все зоны клуба</li><li>Групповые занятия</li><li>1 персональная тренировка</li><li>Заморозка до 30 дней</li></ul><a class="btn btn-o" href="#">Купить</a></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="sh"><div><div class="k">Дополнительно</div><h2>Услуги <em>клуба</em></h2></div></div>
+  <div class="extra">
+    <div class="ex"><b>Персональная тренировка</b><p>60 минут с тренером по вашей программе</p><span>от 1 800 ₽</span></div>
+    <div class="ex"><b>Пакет 10 персональных</b><p>Выгоднее разовых на 20%</p><span>14 400 ₽</span></div>
+    <div class="ex"><b>Анализ состава тела</b><p>Вес, мышцы, жир, вода и рекомендации</p><span>900 ₽</span></div>
+    <div class="ex"><b>Разовое посещение</b><p>Все зоны клуба на один день</p><span>700 ₽</span></div>
+  </div>
+</div></section>
+
+<section id="contacts" style="padding-top:0"><div class="wrap">
+  <div class="ct">
+    <div class="im"><img src="https://images.unsplash.com/photo-1637430308606-86576d8fef3c?w=900&q=80&auto=format&fit=crop" alt=""></div>
+    <div class="info">
+      <div class="k" style="display:block;border:0;padding:0">Контакты</div>
+      <h2>Ждём в клубе</h2>
+      <div><span>Адрес</span><b>пр. Спортивный, 7</b></div>
+      <div><span>Телефон</span><b>+7 (999) 000-00-00</b></div>
+      <div><span>Режим работы</span><b>Круглосуточно</b></div>
+      <div><span>Парковка</span><b>Бесплатно, 60 мест</b></div>
+      <a class="btn btn-l" style="margin-top:26px;width:100%" href="index.html#trial">Записаться на пробную тренировку</a>
+    </div>
+  </div>
+</div></section>
+
+<footer style="margin-top:0"><div class="wrap">
+  <div><div class="logo"><i></i>ПУЛЬС</div><p style="margin-top:14px">Фитнес-клуб 24/7<br>для тех, кто любит двигаться</p></div>
+  <div><h4>Клуб</h4><p>Направления<br>Тренеры<br>Расписание</p></div>
+  <div><h4>Клиентам</h4><p>Абонементы<br>Заморозка<br>Правила клуба</p></div>
+  <div><h4>Контакты</h4><p>пр. Спортивный, 7<br>+7 (999) 000-00-00<br>Открыто 24/7</p></div>
+  <div class="cp"><span>© 2026 Фитнес-клуб «Пульс»</span><span>Политика конфиденциальности</span></div>
+</div></footer>
+<script src="mobile.js"></script>
+</body>
+</html>

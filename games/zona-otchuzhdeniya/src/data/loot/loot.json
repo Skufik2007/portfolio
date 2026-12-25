@@ -1,0 +1,839 @@
+{
+  "comment": "Лут. containers — типы контейнеров (сетка, время обыска одного предмета). tables — таблицы: rolls — сколько бросков, emptyChance — шанс пустого контейнера, entries — варианты (id конкретного предмета или фильтр cat/tags/maxRarity) с весом w; вес фильтров умножается на rarityWeight по редкости предмета. count — диапазон количества для стаков.",
+  "rarityWeight": {
+    "1": 10,
+    "2": 5,
+    "3": 2,
+    "4": 0.7,
+    "5": 0.2
+  },
+  "containers": {
+    "weapon_box": {
+      "name": "Оружейный ящик",
+      "grid": [
+        6,
+        4
+      ],
+      "searchPerItem": 0.9
+    },
+    "ammo_box": {
+      "name": "Ящик с патронами",
+      "grid": [
+        4,
+        3
+      ],
+      "searchPerItem": 0.6
+    },
+    "med_bag": {
+      "name": "Медицинская сумка",
+      "grid": [
+        3,
+        3
+      ],
+      "searchPerItem": 0.7
+    },
+    "tool_box": {
+      "name": "Ящик с инструментами",
+      "grid": [
+        5,
+        3
+      ],
+      "searchPerItem": 0.8
+    },
+    "safe": {
+      "name": "Сейф",
+      "grid": [
+        3,
+        3
+      ],
+      "searchPerItem": 1.1
+    },
+    "computer": {
+      "name": "Компьютер",
+      "grid": [
+        2,
+        3
+      ],
+      "searchPerItem": 1.2
+    },
+    "jacket": {
+      "name": "Куртка",
+      "grid": [
+        2,
+        2
+      ],
+      "searchPerItem": 0.6
+    },
+    "stash": {
+      "name": "Схрон",
+      "grid": [
+        5,
+        5
+      ],
+      "searchPerItem": 1
+    },
+    "fridge": {
+      "name": "Холодильник",
+      "grid": [
+        4,
+        3
+      ],
+      "searchPerItem": 0.6
+    },
+    "cash_register": {
+      "name": "Касса",
+      "grid": [
+        3,
+        2
+      ],
+      "searchPerItem": 0.8
+    },
+    "range_ammo": {
+      "name": "Стеллаж с патронами (тир)",
+      "grid": [
+        8,
+        8
+      ],
+      "searchPerItem": 0
+    },
+    "range_weapons": {
+      "name": "Оружейная стойка (тир)",
+      "grid": [
+        10,
+        8
+      ],
+      "searchPerItem": 0
+    },
+    "body": {
+      "name": "Тело",
+      "grid": [
+        1,
+        1
+      ],
+      "searchPerItem": 0.8
+    },
+    "loose": {
+      "name": "На полу",
+      "grid": [
+        1,
+        1
+      ],
+      "searchPerItem": 0
+    }
+  },
+  "tables": {
+    "weapon_box": {
+      "rolls": [
+        1,
+        3
+      ],
+      "emptyChance": 0.1,
+      "entries": [
+        {
+          "cat": "weapon",
+          "w": 3
+        },
+        {
+          "cat": "magazine",
+          "w": 4
+        },
+        {
+          "cat": "mod",
+          "w": 5
+        },
+        {
+          "cat": "ammo",
+          "w": 6,
+          "count": [
+            15,
+            50
+          ]
+        },
+        {
+          "cat": "grenade",
+          "w": 2
+        },
+        {
+          "cat": "armor",
+          "w": 1,
+          "maxRarity": 3
+        },
+        {
+          "cat": "helmet",
+          "w": 1,
+          "maxRarity": 3
+        }
+      ]
+    },
+    "ammo_box": {
+      "rolls": [
+        1,
+        3
+      ],
+      "emptyChance": 0.08,
+      "entries": [
+        {
+          "cat": "ammo",
+          "w": 10,
+          "count": [
+            20,
+            60
+          ]
+        },
+        {
+          "cat": "magazine",
+          "w": 2
+        },
+        {
+          "cat": "grenade",
+          "w": 1
+        }
+      ]
+    },
+    "med_bag": {
+      "rolls": [
+        1,
+        3
+      ],
+      "emptyChance": 0.1,
+      "entries": [
+        {
+          "cat": "medical",
+          "w": 10
+        },
+        {
+          "tags": [
+            "medsupply"
+          ],
+          "w": 5
+        }
+      ]
+    },
+    "tool_box": {
+      "rolls": [
+        1,
+        3
+      ],
+      "emptyChance": 0.12,
+      "entries": [
+        {
+          "tags": [
+            "tools"
+          ],
+          "w": 8
+        },
+        {
+          "tags": [
+            "parts"
+          ],
+          "w": 8
+        },
+        {
+          "tags": [
+            "electronics"
+          ],
+          "w": 3,
+          "maxRarity": 3
+        },
+        {
+          "tags": [
+            "fuel"
+          ],
+          "w": 1
+        },
+        {
+          "tags": [
+            "repair"
+          ],
+          "w": 0.5
+        }
+      ]
+    },
+    "safe": {
+      "rolls": [
+        1,
+        3
+      ],
+      "emptyChance": 0.05,
+      "entries": [
+        {
+          "id": "money_k",
+          "w": 8,
+          "count": [
+            5000,
+            40000
+          ]
+        },
+        {
+          "id": "money_usd",
+          "w": 3,
+          "count": [
+            50,
+            400
+          ]
+        },
+        {
+          "id": "money_eur",
+          "w": 2,
+          "count": [
+            50,
+            300
+          ]
+        },
+        {
+          "tags": [
+            "valuables"
+          ],
+          "w": 11
+        },
+        {
+          "tags": [
+            "intel"
+          ],
+          "w": 2
+        },
+        {
+          "cat": "key",
+          "w": 1
+        }
+      ]
+    },
+    "computer": {
+      "rolls": [
+        1,
+        2
+      ],
+      "emptyChance": 0.25,
+      "entries": [
+        {
+          "tags": [
+            "electronics"
+          ],
+          "w": 10
+        },
+        {
+          "id": "b_gpu",
+          "w": 0.6
+        },
+        {
+          "id": "b_flash",
+          "w": 1
+        }
+      ]
+    },
+    "jacket": {
+      "rolls": [
+        1,
+        2
+      ],
+      "emptyChance": 0.3,
+      "entries": [
+        {
+          "cat": "key",
+          "w": 2
+        },
+        {
+          "tags": [
+            "household"
+          ],
+          "w": 8
+        },
+        {
+          "id": "money_k",
+          "w": 4,
+          "count": [
+            300,
+            4000
+          ]
+        },
+        {
+          "cat": "food",
+          "w": 2
+        },
+        {
+          "id": "med_bandage",
+          "w": 2
+        },
+        {
+          "id": "b_lighter",
+          "w": 2
+        },
+        {
+          "id": "map_zone_north",
+          "w": 0.6
+        }
+      ]
+    },
+    "stash": {
+      "rolls": [
+        2,
+        5
+      ],
+      "emptyChance": 0.02,
+      "entries": [
+        {
+          "cat": "weapon",
+          "w": 2
+        },
+        {
+          "cat": "ammo",
+          "w": 5,
+          "count": [
+            20,
+            60
+          ]
+        },
+        {
+          "cat": "medical",
+          "w": 4
+        },
+        {
+          "cat": "food",
+          "w": 4
+        },
+        {
+          "tags": [
+            "valuables"
+          ],
+          "w": 4.5
+        },
+        {
+          "id": "money_k",
+          "w": 4,
+          "count": [
+            3000,
+            25000
+          ]
+        },
+        {
+          "cat": "grenade",
+          "w": 2
+        },
+        {
+          "cat": "magazine",
+          "w": 2
+        }
+      ]
+    },
+    "fridge": {
+      "rolls": [
+        1,
+        3
+      ],
+      "emptyChance": 0.2,
+      "entries": [
+        {
+          "cat": "food",
+          "w": 10
+        }
+      ]
+    },
+    "cash_register": {
+      "rolls": [
+        1,
+        2
+      ],
+      "emptyChance": 0.15,
+      "entries": [
+        {
+          "id": "money_k",
+          "w": 10,
+          "count": [
+            1000,
+            12000
+          ]
+        },
+        {
+          "id": "money_usd",
+          "w": 1,
+          "count": [
+            10,
+            100
+          ]
+        }
+      ]
+    },
+    "loose_common": {
+      "rolls": [
+        1,
+        1
+      ],
+      "emptyChance": 0.35,
+      "entries": [
+        {
+          "tags": [
+            "household"
+          ],
+          "w": 6
+        },
+        {
+          "tags": [
+            "tools"
+          ],
+          "w": 4
+        },
+        {
+          "tags": [
+            "parts"
+          ],
+          "w": 4
+        },
+        {
+          "cat": "food",
+          "w": 3
+        },
+        {
+          "cat": "ammo",
+          "w": 3,
+          "count": [
+            5,
+            20
+          ]
+        },
+        {
+          "cat": "medical",
+          "w": 2,
+          "maxRarity": 2
+        },
+        {
+          "cat": "magazine",
+          "w": 1
+        }
+      ]
+    },
+    "loose_valuable": {
+      "rolls": [
+        1,
+        1
+      ],
+      "emptyChance": 0.2,
+      "entries": [
+        {
+          "tags": [
+            "valuables"
+          ],
+          "w": 8.5
+        },
+        {
+          "tags": [
+            "electronics"
+          ],
+          "w": 6
+        },
+        {
+          "cat": "key",
+          "w": 2
+        },
+        {
+          "cat": "medical",
+          "w": 2,
+          "maxRarity": 4
+        }
+      ]
+    },
+    "loose_food": {
+      "rolls": [
+        1,
+        1
+      ],
+      "emptyChance": 0.3,
+      "entries": [
+        {
+          "cat": "food",
+          "w": 10
+        }
+      ]
+    },
+    "ai_wild_pockets": {
+      "rolls": [
+        1,
+        1
+      ],
+      "emptyChance": 0.2,
+      "entries": [
+        {
+          "tags": [
+            "household"
+          ],
+          "w": 6
+        },
+        {
+          "tags": [
+            "parts"
+          ],
+          "w": 3
+        },
+        {
+          "tags": [
+            "tools"
+          ],
+          "w": 2
+        },
+        {
+          "cat": "food",
+          "w": 3
+        },
+        {
+          "tags": [
+            "valuables"
+          ],
+          "w": 1.5,
+          "maxRarity": 3
+        },
+        {
+          "cat": "key",
+          "w": 0.5
+        }
+      ]
+    },
+    "ai_raider_pockets": {
+      "rolls": [
+        1,
+        1
+      ],
+      "emptyChance": 0.1,
+      "entries": [
+        {
+          "tags": [
+            "electronics"
+          ],
+          "w": 4
+        },
+        {
+          "tags": [
+            "valuables"
+          ],
+          "w": 4.5
+        },
+        {
+          "cat": "key",
+          "w": 1
+        },
+        {
+          "id": "money_usd",
+          "w": 2,
+          "count": [
+            20,
+            200
+          ]
+        },
+        {
+          "cat": "medical",
+          "w": 2
+        }
+      ]
+    },
+    "boss_brigadir": {
+      "rolls": [
+        1,
+        1
+      ],
+      "emptyChance": 0,
+      "entries": [
+        {
+          "id": "v_goldbar",
+          "w": 2
+        },
+        {
+          "id": "key_factory_lab",
+          "w": 2
+        },
+        {
+          "id": "key_director",
+          "w": 2
+        },
+        {
+          "id": "b_gpu",
+          "w": 1
+        },
+        {
+          "id": "v_goldwatch",
+          "w": 2
+        },
+        {
+          "id": "sc_beta",
+          "w": 0.5
+        }
+      ]
+    },
+    "range_ammo": {
+      "fixed": [
+        {
+          "id": "a_545_sp",
+          "count": 60
+        },
+        {
+          "id": "a_545_ps",
+          "count": 60
+        },
+        {
+          "id": "a_545_bs",
+          "count": 60
+        },
+        {
+          "id": "a_762_hp",
+          "count": 60
+        },
+        {
+          "id": "a_762_bp",
+          "count": 60
+        },
+        {
+          "id": "a_556_hp",
+          "count": 60
+        },
+        {
+          "id": "a_556_ap",
+          "count": 60
+        },
+        {
+          "id": "a_9_pso",
+          "count": 50
+        },
+        {
+          "id": "a_9_ap",
+          "count": 50
+        },
+        {
+          "id": "a_12_buck",
+          "count": 20
+        },
+        {
+          "id": "a_12_ap",
+          "count": 20
+        },
+        {
+          "id": "a_54r_lps",
+          "count": 40
+        },
+        {
+          "id": "a_54r_snb",
+          "count": 40
+        },
+        {
+          "id": "a_366_ap",
+          "count": 40
+        },
+        {
+          "id": "mag_545_30"
+        },
+        {
+          "id": "mag_762_30"
+        },
+        {
+          "id": "mag_556_30"
+        },
+        {
+          "id": "mag_pl14_15"
+        },
+        {
+          "id": "gr_f1"
+        },
+        {
+          "id": "gr_flash"
+        },
+        {
+          "id": "gr_smoke"
+        }
+      ]
+    },
+    "range_weapons": {
+      "fixed": [
+        {
+          "id": "w_ak545",
+          "withDefaults": true
+        },
+        {
+          "id": "w_ak762",
+          "withDefaults": true
+        },
+        {
+          "id": "w_sv556",
+          "withDefaults": true
+        },
+        {
+          "id": "w_vb54",
+          "withDefaults": true
+        },
+        {
+          "id": "w_pd12",
+          "withDefaults": true
+        },
+        {
+          "id": "w_pp9",
+          "withDefaults": true
+        },
+        {
+          "id": "w_p17",
+          "withDefaults": true
+        }
+      ]
+    },
+    "boss_director_extra": {
+      "rolls": [
+        1,
+        1
+      ],
+      "emptyChance": 0,
+      "entries": [
+        {
+          "id": "v_goldbar",
+          "w": 2
+        },
+        {
+          "id": "v_goldwatch",
+          "w": 2
+        },
+        {
+          "id": "key_director",
+          "w": 2
+        },
+        {
+          "id": "key_factory_lab",
+          "w": 1
+        },
+        {
+          "id": "b_gpu",
+          "w": 1
+        }
+      ]
+    },
+    "boss_ben_extra": {
+      "rolls": [
+        1,
+        2
+      ],
+      "emptyChance": 0,
+      "entries": [
+        {
+          "id": "key_bunker_armory",
+          "w": 3
+        },
+        {
+          "id": "v_goldbar",
+          "w": 1.5
+        },
+        {
+          "id": "v_goldwatch",
+          "w": 1.5
+        },
+        {
+          "id": "b_flash",
+          "w": 2
+        },
+        {
+          "id": "stim_ryvok",
+          "w": 2
+        },
+        {
+          "id": "b_gpu",
+          "w": 0.8
+        },
+        {
+          "id": "sc_beta",
+          "w": 0.4
+        }
+      ]
+    }
+  }
+}

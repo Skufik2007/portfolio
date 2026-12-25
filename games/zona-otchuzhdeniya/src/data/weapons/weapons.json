@@ -1,0 +1,103 @@
+{
+  "comment": "Оружие. verticalRecoil/horizontalRecoil — условные единицы отдачи; accuracyMoa — кучность; ergonomics — 0..100; rpm — темп стрельбы; reloadTime — базовая перезарядка магазином (сек); cycleTime — перезарядка патронника после выстрела у помповых/болтовых. clipSize — заряжание обоймой (вся пачка за reloadTime). soundTag — свой звук выстрела. pelletSpreadMult — множитель разлёта дроби (шире — быстрее теряет силу на дистанции). marksman — прицельный выстрел (винтовки): задержка дыхания — пока стоишь и держишь прицел, шанс попасть в голову растёт до headMultMax за steadySec (сдвинулся или выстрелил — сброс); по неподвижной цели шанс в голову ×stillTargetMult. launcher — гранатомёт: aimTime — подготовка к выстрелу (прицеливание, сек), backblast — реактивная струя сзади (конус lengthMeters × arcDeg, урон стоящим позади; стена ближе wallReflectMeters отражает струю в стрелка).",
+  "weapons": [
+    {
+      "id": "w_pl14", "name": "Пистолет ПЛ-14 «Стриж»", "short": "ПЛ-14", "w": 2, "h": 1, "weight": 0.78, "price": 14000, "rarity": 2, "color": "#4a4a4a",
+      "weapon": { "class": "pistol", "caliber": "9x19", "fireModes": ["single"], "rpm": 420, "ergonomics": 62, "verticalRecoil": 330, "horizontalRecoil": 230, "accuracyMoa": 11,
+        "magazines": ["mag_pl14_15"], "slots": { "muzzle": ["mz_supp_9"], "tactical": ["tac_light_p"] }, "durability": 100, "reloadTime": 1.7, "velocityMult": 0.92, "length": 12 }
+    },
+    {
+      "id": "w_p17", "name": "Пистолет П-17 «Кобра»", "short": "П-17", "w": 2, "h": 1, "weight": 0.72, "price": 23000, "rarity": 3, "color": "#3a3d40",
+      "weapon": { "class": "pistol", "caliber": "9x19", "fireModes": ["single"], "rpm": 450, "ergonomics": 66, "verticalRecoil": 300, "horizontalRecoil": 210, "accuracyMoa": 9,
+        "magazines": ["mag_p17_17", "mag_p17_33"], "slots": { "muzzle": ["mz_supp_9"], "tactical": ["tac_light_p", "tac_laser"] }, "durability": 100, "reloadTime": 1.6, "velocityMult": 0.95, "length": 12 }
+    },
+    {
+      "id": "w_pp9", "name": "Пистолет-пулемёт ПП-9 «Вихрь»", "short": "ПП-9", "w": 3, "h": 2, "weight": 2.3, "price": 32000, "rarity": 2, "color": "#35393c",
+      "weapon": { "class": "smg", "caliber": "9x19", "fireModes": ["single", "auto"], "rpm": 850, "ergonomics": 58, "verticalRecoil": 120, "horizontalRecoil": 170, "accuracyMoa": 7,
+        "magazines": ["mag_pp9_20", "mag_pp9_30"],
+        "slots": { "muzzle": ["mz_supp_9"], "stock": ["st_pp_fold"], "scope": ["sc_dot", "sc_holo"], "tactical": ["tac_light", "tac_laser", "tac_combo"] },
+        "defaultMods": { "stock": "st_pp_fold" }, "durability": 100, "reloadTime": 2.2, "velocityMult": 1.0, "length": 18 }
+    },
+    {
+      "id": "w_ak545", "name": "Автомат АК-545 «Сокол»", "short": "АК-545", "w": 5, "h": 2, "weight": 3.3, "price": 48000, "rarity": 2, "color": "#3b3a33",
+      "weapon": { "class": "assault", "caliber": "5.45x39", "fireModes": ["single", "auto"], "rpm": 650, "ergonomics": 44, "verticalRecoil": 145, "horizontalRecoil": 250, "accuracyMoa": 3.4,
+        "magazines": ["mag_545_30", "mag_545_45"],
+        "slots": { "muzzle": ["mz_fh_545", "mz_comp_545", "mz_supp_545"], "handguard": ["hg_ak_wood", "hg_ak_rail", "hg_ak_tac"], "grip": ["gr_vert", "gr_angle", "gr_tac"],
+          "stock": ["st_ak_wood", "st_ak_fold", "st_ak_tac"], "scope": ["sc_dot", "sc_holo", "sc_po4"], "tactical": ["tac_light", "tac_laser", "tac_combo"] },
+        "defaultMods": { "muzzle": "mz_fh_545", "handguard": "hg_ak_wood", "stock": "st_ak_wood" }, "durability": 100, "reloadTime": 2.6, "velocityMult": 1.0, "length": 26 }
+    },
+    {
+      "id": "w_ak762", "name": "Автомат АК-762 «Барс»", "short": "АК-762", "w": 5, "h": 2, "weight": 3.6, "price": 56000, "rarity": 3, "color": "#3d3528",
+      "weapon": { "class": "assault", "caliber": "7.62x39", "fireModes": ["single", "auto"], "rpm": 600, "ergonomics": 40, "verticalRecoil": 210, "horizontalRecoil": 300, "accuracyMoa": 3.8,
+        "magazines": ["mag_762_30", "mag_762_40"],
+        "slots": { "muzzle": ["mz_fh_762", "mz_comp_762", "mz_supp_762"], "handguard": ["hg_ak_wood", "hg_ak_rail", "hg_ak_tac"], "grip": ["gr_vert", "gr_angle", "gr_tac"],
+          "stock": ["st_ak_wood", "st_ak_fold", "st_ak_tac"], "scope": ["sc_dot", "sc_holo", "sc_po4"], "tactical": ["tac_light", "tac_laser", "tac_combo"] },
+        "defaultMods": { "muzzle": "mz_fh_762", "handguard": "hg_ak_wood", "stock": "st_ak_wood" }, "durability": 100, "reloadTime": 2.7, "velocityMult": 1.0, "length": 26 }
+    },
+    {
+      "id": "w_sv556", "name": "Штурмовая винтовка ШВ-556 «Кондор»", "short": "ШВ-556", "w": 5, "h": 2, "weight": 3.1, "price": 86000, "rarity": 4, "color": "#2f3231",
+      "weapon": { "class": "assault", "caliber": "5.56x45", "fireModes": ["single", "burst", "auto"], "burstCount": 3, "rpm": 800, "ergonomics": 52, "verticalRecoil": 110, "horizontalRecoil": 200, "accuracyMoa": 2.6,
+        "magazines": ["mag_556_20", "mag_556_30", "mag_556_60"],
+        "slots": { "muzzle": ["mz_fh_556", "mz_comp_556", "mz_supp_556"], "handguard": ["hg_556_std", "hg_556_mlok"], "grip": ["gr_vert", "gr_angle", "gr_tac"],
+          "stock": ["st_556_tele", "st_556_prs"], "scope": ["sc_dot", "sc_holo", "sc_po4"], "tactical": ["tac_light", "tac_laser", "tac_combo"] },
+        "defaultMods": { "muzzle": "mz_fh_556", "handguard": "hg_556_std", "stock": "st_556_tele" }, "durability": 100, "reloadTime": 2.4, "velocityMult": 1.0, "length": 25 }
+    },
+    {
+      "id": "w_pd12", "name": "Помповое ружьё ПД-12 «Беркут»", "short": "ПД-12", "w": 5, "h": 1, "weight": 3.4, "price": 21000, "rarity": 1, "color": "#4a3a28",
+      "weapon": { "class": "shotgun", "caliber": "12x70", "fireModes": ["single"], "rpm": 80, "ergonomics": 48, "verticalRecoil": 450, "horizontalRecoil": 320, "accuracyMoa": 8,
+        "magazines": [], "internalMag": 6, "cycleTime": 0.65,
+        "slots": { "stock": ["st_sg_wood"], "tactical": ["tac_light"] },
+        "defaultMods": { "stock": "st_sg_wood" }, "durability": 100, "reloadTime": 0.55, "velocityMult": 1.0, "length": 28 }
+    },
+    {
+      "id": "w_vb54", "name": "Винтовка ВБ-54 «Филин» (продольно-скользящий затвор)", "short": "ВБ-54", "w": 6, "h": 1, "weight": 4.1, "price": 38000, "rarity": 2, "color": "#4b3b27",
+      "weapon": { "class": "sniper", "caliber": "7.62x54R", "fireModes": ["single"], "rpm": 45, "ergonomics": 38, "verticalRecoil": 480, "horizontalRecoil": 260, "accuracyMoa": 1.8,
+        "magazines": [], "internalMag": 5, "cycleTime": 1.15,
+        "slots": { "muzzle": ["mz_supp_54r"], "stock": ["st_vb_wood", "st_vb_tac"], "scope": ["sc_po4", "sc_8x"] },
+        "defaultMods": { "stock": "st_vb_wood" }, "durability": 100, "reloadTime": 0.7, "velocityMult": 1.1, "length": 32,
+        "marksman": { "steadySec": 1.8, "headMultMax": 2.5, "stillTargetMult": 1.6 } }
+    },
+    {
+      "id": "w_ko366", "name": "Карабин КО-366 «Лось»", "short": "КО-366", "w": 5, "h": 1, "weight": 3.4, "price": 29000, "rarity": 2, "color": "#3f3a30",
+      "weapon": { "class": "carbine", "caliber": ".366", "fireModes": ["single"], "rpm": 350, "ergonomics": 46, "verticalRecoil": 270, "horizontalRecoil": 240, "accuracyMoa": 3.2,
+        "magazines": ["mag_366_5", "mag_366_10"],
+        "slots": { "muzzle": ["mz_comp_366"], "stock": ["st_ak_wood", "st_ak_fold", "st_ak_tac"], "scope": ["sc_dot", "sc_holo", "sc_po4"], "tactical": ["tac_light", "tac_laser", "tac_combo"] },
+        "defaultMods": { "stock": "st_ak_wood" }, "durability": 100, "reloadTime": 2.5, "velocityMult": 1.0, "length": 25 }
+    },
+    {
+      "id": "w_mp5", "name": "Пистолет-пулемёт HK MP5", "short": "MP5", "w": 3, "h": 2, "weight": 2.5, "price": 68000, "rarity": 4, "color": "#2a2c2e",
+      "weapon": { "class": "smg", "caliber": "9x19", "fireModes": ["single", "burst", "auto"], "burstCount": 3, "rpm": 800, "ergonomics": 70, "verticalRecoil": 95, "horizontalRecoil": 130, "accuracyMoa": 5.5,
+        "magazines": ["mag_mp5_30", "mag_mp5_50"],
+        "slots": { "muzzle": ["mz_supp_9"], "scope": ["sc_dot", "sc_holo"], "tactical": ["tac_light", "tac_laser", "tac_combo", "tac_ir"], "grip": ["gr_vert", "gr_angle", "gr_tac"], "stock": ["st_mp5_a3", "st_mp5_a2"] },
+        "defaultMods": { "stock": "st_mp5_a3" }, "durability": 100, "reloadTime": 2.1, "velocityMult": 1.0, "length": 18 }
+    },
+    {
+      "id": "w_g36", "name": "Штурмовая винтовка HK G36", "short": "G36", "w": 5, "h": 2, "weight": 3.6, "price": 94000, "rarity": 4, "color": "#2e302c",
+      "weapon": { "class": "assault", "caliber": "5.56x45", "fireModes": ["single", "auto"], "rpm": 750, "ergonomics": 50, "verticalRecoil": 125, "horizontalRecoil": 210, "accuracyMoa": 2.8,
+        "magazines": ["mag_g36_30", "mag_g36_100"],
+        "slots": { "muzzle": ["mz_fh_556", "mz_comp_556", "mz_supp_556"], "scope": ["sc_dot", "sc_holo", "sc_po4"], "tactical": ["tac_light", "tac_laser", "tac_combo", "tac_ir"], "grip": ["gr_vert", "gr_angle", "gr_tac"], "stock": ["st_g36_fold"] },
+        "defaultMods": { "muzzle": "mz_fh_556", "stock": "st_g36_fold" }, "durability": 100, "reloadTime": 2.5, "velocityMult": 1.0, "length": 25 }
+    },
+    {
+      "id": "w_aa12", "name": "Автоматический дробовик AA-12", "short": "AA-12", "w": 4, "h": 2, "weight": 5.2, "price": 112000, "rarity": 5, "color": "#2b2d2b",
+      "weapon": { "class": "shotgun", "caliber": "12x70", "fireModes": ["single", "auto"], "rpm": 300, "ergonomics": 40, "verticalRecoil": 380, "horizontalRecoil": 300, "accuracyMoa": 9,
+        "magazines": ["mag_aa12_8", "mag_aa12_20"],
+        "slots": { "scope": ["sc_dot", "sc_holo"], "tactical": ["tac_light", "tac_laser", "tac_combo"] },
+        "durability": 100, "reloadTime": 2.9, "velocityMult": 1.0, "length": 26, "soundTag": "aa12", "pelletSpreadMult": 1.9 }
+    },
+    {
+      "id": "w_c96", "name": "Пистолет Mauser C96 (9×19, «Red 9»)", "short": "C96", "w": 2, "h": 1, "weight": 1.25, "price": 26000, "rarity": 3, "color": "#3a3026",
+      "weapon": { "class": "pistol", "caliber": "9x19", "fireModes": ["single"], "rpm": 400, "ergonomics": 52, "verticalRecoil": 360, "horizontalRecoil": 240, "accuracyMoa": 8,
+        "magazines": [], "internalMag": 10, "clipSize": 10,
+        "slots": {}, "durability": 100, "reloadTime": 2.6, "velocityMult": 1.05, "length": 14 }
+    },
+    {
+      "id": "w_pzf3", "name": "Гранатомёт Panzerfaust 3 (пусковое устройство)", "short": "PzF 3", "w": 5, "h": 1, "weight": 6.5, "price": 185000, "rarity": 5, "color": "#4a5238",
+      "desc": "Трофейный гранатомёт с гравировкой «anila».",
+      "weapon": { "class": "launcher", "caliber": "pzf3", "fireModes": ["single"], "rpm": 30, "ergonomics": 20, "verticalRecoil": 60, "horizontalRecoil": 40, "accuracyMoa": 6,
+        "magazines": [], "internalMag": 1,
+        "slots": {}, "durability": 100, "reloadTime": 4.5, "velocityMult": 1.0, "length": 30, "soundTag": "rocket",
+        "launcher": { "aimTime": 1.5, "backblast": { "lengthMeters": 3.5, "arcDeg": 60, "damage": 70, "contusionSec": 4, "wallReflectMeters": 1.0, "wallReflectDamage": 30 } } }
+    }
+  ]
+}

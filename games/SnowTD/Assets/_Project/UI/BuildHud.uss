@@ -1,0 +1,66 @@
+.build-hud { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+
+.resources {
+    position: absolute; right: 20px; top: 20px;
+    flex-direction: row; flex-wrap: wrap; max-width: 520px; justify-content: flex-end;
+    background-color: rgba(14, 20, 28, 0.82);
+    border-color: rgba(255, 255, 255, 0.08); border-width: 1px; border-radius: 4px;
+    padding: 6px 10px;
+}
+.res { font-size: 15px; color: rgb(232, 238, 242); margin-right: 12px; }
+.res-wood { color: rgb(199, 154, 106); }
+.res-scrap { color: rgb(169, 182, 191); }
+.res-fuel { color: rgb(216, 178, 90); }
+.res-components { color: rgb(127, 193, 216); }
+.res-ammo { color: rgb(224, 210, 168); }
+
+.builder-prompt {
+    position: absolute; bottom: 186px; align-self: center;
+    font-size: 19px; color: rgb(232, 238, 242);
+    background-color: rgba(14, 20, 28, 0.86); border-radius: 3px; padding: 6px 14px;
+    display: none;
+}
+
+.build-panel {
+    position: absolute; left: 20px; right: 20px; bottom: 20px;
+    background-color: rgb(16, 22, 30);
+    border-color: rgba(255, 255, 255, 0.12); border-width: 1px; border-radius: 4px;
+    padding: 10px 14px;
+    display: none;
+}
+.build-head { flex-direction: row; align-items: center; margin-bottom: 6px; }
+.build-title { font-size: 20px; -unity-font-style: bold; color: rgb(232, 238, 242); margin-right: 18px; }
+.tab {
+    font-size: 16px; height: 32px; margin-right: 6px; padding: 0 12px;
+    color: rgb(185, 199, 209); background-color: rgb(34, 42, 52); border-width: 0; border-radius: 3px;
+}
+.tab-on { color: rgb(255, 255, 255); background-color: rgb(62, 95, 122); }
+.tool { margin-left: 6px; }
+.tool-danger { background-color: rgb(110, 40, 32); color: rgb(255, 225, 220); }
+.spacer { flex-grow: 1; }
+.items { flex-direction: row; flex-wrap: wrap; }
+.item {
+    width: 170px; height: 62px; margin: 4px 6px 4px 0; padding: 4px 8px;
+    background-color: rgb(34, 42, 52); border-width: 1px; border-color: rgba(255, 255, 255, 0.06); border-radius: 3px;
+    flex-direction: column; align-items: flex-start; justify-content: center;
+}
+.item:hover { background-color: rgb(48, 60, 74); }
+.item-on { border-color: rgb(255, 178, 77); background-color: rgb(58, 70, 84); }
+.item-poor .item-cost { color: rgb(220, 120, 105); }
+.item-name { font-size: 15px; color: rgb(232, 238, 242); -unity-font-style: bold; margin: 0; padding: 0; }
+.item-cost { font-size: 13px; color: rgb(185, 199, 209); margin: 0; padding: 0; white-space: normal; }
+.build-info { font-size: 15px; color: rgb(185, 199, 209); margin-top: 6px; white-space: normal; }
+.build-reason { color: rgb(230, 120, 100); }
+
+.inspector {
+    position: absolute; left: 20px; top: 300px; width: 300px;
+    background-color: rgb(16, 22, 30);
+    border-color: rgba(255, 255, 255, 0.12); border-width: 1px; border-radius: 4px;
+    padding: 10px 14px; display: none;
+}
+.insp-title { font-size: 19px; -unity-font-style: bold; color: rgb(232, 238, 242); }
+.insp-line { font-size: 15px; color: rgb(185, 199, 209); margin: 2px 0; white-space: normal; }
+.insp-button { height: 34px; margin-top: 6px; font-size: 15px; color: rgb(232, 238, 242); background-color: rgb(42, 52, 64); border-width: 0; border-radius: 3px; }
+.insp-button:hover { background-color: rgb(62, 95, 122); }
+.item-locked { opacity: 0.55; }
+.item-locked .item-cost { color: rgb(217, 138, 127); }

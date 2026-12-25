@@ -1,0 +1,14 @@
+{
+  "comment": "Еда и напитки: energy/hydration — изменение показателей за порцию.",
+  "items": [
+    { "id": "f_tushenka", "name": "Тушёнка говяжья", "short": "Туш", "w": 1, "h": 1, "weight": 0.35, "price": 3600, "rarity": 1, "color": "#8a7a4a", "food": { "energy": 60, "hydration": -10, "useTime": 5, "portions": 1 } },
+    { "id": "f_galety",   "name": "Галеты армейские", "short": "Галеты", "w": 1, "h": 1, "weight": 0.15, "price": 1300, "rarity": 1, "color": "#b09a6a", "food": { "energy": 30, "hydration": -8, "useTime": 3, "portions": 1 } },
+    { "id": "f_choco",    "name": "Шоколадка «Зорька»", "short": "Шок", "w": 1, "h": 1, "weight": 0.1, "price": 950, "rarity": 1, "color": "#6a3a22", "food": { "energy": 22, "hydration": -3, "useTime": 2, "portions": 1 } },
+    { "id": "f_water",    "name": "Вода питьевая 0,6 л", "short": "Вода", "w": 1, "h": 2, "weight": 0.6, "price": 2600, "rarity": 1, "color": "#4a7aa0", "food": { "energy": 0, "hydration": 60, "useTime": 4, "portions": 1 } },
+    { "id": "f_juice",    "name": "Сок яблочный", "short": "Сок", "w": 1, "h": 2, "weight": 0.5, "price": 3100, "rarity": 1, "color": "#c0a040", "food": { "energy": 12, "hydration": 45, "useTime": 4, "portions": 1 } },
+    { "id": "f_energy",   "name": "Энергетик «Разряд»", "short": "Энерг", "w": 1, "h": 1, "weight": 0.33, "price": 2900, "rarity": 2, "color": "#3a8a3a", "food": { "energy": 22, "hydration": 28, "useTime": 3, "portions": 1 } },
+    { "id": "f_fish",     "name": "Рыбные консервы", "short": "Рыба", "w": 1, "h": 1, "weight": 0.25, "price": 2700, "rarity": 1, "color": "#6a8aa0", "food": { "energy": 45, "hydration": -15, "useTime": 5, "portions": 1 } },
+    { "id": "f_irp",      "name": "Армейский паёк (ИРП)", "short": "ИРП", "w": 1, "h": 2, "weight": 0.9, "price": 9500, "rarity": 3, "color": "#5a6a3a", "food": { "energy": 95, "hydration": 25, "useTime": 8, "portions": 1 } },
+    { "id": "f_kvas",     "name": "Квас «Сельский»", "short": "Квас", "w": 1, "h": 2, "weight": 0.6, "price": 2700, "rarity": 1, "color": "#6a4a22", "food": { "energy": 8, "hydration": 55, "useTime": 4, "portions": 1 } }
+  ]
+}

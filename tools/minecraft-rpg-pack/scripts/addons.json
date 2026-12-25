@@ -1,0 +1,262 @@
+[
+ {
+  "slug": "irons-spells-n-spellbooks",
+  "project_id": "s4OWxYQQ",
+  "version": "1.20.1-3.16.4",
+  "path": "mods/irons_spellbooks-1.20.1-3.16.4.jar",
+  "hashes": {
+   "sha1": "7b41fc23ef37f9fa6f1ba747e5d24dae8ac4c3ed",
+   "sha512": "c370a1d5f63a4d1b0fc6102acb01bde5af0512cc3aa8ef501f02c14b38ebc26eb12860dc1107b53128920b99919ffdd7850faffae2e4b3af3e16b243b16938f9"
+  },
+  "env": {
+   "client": "required",
+   "server": "required"
+  },
+  "downloads": [
+   "https://cdn.modrinth.com/data/s4OWxYQQ/versions/cBUZsds9/irons_spellbooks-1.20.1-3.16.4.jar"
+  ],
+  "fileSize": 15553271,
+  "cs": "required",
+  "ss": "required"
+ },
+ {
+  "slug": "justleveling-fork",
+  "project_id": "LqrwcaUD",
+  "version": "1.2.8",
+  "path": "mods/justlevelingfork-forge-1.20.1-1.2.8.jar",
+  "hashes": {
+   "sha1": "72705d0076632dd99da198bf091e696056f09cff",
+   "sha512": "1b7c07cc45d5d4952c2c339bbf70728fb29e773a16aec3436e20a6c1d1f85497234eb4a9761019cc4507b481db2258bc5695c53bb7590aa8dcdc7f552b005b07"
+  },
+  "env": {
+   "client": "required",
+   "server": "required"
+  },
+  "downloads": [
+   "https://cdn.modrinth.com/data/LqrwcaUD/versions/DG8tdQhy/justlevelingfork-forge-1.20.1-1.2.8.jar"
+  ],
+  "fileSize": 746751,
+  "cs": "required",
+  "ss": "required"
+ },
+ {
+  "slug": "better-combat",
+  "project_id": "5sy6g3kz",
+  "version": "1.9.0+1.20.1-forge",
+  "path": "mods/bettercombat-forge-1.9.0+1.20.1.jar",
+  "hashes": {
+   "sha1": "ea7e7247132cb3acacadd96b2b6b635c4cc63a74",
+   "sha512": "0778902ce693ae56afd9a928e0629470095dff0324c6856fc45ee51a8efcfa622cc22edaa07ed40814d3b13851d62b27d144e9858e5209a6cf70fd3651f081e8"
+  },
+  "env": {
+   "client": "required",
+   "server": "required"
+  },
+  "downloads": [
+   "https://cdn.modrinth.com/data/5sy6g3kz/versions/rnhiaw3t/bettercombat-forge-1.9.0%2B1.20.1.jar"
+  ],
+  "fileSize": 1054339,
+  "cs": "required",
+  "ss": "required"
+ },
+ {
+  "slug": "combat-roll",
+  "project_id": "wGKYL7st",
+  "version": "1.3.3+1.20.1-forge",
+  "path": "mods/combatroll-forge-1.3.3+1.20.1.jar",
+  "hashes": {
+   "sha1": "4ff92ecd8df9b5a280330f68ef9c7a8a2300b23f",
+   "sha512": "0839e7b1a83dcc7a5eb42824d46ca4544a3f4ac376bd12a85509da00ae2737d836aaebf6fed6d2aa05ebcd816cff26dc3febe3b32f531b3ca3814ba2ade9c782"
+  },
+  "env": {
+   "client": "required",
+   "server": "required"
+  },
+  "downloads": [
+   "https://cdn.modrinth.com/data/wGKYL7st/versions/532t65Zz/combatroll-forge-1.3.3%2B1.20.1.jar"
+  ],
+  "fileSize": 217962,
+  "cs": "required",
+  "ss": "required"
+ },
+ {
+  "slug": "simply-swords",
+  "project_id": "bK3Ubu9p",
+  "version": "1.70.2-1.20.1",
+  "path": "mods/simplyswords-forge-neoforge-1.70.2-1.20.1.jar",
+  "hashes": {
+   "sha1": "7e8b9cc255f57df9ed00b507435308d600aebc24",
+   "sha512": "f4ba377dc5a3cfa99859933c45746f2c730e5fa2b7a0af40fc3b93a396fa3f671799231af0286e9766e5629a334105f1ede63668a3aa9fff72fbf5f97a76ac61"
+  },
+  "env": {
+   "client": "required",
+   "server": "required"
+  },
+  "downloads": [
+   "https://cdn.modrinth.com/data/bK3Ubu9p/versions/Na6e94J1/simplyswords-forge-neoforge-1.70.2-1.20.1.jar"
+  ],
+  "fileSize": 15765792,
+  "cs": "required",
+  "ss": "required"
+ },
+ {
+  "slug": "simply-tooltips",
+  "project_id": "6avVoBVB",
+  "version": "0.1.5-1.20.1",
+  "path": "mods/SimplyTooltips-forge-0.1.5-1.20.1.jar",
+  "hashes": {
+   "sha1": "6f437b9269a171bf88eb6215f0dfab6e614f9f00",
+   "sha512": "802790a630344de51c74f30e02ac1a2454b6dbc8450e7ea0101495a9196a7d320ad746b4a4628fa43f6e615b6bf15acd9574791c69c4ce5caea756e71dfc5895"
+  },
+  "env": {
+   "client": "required",
+   "server": "unsupported"
+  },
+  "downloads": [
+   "https://cdn.modrinth.com/data/6avVoBVB/versions/s87jNabF/SimplyTooltips-forge-0.1.5-1.20.1.jar"
+  ],
+  "fileSize": 5418741,
+  "cs": "required",
+  "ss": "unsupported"
+ },
+ {
+  "slug": "artifacts",
+  "project_id": "P0Mu4wcQ",
+  "version": "9.5.20",
+  "path": "mods/artifacts-forge-9.5.20.jar",
+  "hashes": {
+   "sha1": "b4c61542d49b300b76141a3645dbc472aaa092a2",
+   "sha512": "d3d95d6ef25deed30038a61c087cdb73164c5383eeea78f826300f8a9c3e7c86ac58a67f30b2545c087017c4e8bcbe4d3a641d23fa0614dde646e1f5fd985fe0"
+  },
+  "env": {
+   "client": "required",
+   "server": "required"
+  },
+  "downloads": [
+   "https://cdn.modrinth.com/data/P0Mu4wcQ/versions/wvGxoBog/artifacts-forge-9.5.20.jar"
+  ],
+  "fileSize": 850972,
+  "cs": "required",
+  "ss": "required"
+ },
+ {
+  "slug": "lootr",
+  "project_id": "EltpO5cN",
+  "version": "0.7.35.94",
+  "path": "mods/lootr-forge-1.20-0.7.35.94.jar",
+  "hashes": {
+   "sha1": "1ec77a7df8adbf3290a296bf25b8f99f37a60020",
+   "sha512": "a04c6371376bfdac2b10cbb2bb9af7ded10ac26faaeb252b59aab2f02c2b2064c2c4ab665fb6ea218243e89d6f237d878c6951638bb948edead2c0a604dd023a"
+  },
+  "env": {
+   "client": "required",
+   "server": "required"
+  },
+  "downloads": [
+   "https://cdn.modrinth.com/data/EltpO5cN/versions/mWTXC1ZX/lootr-forge-1.20-0.7.35.94.jar"
+  ],
+  "fileSize": 463485,
+  "cs": "required",
+  "ss": "required"
+ },
+ {
+  "slug": "sophisticated-backpacks",
+  "project_id": "TyCTlI4b",
+  "version": "1.20.1-3.26.24.2275",
+  "path": "mods/sophisticatedbackpacks-1.20.1-3.26.24.2275.jar",
+  "hashes": {
+   "sha1": "4055b5ab15d1bd42042a532fae0fbfabc56ca905",
+   "sha512": "ad10b3c8f7fbdc00eca4f9e0c73c6d9fcaaa53377aef7740abf2bef662ccbe8703b5bd5cd19627a463cdc4197df4d4a0eee85185594f2fbfee3a822318a376d7"
+  },
+  "env": {
+   "client": "required",
+   "server": "required"
+  },
+  "downloads": [
+   "https://cdn.modrinth.com/data/TyCTlI4b/versions/CYzgk0So/sophisticatedbackpacks-1.20.1-3.26.24.2275.jar"
+  ],
+  "fileSize": 1350435,
+  "cs": "required",
+  "ss": "required"
+ },
+ {
+  "slug": "sophisticated-core",
+  "project_id": "nmoqTijg",
+  "version": "1.20.1-1.5.44.2519",
+  "path": "mods/sophisticatedcore-1.20.1-1.5.44.2519.jar",
+  "hashes": {
+   "sha1": "ff7a0064fcf0604e60e23098ee484a424a34c2e9",
+   "sha512": "ff58c9486ec7e63679006af7b477c8839bf62e178e6043a703177a69f60c268969690e5f2f82a27cd3b9f5fcad1cdc4abb1a6b734f4f40ed747915d9ad60a737"
+  },
+  "env": {
+   "client": "required",
+   "server": "required"
+  },
+  "downloads": [
+   "https://cdn.modrinth.com/data/nmoqTijg/versions/TNDEXr6c/sophisticatedcore-1.20.1-1.5.44.2519.jar"
+  ],
+  "fileSize": 1810714,
+  "cs": "required",
+  "ss": "required"
+ },
+ {
+  "slug": "simple-voice-chat",
+  "project_id": "9eGKb6K1",
+  "version": "forge-1.20.1-2.6.22",
+  "path": "mods/voicechat-forge-1.20.1-2.6.22.jar",
+  "hashes": {
+   "sha1": "ad9179e30cb7b3ffb42b3d9b8e2e9408b473d7fa",
+   "sha512": "23c8b3a593fe506af8d8e0edc0afb45349777d5cdea41ffc3fa99afc2e3b9bc7770bb9951f674017ea5b3c23e111b0c6031ebd61820c9a0b5191e3992d9c8798"
+  },
+  "env": {
+   "client": "required",
+   "server": "required"
+  },
+  "downloads": [
+   "https://cdn.modrinth.com/data/9eGKb6K1/versions/S11m0QIb/voicechat-forge-1.20.1-2.6.22.jar"
+  ],
+  "fileSize": 4923439,
+  "cs": "optional",
+  "ss": "optional"
+ },
+ {
+  "slug": "travelers-titles",
+  "project_id": "JtifUr64",
+  "version": "1.20-Forge-4.0.2",
+  "path": "mods/TravelersTitles-1.20-Forge-4.0.2.jar",
+  "hashes": {
+   "sha1": "64a435eaa6e08fff5af2c720c3b6a40fe292f2f7",
+   "sha512": "7cafbfc39305f3e384468db674e350118950201ba4d22b66ed95516a335aaad04765ae1e693b223c6c5beba404fc7411e9f78b4f962d7d9e51407b55233375a4"
+  },
+  "env": {
+   "client": "required",
+   "server": "unsupported"
+  },
+  "downloads": [
+   "https://cdn.modrinth.com/data/JtifUr64/versions/oUSK4sOQ/TravelersTitles-1.20-Forge-4.0.2.jar"
+  ],
+  "fileSize": 228191,
+  "cs": "required",
+  "ss": "unsupported"
+ },
+ {
+  "slug": "playeranimator",
+  "project_id": "gedNE4y2",
+  "version": "1.0.2-rc1+1.20-forge",
+  "path": "mods/player-animation-lib-forge-1.0.2-rc1+1.20.jar",
+  "hashes": {
+   "sha1": "16808f94a41d45d8e986b4e4ea6b02ba57fa058a",
+   "sha512": "cb9f6a3aaa943823a85fdd716ddb3c7623af2b3520926c3a98d170c52d31908894808fb61c52bea39bae622dbab59d50b4bad56f7ca0533a9c3350d412c33729"
+  },
+  "env": {
+   "client": "required",
+   "server": "required"
+  },
+  "downloads": [
+   "https://cdn.modrinth.com/data/gedNE4y2/versions/xe2EVE6q/player-animation-lib-forge-1.0.2-rc1%2B1.20.jar"
+  ],
+  "fileSize": 181437,
+  "cs": "required",
+  "ss": "required"
+ }
+]

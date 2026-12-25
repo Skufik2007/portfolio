@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Угли | Ресторан открытого огня</title>
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.hero{position:relative;height:820px;background:url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=2000&q=80&auto=format&fit=crop") center/cover;display:flex;align-items:center;text-align:center}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(21,17,14,.55),rgba(21,17,14,.92) 75%)}
+.hero .wrap{position:relative}
+.hero h1{font-family:Prata,serif;font-weight:400;font-size:96px;line-height:1;margin:22px 0 20px}
+.hero p{font-size:20px;color:#dacbb8;max-width:600px;margin:0 auto}
+.hero .btns{display:flex;gap:14px;justify-content:center;margin-top:40px}
+.hero .meta{position:absolute;left:0;right:0;bottom:40px;display:flex;justify-content:center;gap:50px;color:#cdbfae;font-size:14px}
+.hero .meta b{color:var(--cream)}
+
+.story .wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.story .pics{position:relative;height:580px}
+.story .pics .a{position:absolute;left:0;top:0;width:72%;height:84%;border-radius:200px 200px 16px 16px;overflow:hidden}
+.story .pics .b{position:absolute;right:0;bottom:0;width:46%;height:52%;border-radius:16px;overflow:hidden;border:8px solid var(--bg)}
+.story h2{font-family:Prata,serif;font-weight:400;font-size:46px;line-height:1.15;margin:16px 0 22px}
+.story p{color:var(--mute);margin-bottom:16px;font-size:17px}
+.story .sig{display:flex;gap:16px;align-items:center;margin-top:28px}
+.story .sig i{width:56px;height:56px;border-radius:50%;overflow:hidden;display:block}
+.story .sig b{font-family:Prata,serif;font-weight:400;font-size:20px;display:block}
+.story .sig span{color:var(--mute);font-size:14px}
+
+.dishes{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.ds .im{height:360px;border-radius:20px;overflow:hidden}
+.ds .t{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px}
+.ds h3{font-family:Prata,serif;font-weight:400;font-size:24px}
+.ds .p{color:var(--acc);font-weight:700;font-size:18px}
+.ds p{color:var(--mute);font-size:15px;margin-top:4px}
+
+.atm{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:16px;height:440px}
+.atm div{border-radius:20px;overflow:hidden}
+.atm .q{background:var(--card);border:1px solid var(--line);padding:40px;display:flex;flex-direction:column;justify-content:center}
+.atm .q p{font-family:Prata,serif;font-size:24px;line-height:1.45}
+.atm .q span{color:var(--mute);font-size:14px;margin-top:20px}
+.atm .q .s{color:var(--acc);letter-spacing:3px;margin-bottom:14px}
+</style>
+<link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+<div class="hero">
+  <header><div class="wrap">
+    <a class="logo" href="index.html">Угли<small>ресторан</small></a>
+    <nav><a class="on" href="index.html">Главная</a><a href="menu.html">Меню</a><a href="about.html">О нас</a><a href="about.html#book">Бронирование</a></nav>
+    <a class="btn btn-a" href="about.html#book">Забронировать стол</a>
+  </div></header>
+  <div class="wrap">
+    <div class="orn k">Ресторан открытого огня</div>
+    <h1>Вкус, рождённый в огне</h1>
+    <p>Мясо, рыба и овощи на углях из фруктовых пород. Сезонное меню, винная карта и вечера с живой музыкой.</p>
+    <div class="btns"><a class="btn btn-a" href="about.html#book">Забронировать стол</a><a class="btn btn-o" href="menu.html">Посмотреть меню</a></div>
+  </div>
+  <div class="meta"><span><b>Ежедневно</b> 12:00-00:00</span><span><b>Средний чек</b> 2 500 ₽</span><span><b>Набережная, 3</b> вид на реку</span></div>
+</div>
+
+<section class="story"><div class="wrap">
+  <div class="pics">
+    <div class="a"><img src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?w=900&q=80&auto=format&fit=crop" alt=""></div>
+    <div class="b"><img src="https://images.unsplash.com/photo-1551632436-cbf8dd35adfa?w=600&q=80&auto=format&fit=crop" alt=""></div>
+  </div>
+  <div>
+    <div class="k">Наша история</div>
+    <h2>Мы готовим так, как готовили раньше: на живом огне</h2>
+    <p>«Угли» открылись в 2019 году как небольшое место для друзей. Сегодня это ресторан на 80 гостей с открытой кухней, где каждый может увидеть, как рождается блюдо.</p>
+    <p>Продукты берём у фермеров области, хлеб печём сами, а меню меняем четыре раза в год вместе с сезоном.</p>
+    <div class="sig"><i><img src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?w=200&q=70&auto=format&fit=crop" alt=""></i><div><b>Максим Орлов</b><span>шеф-повар ресторана</span></div></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="sh"><div class="orn k">Рекомендуем</div><h2>Блюда от шефа</h2><p>То, ради чего к нам возвращаются снова.</p></div>
+  <div class="dishes">
+    <div class="ds"><div class="im"><img src="https://images.unsplash.com/photo-1514326640560-7d063ef2aed5?w=700&q=80&auto=format&fit=crop" alt=""></div><div class="t"><h3>Утиная грудка</h3><span class="p">1 290 ₽</span></div><p>Вишнёвый соус, печёная свёкла, тимьян</p></div>
+    <div class="ds"><div class="im"><img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=700&q=80&auto=format&fit=crop" alt=""></div><div class="t"><h3>Лосось на углях</h3><span class="p">1 450 ₽</span></div><p>Сальса из томатов, лимон, молодой картофель</p></div>
+    <div class="ds"><div class="im"><img src="https://images.unsplash.com/photo-1473093226795-af9932fe5856?w=700&q=80&auto=format&fit=crop" alt=""></div><div class="t"><h3>Паста с белыми грибами</h3><span class="p">890 ₽</span></div><p>Домашние тальятелле, сливки, пармезан</p></div>
+  </div>
+  <div style="text-align:center;margin-top:46px"><a class="btn btn-o" href="menu.html">Открыть полное меню</a></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="sh"><div class="orn k">Атмосфера</div><h2>Место для особенных вечеров</h2></div>
+  <div class="atm">
+    <div><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=700&q=80&auto=format&fit=crop" alt=""></div>
+    <div><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1000&q=80&auto=format&fit=crop" alt=""></div>
+    <div class="q"><div class="s">★★★★★</div><p>«Лучший стейк в городе и потрясающий вид на закат. Отмечали здесь годовщину, всё было идеально.»</p><span>Ирина, гость ресторана</span></div>
+  </div>
+</div></section>
+
+<section id="book" style="padding-top:0"><div class="wrap">
+  <div class="book">
+    <div><div class="k">Бронирование</div><h2>Забронируйте стол</h2><p>Подтвердим бронь по телефону в течение 15 минут. Для компаний от 10 человек предложим банкетное меню.</p></div>
+    <div class="f"><input placeholder="Имя"><input placeholder="Телефон"><select><option>2 гостя</option></select><input class="w2" placeholder="Дата: 14 декабря"><select><option>19:30</option></select><a class="btn btn-a w3" href="#">Забронировать</a></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div><div class="logo">Угли<small>ресторан</small></div><p style="margin-top:14px">Ресторан открытого огня<br>на набережной</p></div>
+  <div><h4>Адрес</h4><p>Набережная, 3<br>парковка для гостей</p></div>
+  <div><h4>Часы работы</h4><p>Пн-Чт 12:00-00:00<br>Пт-Вс 12:00-02:00</p></div>
+  <div><h4>Бронирование</h4><p>+7 (999) 000-00-00<br>банкеты и события</p></div>
+  <div class="cp"><span>© 2026 Ресторан «Угли»</span><span>Политика конфиденциальности</span></div>
+</div></footer>
+<script src="mobile.js"></script>
+</body>
+</html>

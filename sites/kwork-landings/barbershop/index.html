@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Old Fox Barbershop | Мужские стрижки и бритьё</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#121110;--bg2:#1a1816;--card:#201d1a;--gold:#c9a46a;--txt:#ece6dc;--mute:#9b9288;--line:#2e2a26}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--txt);font-family:Manrope,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.wrap{width:1180px;margin:0 auto}
+.os{font-family:Oswald,sans-serif;text-transform:uppercase}
+.btn{display:inline-block;padding:17px 34px;font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:1.5px;font-size:15px;transition:.2s}
+.btn-g{background:var(--gold);color:#16130f}
+.btn-g:hover{background:#ddb97e}
+.btn-o{border:1px solid rgba(236,230,220,.5)}
+
+.hero{position:relative;height:800px;background:url("https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=2000&q=80&auto=format&fit=crop") center 30%/cover}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,12,10,.94) 0%,rgba(14,12,10,.75) 45%,rgba(14,12,10,.25) 100%)}
+header{position:relative;z-index:2}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:96px;border-bottom:1px solid rgba(255,255,255,.12)}
+.logo{display:flex;align-items:center;gap:12px}
+.logo .m{width:46px;height:46px;border:2px solid var(--gold);display:grid;place-items:center;font-family:Oswald;color:var(--gold);font-size:18px;font-weight:600}
+.logo b{font-family:Oswald;font-size:22px;letter-spacing:3px;font-weight:600;display:block;line-height:1}
+.logo span{font-size:11px;letter-spacing:4px;color:var(--mute);text-transform:uppercase}
+nav{display:flex;gap:34px;font-size:14px;text-transform:uppercase;letter-spacing:1.5px}
+nav a:hover{color:var(--gold)}
+.tel{text-align:right;font-size:13px;color:var(--mute)}
+.tel b{display:block;font-family:Oswald;font-size:20px;color:var(--txt);letter-spacing:1px}
+.hero .in{position:relative;z-index:2;padding-top:56px}
+.kick{color:var(--gold);font-family:Oswald;letter-spacing:4px;font-size:15px;text-transform:uppercase;display:flex;align-items:center;gap:14px}
+.kick:before{content:"";width:46px;height:1px;background:var(--gold)}
+.hero h1{font-family:Oswald;text-transform:uppercase;font-size:70px;line-height:1;font-weight:600;margin:20px 0 20px;max-width:700px}
+.hero h1 span{color:var(--gold)}
+.hero p{font-size:19px;color:#cfc7bb;max-width:520px}
+.hero .btns{display:flex;gap:16px;margin-top:34px}
+.info{position:absolute;left:0;right:0;bottom:0;z-index:2;background:rgba(18,17,16,.85);border-top:1px solid var(--line)}
+.info .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+.info div div{padding:26px 0;display:flex;gap:16px;align-items:center}
+.info i{width:44px;height:44px;border:1px solid var(--gold);display:grid;place-items:center;font-style:normal;color:var(--gold)}
+.info svg{width:20px;height:20px;stroke:var(--gold);fill:none;stroke-width:1.8}
+.info small{display:block;color:var(--mute);font-size:13px}
+
+section{padding:110px 0}
+.head{text-align:center;margin-bottom:60px}
+.head h2{font-family:Oswald;text-transform:uppercase;font-size:56px;font-weight:600;line-height:1.05;margin-top:12px}
+.head h2 span{color:var(--gold)}
+.head .kick{justify-content:center}
+.head .kick:after{content:"";width:46px;height:1px;background:var(--gold)}
+
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about .ph{position:relative;height:580px}
+.about .ph .a{position:absolute;left:0;top:0;width:78%;height:88%}
+.about .ph .b{position:absolute;right:0;bottom:0;width:48%;height:48%;border:10px solid var(--bg)}
+.about .ph .yr{position:absolute;left:30px;bottom:30px;background:var(--gold);color:#16130f;padding:22px 26px;font-family:Oswald;text-transform:uppercase;line-height:1.1}
+.about .ph .yr b{font-size:46px;display:block}
+.about h2{font-family:Oswald;text-transform:uppercase;font-size:50px;font-weight:600;line-height:1.05;margin:16px 0 22px}
+.about p{color:var(--mute);margin-bottom:16px;font-size:17px}
+.adv{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+.adv div{border-left:2px solid var(--gold);padding:4px 0 4px 18px}
+.adv b{font-family:Oswald;text-transform:uppercase;letter-spacing:1px;font-weight:500;display:block}
+.adv span{color:var(--mute);font-size:14px}
+
+.price{background:var(--bg2)}
+.plist{display:grid;grid-template-columns:1fr 1fr;gap:20px 80px}
+.plist h3{font-family:Oswald;text-transform:uppercase;color:var(--gold);letter-spacing:2px;font-weight:500;font-size:22px;margin-bottom:10px;grid-column:span 1}
+.row{display:flex;align-items:baseline;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.row b{font-weight:600;font-size:18px}
+.row small{display:block;color:var(--mute);font-size:14px;font-weight:400}
+.row i{flex:1;border-bottom:1px dotted #4a443d;transform:translateY(-5px)}
+.row span{font-family:Oswald;font-size:22px;color:var(--gold)}
+
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.m .ph{height:430px;position:relative;overflow:hidden}
+.m .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 60%,rgba(0,0,0,.6))}
+.m h3{font-family:Oswald;text-transform:uppercase;font-size:28px;font-weight:500;margin-top:20px}
+.m p{color:var(--mute)}
+.m .lv{display:inline-block;margin-top:10px;border:1px solid var(--gold);color:var(--gold);padding:4px 12px;font-size:13px;letter-spacing:1px;text-transform:uppercase}
+
+.gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:280px 280px;gap:14px}
+.gal div:first-child{grid-row:span 2}
+.gal div:nth-child(4){grid-column:span 2}
+
+.rev{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.rv{background:var(--card);padding:34px;border-top:2px solid var(--gold)}
+.rv .st{color:var(--gold);letter-spacing:3px}
+.rv p{margin:14px 0 22px;color:#d6cec2;font-size:16px}
+.rv b{font-family:Oswald;text-transform:uppercase;letter-spacing:1px;font-weight:500}
+.rv small{color:var(--mute);display:block}
+
+.book{position:relative;background:url("https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=2000&q=75&auto=format&fit=crop") center/cover}
+.book:before{content:"";position:absolute;inset:0;background:rgba(14,12,10,.86)}
+.book .wrap{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.book h2{font-family:Oswald;text-transform:uppercase;font-size:60px;font-weight:600;line-height:1.02;margin:14px 0 18px}
+.book p{color:var(--mute);font-size:17px}
+.fm{background:var(--card);padding:40px;border:1px solid var(--line)}
+.fm input,.fm select{width:100%;background:#151311;border:1px solid var(--line);color:var(--txt);padding:17px 18px;font:inherit;margin-bottom:12px}
+.fm .btn{width:100%;text-align:center;margin-top:6px}
+footer{background:#0c0b0a;padding:46px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center}
+.burger,.mbar{display:none}
+
+@media (max-width:1240px){
+  .wrap{width:auto;margin:0 32px}
+  nav{gap:22px}
+}
+@media (max-width:980px){
+  nav,.tel{display:none}
+  .burger{display:flex;flex-direction:column;justify-content:center;gap:6px;width:48px;height:48px;border:1px solid rgba(255,255,255,.2);background:none;cursor:pointer;padding:0 12px}
+  .burger i{display:block;height:2px;background:var(--txt)}
+  .burger i:nth-child(2){width:70%;background:var(--gold)}
+  .about .wrap,.book .wrap{grid-template-columns:1fr;gap:50px}
+  .team,.rev{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .wrap{margin:0 20px}
+  body{padding-bottom:76px}
+  header .wrap{height:76px}
+  .logo .m{width:40px;height:40px;font-size:16px}
+  .logo b{font-size:19px}
+  .hero{height:auto;background-position:62% center}
+  .hero:before{background:linear-gradient(180deg,rgba(14,12,10,.55) 0%,rgba(14,12,10,.82) 45%,rgba(14,12,10,.97) 100%)}
+  .hero .in{padding:150px 0 40px}
+  .kick{font-size:12px;letter-spacing:3px}
+  .kick:before{width:30px}
+  .hero h1{font-size:44px;margin:16px 0}
+  .hero p{font-size:16px}
+  .hero .btns{flex-direction:column;gap:10px;margin-top:28px}
+  .btn{text-align:center;padding:16px 20px}
+  .info{position:relative;background:var(--bg2)}
+  .info .wrap{grid-template-columns:1fr}
+  .info div div{padding:0;border:0}
+  .info .wrap>div{padding:16px 0;border-bottom:1px solid var(--line)}
+  .info .wrap>div:last-child{border:0}
+  section{padding:70px 0}
+  .head{margin-bottom:36px}
+  .head h2{font-size:36px}
+  .about .ph{height:380px}
+  .about .ph .b{border-width:6px}
+  .about .ph .yr{left:16px;bottom:16px;padding:14px 18px;font-size:13px}
+  .about .ph .yr b{font-size:34px}
+  .about h2{font-size:34px}
+  .about p{font-size:16px}
+  .adv{grid-template-columns:1fr 1fr;gap:16px}
+  .adv b{font-size:14px}
+  .plist{grid-template-columns:1fr;gap:36px}
+  .plist h3{font-size:19px}
+  .row b{font-size:16px}
+  .row small{font-size:13px}
+  .row span{font-size:19px;white-space:nowrap}
+  .team{grid-template-columns:1fr;gap:34px}
+  .m .ph{height:360px}
+  .m h3{font-size:24px;margin-top:14px}
+  .gal{grid-template-columns:1fr 1fr;grid-template-rows:240px 150px 150px;gap:10px}
+  .gal div:first-child{grid-row:auto;grid-column:span 2}
+  .gal div:nth-child(4){grid-column:span 2}
+  .rev{grid-template-columns:1fr;gap:16px}
+  .rv{padding:26px}
+  .book h2{font-size:38px}
+  .book .wrap{gap:30px}
+  .fm{padding:24px}
+  footer{padding:34px 0}
+  footer .wrap{flex-direction:column;gap:14px;text-align:center}
+  .mbar{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:20;padding:12px 16px;background:rgba(18,17,16,.96);border-top:1px solid var(--line)}
+  .mbar a{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;font-family:Oswald;text-transform:uppercase;letter-spacing:1px;font-size:14px}
+  .mbar .c{border:1px solid var(--gold);color:var(--gold)}
+  .mbar .c svg{width:18px;height:18px;stroke:var(--gold);fill:none;stroke-width:1.8}
+  .mbar .r{background:var(--gold);color:#16130f}
+}
+</style>
+</head>
+<body>
+<div class="hero">
+  <header><div class="wrap">
+    <a class="logo" href="#"><span class="m">OF</span><span><b>OLD FOX</b><span>barbershop</span></span></a>
+    <nav><a href="#about">О нас</a><a href="#price">Услуги</a><a href="#team">Мастера</a><a href="#gal">Работы</a><a href="#book">Контакты</a></nav>
+    <div class="tel"><b>+7 (999) 000-00-00</b>ежедневно 10:00-22:00</div>
+    <button class="burger" aria-label="Меню"><i></i><i></i><i></i></button>
+  </div></header>
+  <div class="wrap in">
+    <div class="kick">Барбершоп с 2016 года</div>
+    <h1>Стрижка, после которой <span>хочется</span> вернуться</h1>
+    <p>Мужские стрижки, оформление бороды и королевское бритьё. Без очередей, с хорошим кофе и мастерами, которые слышат клиента.</p>
+    <div class="btns"><a class="btn btn-g" href="#book">Записаться онлайн</a><a class="btn btn-o" href="#price">Смотреть прайс</a></div>
+  </div>
+  <div class="info"><div class="wrap">
+    <div><div><i><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></i><span>ул. Кузнечная, 14<small>5 минут от метро</small></span></div></div>
+    <div><div><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><span>10:00-22:00<small>без выходных</small></span></div></div>
+    <div><div><i><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></i><span>4,9 из 5<small>более 900 отзывов</small></span></div></div>
+  </div></div>
+</div>
+
+<section class="about" id="about"><div class="wrap">
+  <div class="ph">
+    <div class="a"><img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=1000&q=80&auto=format&fit=crop" alt=""></div>
+    <div class="b"><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&q=80&auto=format&fit=crop" alt=""></div>
+    <div class="yr"><b>10</b>лет опыта</div>
+  </div>
+  <div>
+    <div class="kick">О нас</div>
+    <h2>Место, где мужчине не нужно объяснять</h2>
+    <p>Old Fox начинался как маленькое кресло в мастерской друга. Сегодня у нас пять мастеров, своя барная стойка и сотни постоянных гостей.</p>
+    <p>Мы не гонимся за потоком. На каждую стрижку закладываем час, чтобы спокойно обсудить форму, подобрать уход и сделать всё аккуратно.</p>
+    <div class="adv">
+      <div><b>Час на стрижку</b><span>без спешки и конвейера</span></div>
+      <div><b>Премиум-косметика</b><span>подбираем уход под вас</span></div>
+      <div><b>Кофе и напитки</b><span>за счёт заведения</span></div>
+      <div><b>Онлайн-запись</b><span>в любое время суток</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="price" id="price"><div class="wrap">
+  <div class="head"><div class="kick">Прайс</div><h2>Услуги и <span>цены</span></h2></div>
+  <div class="plist">
+    <div>
+      <h3>Стрижки</h3>
+      <div class="row"><b>Мужская стрижка<small>мытьё, укладка, горячее полотенце</small></b><i></i><span>1 800 ₽</span></div>
+      <div class="row"><b>Стрижка машинкой<small>одна насадка</small></b><i></i><span>1 000 ₽</span></div>
+      <div class="row"><b>Детская стрижка<small>до 12 лет</small></b><i></i><span>1 300 ₽</span></div>
+      <div class="row"><b>Камуфляж седины<small>тонирование волос</small></b><i></i><span>1 500 ₽</span></div>
+    </div>
+    <div>
+      <h3>Борода и комплексы</h3>
+      <div class="row"><b>Оформление бороды<small>форма, контуры, уход</small></b><i></i><span>1 300 ₽</span></div>
+      <div class="row"><b>Королевское бритьё<small>опасная бритва, распаривание</small></b><i></i><span>1 600 ₽</span></div>
+      <div class="row"><b>Стрижка + борода<small>самый популярный комплекс</small></b><i></i><span>2 800 ₽</span></div>
+      <div class="row"><b>Отец + сын<small>две стрижки</small></b><i></i><span>2 700 ₽</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="team"><div class="wrap">
+  <div class="head"><div class="kick">Команда</div><h2>Наши <span>мастера</span></h2></div>
+  <div class="team">
+    <div class="m"><div class="ph"><img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=700&q=80&auto=format&fit=crop" alt=""></div><h3>Артём</h3><p>Fade, кроп, сложные переходы</p><span class="lv">Топ-барбер · 8 лет</span></div>
+    <div class="m"><div class="ph"><img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=700&q=80&auto=format&fit=crop" alt=""></div><h3>Игорь</h3><p>Классические стрижки и укладки</p><span class="lv">Барбер · 5 лет</span></div>
+    <div class="m"><div class="ph"><img src="https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=700&q=80&auto=format&fit=crop" alt=""></div><h3>Денис</h3><p>Борода и королевское бритьё</p><span class="lv">Барбер · 6 лет</span></div>
+  </div>
+</div></section>
+
+<section id="gal" style="padding-top:0"><div class="wrap">
+  <div class="head"><div class="kick">Атмосфера</div><h2>Работы и <span>интерьер</span></h2></div>
+  <div class="gal">
+    <div><img src="https://images.unsplash.com/photo-1536520002442-39764a41e987?w=900&q=80&auto=format&fit=crop" alt=""></div>
+    <div><img src="https://images.unsplash.com/photo-1593702275687-f8b402bf1fb5?w=600&q=80&auto=format&fit=crop" alt=""></div>
+    <div><img src="https://images.unsplash.com/photo-1647140655214-e4a2d914971f?w=600&q=80&auto=format&fit=crop" alt=""></div>
+    <div><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=900&q=80&auto=format&fit=crop" alt=""></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div class="kick">Отзывы</div><h2>Что говорят <span>гости</span></h2></div>
+  <div class="rev">
+    <div class="rv"><div class="st">★★★★★</div><p>Хожу к Артёму уже третий год. Ни разу не было, чтобы ушёл недовольным. Атмосфера как у друзей.</p><b>Алексей</b><small>постоянный гость</small></div>
+    <div class="rv"><div class="st">★★★★★</div><p>Наконец-то нашёл мастера, который нормально работает с бородой. Денис просто волшебник.</p><b>Сергей</b><small>оформление бороды</small></div>
+    <div class="rv"><div class="st">★★★★★</div><p>Привёл сына на первую стрижку. Мастер нашёл подход, ребёнок теперь сам просится сюда.</p><b>Михаил</b><small>отец + сын</small></div>
+  </div>
+</div></section>
+
+<section class="book" id="book"><div class="wrap">
+  <div>
+    <div class="kick">Запись</div>
+    <h2>Запишитесь на удобное время</h2>
+    <p>Оставьте номер, администратор перезвонит в течение 10 минут и подберёт мастера. Первая стрижка со скидкой 15%.</p>
+  </div>
+  <div class="fm">
+    <input placeholder="Ваше имя"><input placeholder="Телефон">
+    <select><option>Мужская стрижка</option><option>Стрижка + борода</option><option>Королевское бритьё</option></select>
+    <a class="btn btn-g" href="#">Записаться</a>
+  </div>
+</div></section>
+<footer><div class="wrap"><div class="logo"><span class="m">OF</span><span><b>OLD FOX</b><span>barbershop</span></span></div><span>ул. Кузнечная, 14 · ежедневно 10:00-22:00</span><span>© 2026 Old Fox</span></div></footer>
+<div class="mbar"><a class="c" href="tel:+79990000000"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Позвонить</a><a class="r" href="#book">Записаться</a></div>
+</body>
+</html>

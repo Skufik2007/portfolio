@@ -1,0 +1,112 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4546892de30e3b74fbaeecd8c1826a3f, type: 3}
+  m_Name: Zombie_Crawler
+  m_EditorClassIdentifier: SnowTD.Runtime::SnowTD.AI.ZombieDefinition
+  displayName: "\u041F\u043E\u043B\u0437\u0443\u043D"
+  look:
+    body: 0
+    head: 1
+    hairs: 01000000020000000400000000000000
+    beardChance: 0.25
+    beanieChance: 0
+    bloody: 1
+    cloths:
+    - {r: 0.34117648, g: 0.3254902, b: 0.2901961, a: 1}
+    - {r: 0.2901961, g: 0.26666668, b: 0.2509804, a: 1}
+    skins:
+    - {r: 0.6627451, g: 0.70980394, b: 0.6039216, a: 1}
+    - {r: 0.62352943, g: 0.68235296, b: 0.54901963, a: 1}
+    - {r: 0.7058824, g: 0.7254902, b: 0.63529414, a: 1}
+    - {r: 0.56078434, g: 0.6117647, b: 0.5019608, a: 1}
+    hairColors:
+    - {r: 0.23137255, g: 0.22745098, b: 0.1882353, a: 1}
+    - {r: 0.1764706, g: 0.17254902, b: 0.14117648, a: 1}
+    - {r: 0.3529412, g: 0.2901961, b: 0.21176471, a: 1}
+    - {r: 0.54901963, g: 0.54901963, b: 0.54901963, a: 1}
+    - {r: 0.41960785, g: 0.2901961, b: 0.16470589, a: 1}
+    hatColors:
+    - {r: 0.41960785, g: 0.18039216, b: 0.14901961, a: 1}
+    - {r: 0.24313726, g: 0.2901961, b: 0.3529412, a: 1}
+    - {r: 0.33333334, g: 0.38431373, b: 0.24705882, a: 1}
+  figureScale: 1
+  zombieLook:
+    bodies: 0000000001000000
+    femaleHeadChance: 0.4
+    gear: 0
+    glowing: 0
+    bumps: 0
+    albino: 0
+    maxStains: 3
+  maxHealth: 70
+  surface:
+    armorClass: 0
+    thickness: 1.2
+    isFlesh: 1
+  radius: 0.3
+  mass: 0.8
+  bloodColor: {r: 0.38, g: 0.07, b: 0.05, a: 0.85}
+  wanderSpeed: 0.35
+  moveSpeed: 0.6
+  chaseSpeed: 0.9
+  panicSpeed: 1.2
+  turnSpeed: 240
+  crawlSpeedMultiplier: 1
+  sightRange: 6
+  sightFov: 140
+  hearing: 1
+  memorySeconds: 6
+  attackDamage: 10
+  attackInterval: 1.4
+  attackRange: 0.75
+  structureDamage: 5
+  hitWeights:
+    head: 0.3
+    torso: 0.7
+    legs: 0
+  headMultiplier: 3
+  headshotKillDamage: 20
+  legMultiplier: 0.6
+  legCrippleDamage: 45
+  startsCrawling: 1
+  special: 0
+  deathBlastRadius: 2.2
+  deathBlastDamage: 35
+  toxicSeconds: 5
+  toxicDamagePerSecond: 6
+  screamRadius: 30
+  screamCooldown: 15
+  screamDuration: 1.2
+  screamRageRadius: 8
+  suitHealth: 320
+  helmetHealth: 160
+  shieldHealth: 420
+  shieldArc: 110
+  suitAbsorb: 0.85
+  digDamageMultiplier: 4
+  empRadius: 4
+  empSeconds: 6
+  empInterval: 3
+  retchRadius: 3
+  retchSeconds: 1.6
+  retchCooldown: 12
+  doorOpenSeconds: 8
+  fuseDistance: 1.3
+  fuseSeconds: 0.9
+  spitRange: 14
+  spitMinRange: 3
+  spitInterval: 4
+  spitDamage: 16
+  spitRadius: 1.2
+  spitFlightSeconds: 1.3
+  gooSeconds: 6
+  gooSlow: 0.45

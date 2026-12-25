@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отель Родион</title>
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span>Отель Родион</span>
+            </div>
+            
+            <div class="nav-links">
+                <a href="#home">Главная</a>
+                <a href="#rooms">Номера</a>
+                <a href="#services">Услуги</a>
+                <a href="#gallery">Галерея</a>
+                <a href="#contacts">Контакты</a>
+            </div>
+            <div class="nav-mobile">
+                <button class="mobile-menu-button">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="mobile-menu">
+        <a href="#home">Главная</a>
+        <a href="#rooms">Номера</a>
+        <a href="#services">Услуги</a>
+        <a href="#gallery">Галерея</a>
+        <a href="#contacts">Контакты</a>
+    </div>
+
+    <section id="home" class="hero-image">
+        <div class="hero-bg-shape"></div>
+        <div>
+            <h1>Добро пожаловать в Отель Родион</h1>
+            <p>Комфорт и роскошь для вашего идеального отдыха</p>
+            <a href="#contacts">Забронировать</a>
+        </div>
+    </section>
+
+    <div class="wave-divider">
+      <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#f9fafb" d="M0,32 C360,80 1080,0 1440,48 L1440,80 L0,80 Z"></path>
+      </svg>
+    </div>
+
+    <section id="about" class="about">
+        <div class="about-container">
+            <div>
+                <h2>Отель Родион</h2>
+                <p>Наш отель — это место, где встречаются комфорт и стиль</p>
+                <p>Мы предлагаем первоклассный сервис, современные номера и незабываемые впечатления от вашего пребывания.</p>
+            </div>
+            <div class="about-grid">
+                <div>
+                    <div><i class="fa-solid fa-bed"></i></div>
+                    <div>
+                        <h3>Уютные номера</h3>
+                        <p>Просторные номера с современным дизайном и всем необходимым для комфортного проживания.</p>
+                    </div>
+                </div>
+                <div>
+                    <div><i class="fa-solid fa-utensils"></i></div>
+                    <div>
+                        <h3>Ho.Re.Ca</h3>
+                        <p>Цена - от столовой <br>
+                            Качество - от ресторана</p>
+                        
+                    </div>
+                </div>
+                <div>
+                    <div><i class="fa-solid fa-car"></i></div>
+                    <div>
+                        <h3>Трансфер</h3>
+                        <p>Доставим вас от места прибытия до отеля и обратно</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="rooms" class="rooms">
+        <div class="rooms-header">
+            <h2>Наши номера</h2>
+            <p>Выберите идеальный номер для вашего отдыха</p>
+        </div>
+        <div class="rooms-content">
+            <div class="rooms-filter">
+                <button class="room-filter-btn active" data-type="single">Одноместные</button>
+                <button class="room-filter-btn" data-type="double-mini">Двухместные мини</button>
+                <button class="room-filter-btn" data-type="double-standard">Двухместные стандарт</button>
+                <button class="room-filter-btn" data-type="triple">Трехместные</button>
+                <button class="room-filter-btn" data-type="quad">Четырехместные</button>
+                <button class="room-filter-btn" data-type="quint">Пятиместные</button>
+            </div>
+
+            <div class="room-cards-container">
+            <!-- Одноместные номера -->
+            <div class="room-type-card" data-type="single">
+                <div class="room-type-gallery">
+                    <img src="room101.jpg" alt="Одноместный номер #101">
+                </div>
+                <div class="room-card-number">Одноместный номер #101</div>
+                <div>
+                    <h3>Одноместный номер</h3>
+                    <div>
+                        <i class="fa-solid fa-user"></i>
+                        <span>1 человек</span>
+                    </div>
+                    <p>Уютный компактный номер с односпальной кроватью и рабочей зоной.</p>
+                    <div>
+                        <span>2 500 ₽/ночь</span>
+                        <a href="#contacts" class="book-btn">Забронировать</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Двухместные мини -->
+            <div class="room-type-card" data-type="double-mini">
+                <div class="room-type-gallery">
+                    <img src="room201.jpg" alt="Двухместный мини #201">
+                </div>
+                <div class="room-card-number">Двухместный мини #201</div>
+                <div>
+                    <h3>Двухместный мини</h3>
+                    <div>
+                        <i class="fa-solid fa-user"></i>
+                        <span>2 человека</span>
+                    </div>
+                    <p>Компактный номер с двумя односпальными кроватями.</p>
+                    <div>
+                        <span>3 500 ₽/ночь</span>
+                        <a href="#contacts" class="book-btn">Забронировать</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="room-type-card" data-type="double-mini">
+                <div class="room-type-gallery">
+                    <img src="room202.jpg" alt="Двухместный мини #202">
+                </div>
+                <div class="room-card-number">Двухместный мини #202</div>
+                <div>
+                    <h3>Двухместный мини</h3>
+                    <div>
+                        <i class="fa-solid fa-user"></i>
+                        <span>2 человека</span>
+                    </div>
+                    <p>Компактный номер с двумя односпальными кроватями.</p>
+                    <div>
+                        <span>3 500 ₽/ночь</span>
+                        <a href="#contacts" class="book-btn">Забронировать</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="room-type-card" data-type="double-mini">
+                <div class="room-type-gallery">
+                    <img src="room203.jpg" alt="Двухместный мини #203">
+                </div>
+                <div class="room-card-number">Двухместный мини #203</div>
+                <div>
+                    <h3>Двухместный мини</h3>
+                    <div>
+                        <i class="fa-solid fa-user"></i>
+                        <span>2 человека</span>
+                    </div>
+                    <p>Компактный номер с двумя односпальными кроватями.</p>
+                    <div>
+                        <span>3 500 ₽/ночь</span>
+                        <a href="#contacts" class="book-btn">Забронировать</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Двухместные стандарт -->
+            <div class="room-type-card" data-type="double-standard">
+                <div class="room-type-gallery">
+                    <img src="room301.jpg" alt="Двухместный стандарт #301">
+                </div>
+                <div class="room-card-number">Двухместный стандарт #301</div>
+                <div>
+                    <h3>Двухместный стандарт</h3>
+                    <div>
+                        <i class="fa-solid fa-user"></i>
+                        <span>2 человека</span>
+                    </div>
+                    <p>Комфортабельный номер с двуспальной кроватью или двумя односпальными.</p>
+                    <div>
+                        <span>4 500 ₽/ночь</span>
+                        <a href="#contacts" class="book-btn">Забронировать</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="room-type-card" data-type="double-standard">
+                <div class="room-type-gallery">
+                    <img src="room302.jpg" alt="Двухместный стандарт #302">
+                </div>
+                <div class="room-card-number">Двухместный стандарт #302</div>
+                <div>
+                    <h3>Двухместный стандарт</h3>
+                    <div>
+                        <i class="fa-solid fa-user"></i>
+                        <span>2 человека</span>
+                    </div>
+                    <p>Комфортабельный номер с двуспальной кроватью или двумя односпальными.</p>
+                    <div>
+                        <span>4 500 ₽/ночь</span>
+                        <a href="#contacts" class="book-btn">Забронировать</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="room-type-card" data-type="double-standard">
+                <div class="room-type-gallery">
+                    <img src="room303.jpg" alt="Двухместный стандарт #303">
+                </div>
+                <div class="room-card-number">Двухместный стандарт #303</div>
+                <div>
+                    <h3>Двухместный стандарт</h3>
+                    <div>
+                        <i class="fa-solid fa-user"></i>
+                        <span>2 человека</span>
+                    </div>
+                    <p>Комфортабельный номер с двуспальной кроватью или двумя односпальными.</p>
+                    <div>
+                        <span>4 500 ₽/ночь</span>
+                        <a href="#contacts" class="book-btn">Забронировать</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="room-type-card" data-type="double-standard">
+                <div class="room-type-gallery">
+                    <img src="room304.jpg" alt="Двухместный стандарт #304">
+                </div>
+                <div class="room-card-number">Двухместный стандарт #304</div>
+                <div>
+                    <h3>Двухместный стандарт</h3>
+                    <div>
+                        <i class="fa-solid fa-user"></i>
+                        <span>2 человека</span>
+                    </div>
+                    <p>Комфортабельный номер с двуспальной кроватью или двумя односпальными.</p>
+                    <div>
+                        <span>4 500 ₽/ночь</span>
+                        <a href="#contacts" class="book-btn">Забронировать</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Трехместные -->
+            <div class="room-type-card" data-type="triple">
+                <div class="room-type-gallery">
+                    <img src="room401.jpg" alt="Трехместный номер #401">
+                </div>
+                <div class="room-card-number">Трехместный номер #401</div>
+                <div>
+                    <h3>Трехместный номер</h3>
+                    <div>
+                        <i class="fa-solid fa-user"></i>
+                        <span>3 человека</span>
+                    </div>
+                    <p>Просторный номер с тремя односпальными кроватями.</p>
+                    <div>
+                        <span>5 500 ₽/ночь</span>
+                        <a href="#contacts" class="book-btn">Забронировать</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="room-type-card" data-type="triple">
+                <div class="room-type-gallery">
+                    <img src="room402.jpg" alt="Трехместный номер #402">
+                </div>
+                <div class="room-card-number">Трехместный номер #402</div>
+                <div>
+                    <h3>Трехместный номер</h3>
+                    <div>
+                        <i class="fa-solid fa-user"></i>
+                        <span>3 человека</span>
+                    </div>
+                    <p>Просторный номер с тремя односпальными кроватями.</p>
+                    <div>
+                        <span>5 500 ₽/ночь</span>
+                        <a href="#contacts" class="book-btn">Забронировать</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="room-type-card" data-type="triple">
+                <div class="room-type-gallery">
+                    <img src="room403.jpg" alt="Трехместный номер #403">
+                </div>
+                <div class="room-card-number">Трехместный номер #403</div>
+                <div>
+                    <h3>Трехместный номер</h3>
+                    <div>
+                        <i class="fa-solid fa-user"></i>
+                        <span>3 человека</span>
+                    </div>
+                    <p>Просторный номер с тремя односпальными кроватями.</p>
+                    <div>
+                        <span>5 500 ₽/ночь</span>
+                        <a href="#contacts" class="book-btn">Забронировать</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="room-type-card" data-type="triple">
+                <div class="room-type-gallery">
+                    <img src="room404.jpg" alt="Трехместный номер #404">
+                </div>
+                <div class="room-card-number">Трехместный номер #404</div>
+                <div>
+                    <h3>Трехместный номер</h3>
+                    <div>
+                        <i class="fa-solid fa-user"></i>
+                        <span>3 человека</span>
+                    </div>
+                    <p>Просторный номер с тремя односпальными кроватями.</p>
+                    <div>
+                        <span>5 500 ₽/ночь</span>
+                        <a href="#contacts" class="book-btn">Забронировать</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="room-type-card" data-type="triple">
+                <div class="room-type-gallery">
+                    <img src="room405.jpg" alt="Трехместный номер #405">
+                </div>
+                <div class="room-card-number">Трехместный номер #405</div>
+                <div>
+                    <h3>Трехместный номер</h3>
+                    <div>
+                        <i class="fa-solid fa-user"></i>
+                        <span>3 человека</span>
+                    </div>
+                    <p>Просторный номер с тремя односпальными кроватями.</p>
+                    <div>
+                        <span>5 500 ₽/ночь</span>
+                        <a href="#contacts" class="book-btn">Забронировать</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Четырехместные -->
+            <div class="room-type-card" data-type="quad">
+                <div class="room-type-gallery">
+                    <img src="house.jpg" alt="Четырехместный номер #501">
+                </div>
+                <div class="room-card-number">Четырехместный номер #501</div>
+                <div>
+                    <h3>Четырехместный номер</h3>
+                    <div>
+                        <i class="fa-solid fa-user"></i>
+                        <span>4 человека</span>
+                    </div>
+                    <p>Семейный номер с четырьмя односпальными кроватями.</p>
+                    <div>
+                        <span>7 000 ₽/ночь</span>
+                        <a href="#contacts" class="book-btn">Забронировать</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="room-type-card" data-type="quad">
+                <div class="room-type-gallery">
+                    <img src="house.jpg" alt="Четырехместный номер #502">
+                </div>
+                <div class="room-card-number">Четырехместный номер #502</div>
+                <div>
+                    <h3>Четырехместный номер</h3>
+                    <div>
+                        <i class="fa-solid fa-user"></i>
+                        <span>4 человека</span>
+                    </div>
+                    <p>Семейный номер с четырьмя односпальными кроватями.</p>
+                    <div>
+                        <span>7 000 ₽/ночь</span>
+                        <a href="#contacts" class="book-btn">Забронировать</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="room-type-card" data-type="quad">
+                <div class="room-type-gallery">
+                    <img src="house.jpg" alt="Четырехместный номер #503">
+                </div>
+                <div class="room-card-number">Четырехместный номер #503</div>
+                <div>
+                    <h3>Четырехместный номер</h3>
+                    <div>
+                        <i class="fa-solid fa-user"></i>
+                        <span>4 человека</span>
+                    </div>
+                    <p>Семейный номер с четырьмя односпальными кроватями.</p>
+                    <div>
+                        <span>7 000 ₽/ночь</span>
+                        <a href="#contacts" class="book-btn">Забронировать</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Пятиместные -->
+            <div class="room-type-card" data-type="quint">
+                <div class="room-type-gallery">
+                    <img src="room601.jpg" alt="Пятиместный номер #601">
+                </div>
+                <div class="room-card-number">Пятиместный номер #601</div>
+                <div>
+                    <h3>Пятиместный номер</h3>
+                    <div>
+                        <i class="fa-solid fa-user"></i>
+                        <span>5 человек</span>
+                    </div>
+                    <p>Просторный семейный номер с пятью односпальными кроватями.</p>
+                    <div>
+                        <span>8 500 ₽/ночь</span>
+                        <a href="#contacts" class="book-btn">Забронировать</a>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="parallax" class="parallax">
+        <div>
+            <h2>Незабываемые впечатления</h2>
+            <p>Откройте для себя новый уровень комфорта и сервиса в нашем отеле</p>
+            <a href="#contacts">Связаться с нами</a>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <div>
+            <h2>Наши услуги</h2>
+            <p>Все для вашего комфорта</p>
+        </div>
+        <div class="services-grid">
+            <div>
+                <div><i class="fa-solid fa-wifi"></i></div>
+                <h3>Бесплатный Wi-Fi</h3>
+                <p>Высокоскоростной интернет на всей территории отеля</p>
+            </div>
+            <div>
+                <div><i class="fa-solid fa-car"></i></div>
+                <h3>Парковка</h3>
+                <p>Охраняемая парковка для гостей отеля</p>
+            </div>
+            <div>
+                <div><i class="fa-solid fa-headset"></i></div>
+                <h3>Круглосуточный сервис</h3>
+                <p>Наш персонал всегда готов помочь вам</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="gallery">
+        <div>
+            <h2>Галерея</h2>
+            <p>Увидеть - значит поверить</p>
+        </div>
+        <div class="gallery-grid">
+            <div><img src="house.jpg" alt="Галерея 1"></div>
+            <div><img src="house.jpg" alt="Галерея 2"></div>
+            <div><img src="house.jpg" alt="Галерея 3"></div>
+            <div><img src="house.jpg" alt="Галерея 4"></div>
+            <div><img src="house.jpg" alt="Галерея 5"></div>
+            <div><img src="house.jpg" alt="Галерея 6"></div>
+        </div>
+    </section>
+
+    <section id="contacts" class="contacts">
+        <div>
+            <h2>Контакты</h2>
+            <p>Свяжитесь с нами</p>
+        </div>
+        <div class="contact-info">
+            <h3>Контактная информация</h3>
+            <div>
+                <i class="fa-solid fa-location-dot"></i>
+                <div>
+                    <p>Адрес:</p>
+                    <p>Адмиральская ул., 5, Судак</p>
+                </div>
+            </div>
+            <div>
+                <i class="fa-solid fa-phone"></i>
+                <div>
+                    <p>Телефон:</p>
+                    <p>+7 (978) 123-45-67</p>
+                </div>
+            </div>
+            <div>
+                <i class="fa-solid fa-envelope"></i>
+                <div>
+                    <p>Email:</p>
+                    <p>info@hotelrodion.ru</p>
+                </div>
+            </div>
+            <div>
+                <i class="fa-solid fa-clock"></i>
+                <div>
+                    <p>Режим работы:</p>
+                    <p>Круглосуточно</p>
+                </div>
+            </div>
+            <div>
+                <h4>Мы в социальных сетях</h4>
+                <div>
+                    <a href="https://vk.com/club40404055?from=groups"><i class="fa-brands fa-vk"></i></a>
+                   
+                </div>
+            </div>
+        </div>
+        <div class="map-container">
+            <div id="hotel-map"></div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-container">
+            <div>
+                <h3>Отель Родион</h3>
+                <p>Мы предлагаем первоклассный сервис и комфортабельные номера для вашего идеального отдыха.</p>
+            </div>
+            <div>
+                <h3>Быстрые ссылки</h3>
+                <ul>
+                    <li><a href="#home">Главная</a></li>
+                    <li><a href="#rooms">Номера</a></li>
+                    <li><a href="#services">Услуги</a></li>
+                    <li><a href="#gallery">Галерея</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Контакты</h3>
+                <ul>
+                    <li><i class="fa-solid fa-location-dot"></i>Адмиральская ул., 5, Судак</li>
+                    <li><i class="fa-solid fa-phone"></i>+7 (978) 123-45-67</li>
+                    <li><i class="fa-solid fa-envelope"></i>info@example.com</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 Отель Адмиральский 5. Все права защищены.</p>
+           
+        </div>
+    </footer>
+ <!-- Яндекс.Карты -->
+ <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+ <script src="https://api-maps.yandex.ru/2.1/?apikey=ваш_ключ&lang=ru_RU"></script>
+ <script>
+     ymaps.ready(init);
+     
+     function init() {
+         const hotelCoords = [44.842920, 34.985402];
+         const map = new ymaps.Map('hotel-map', {
+             center: hotelCoords,
+             zoom: 18,
+             controls: ['zoomControl']
+         });
+         
+         const hotelPlacemark = new ymaps.Placemark(hotelCoords, {
+             hintContent: 'Отель Родион',
+             balloonContent: `
+                 <div style="padding: 10px;">
+                     <strong>Отель Родион</strong><br>
+                     Адмиральская ул., 5, Судак<br>
+                     <a href="https://yandex.ru/maps/11472/sudak/house/admiralskaya_ulitsa_5/Z00Yfw9lTUACQFpufXR1c3VrYQ==/?ll=34.985402%2C44.842920&z=20.1" 
+                        target="_blank" 
+                        style="color: #4f46e5; text-decoration: underline;">
+                         Посмотреть на Яндекс.Картах
+                     </a>
+                 </div>
+             `
+         }, {
+             iconLayout: 'default#image',
+             iconImageHref: 'https://cdn-icons-png.flaticon.com/512/2776/2776067.png',
+             iconImageSize: [48, 48],
+             iconImageOffset: [-20, -48]
+         });
+         
+         map.geoObjects.add(hotelPlacemark);
+         hotelPlacemark.balloon.open();
+         
+         map.behaviors.disable('scrollZoom');
+         if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
+             map.behaviors.disable('drag');
+         }
+     }
+ </script>
+ <script src="script.js"></script>
+ <script>
+     (function(){
+         function c(){
+             var b=a.contentDocument||a.contentWindow.document;
+             if(b){
+                 var d=b.createElement('script');
+                 d.innerHTML="window.__CF$cv$params={r:'938f4d06db46b05e',t:'MTc0NjEwMjczOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";
+                 b.getElementsByTagName('head')[0].appendChild(d)
+             }
+         }
+         if(document.body){
+             var a=document.createElement('iframe');
+             a.height=1;
+             a.width=1;
+             a.style.position='absolute';
+             a.style.top=0;
+             a.style.left=0;
+             a.style.border='none';
+             a.style.visibility='hidden';
+             document.body.appendChild(a);
+             if('loading'!==document.readyState)c();
+             else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);
+             else{
+                 var e=document.onreadystatechange||function(){};
+                 document.onreadystatechange=function(b){
+                     e(b);
+                     'loading'!==document.readyState&&(document.onreadystatechange=e,c())
+                 }
+             }
+         }
+     })();
+ </script>
+    <script src="script.js"></script>
+    <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap" async defer></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Услуги и цены | Квадрат</title>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pl{border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.pl .im{height:200px}
+.pl .in{padding:30px;flex:1;display:flex;flex-direction:column}
+.pl h3{font-family:Unbounded,sans-serif;font-size:22px;font-weight:600}
+.pl .pr{font-size:30px;font-weight:700;margin:12px 0 4px}
+.pl .pr small{font-size:16px;color:var(--mute);font-weight:500}
+.pl .tm{color:var(--mute);font-size:14px;margin-bottom:18px}
+.pl li{list-style:none;padding:9px 0 9px 28px;border-top:1px solid var(--line);font-size:15px;position:relative}
+.pl li:before{content:"";position:absolute;left:0;top:14px;width:16px;height:16px;border-radius:50%;background:#ffe5da}
+.pl li:after{content:"";position:absolute;left:5px;top:17px;width:6px;height:9px;border:solid var(--acc);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.pl .btn{margin-top:auto;justify-content:center}
+.pl ul{margin-bottom:24px}
+.pl.best{border:2px solid var(--acc);position:relative}
+.pl.best:before{content:"Выбирают чаще всего";position:absolute;top:16px;right:16px;z-index:2;background:var(--acc);color:#fff;font-size:13px;font-weight:600;padding:6px 12px;border-radius:20px}
+
+.tabs{display:flex;gap:10px;margin-bottom:24px}
+.tabs span{padding:10px 20px;border-radius:30px;background:var(--soft);font-weight:500;font-size:15px}
+.tabs .on{background:var(--dark);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{text-align:left;font-weight:600;color:var(--mute);font-size:14px;padding:14px 20px;background:var(--soft)}
+th:first-child{border-radius:12px 0 0 12px}
+th:last-child{border-radius:0 12px 12px 0;text-align:right}
+td{padding:17px 20px;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;font-weight:600}
+td small{display:block;color:var(--mute);font-size:13px}
+.note{margin-top:20px;color:var(--mute);font-size:14px}
+
+.inc{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.inc div{background:var(--soft);border-radius:20px;padding:26px}
+.inc i{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:#fff;font-style:normal;font-size:22px;margin-bottom:14px}
+.inc b{display:block;font-size:17px}
+.inc span{color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<header class="dark"><div class="wrap">
+  <a class="logo" href="index.html"><i></i><span>Квадрат<small>ремонт квартир</small></span></a>
+  <nav><a href="index.html">Главная</a><a class="on" href="services.html">Услуги и цены</a><a href="portfolio.html">Наши работы</a><a href="index.html#cta">Контакты</a></nav>
+  <div class="ph-n"><b>+7 (999) 000-00-00</b>звонок бесплатный</div>
+</div></header>
+
+<div class="pagehead"><div class="wrap">
+  <div class="crumbs"><a href="index.html">Главная</a> / Услуги и цены</div>
+  <h1>Услуги и цены на ремонт</h1>
+  <p>Цены указаны за квадратный метр пола и включают все работы. Материалы закупаем по вашему выбору или под ключ со скидкой до 20%.</p>
+</div></div>
+
+<section><div class="wrap">
+  <div class="plans">
+    <div class="pl"><div class="im"><img src="https://images.unsplash.com/photo-1599619585752-c3edb42a414c?w=700&q=80&auto=format&fit=crop" alt=""></div><div class="in"><h3>Косметический</h3><div class="pr">4 900 ₽ <small>/ м²</small></div><div class="tm">Срок: от 25 дней</div><ul><li>Шпаклёвка и покраска стен</li><li>Поклейка обоев</li><li>Натяжные потолки</li><li>Ламинат и плинтус</li><li>Замена розеток и выключателей</li></ul><a class="btn btn-d" href="index.html#cta">Заказать расчёт</a></div></div>
+    <div class="pl best"><div class="im"><img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=700&q=80&auto=format&fit=crop" alt=""></div><div class="in"><h3>Капитальный</h3><div class="pr">9 800 ₽ <small>/ м²</small></div><div class="tm">Срок: от 60 дней</div><ul><li>Демонтаж до бетона</li><li>Новая электрика и сантехника</li><li>Штукатурка по маякам</li><li>Стяжка и тёплый пол</li><li>Чистовая отделка под ключ</li></ul><a class="btn btn-a" href="index.html#cta">Заказать расчёт</a></div></div>
+    <div class="pl"><div class="im"><img src="https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=700&q=80&auto=format&fit=crop" alt=""></div><div class="in"><h3>Дизайнерский</h3><div class="pr">14 500 ₽ <small>/ м²</small></div><div class="tm">Срок: от 90 дней</div><ul><li>Всё из капитального ремонта</li><li>Работа по дизайн-проекту</li><li>Сложные потолки и подсветка</li><li>Декоративные покрытия</li><li>Авторский надзор дизайнера</li></ul><a class="btn btn-d" href="index.html#cta">Заказать расчёт</a></div></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="sh"><div><div class="k">Прайс-лист</div><h2>Стоимость отдельных работ</h2></div><p>Если нужен не весь ремонт, а только часть работ, считаем по прайсу.</p></div>
+  <div class="tabs"><span class="on">Стены</span><span>Полы</span><span>Потолки</span><span>Электрика</span><span>Сантехника</span></div>
+  <table>
+    <tr><th>Вид работы</th><th>Ед. изм.</th><th>Цена</th></tr>
+    <tr><td>Демонтаж старой штукатурки<small>с вывозом мусора</small></td><td>м²</td><td>350 ₽</td></tr>
+    <tr><td>Штукатурка стен по маякам<small>гипсовая смесь, слой до 30 мм</small></td><td>м²</td><td>720 ₽</td></tr>
+    <tr><td>Шпаклёвка под покраску<small>два слоя, шлифовка</small></td><td>м²</td><td>480 ₽</td></tr>
+    <tr><td>Покраска стен<small>грунт и два слоя краски</small></td><td>м²</td><td>390 ₽</td></tr>
+    <tr><td>Поклейка обоев<small>флизелиновые, виниловые</small></td><td>м²</td><td>420 ₽</td></tr>
+    <tr><td>Укладка настенной плитки<small>формат до 60×120 см</small></td><td>м²</td><td>1 900 ₽</td></tr>
+    <tr><td>Монтаж перегородки из ГКЛ<small>в один слой с утеплителем</small></td><td>м²</td><td>1 350 ₽</td></tr>
+  </table>
+  <div class="note">Цены указаны без стоимости материалов. Минимальный заказ: 30 000 ₽.</div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="sh"><div><div class="k">Включено всегда</div><h2>Что вы получаете бесплатно</h2></div></div>
+  <div class="inc">
+    <div><i>📐</i><b>Замер и смета</b><span>выезд инженера в день обращения</span></div>
+    <div><i>🚚</i><b>Доставка материалов</b><span>подъём на этаж и разгрузка</span></div>
+    <div><i>📸</i><b>Фотоотчёты</b><span>каждый день в общем чате</span></div>
+    <div><i>🧹</i><b>Клининг</b><span>уборка после завершения работ</span></div>
+  </div>
+</div></section>
+
+<section style="padding:0"><div class="wrap">
+  <div class="cta">
+    <div><h2>Не нашли нужную работу в прайсе?</h2><p>Пришлите план квартиры или фото, рассчитаем стоимость индивидуально.</p></div>
+    <div class="f"><input placeholder="Ваше имя"><input placeholder="Телефон"><a class="btn btn-a full" href="#">Получить расчёт</a></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div><a class="logo" href="index.html"><i></i><span>Квадрат<small>ремонт квартир</small></span></a><p style="margin-top:14px">Ремонт квартир под ключ<br>с фиксированной сметой с 2014 года</p></div>
+  <div><h4>Услуги</h4><p>Косметический ремонт<br>Капитальный ремонт<br>Дизайнерский ремонт<br>Санузел под ключ</p></div>
+  <div><h4>Компания</h4><p>Наши работы<br>Отзывы<br>Гарантии<br>Вакансии</p></div>
+  <div><h4>Контакты</h4><p>+7 (999) 000-00-00<br>ул. Строителей, 8, офис 12<br>Пн-Сб 9:00-20:00</p></div>
+  <div class="cp"><span>© 2026 Квадрат</span><span>Политика конфиденциальности</span></div>
+</div></footer>
+</body>
+</html>

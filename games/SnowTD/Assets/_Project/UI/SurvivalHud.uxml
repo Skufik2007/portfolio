@@ -1,0 +1,22 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="SnowTD.uss" />
+    <Style src="SurvivalHud.uss" />
+    <ui:VisualElement class="hud" picking-mode="Ignore">
+        <ui:VisualElement name="survival" class="hud-panel survival" picking-mode="Ignore">
+            <ui:VisualElement class="bar-row">
+                <ui:Label name="temp-label" text="Тепло 36.6°" class="bar-label" />
+                <ui:VisualElement class="bar"><ui:VisualElement name="temp-fill" class="bar-fill fill-temp" /></ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="hunger-row" class="bar-row">
+                <ui:Label text="Сытость" class="bar-label" />
+                <ui:VisualElement class="bar"><ui:VisualElement name="hunger-fill" class="bar-fill fill-hunger" /></ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="infection-row" class="bar-row">
+                <ui:Label name="infection-label" text="Заражение" class="bar-label" />
+                <ui:VisualElement class="bar"><ui:VisualElement name="infection-fill" class="bar-fill fill-infection" /></ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="statuses" class="statuses" picking-mode="Ignore" />
+            <ui:Label name="kit" text="" class="kit" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

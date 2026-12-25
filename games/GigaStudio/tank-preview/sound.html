@@ -1,0 +1,1113 @@
+<title>Звук: микшер и танк</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Russo+One&display=swap">
+<style>
+/* Layout: одна колонка пульта; разделы как стальные панели; тёмный фронтовой вид, как в игре (одна тема) */
+:root {
+  --bg: #12150e;
+  --panel: #1a1e14;
+  --panel2: #22271a;
+  --line: #343b28;
+  --fg: #dde3d0;
+  --muted: #8e9781;
+  --brass: #e2b44f;
+  --old: #c4b795;
+  --new: #93d26a;
+  --hot: #ff6a4d;
+  --white: #ffffff;
+  --f-head: "Russo One", "Segoe UI", sans-serif;
+  --f-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", Consolas, monospace;
+  color-scheme: dark;
+}
+html { background: var(--bg); }
+body {
+  background: var(--bg); color: var(--fg); font: 14px/1.5 var(--f-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 22px 56px;
+}
+.wrap { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+h1, h2, h3 { font-family: var(--f-head); font-weight: 400; margin: 0; text-wrap: balance; }
+h1 { font-size: 30px; color: var(--white); letter-spacing: .01em; }
+h2 { font-size: 18px; color: var(--brass); text-transform: uppercase; letter-spacing: .08em; }
+h3 { font-size: 16px; color: var(--white); letter-spacing: .01em; }
+p { margin: 0; max-width: 70ch; }
+.muted { color: var(--muted); }
+.small { font-size: 12.5px; }
+.mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+.section { display: flex; flex-direction: column; gap: 14px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 16px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+ul.list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; max-width: 74ch; }
+ul.list li::marker { color: var(--brass); }
+
+.btn {
+  font: 600 13px var(--f-body); border-radius: 7px; border: 1px solid var(--line); background: var(--panel2);
+  color: var(--fg); padding: 6px 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; min-height: 34px;
+}
+.btn:hover { border-color: #5b6646; }
+.btn:active { transform: translateY(1px); }
+.btn.old { color: var(--old); border-color: #5c5543; }
+.btn.new { color: var(--new); border-color: #4a6a35; }
+.btn.flash { background: #2e3624; }
+.btn .tri { width: 0; height: 0; border-left: 8px solid currentColor; border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+.btn:focus-visible, .seg button:focus-visible, canvas:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; flex-wrap: wrap; }
+.seg button { font: 600 13px var(--f-body); background: var(--panel2); color: var(--muted); border: 0; padding: 7px 12px; cursor: pointer; min-height: 34px; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: #3a4227; color: var(--white); }
+.seg.mode button[data-v="new"][aria-pressed="true"] { background: #2f4a22; color: var(--new); }
+.seg.mode button[data-v="old"][aria-pressed="true"] { background: #4a4430; color: var(--old); }
+.lbl { font-size: 11.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); min-width: 92px; }
+
+/* шапка с громкостью */
+.hdr { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 820px) { .hdr { grid-template-columns: minmax(0, 1fr); } }
+.vol { display: grid; grid-template-columns: auto minmax(0, 1fr) 42px; gap: 6px 10px; align-items: center; }
+.vol input[type="range"] { width: 100%; accent-color: var(--brass); }
+.meter { height: 12px; border-radius: 6px; background: #0d0f0a; border: 1px solid var(--line); position: relative; overflow: hidden; }
+.meter i { position: absolute; inset: 0 auto 0 0; width: 0; background: linear-gradient(90deg, #4f7a34, #93d26a 55%, #e2b44f 66.6%, #ff6a4d 67%); }
+.meter b { position: absolute; top: 0; bottom: 0; left: 66.6%; width: 2px; background: var(--hot); opacity: .7; }
+.led { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); }
+.led::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #3a2520; box-shadow: inset 0 0 0 1px #5a3a30; }
+.led.on { color: var(--hot); }
+.led.on::before { background: var(--hot); box-shadow: 0 0 10px var(--hot); }
+
+/* боевая карта */
+.mapwrap { position: relative; }
+canvas { display: block; width: 100%; max-width: 100%; border-radius: 8px; background: #161a11; }
+.stats { width: 100%; border-collapse: collapse; font-size: 13px; }
+.stats th, .stats td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line); }
+.stats th { font-weight: 500; color: var(--muted); font-size: 12px; }
+.stats td.o { color: var(--old); }
+.stats td.n { color: var(--new); }
+.stats td.bad { color: var(--hot); }
+.tablewrap { overflow-x: auto; }
+
+/* стерео */
+.spots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 10px; }
+.spot { border: 1px solid var(--line); border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 8px; background: var(--panel2); }
+.spot .name { font-weight: 600; }
+
+/* полигон */
+.poly { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; align-items: start; }
+@media (max-width: 900px) { .poly { grid-template-columns: minmax(0, 1fr); } }
+.ctl { display: flex; flex-direction: column; gap: 12px; }
+.ctl .grp { display: flex; flex-direction: column; gap: 6px; }
+select { font: 500 13px var(--f-body); background: var(--panel2); color: var(--fg); border: 1px solid var(--line); border-radius: 7px; padding: 7px 8px; min-height: 34px; width: 100%; }
+.pad { display: grid; grid-template-columns: repeat(3, 52px) 1fr; gap: 6px; }
+.pad .btn { justify-content: center; padding: 6px; user-select: none; -webkit-user-select: none; touch-action: none; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 12px; border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; color: var(--muted); }
+.gens { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 10px; }
+.gen { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--panel2); display: flex; flex-direction: column; gap: 4px; }
+.gen h3 { font-size: 14px; }
+
+/* выстрелы */
+.shots { width: 100%; border-collapse: collapse; min-width: 620px; }
+.shots td, .shots th { padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.shots th { text-align: left; font-weight: 500; color: var(--muted); font-size: 12px; }
+.shots .wname { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.shots .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.shots .rl { display: flex; gap: 4px; align-items: center; }
+.shots .rl .btn { min-height: 28px; padding: 3px 8px; font-size: 12px; }
+.pick { border: 1px dashed #5b6646; border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+@media (prefers-reduced-motion: reduce) { .btn:active { transform: none; } }
+</style>
+
+<div class="wrap">
+  <header class="hdr">
+    <div class="section">
+      <h1>Звук: микшер и танк</h1>
+      <p class="muted">Превью для «Стального Рубежа», до внедрения. Звук синтезируется в браузере так же, как в игре: WebAudio, без файлов. Кнопки «Было» играют нынешний код из <span class="mono">audio.ts</span>, кнопки «Стало» новый. Звук включится после первого нажатия. Для проверки стерео лучше надеть наушники.</p>
+    </div>
+    <div class="panel" aria-label="Громкость и уровень">
+      <div class="vol">
+        <span class="lbl">Общая</span><input id="vAll" type="range" min="0" max="1" step="0.05" value="0.8"><span class="mono small" id="vAllT">80%</span>
+        <span class="lbl">Эффекты</span><input id="vFx" type="range" min="0" max="1" step="0.05" value="1"><span class="mono small" id="vFxT">100%</span>
+        <span class="lbl">Танк</span><input id="vTank" type="range" min="0" max="1" step="0.05" value="1"><span class="mono small" id="vTankT">100%</span>
+        <span class="lbl">Интерфейс</span><input id="vUi" type="range" min="0" max="1" step="0.05" value="1"><span class="mono small" id="vUiT">100%</span>
+      </div>
+      <div class="row" style="justify-content: space-between">
+        <span class="lbl">Уровень на выходе</span>
+        <span class="led" id="clipLed">перегруз: <span class="mono" id="clipN">0</span></span>
+      </div>
+      <div class="meter" aria-hidden="true"><i id="meterFill"></i><b></b></div>
+      <p class="small muted">Красная черта: предел 0 дБ. Всё, что за ней, колонки срезают, и звук хрипит. Ползунки «Эффекты», «Танк» и «Интерфейс» действуют только на «Стало» и в игре станут отдельными настройками.</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <h2>Микшер</h2>
+    <div class="grid2">
+      <div class="panel">
+        <h3>Свалка боя</h3>
+        <p class="muted">3,5 секунды плотного боя вокруг тебя: 6 врагов, твой залп «Града» из 7 ракет, цепочка из 6 бочек на второй секунде, гибель тяжёлого танка рядом, рикошеты и одно тяжёлое попадание по тебе.</p>
+        <div class="row">
+          <button class="btn old" id="bOld"><span class="tri"></span>Было</button>
+          <button class="btn new" id="bNew"><span class="tri"></span>Стало</button>
+        </div>
+        <div class="mapwrap"><canvas id="map" width="520" height="300" aria-label="Карта боя: где звучат выстрелы и взрывы"></canvas></div>
+        <div class="tablewrap">
+          <table class="stats" aria-label="Замеры уровня">
+            <thead><tr><th>Замер всей сцены</th><th>Было</th><th>Стало</th></tr></thead>
+            <tbody>
+              <tr><td>Пик сигнала</td><td class="o mono" id="mPeakO">считаю…</td><td class="n mono" id="mPeakN">считаю…</td></tr>
+              <tr><td>Время в перегрузе</td><td class="o mono" id="mClipO">…</td><td class="n mono" id="mClipN">…</td></tr>
+              <tr><td>Средняя громкость</td><td class="o mono" id="mRmsO">…</td><td class="n mono" id="mRmsN">…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small muted">Сцена целиком просчитывается в фоне при открытии страницы. В целом игра звучит тихо, а перегруз даёт цепочка бочек: в игре они подрывают друг друга в одном кадре, и шесть одинаковых взрывов складываются в фазе, пик растёт почти впятеро.</p>
+      </div>
+
+      <div class="panel">
+        <h3>Что делает новый микшер</h3>
+        <ul class="list">
+          <li><b>Мягкий ограничитель на выходе.</b> Всё, что ниже 80% шкалы, не меняется: одиночный выстрел звучит так же, как раньше. Выше пики плавно скругляются, а не срезаются с хрипом.</li>
+          <li><b>Лимит одновременных звуков.</b> Разом звучат не больше 8 выстрелов, 5 взрывов и 4 рикошетов, лишний звук делает громче последний такой же. Взрывы одного кадра раскатываются с разносом 20…50 мс: цепочка бочек звучит как «ба-ба-бах», а не как один удар с хрипом.</li>
+          <li><b>Стерео.</b> Враг слева слышен слева, враг справа справа. Полностью в одно ухо звук не уходит.</li>
+          <li><b>Расстояние.</b> Далёкие звуки не только тише, но и глуше: верха срезаются, как в жизни.</li>
+          <li><b>Приглушение.</b> Если рядом рванул большой взрыв, остальной бой на полсекунды притихает, и взрыв читается чётко.</li>
+          <li><b>Контузия.</b> При тяжёлом попадании по тебе мир на секунду глохнет, в ушах звенит.</li>
+          <li><b>Отдельные шины.</b> Эффекты, танк и интерфейс получают свои громкости; сигналы тревоги не глохнут при контузии.</li>
+        </ul>
+        <h3 style="margin-top: 6px">Где стреляют</h3>
+        <p class="muted small">Тяжёлый танк стреляет, через 0,35 с снаряд рвётся рядом с ним.</p>
+        <div class="spots" id="spots"></div>
+        <div class="row">
+          <button class="btn old" id="ringOld"><span class="tri"></span>Круг вокруг: было</button>
+          <button class="btn new" id="ringNew"><span class="tri"></span>Круг вокруг: стало</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Танк игрока</h2>
+    <div class="panel">
+      <div class="row" style="gap: 14px">
+        <div class="row"><span class="lbl">Корпус</span>
+          <div class="seg" id="hullSeg" role="group" aria-label="Корпус">
+            <button data-v="light" aria-pressed="false">Лёгкий</button><button data-v="medium" aria-pressed="true">Средний</button><button data-v="heavy" aria-pressed="false">Тяжёлый</button>
+          </div>
+        </div>
+        <div class="row"><span class="lbl">Поколение</span>
+          <div class="seg" id="genSeg" role="group" aria-label="Поколение">
+            <button data-v="1" aria-pressed="false">Mk.I</button><button data-v="2" aria-pressed="true">Mk.II</button><button data-v="3" aria-pressed="false">Mk.III</button>
+          </div>
+        </div>
+        <div class="row"><span class="lbl">Звук</span>
+          <div class="seg mode" id="modeSeg" role="group" aria-label="Было или стало">
+            <button data-v="new" aria-pressed="true">Стало</button><button data-v="old" aria-pressed="false">Было</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="poly">
+        <div class="section" style="gap: 8px; min-width: 0">
+          <canvas id="pg" width="760" height="400" tabindex="0" aria-label="Полигон: управляй танком с клавиатуры и мышью"></canvas>
+          <p class="small muted">Нажми на поле. W A S D или стрелки: ехать и поворачивать. Мышь наводит башню, левая кнопка стреляет, цифры 1…9 меняют орудие. Звук двигателя заводится при первом нажатии.</p>
+        </div>
+        <div class="ctl">
+          <div class="grp">
+            <span class="lbl">Орудие</span>
+            <select id="weapon" aria-label="Орудие"></select>
+          </div>
+          <div class="row">
+            <button class="btn" id="engBtn">Завести двигатель</button>
+            <button class="btn" id="autoBtn">Автопроезд, 11 с</button>
+          </div>
+          <div class="grp">
+            <span class="lbl">Управление пальцем</span>
+            <div class="pad">
+              <span></span><button class="btn" data-key="w" aria-label="Вперёд">▲</button><span></span><button class="btn" data-key="fire">Огонь</button>
+              <button class="btn" data-key="a" aria-label="Влево">◀</button><button class="btn" data-key="s" aria-label="Назад">▼</button><button class="btn" data-key="d" aria-label="Вправо">▶</button><span></span>
+            </div>
+          </div>
+          <div class="grp">
+            <span class="lbl">Попадание по тебе</span>
+            <div class="row">
+              <button class="btn" id="hitL">Лёгкое, 6%</button>
+              <button class="btn" id="hitH">Тяжёлое, 22%</button>
+            </div>
+            <p class="small muted" id="hitNote">Сейчас в игре попадание по тебе беззвучное: только тряска экрана.</p>
+          </div>
+          <div class="grp">
+            <span class="lbl">Прочность: <span class="mono" id="hpT">100%</span></span>
+            <input id="hp" type="range" min="5" max="100" step="5" value="100" aria-label="Прочность">
+            <div class="row"><span class="small muted">Тревога ниже 30%:</span>
+              <div class="seg" id="alarmSeg" role="group" aria-label="Вид тревоги">
+                <button data-v="buzz" aria-pressed="true">Зуммер</button><button data-v="pulse" aria-pressed="false">Пульс</button>
+              </div>
+            </div>
+            <p class="small muted">Ниже 15% сигнал идёт вдвое чаще.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="gens">
+        <div class="gen"><h3>Mk.I, литой</h3><p class="small muted">Рваный дизель с перебоями, громкий лязг гусениц, скрежет поворота башни. Выстрел с дребезгом башни и звоном гильзы.</p></div>
+        <div class="gen"><h3>Mk.II, сварной</h3><p class="small muted">Ровный дизель, на скорости свистит турбонаддув. Башня на гидравлике. Выстрел плотнее, с низким ударом и раскатом.</p></div>
+        <div class="gen"><h3>Mk.III, клиновидный</h3><p class="small muted">Газовая турбина с воем, гусеницы тише, электропривод башни. Выстрел хлёсткий, с электрическим хвостом.</p></div>
+      </div>
+      <p class="small muted">Корпус меняет тон: лёгкий выше и звонче, тяжёлый ниже и гулче, звенья гусениц у него крупнее и стучат реже. Сигнал «орудие готово» звучит у орудий с перезарядкой от 1 секунды: фугасного, дробовика, ракетниц и рельсотрона.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Выстрелы по поколениям</h2>
+    <div class="panel">
+      <p class="muted">Корпус берётся из полигона выше: <b id="shotHull">средний</b>. «Было» звучит одинаково для всех корпусов, как сейчас.</p>
+      <div class="tablewrap">
+        <table class="shots" aria-label="Выстрелы">
+          <thead><tr><th>Орудие</th><th>Было</th><th>Mk.I</th><th>Mk.II</th><th>Mk.III</th><th>Орудие готово</th></tr></thead>
+          <tbody id="shotRows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Что выбрать</h2>
+    <div class="panel pick">
+      <ul class="list">
+        <li>Тревога при низкой прочности: <b>«Зуммер»</b> или <b>«Пульс»</b>.</li>
+        <li>Громкость двигателя относительно боя: как есть, тише или громче.</li>
+        <li>Характер поколений и корпусов: всё ли узнаётся, не раздражает ли что-то за долгий бой (лязг гусениц Mk.I, вой турбины Mk.III).</li>
+        <li>Контузия при тяжёлом попадании: оставить, ослабить или убрать звон.</li>
+        <li>Общая громкость игры: сейчас игра тихая, с ограничителем её можно сделать громче без хрипа.</li>
+      </ul>
+      <p class="small muted">После выбора: шины, ограничитель и стерео в <span class="mono">audio.ts</span>; в <span class="mono">engine.ts</span> звуки получают позицию источника вместо громкости, двигатель и башня звучат из <span class="mono">updatePlayer</span>, попадание и контузия из <span class="mono">damagePlayer</span>; в настройках появятся три новых ползунка.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+"use strict";
+const $ = (s) => document.querySelector(s);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const angDiff = (a, b) => Math.atan2(Math.sin(b - a), Math.cos(b - a));
+function mulberry32(a) { return function () { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+
+// ---------- данные из игры ----------
+const AMMO = [
+  { k: "ap", n: "Бронебойный", cd: 0.55, c: "#ffd166" },
+  { k: "he", n: "Осколочно-фугасный", cd: 1.2, c: "#ff8c42" },
+  { k: "mg", n: "Пулемёт", cd: 0.095, c: "#fff3b0" },
+  { k: "shotgun", n: "Дробовик", cd: 1.1, c: "#ffe2a8" },
+  { k: "rocket", n: "Ракетница", cd: 3.0, c: "#ff9e6b" },
+  { k: "rail", n: "Рельсотрон", cd: 2.6, c: "#9fe8ff" },
+  { k: "mlrs", n: "Ракетный залп", cd: 6.1, c: "#ffab6b" },
+  { k: "flame", n: "Огнемёт", cd: 0.1, c: "#ff8a2a" },
+  { k: "laser", n: "Фокусный лазер", cd: 0.1, c: "#ff5a6a" },
+];
+const RELOAD_SFX = { he: 1, shotgun: 1, rocket: 1, rail: 1, mlrs: 1 };
+const HULLS = {
+  light: { n: "лёгкий", speed: 205, rot: 3.0, f0: 34, f1: 90, sub: 0.25, lp: 950, link: 12, tb: 2700, srv: 105, pitch: 1.08, L: 34, W: 24 },
+  medium: { n: "средний", speed: 175, rot: 2.5, f0: 28, f1: 74, sub: 0.35, lp: 800, link: 14, tb: 2100, srv: 88, pitch: 1, L: 40, W: 28 },
+  heavy: { n: "тяжёлый", speed: 140, rot: 2.0, f0: 22, f1: 58, sub: 0.5, lp: 650, link: 17, tb: 1600, srv: 70, pitch: 0.9, L: 46, W: 32 },
+};
+const GENS = {
+  1: { throb: 0.6, jit: 0.22, exh: 1, turbo: 0, whine: 0, trk: 1, srv: "grind", body: "#68713f", top: "#7d8750" },
+  2: { throb: 0.34, jit: 0.06, exh: 0.75, turbo: 1, whine: 0, trk: 0.85, srv: "hydro", body: "#5f6a55", top: "#76826a" },
+  3: { throb: 0.1, jit: 0, exh: 0.4, turbo: 0, whine: 1, trk: 0.7, srv: "electric", body: "#4b5d66", top: "#62788a" },
+};
+const TURRET_ROT = 3.2;
+const ENGINE_LVL = 0.35; // двигатель на полном ходу примерно на 14 дБ тише пика выстрела
+
+// ---------- кривые ----------
+function makeNoise(c, sec) {
+  const len = Math.floor(c.sampleRate * sec), b = c.createBuffer(1, len, c.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+  return b;
+}
+const SOFTCLIP = (() => { // вход x в [-1,1] означает сигнал 2x; выход делится на 2
+  const n = 4096, a = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    const s = (i / (n - 1)) * 4 - 2, m = Math.abs(s);
+    const y = m < 0.8 ? s : Math.sign(s) * (0.8 + 0.2 * Math.tanh((m - 0.8) / 0.2));
+    a[i] = y / 2;
+  }
+  return a;
+})();
+const PULSE = (() => { // пила в короткие щелчки: звенья гусениц
+  const n = 512, a = new Float32Array(n);
+  for (let i = 0; i < n; i++) { const x = (i / (n - 1)) * 2 - 1; a[i] = x < -0.5 ? Math.pow((-0.5 - x) / 0.5, 1.5) : 0; }
+  return a;
+})();
+
+// ---------- БЫЛО: точная копия audio.ts ----------
+class OldSfx {
+  constructor(c, out) {
+    this.ctx = c; this.at = null; this.noise = makeNoise(c, 1.2);
+    this.master = c.createGain(); this.master.gain.value = 0.5; this.master.connect(out);
+  }
+  now() { return this.at ?? this.ctx.currentTime; }
+  env(dur, vol) {
+    const g = this.ctx.createGain(), t = this.now();
+    g.gain.setValueAtTime(Math.max(vol, 0.0001), t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    g.connect(this.master); return g;
+  }
+  burst(dur, vol, f0, f1, type = "lowpass", q = 0.8) {
+    const c = this.ctx, src = c.createBufferSource();
+    src.buffer = this.noise; src.playbackRate.value = 0.85 + Math.random() * 0.3;
+    const f = c.createBiquadFilter(); f.type = type; f.Q.value = q;
+    const t = this.now();
+    f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(Math.max(f1, 20), t + dur);
+    const g = this.env(dur, vol); src.connect(f); f.connect(g); src.start(t); src.stop(t + dur + 0.05);
+  }
+  tone(type, f0, f1, dur, vol) {
+    const c = this.ctx, osc = c.createOscillator(); osc.type = type;
+    const t = this.now();
+    osc.frequency.setValueAtTime(f0, t); osc.frequency.exponentialRampToValueAtTime(Math.max(f1, 20), t + dur);
+    const g = this.env(dur, vol); osc.connect(g); osc.start(t); osc.stop(t + dur + 0.05);
+  }
+  shoot(kind, vol = 1) {
+    switch (kind) {
+      case "mg": this.burst(0.07, 0.1 * vol, 2600, 900, "bandpass", 1.4); this.tone("square", 340, 120, 0.05, 0.05 * vol); break;
+      case "he": this.burst(0.28, 0.3 * vol, 1400, 180); this.tone("triangle", 110, 40, 0.22, 0.28 * vol); break;
+      case "heavy": this.burst(0.3, 0.34 * vol, 1000, 120); this.tone("triangle", 90, 32, 0.26, 0.3 * vol); break;
+      case "light": this.burst(0.1, 0.16 * vol, 2200, 500, "bandpass", 1.2); this.tone("square", 300, 110, 0.07, 0.1 * vol); break;
+      case "shotgun": this.burst(0.2, 0.32 * vol, 2200, 260); this.tone("triangle", 160, 50, 0.16, 0.22 * vol); break;
+      case "rocket": this.burst(0.4, 0.22 * vol, 1200, 220, "bandpass", 0.7); this.tone("sawtooth", 240, 70, 0.32, 0.1 * vol); break;
+      case "mlrs": this.burst(0.24, 0.2 * vol, 1500, 320, "bandpass", 0.8); this.tone("sawtooth", 210, 65, 0.22, 0.09 * vol); break;
+      case "rail": this.rail(vol); break;
+      case "flame": this.burst(0.22, 0.07 * vol, 900, 300, "bandpass", 0.6); break;
+      case "laser": this.tone("sine", 1250, 1180, 0.2, 0.035 * vol); this.tone("square", 620, 600, 0.2, 0.012 * vol); break;
+      default: this.burst(0.16, 0.24 * vol, 2000, 300); this.tone("triangle", 150, 55, 0.13, 0.2 * vol);
+    }
+  }
+  explosion(big = false, vol = 1) {
+    const v = vol * (big ? 1 : 0.75);
+    this.burst(big ? 0.7 : 0.45, 0.5 * v, 900, 60);
+    this.tone("sine", big ? 70 : 95, 26, big ? 0.55 : 0.38, 0.4 * v);
+    this.burst(0.12, 0.2 * v, 4000, 1200, "highpass", 0.6);
+  }
+  hit(vol = 1) { this.tone("square", 900, 500, 0.05, 0.09 * vol); this.burst(0.05, 0.1 * vol, 3000, 1500, "bandpass", 2); }
+  clang(vol = 1) { this.tone("triangle", 1300, 700, 0.07, 0.08 * vol); this.burst(0.06, 0.08 * vol, 5000, 2500, "highpass", 1); }
+  rail(vol = 1) { this.tone("sawtooth", 1900, 70, 0.42, 0.2 * vol); this.burst(0.3, 0.28 * vol, 6000, 700, "highpass", 0.7); this.tone("sine", 210, 42, 0.5, 0.16 * vol); }
+  railCharge(dur, vol = 1) { this.tone("sawtooth", 160, 1500, dur, 0.07 * vol); this.tone("sine", 320, 2600, dur, 0.06 * vol); this.burst(dur, 0.05 * vol, 800, 7000, "bandpass", 3); }
+}
+
+// ---------- СТАЛО: шины, ограничитель, голоса, пространство, танк ----------
+// [сколько разом, минимальный зазор, разносить вместо пропуска]
+const LIMITS = { shot: [8, 0.02], boom: [5, 0.035, true], clang: [4, 0.03], hit: [4, 0.03] };
+class NewSfx {
+  constructor(c, out) {
+    this.ctx = c; this.at = null; this.noise = makeNoise(c, 2.5);
+    const G = (v) => { const n = c.createGain(); n.gain.value = v; return n; };
+    this.G = G;
+    // мир -> глушилка -> смесь -> мягкий ограничитель -> громкость
+    // DynamicsCompressor не годится: на коротких звуках он режет пик втрое даже ниже порога
+    this.vol = G(1); this.vol.connect(out);
+    const post = G(2); post.connect(this.vol);
+    const sh = c.createWaveShaper(); sh.curve = SOFTCLIP; sh.oversample = "2x"; sh.connect(post);
+    const pre = G(0.5); pre.connect(sh);
+    this.mix = G(0.5); this.mix.connect(pre);
+    this.muffle = c.createBiquadFilter(); this.muffle.type = "lowpass"; this.muffle.frequency.value = 20000; this.muffle.Q.value = 0.7;
+    this.muffle.connect(this.mix);
+    this.world = G(1); this.world.connect(this.muffle);
+    this.duckG = G(1); this.duckG.connect(this.world);
+    this.fx = G(1); this.fx.connect(this.duckG);     // эффекты боя
+    this.tank = G(1); this.tank.connect(this.duckG); // двигатель, гусеницы, башня
+    this.over = G(1); this.over.connect(this.world); // то, что само приглушает остальное
+    this.ui = G(1); this.ui.connect(this.mix);       // тревога, звон: не глохнут
+    this.voices = {}; this.lastT = {}; this.lastV = {}; this.vd = 0;
+    this.eng = null; this.alarm = { level: 0, variant: "buzz", t: 0 };
+  }
+  now() { return this.at ?? this.ctx.currentTime; }
+  // лишний звук не играет, а делает громче последний такой же
+  boostLast(cat) { const lv = this.lastV[cat]; if (lv) lv.o.gain.value = Math.min(lv.base * 1.6, lv.o.gain.value * 1.15); }
+  static place(dx, dy) {
+    const d = Math.hypot(dx, dy), far = clamp((d - 300) / 900, 0, 1);
+    return { vol: clamp(1.15 - d / 1100, 0.1, 1), pan: clamp(dx / 650, -1, 1) * 0.75, lp: 18000 * Math.pow(0.1, far) };
+  }
+  voice(cat, sp, dur, prio = false, bus = this.fx) {
+    const c = this.ctx, t = this.now(), lim = cat && LIMITS[cat];
+    this.vd = 0;
+    if (lim) {
+      const arr = (this.voices[cat] || []).filter((e) => e > t);
+      this.voices[cat] = arr;
+      if (!prio && arr.length >= lim[0]) { this.boostLast(cat); return null; }
+      const last = this.lastT[cat] ?? -9;
+      if (t - last < lim[1]) {
+        // взрывы одного кадра раскатываются с разносом 20…50 мс, а не складываются в фазе
+        if (lim[2]) this.vd = last - t + lim[1] * (0.6 + Math.random() * 0.8);
+        else if (!prio) { this.boostLast(cat); return null; }
+      }
+      arr.push(t + this.vd + dur); this.lastT[cat] = t + this.vd;
+    }
+    const o = c.createGain(); o.gain.value = sp ? sp.vol : 1;
+    if (cat) this.lastV[cat] = { o, base: o.gain.value };
+    let tail = o;
+    if (sp && sp.lp < 16000) { const f = c.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = sp.lp; f.Q.value = 0.5; tail.connect(f); tail = f; }
+    if (sp && Math.abs(sp.pan) > 0.02 && c.createStereoPanner) { const p = c.createStereoPanner(); p.pan.value = sp.pan; tail.connect(p); tail = p; }
+    tail.connect(bus);
+    return o;
+  }
+  nb(o, dur, vol, f0, f1, type = "lowpass", q = 0.8, dl = 0) {
+    const c = this.ctx, t = this.now() + this.vd + dl, s = c.createBufferSource();
+    s.buffer = this.noise; s.playbackRate.value = 0.85 + Math.random() * 0.3;
+    const f = c.createBiquadFilter(); f.type = type; f.Q.value = q;
+    f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(Math.max(f1, 20), t + dur);
+    const g = c.createGain(); g.gain.setValueAtTime(Math.max(vol, 0.0001), t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    s.connect(f); f.connect(g); g.connect(o); s.start(t, Math.random() * 0.4); s.stop(t + dur + 0.05);
+  }
+  to(o, type, f0, f1, dur, vol, dl = 0) {
+    const c = this.ctx, t = this.now() + this.vd + dl, osc = c.createOscillator(); osc.type = type;
+    osc.frequency.setValueAtTime(f0, t); osc.frequency.exponentialRampToValueAtTime(Math.max(f1, 20), t + dur);
+    const g = c.createGain(); g.gain.setValueAtTime(Math.max(vol, 0.0001), t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    osc.connect(g); g.connect(o); osc.start(t); osc.stop(t + dur + 0.05);
+  }
+  duck(amount, dur) { const t = this.now() + this.vd, g = this.duckG.gain; g.setTargetAtTime(1 - amount, t, 0.012); g.setTargetAtTime(1, t + dur * 0.35, dur * 0.4); }
+
+  shoot(kind, sp = null, opt = {}) {
+    const o = this.voice("shot", sp, 0.8, !!opt.prio); if (!o) return;
+    const p = opt.pitch || 1;
+    switch (kind) {
+      case "mg": this.nb(o, 0.07, 0.1, 2600 * p, 900 * p, "bandpass", 1.4); this.to(o, "square", 340 * p, 120 * p, 0.05, 0.05); break;
+      case "he": this.nb(o, 0.28, 0.3, 1400, 180); this.to(o, "triangle", 110 * p, 40 * p, 0.22, 0.28); break;
+      case "heavy": this.nb(o, 0.3, 0.34, 1000, 120); this.to(o, "triangle", 90 * p, 32 * p, 0.26, 0.3); break;
+      case "light": this.nb(o, 0.1, 0.16, 2200, 500, "bandpass", 1.2); this.to(o, "square", 300 * p, 110 * p, 0.07, 0.1); break;
+      case "shotgun": this.nb(o, 0.2, 0.32, 2200, 260); this.to(o, "triangle", 160 * p, 50 * p, 0.16, 0.22); break;
+      case "rocket": this.nb(o, 0.4, 0.22, 1200, 220, "bandpass", 0.7); this.to(o, "sawtooth", 240 * p, 70 * p, 0.32, 0.1); break;
+      case "mlrs": this.nb(o, 0.24, 0.2, 1500, 320, "bandpass", 0.8); this.to(o, "sawtooth", 210 * p, 65 * p, 0.22, 0.09); break;
+      case "rail": this.to(o, "sawtooth", 1900, 70, 0.42, 0.2); this.nb(o, 0.3, 0.28, 6000, 700, "highpass", 0.7); this.to(o, "sine", 210 * p, 42 * p, 0.5, 0.16); break;
+      case "flame": this.nb(o, 0.22, 0.07, 900, 300, "bandpass", 0.6); break;
+      case "laser": this.to(o, "sine", 1250, 1180, 0.2, 0.035); this.to(o, "square", 620, 600, 0.2, 0.012); break;
+      default: this.nb(o, 0.16, 0.24, 2000 * p, 300 * p); this.to(o, "triangle", 150 * p, 55 * p, 0.13, 0.2);
+    }
+    if (opt.gen) this.genLayer(o, kind, opt.gen, p);
+  }
+  // слой поколения: только у выстрелов игрока
+  genLayer(o, kind, gen, p) {
+    if (kind === "flame") { if (gen === 1) this.nb(o, 0.12, 0.05, 400, 200, "lowpass", 1); if (gen === 3) this.nb(o, 0.18, 0.04, 2400, 1200, "bandpass", 2); return; }
+    if (kind === "laser") { if (gen >= 2) this.to(o, "sine", 2500, 2470, 0.2, gen === 3 ? 0.014 : 0.008); if (gen === 3) this.to(o, "triangle", 310, 300, 0.2, 0.02); return; }
+    if (kind === "mg") {
+      if (gen === 1) { this.to(o, "square", 2300, 2100, 0.015, 0.018, 0.035); this.nb(o, 0.04, 0.05, 1200, 800, "bandpass", 3, 0.01); }
+      else if (gen === 2) this.to(o, "sine", 150 * p, 70 * p, 0.06, 0.05);
+      else { this.to(o, "sine", 160 * p, 60 * p, 0.07, 0.05); this.nb(o, 0.025, 0.04, 9000, 5000, "highpass", 0.8); }
+      return;
+    }
+    if (kind === "rail") {
+      if (gen === 1) this.nb(o, 0.25, 0.08, 400, 120, "lowpass", 1, 0.05);
+      else if (gen === 2) this.to(o, "sine", 60 * p, 32 * p, 0.4, 0.1);
+      else { this.to(o, "sine", 4200, 2600, 0.18, 0.03); this.to(o, "sine", 55 * p, 30 * p, 0.5, 0.12); }
+      return;
+    }
+    if (kind === "rocket" || kind === "mlrs") {
+      if (gen === 1) this.nb(o, 0.18, 0.08, 700, 300, "bandpass", 2, 0.03); // дребезг направляющих
+      else this.nb(o, 0.45, gen === 3 ? 0.13 : 0.1, 350, 2600, "bandpass", 0.9, 0.04); // уходящий свист
+      if (gen === 3) this.to(o, "sine", 70 * p, 34 * p, 0.25, 0.08);
+      return;
+    }
+    // пушки: бронебойный, фугасный, дробовик
+    if (gen === 1) {
+      this.to(o, "triangle", 85 * p, 40 * p, 0.22, 0.07);
+      this.nb(o, 0.12, 0.07, 1300, 900, "bandpass", 3, 0.02);  // дребезг литой башни
+      this.to(o, "triangle", 1750, 1550, 0.03, 0.05, 0.1);     // звон гильзы
+      this.nb(o, 0.03, 0.05, 6000, 3000, "highpass", 1, 0.1);
+    } else if (gen === 2) {
+      this.to(o, "sine", 64 * p, 30 * p, 0.32, 0.11);
+      this.nb(o, 0.55, 0.08, 600, 70, "lowpass", 0.8, 0.03);    // раскат
+    } else {
+      this.to(o, "sine", 56 * p, 27 * p, 0.36, 0.12);
+      this.nb(o, 0.035, 0.1, 9000, 4500, "highpass", 0.9);      // хлёсткий щелчок
+      this.to(o, "sawtooth", 3200, 1500, 0.09, 0.022, 0.015);   // электрический хвост
+      this.nb(o, 0.6, 0.08, 520, 60, "lowpass", 0.8, 0.03);
+    }
+  }
+  explosion(big = false, sp = null, prio = false) {
+    const near = !sp || sp.vol > 0.75, loud = big && near;
+    const o = this.voice("boom", sp, big ? 1.5 : 0.9, prio || loud, loud ? this.over : this.fx); if (!o) return;
+    const v = big ? 1 : 0.75;
+    this.nb(o, big ? 0.7 : 0.45, 0.5 * v, 900, 60);
+    this.to(o, "sine", big ? 70 : 95, 26, big ? 0.55 : 0.38, 0.4 * v);
+    this.nb(o, 0.12, 0.2 * v, 4000, 1200, "highpass", 0.6);
+    this.nb(o, big ? 1.3 : 0.7, 0.15 * v, 320, 40, "lowpass", 0.7, 0.05); // раскат
+    if (big) this.nb(o, 0.35, 0.06, 2600, 700, "bandpass", 1.2, 0.12);  // осколки
+    if (loud) this.duck(0.4, 0.5);
+  }
+  hit(sp) { const o = this.voice("hit", sp, 0.1); if (!o) return; this.to(o, "square", 900, 500, 0.05, 0.09); this.nb(o, 0.05, 0.1, 3000, 1500, "bandpass", 2); }
+  clang(sp) { const o = this.voice("clang", sp, 0.1); if (!o) return; const k = 0.9 + Math.random() * 0.2; this.to(o, "triangle", 1300 * k, 700 * k, 0.07, 0.08); this.nb(o, 0.06, 0.08, 5000, 2500, "highpass", 1); }
+  railCharge(dur, sp = null) {
+    const o = this.voice(null, sp, dur, true);
+    this.to(o, "sawtooth", 160, 1500, dur, 0.07); this.to(o, "sine", 320, 2600, dur, 0.06); this.nb(o, dur, 0.05, 800, 7000, "bandpass", 3);
+  }
+  // попадание по игроку: глухой удар по броне и звон металла; тяжёлое ещё и оглушает
+  playerHit(frac) {
+    const o = this.voice(null, null, 0.6, true, this.over), v = clamp(0.6 + frac * 2.5, 0.6, 1.2);
+    this.to(o, "sine", 95, 42, 0.3, 0.42 * v);
+    for (const f of [430, 1170, 1890]) { const k = 0.95 + Math.random() * 0.1; this.to(o, "sine", f * k, f * k * 0.97, 0.5, 0.045 * v); }
+    this.nb(o, 0.1, 0.2 * v, 2400, 900, "bandpass", 1.5);
+    this.nb(o, 0.4, 0.22 * v, 500, 60, "lowpass", 0.8);
+    if (frac >= 0.12) this.contuse(frac);
+  }
+  contuse(frac) {
+    const t = this.now(), deep = clamp((frac - 0.12) / 0.2, 0, 1), f = this.muffle.frequency;
+    f.setTargetAtTime(900 - 450 * deep, t + 0.03, 0.02);
+    f.setTargetAtTime(20000, t + 0.3 + 0.5 * deep, 0.3 + 0.3 * deep);
+    this.duck(0.3, 0.6);
+    const o = this.voice(null, null, 2.2, true, this.ui);
+    this.to(o, "sine", 3300, 3240, 1.1 + deep, 0.02 + 0.02 * deep, 0.05);
+  }
+  reloadReady(kind, gen) {
+    const o = this.voice(null, null, 0.6, true, this.fx);
+    if (gen === 3) { // автомат заряжания
+      this.to(o, "sawtooth", 300, 800, 0.14, 0.018); this.nb(o, 0.14, 0.03, 1500, 3000, "bandpass", 4);
+      this.to(o, "triangle", 2100, 2000, 0.02, 0.06, 0.15); this.to(o, "sine", 1320, 1320, 0.06, 0.035, 0.2);
+      return;
+    }
+    switch (kind) {
+      case "shotgun": this.nb(o, 0.07, 0.13, 900, 1600, "bandpass", 1.5); this.nb(o, 0.06, 0.15, 1500, 700, "bandpass", 1.5, 0.13); this.to(o, "triangle", 620, 420, 0.04, 0.06, 0.13); break;
+      case "rocket": case "mlrs": {
+        const n = kind === "mlrs" ? 2 : 1;
+        this.nb(o, 0.2 * n, 0.07, 500, 1400, "bandpass", 2); this.to(o, "triangle", 700, 500, 0.05, 0.1, 0.2 * n); this.nb(o, 0.04, 0.08, 3000, 1500, "bandpass", 2, 0.2 * n);
+        break;
+      }
+      case "rail": this.to(o, "sine", 700, 1600, 0.14, 0.05); this.to(o, "sine", 1600, 1600, 0.08, 0.03, 0.14); break;
+      default: {
+        const dl = gen === 1 ? 0.1 : 0.075;
+        this.to(o, "triangle", 1500, 1350, 0.03, 0.07); this.nb(o, 0.03, 0.06, 5000, 2500, "highpass", 1);
+        this.to(o, "triangle", 300, 220, 0.07, gen === 1 ? 0.13 : 0.1, dl); this.nb(o, 0.06, 0.1, 900, 300, "lowpass", 1, dl);
+      }
+    }
+  }
+  setAlarm(level, variant) { this.alarm.level = level; this.alarm.variant = variant; }
+  update(dt) {
+    const a = this.alarm; if (!a.level) { a.t = 0; return; }
+    a.t -= dt; if (a.t > 0) return;
+    a.t = a.level >= 2 ? 0.7 : 1.35; this.alarmBeep(a.variant);
+  }
+  alarmBeep(variant) {
+    const o = this.voice(null, null, 0.5, true, this.ui);
+    if (variant === "pulse") { this.to(o, "sine", 74, 46, 0.13, 0.34); this.nb(o, 0.08, 0.1, 260, 90, "lowpass", 1); this.to(o, "sine", 68, 42, 0.12, 0.24, 0.21); }
+    else { this.to(o, "triangle", 990, 990, 0.075, 0.07); this.to(o, "square", 990, 990, 0.075, 0.012); this.to(o, "triangle", 785, 785, 0.095, 0.07, 0.11); this.to(o, "square", 785, 785, 0.095, 0.012, 0.11); }
+  }
+
+  // --- петля двигателя, гусениц и привода башни ---
+  engineStart(hull, gen) {
+    this.engineStop(true);
+    const c = this.ctx, t = c.currentTime, G = this.G, H = HULLS[hull], P = GENS[gen];
+    const E = { H, P, r: 0.15, kick: 0.55, jv: 0, jt: 0, upd: 0, src: [] };
+    const osc = (type, f) => { const o = c.createOscillator(); o.type = type; o.frequency.value = f; o.start(t); E.src.push(o); return o; };
+    const bq = (type, f, q) => { const b = c.createBiquadFilter(); b.type = type; b.frequency.value = f; b.Q.value = q; return b; };
+    E.out = G(0); E.out.gain.setTargetAtTime(ENGINE_LVL, t, 0.12); E.out.connect(this.tank);
+    const nz = c.createBufferSource(); nz.buffer = this.noise; nz.loop = true; nz.start(t); E.src.push(nz);
+    // двигатель: две пилы и суббас, «пыхтение» цилиндров через модуляцию
+    E.o1 = osc("sawtooth", H.f0); E.o2 = osc("sawtooth", H.f0 * 1.013); E.sub = osc("sine", H.f0 / 2);
+    E.lp = bq("lowpass", H.lp, 0.9); E.o1.connect(E.lp); E.o2.connect(E.lp);
+    E.amp = G(1 - P.throb / 2); E.lp.connect(E.amp);
+    const subG = G(H.sub); E.sub.connect(subG); subG.connect(E.amp);
+    E.core = G(0.08); E.amp.connect(E.core); E.core.connect(E.out);
+    E.lfo = osc("sine", H.f0 / 2); const depth = G(P.throb / 2); E.lfo.connect(depth); depth.connect(E.amp.gain);
+    // выхлоп
+    E.exBp = bq("bandpass", 300, 0.9); nz.connect(E.exBp);
+    const exAmp = G(1 - P.throb / 2); E.exBp.connect(exAmp); depth.connect(exAmp.gain);
+    E.ex = G(0); exAmp.connect(E.ex); E.ex.connect(E.out);
+    // турбонаддув Mk.II, турбина Mk.III
+    if (P.turbo) { E.tu = osc("sine", 1400); E.tuG = G(0); E.tu.connect(E.tuG); E.tuG.connect(E.out); }
+    if (P.whine) {
+      E.w1 = osc("sine", 2400); E.w2 = osc("sine", 3600); E.wG = G(0);
+      E.w1.connect(E.wG); const w2g = G(0.4); E.w2.connect(w2g); w2g.connect(E.wG); E.wG.connect(E.out);
+      const hum = osc("sine", 100), hg = G(0.025); hum.connect(hg); hg.connect(E.out);
+    }
+    // гусеницы: щелчки звеньев и низкий гул
+    const trBp = bq("bandpass", H.tb, 1.6); nz.connect(trBp);
+    const gate = G(0); trBp.connect(gate);
+    E.clk = osc("sawtooth", 1); const shp = c.createWaveShaper(); shp.curve = PULSE; E.clk.connect(shp); shp.connect(gate.gain);
+    E.tr = G(0); gate.connect(E.tr); E.tr.connect(E.out);
+    const rbLp = bq("lowpass", 150, 0.7); nz.connect(rbLp); E.rb = G(0); rbLp.connect(E.rb); E.rb.connect(E.out);
+    // привод башни
+    E.srvG = G(0); E.srvG.connect(E.out);
+    if (P.srv === "electric") {
+      E.sv = osc("sine", 1500); E.svBase = 1500; E.svK = 0.2;
+      const svg = G(0.06); E.sv.connect(svg); svg.connect(E.srvG);
+      const s2 = osc("sawtooth", 140), b = bq("bandpass", 1400, 3); s2.connect(b); b.connect(E.srvG);
+    } else {
+      const grind = P.srv === "grind";
+      E.svBase = H.srv * (grind ? 0.8 : 1.1); E.sv = osc("sawtooth", E.svBase); E.svK = grind ? 0.25 : 0.2;
+      const b = bq("bandpass", grind ? 520 : 850, grind ? 3 : 5); E.sv.connect(b); b.connect(E.srvG);
+      if (grind) { const b2 = bq("bandpass", 1900, 6), ng = G(0.5); nz.connect(b2); b2.connect(ng); ng.connect(E.srvG); }
+    }
+    // стартер
+    const so = this.voice(null, null, 0.8, true, this.tank);
+    this.to(so, "sawtooth", 26, 48, 0.55, 0.05); this.nb(so, 0.5, 0.08, 300, 900, "bandpass", 1);
+    this.eng = E;
+  }
+  // s: скорость 0..1 от максимума, thr: газ нажат, turn: поворот корпуса, w: скорость башни 0..1
+  engineSet(s, thr, turn, w, dt) {
+    const E = this.eng; if (!E) return;
+    E.kick = Math.max(0, E.kick - dt * 0.6);
+    const target = clamp(0.16 + 0.66 * s + 0.12 * thr + 0.08 * turn + E.kick, 0, 1);
+    E.r += (target - E.r) * Math.min(1, dt * 2.5);
+    E.upd -= dt; if (E.upd > 0) return; E.upd = 1 / 30;
+    const t = this.ctx.currentTime, r = E.r, H = E.H, P = E.P, k = 0.06;
+    if (P.jit) { E.jt -= 1 / 30; if (E.jt <= 0) { E.jt = 0.07 + Math.random() * 0.16; E.jv = (Math.random() - 0.5) * P.jit; } }
+    const f = H.f0 + (H.f1 - H.f0) * r;
+    E.o1.frequency.setTargetAtTime(f, t, k); E.o2.frequency.setTargetAtTime(f * 1.013, t, k); E.sub.frequency.setTargetAtTime(f / 2, t, k);
+    E.lfo.frequency.setTargetAtTime(f * 0.5 * (1 + E.jv), t, 0.03);
+    E.lp.frequency.setTargetAtTime(H.lp * (0.55 + 1.3 * r), t, k);
+    E.core.gain.setTargetAtTime(0.1 + 0.1 * r, t, k);
+    E.exBp.frequency.setTargetAtTime(220 + 700 * r, t, k);
+    E.ex.gain.setTargetAtTime(P.exh * (0.15 + 0.35 * r), t, k);
+    if (E.tuG) { E.tu.frequency.setTargetAtTime(1300 + 2600 * r * r, t, 0.15); E.tuG.gain.setTargetAtTime(0.012 * Math.max(0, r - 0.35) / 0.65, t, 0.15); }
+    if (E.wG) { const wf = 2300 + 2600 * r; E.w1.frequency.setTargetAtTime(wf, t, 0.2); E.w2.frequency.setTargetAtTime(wf * 1.505, t, 0.2); E.wG.gain.setTargetAtTime(0.008 + 0.01 * r, t, 0.2); }
+    E.clk.frequency.setTargetAtTime(Math.max(0.5, (s * H.speed) / H.link), t, 0.05);
+    E.tr.gain.setTargetAtTime(P.trk * 0.9 * clamp(s * 1.6, 0, 1), t, 0.06);
+    E.rb.gain.setTargetAtTime(0.6 * clamp(s, 0, 1), t, 0.08);
+    E.srvG.gain.setTargetAtTime(E.svK * w, t, 0.04);
+    E.sv.frequency.setTargetAtTime(E.svBase * (0.85 + 0.3 * w), t, 0.05);
+  }
+  engineStop(fast = false) {
+    const E = this.eng; if (!E) return; this.eng = null;
+    const t = this.ctx.currentTime, d = fast ? 0.05 : 0.35, g = E.out.gain;
+    if (g.cancelAndHoldAtTime) g.cancelAndHoldAtTime(t); else g.cancelScheduledValues(t);
+    g.setTargetAtTime(0, t, d / 3);
+    for (const s of E.src) { try { s.stop(t + d + 0.15); } catch (e) { /* уже остановлен */ } }
+    setTimeout(() => E.out.disconnect(), (d + 0.4) * 1000);
+  }
+}
+
+// ---------- сцена боя ----------
+const BATTLE = (() => {
+  const R = mulberry32(1234), ev = [];
+  const EN = [
+    { x: -430, y: -150, k: "heavy" }, { x: 400, y: 90, k: "heavy" }, { x: -880, y: 330, k: "mg" },
+    { x: 740, y: -520, k: "rocket" }, { x: 1320, y: 280, k: "heavy" }, { x: -260, y: 560, k: "mg" },
+  ];
+  for (let t = 0.05; t < 3.5; t += 0.55) ev.push({ t, type: "pshot", kind: "ap", x: 0, y: 0 });
+  EN.forEach((e, i) => {
+    if (e.k === "heavy") {
+      for (let t = 0.15 + i * 0.13; t < 3.4; t += 0.8 + R() * 0.35) {
+        ev.push({ t, type: "shot", kind: "heavy", x: e.x, y: e.y });
+        if (R() < 0.5) ev.push({ t: t + 0.25, type: "clang", x: 0, y: 0 });
+        else ev.push({ t: t + 0.25, type: "boom", big: false, x: (R() - 0.5) * 320, y: (R() - 0.5) * 320 });
+      }
+    } else if (e.k === "mg") {
+      for (let b = 0.3 + i * 0.2; b < 3.3; b += 1.1) for (let j = 0; j < 6; j++) {
+        ev.push({ t: b + j * 0.1, type: "shot", kind: "mg", x: e.x, y: e.y, q: 0.7 });
+        if (j % 2 === 0) ev.push({ t: b + j * 0.1 + 0.12, type: "hit", x: (R() - 0.5) * 40, y: (R() - 0.5) * 40 });
+      }
+    } else {
+      for (let t = 0.5; t < 3.3; t += 1.25) {
+        ev.push({ t, type: "shot", kind: "rocket", x: e.x, y: e.y, q: 0.7 });
+        ev.push({ t: t + 0.7, type: "boom", big: false, x: (R() - 0.5) * 260, y: (R() - 0.5) * 260 });
+      }
+    }
+  });
+  for (let j = 0; j < 7; j++) {
+    ev.push({ t: 0.6 + j * 0.3, type: "pshot", kind: "mlrs", x: 0, y: 0 });
+    ev.push({ t: 1.15 + j * 0.3, type: "boom", big: false, x: 400 + (R() - 0.5) * 180, y: 90 + (R() - 0.5) * 180 });
+  }
+  // цепочка бочек: в игре они подрывают друг друга в одном кадре, радиус 95 даёт большой взрыв
+  for (let j = 0; j < 6; j++) ev.push({ t: 2.0, type: "boom", big: true, chain: true, x: -240 + (R() - 0.5) * 120, y: 150 + (R() - 0.5) * 120 });
+  ev.push({ t: 2.65, type: "boom", big: true, x: 400, y: 90 });
+  ev.push({ t: 1.55, type: "phit", frac: 0.18, x: 0, y: 0 });
+  ev.sort((a, b) => a.t - b.t);
+  return { ev, EN };
+})();
+
+function scheduleBattle(sfx, isNew, t0) {
+  for (const e of BATTLE.ev) {
+    sfx.at = t0 + e.t;
+    const d = Math.hypot(e.x, e.y), oldVol = clamp(1.2 - d / 1000, 0.12, 1), q = e.q || 1;
+    const sp = NewSfx.place(e.x, e.y); sp.vol *= q;
+    switch (e.type) {
+      case "pshot": isNew ? sfx.shoot(e.kind, null, { gen: 2, prio: true }) : sfx.shoot(e.kind, 1); break;
+      case "shot": isNew ? sfx.shoot(e.kind, sp) : sfx.shoot(e.kind, oldVol * q); break;
+      case "boom": isNew ? sfx.explosion(e.big, sp) : sfx.explosion(e.big, oldVol * (e.big ? 1 : 0.8)); break;
+      case "clang": isNew ? sfx.clang(sp) : sfx.clang(oldVol); break;
+      case "hit": isNew ? sfx.hit(sp) : sfx.hit(oldVol); break;
+      case "phit": if (isNew) sfx.playerHit(e.frac); break;
+    }
+  }
+  sfx.at = null;
+}
+
+// ---------- живой звук ----------
+let AC = null, OLD = null, NEW = null, METER = null, meterBuf = null;
+const state = { hull: "medium", gen: 2, mode: "new", weapon: 0, hp: 1, alarm: "buzz", vol: { all: 0.8, fx: 1, tank: 1, ui: 1 } };
+function audio() {
+  if (!AC) {
+    const C = window.AudioContext || window.webkitAudioContext;
+    AC = new C();
+    const meterIn = AC.createGain();
+    METER = AC.createAnalyser(); METER.fftSize = 2048; meterBuf = new Float32Array(METER.fftSize);
+    meterIn.connect(METER); METER.connect(AC.destination);
+    OLD = new OldSfx(AC, meterIn); NEW = new NewSfx(AC, meterIn);
+    applyVolumes(); applyAlarm();
+  }
+  if (AC.state === "suspended") AC.resume();
+  return AC;
+}
+function applyVolumes() {
+  if (!AC) return;
+  const v = state.vol, t = AC.currentTime;
+  OLD.master.gain.setTargetAtTime(0.5 * v.all, t, 0.02);
+  NEW.vol.gain.setTargetAtTime(v.all, t, 0.02);
+  NEW.fx.gain.setTargetAtTime(v.fx, t, 0.02); NEW.over.gain.setTargetAtTime(v.fx, t, 0.02);
+  NEW.tank.gain.setTargetAtTime(v.tank, t, 0.02); NEW.ui.gain.setTargetAtTime(v.ui, t, 0.02);
+}
+function applyAlarm() {
+  if (!NEW) return;
+  const lv = state.mode !== "new" ? 0 : state.hp <= 0.15 ? 2 : state.hp <= 0.3 ? 1 : 0;
+  NEW.setAlarm(lv, state.alarm);
+}
+for (const [id, key] of [["vAll", "all"], ["vFx", "fx"], ["vTank", "tank"], ["vUi", "ui"]]) {
+  const el = $("#" + id), tx = $("#" + id + "T");
+  el.addEventListener("input", () => { state.vol[key] = +el.value; tx.textContent = Math.round(el.value * 100) + "%"; applyVolumes(); });
+}
+function pulseBtn(b) { b.classList.add("flash"); setTimeout(() => b.classList.remove("flash"), 260); }
+
+// индикатор уровня
+let level = 0, clipUntil = 0, clipN = 0, wasClip = false;
+function meterTick(now) {
+  if (!METER) return;
+  METER.getFloatTimeDomainData(meterBuf);
+  let pk = 0; for (let i = 0; i < meterBuf.length; i++) { const a = Math.abs(meterBuf[i]); if (a > pk) pk = a; }
+  level = Math.max(pk, level * 0.9);
+  $("#meterFill").style.width = Math.min(level / 1.5, 1) * 100 + "%";
+  const clip = pk > 1.0;
+  if (clip && !wasClip) { clipN++; $("#clipN").textContent = clipN; }
+  wasClip = clip;
+  if (clip) clipUntil = now + 600;
+  $("#clipLed").classList.toggle("on", now < clipUntil);
+}
+
+// ---------- кнопки сцены ----------
+let mapAnim = null;
+function playBattle(isNew, btn) {
+  audio(); pulseBtn(btn);
+  const t0 = AC.currentTime + 0.12;
+  scheduleBattle(isNew ? NEW : OLD, isNew, t0);
+  mapAnim = { t0, isNew };
+}
+$("#bOld").addEventListener("click", (e) => playBattle(false, e.currentTarget));
+$("#bNew").addEventListener("click", (e) => playBattle(true, e.currentTarget));
+
+const SPOTS = [
+  { n: "Слева, рядом", d: "260 px", x: -260, y: -40 },
+  { n: "Справа, рядом", d: "260 px", x: 260, y: 30 },
+  { n: "Слева, далеко", d: "1000 px", x: -1000, y: -150 },
+  { n: "Справа, за экраном", d: "1400 px", x: 1400, y: 250 },
+];
+function playAt(x, y, isNew, t0) {
+  const d = Math.hypot(x, y), ov = clamp(1.2 - d / 1000, 0.12, 1), sp = NewSfx.place(x, y);
+  if (isNew) { NEW.at = t0; NEW.shoot("heavy", sp); NEW.at = t0 + 0.35; NEW.explosion(false, NewSfx.place(x * 1.08, y * 1.08)); NEW.at = null; }
+  else { OLD.at = t0; OLD.shoot("heavy", ov); OLD.at = t0 + 0.35; OLD.explosion(false, ov * 0.8); OLD.at = null; }
+}
+const spotsEl = $("#spots");
+SPOTS.forEach((s) => {
+  const el = document.createElement("div"); el.className = "spot";
+  el.innerHTML = `<span class="name">${s.n}</span><span class="small muted mono">${s.d} от танка</span><div class="row"><button class="btn old"><span class="tri"></span>Было</button><button class="btn new"><span class="tri"></span>Стало</button></div>`;
+  const [bo, bn] = el.querySelectorAll("button");
+  bo.addEventListener("click", () => { audio(); pulseBtn(bo); playAt(s.x, s.y, false, AC.currentTime + 0.04); });
+  bn.addEventListener("click", () => { audio(); pulseBtn(bn); playAt(s.x, s.y, true, AC.currentTime + 0.04); });
+  spotsEl.appendChild(el);
+});
+function playRing(isNew, btn) {
+  audio(); pulseBtn(btn);
+  const t0 = AC.currentTime + 0.05;
+  for (let i = 0; i < 10; i++) {
+    const a = Math.PI + (i / 10) * Math.PI * 2, x = Math.cos(a) * 520, y = Math.sin(a) * 520, sp = NewSfx.place(x, y);
+    if (isNew) { NEW.at = t0 + i * 0.32; NEW.shoot("heavy", sp); } else { OLD.at = t0 + i * 0.32; OLD.shoot("heavy", clamp(1.2 - 520 / 1000, 0.12, 1)); }
+  }
+  NEW.at = OLD.at = null;
+}
+$("#ringOld").addEventListener("click", (e) => playRing(false, e.currentTarget));
+$("#ringNew").addEventListener("click", (e) => playRing(true, e.currentTarget));
+
+// ---------- карта боя ----------
+const mapCv = $("#map"), mapG = mapCv.getContext("2d");
+const MW = 520, MH = 300, MS = 0.16;
+function fitCanvas(cv, W, H) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2), w = cv.clientWidth || W;
+  const pw = Math.round(w * dpr), ph = Math.round((w * H / W) * dpr);
+  if (cv.width !== pw || cv.height !== ph) { cv.width = pw; cv.height = ph; }
+  return cv.width / W;
+}
+function drawMap() {
+  const k = fitCanvas(mapCv, MW, MH), g = mapG;
+  g.setTransform(k, 0, 0, k, 0, 0);
+  g.fillStyle = "#161a11"; g.fillRect(0, 0, MW, MH);
+  const cx = MW / 2, cy = MH / 2;
+  g.strokeStyle = "#2a3020"; g.lineWidth = 1;
+  for (let x = cx % 32; x < MW; x += 32) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, MH); g.stroke(); }
+  for (let y = cy % 32; y < MH; y += 32) { g.beginPath(); g.moveTo(0, y); g.lineTo(MW, y); g.stroke(); }
+  g.setLineDash([4, 5]); g.strokeStyle = "#4a5536";
+  for (const [r, t] of [[300, "рядом"], [1200, "далеко: глуше"]]) {
+    g.beginPath(); g.arc(cx, cy, r * MS, 0, Math.PI * 2); g.stroke();
+    g.fillStyle = "#6f7a5c"; g.font = "11px Inter, sans-serif"; g.fillText(t, cx + 4, cy - r * MS - 4);
+  }
+  g.setLineDash([]);
+  g.fillStyle = "#8e9781"; g.font = "11px Inter, sans-serif";
+  g.fillText("левое ухо", 8, MH - 8); const tw = g.measureText("правое ухо").width; g.fillText("правое ухо", MW - tw - 8, MH - 8);
+  for (const e of BATTLE.EN) {
+    const x = cx + e.x * MS, y = cy + e.y * MS;
+    g.fillStyle = "#7a3b2c"; g.fillRect(x - 5, y - 5, 10, 10);
+    g.strokeStyle = "#c0604a"; g.strokeRect(x - 5, y - 5, 10, 10);
+  }
+  // игрок
+  g.fillStyle = "#93d26a"; g.beginPath(); g.moveTo(cx + 9, cy); g.lineTo(cx - 6, cy - 6); g.lineTo(cx - 6, cy + 6); g.closePath(); g.fill();
+  if (!mapAnim || !AC) return;
+  const now = AC.currentTime - mapAnim.t0;
+  if (now > 4.6) { mapAnim = null; return; }
+  for (const e of BATTLE.ev) {
+    const age = now - e.t; if (age < 0 || age > 0.5) continue;
+    const a = 1 - age / 0.5, x = cx + e.x * MS, y = cy + e.y * MS;
+    if (e.type === "boom") { g.fillStyle = `rgba(255,${e.big ? 120 : 160},60,${a * 0.8})`; g.beginPath(); g.arc(x, y, (e.big ? 9 : 5) + age * (e.big ? 50 : 24), 0, Math.PI * 2); g.fill(); }
+    else if (e.type === "shot") { g.strokeStyle = `rgba(255,220,120,${a})`; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (cx - x) * 0.18, y + (cy - y) * 0.18); g.stroke(); g.fillStyle = `rgba(255,230,150,${a})`; g.fillRect(x - 2, y - 2, 4, 4); }
+    else if (e.type === "pshot") { g.fillStyle = `rgba(150,220,110,${a})`; g.beginPath(); g.arc(cx + 10, cy, 3 + age * 10, 0, Math.PI * 2); g.fill(); }
+    else if (e.type === "clang" || e.type === "hit") { g.fillStyle = `rgba(255,255,255,${a})`; g.fillRect(x - 2 + Math.random() * 6 - 3, y - 2 + Math.random() * 6 - 3, 3, 3); }
+    else if (e.type === "phit" && mapAnim.isNew) { g.strokeStyle = `rgba(255,106,77,${a})`; g.lineWidth = 3; g.beginPath(); g.arc(cx, cy, 10 + age * 40, 0, Math.PI * 2); g.stroke(); }
+  }
+  g.fillStyle = mapAnim.isNew ? "#93d26a" : "#c4b795"; g.font = "600 12px Inter, sans-serif";
+  g.fillText((mapAnim.isNew ? "Стало" : "Было") + "  " + Math.max(0, now).toFixed(1) + " с", 8, 16);
+}
+
+// ---------- замер сцены оффлайн ----------
+async function measure(isNew) {
+  const sr = 44100, len = Math.ceil(sr * 4.4);
+  const oc = new OfflineAudioContext(2, len, sr);
+  const sfx = isNew ? new NewSfx(oc, oc.destination) : new OldSfx(oc, oc.destination);
+  scheduleBattle(sfx, isNew, 0.05);
+  const buf = await oc.startRendering();
+  let peak = 0, clip = 0, sum = 0;
+  for (let ch = 0; ch < 2; ch++) { const d = buf.getChannelData(ch); for (let i = 0; i < d.length; i++) { const a = Math.abs(d[i]); if (a > peak) peak = a; if (a > 1) clip++; sum += a * a; } }
+  return { peak, clip: (clip / (len * 2)) * 100, rms: Math.sqrt(sum / (len * 2)) };
+}
+const db = (x) => (20 * Math.log10(Math.max(x, 1e-6))).toFixed(1);
+window.__measure = Promise.all([measure(false), measure(true)]).then(([o, n]) => {
+  const peak = (r) => `${r.peak.toFixed(2)} (${r.peak > 1 ? "+" : ""}${db(r.peak)} дБ)`;
+  $("#mPeakO").textContent = peak(o); $("#mPeakN").textContent = peak(n);
+  $("#mClipO").textContent = o.clip.toFixed(1) + "%"; $("#mClipN").textContent = n.clip.toFixed(1) + "%";
+  $("#mRmsO").textContent = db(o.rms) + " дБ"; $("#mRmsN").textContent = db(n.rms) + " дБ";
+  if (o.peak > 1) { $("#mPeakO").classList.add("bad"); $("#mClipO").classList.add("bad"); }
+  window.__measured = { o, n };
+  return { o, n };
+}).catch((err) => { $("#mPeakO").textContent = "нет WebAudio"; $("#mPeakN").textContent = String(err && err.message || err); });
+
+// ---------- полигон ----------
+const pg = $("#pg"), pgG = pg.getContext("2d");
+const PW = 760, PH = 400, CX = PW / 2, CY = PH / 2, ZOOM = 1.7; // танк крупнее, чем в игре
+const keys = { w: 0, a: 0, s: 0, d: 0, fire: 0 };
+const mouse = { x: CX + 200, y: CY - 60, down: false };
+const sim = { x: 0, y: 0, hull: -Math.PI / 2, turret: -Math.PI / 2, speed: 0, tread: 0, reload: 0, reloadMax: 1, reloadSnd: false, railT: 0, salvo: 0, salvoT: 0, tick: 0, flash: 0, recoil: 0, omega: 0, marks: [], markAcc: 0, auto: -1, focused: false };
+const PEBBLES = (() => { const R = mulberry32(99), a = []; for (let i = 0; i < 70; i++) a.push([R() * 512, R() * 512, 1 + R() * 2.5, R()]); return a; })();
+
+const wsel = $("#weapon");
+AMMO.forEach((a, i) => { const o = document.createElement("option"); o.value = i; o.textContent = `${i + 1}. ${a.n}`; wsel.appendChild(o); });
+wsel.addEventListener("change", () => { state.weapon = +wsel.value; sim.reload = 0; sim.salvo = 0; sim.railT = 0; });
+
+function setSeg(id, val) { for (const b of document.querySelectorAll(`#${id} button`)) b.setAttribute("aria-pressed", String(b.dataset.v === String(val))); }
+function bindSeg(id, fn) { for (const b of document.querySelectorAll(`#${id} button`)) b.addEventListener("click", () => { setSeg(id, b.dataset.v); fn(b.dataset.v); }); }
+function restartEngine() { if (NEW && NEW.eng) NEW.engineStart(state.hull, state.gen); }
+bindSeg("hullSeg", (v) => { state.hull = v; $("#shotHull").textContent = HULLS[v].n; restartEngine(); });
+bindSeg("genSeg", (v) => { state.gen = +v; restartEngine(); });
+bindSeg("modeSeg", (v) => {
+  state.mode = v;
+  if (v === "old" && NEW) NEW.engineStop();
+  updEngBtn(); applyAlarm();
+  $("#hitNote").textContent = v === "old" ? "Режим «Было»: попадание по тебе беззвучное, только тряска экрана. Двигателя и башни не слышно." : "Сейчас в игре попадание по тебе беззвучное: только тряска экрана.";
+});
+bindSeg("alarmSeg", (v) => { state.alarm = v; applyAlarm(); if (AC && state.mode === "new") { NEW.alarmBeep(v); } });
+function updEngBtn() { const on = !!(NEW && NEW.eng); $("#engBtn").textContent = on ? "Заглушить двигатель" : "Завести двигатель"; $("#engBtn").disabled = state.mode === "old"; }
+function ensureEngine() { audio(); if (state.mode === "new" && !NEW.eng) { NEW.engineStart(state.hull, state.gen); updEngBtn(); } }
+$("#engBtn").addEventListener("click", () => { audio(); if (NEW.eng) NEW.engineStop(); else NEW.engineStart(state.hull, state.gen); updEngBtn(); });
+$("#autoBtn").addEventListener("click", () => { ensureEngine(); sim.auto = 0; pg.focus({ preventScroll: true }); });
+$("#hp").addEventListener("input", (e) => { state.hp = +e.target.value / 100; $("#hpT").textContent = e.target.value + "%"; audio(); applyAlarm(); });
+function playerHit(frac, btn) {
+  audio(); pulseBtn(btn); sim.shake = frac > 0.12 ? 9 : 4;
+  if (state.mode === "new") NEW.playerHit(frac);
+  const hp = $("#hp"); hp.value = Math.max(5, Math.round((state.hp - frac) * 20) * 5); hp.dispatchEvent(new Event("input"));
+}
+$("#hitL").addEventListener("click", (e) => playerHit(0.06, e.currentTarget));
+$("#hitH").addEventListener("click", (e) => playerHit(0.22, e.currentTarget));
+
+const KEYMAP = { KeyW: "w", ArrowUp: "w", KeyS: "s", ArrowDown: "s", KeyA: "a", ArrowLeft: "a", KeyD: "d", ArrowRight: "d", Space: "fire" };
+pg.addEventListener("keydown", (e) => {
+  const k = KEYMAP[e.code];
+  if (k) { keys[k] = 1; e.preventDefault(); ensureEngine(); sim.auto = -1; }
+  if (/^Digit[1-9]$/.test(e.code)) { const i = +e.code.slice(5) - 1; wsel.value = i; wsel.dispatchEvent(new Event("change")); }
+});
+window.addEventListener("keyup", (e) => { const k = KEYMAP[e.code]; if (k) keys[k] = 0; });
+pg.addEventListener("focus", () => { sim.focused = true; });
+pg.addEventListener("blur", () => { sim.focused = false; for (const k in keys) keys[k] = 0; mouse.down = false; });
+function pgPoint(e) { const r = pg.getBoundingClientRect(); return { x: ((e.clientX - r.left) * PW) / r.width, y: ((e.clientY - r.top) * PH) / r.height }; }
+pg.addEventListener("pointermove", (e) => { const p = pgPoint(e); mouse.x = p.x; mouse.y = p.y; });
+pg.addEventListener("pointerdown", (e) => { const p = pgPoint(e); mouse.x = p.x; mouse.y = p.y; mouse.down = true; pg.focus({ preventScroll: true }); ensureEngine(); sim.auto = -1; });
+window.addEventListener("pointerup", () => { mouse.down = false; });
+for (const b of document.querySelectorAll(".pad [data-key]")) {
+  const k = b.dataset.key;
+  b.addEventListener("pointerdown", (e) => { e.preventDefault(); keys[k] = 1; ensureEngine(); sim.auto = -1; });
+  for (const ev of ["pointerup", "pointerleave", "pointercancel"]) b.addEventListener(ev, () => { keys[k] = 0; });
+}
+document.addEventListener("visibilitychange", () => { if (document.hidden && NEW) { NEW.engineStop(true); updEngBtn(); } });
+
+function fireSound(k) {
+  sim.flash = 0.07; sim.recoil = 1;
+  const H = HULLS[state.hull];
+  if (state.mode === "old") OLD.shoot(k, 1);
+  else NEW.shoot(k, null, { gen: state.gen, pitch: H.pitch, prio: true });
+}
+// автопроезд: газ, поворот, обзор башней, выстрелы, торможение, задний ход
+function autoInput(t) {
+  const inp = { w: 0, s: 0, a: 0, d: 0, fire: 0, aim: null };
+  if (t >= 1.2 && t < 6.3) inp.w = 1;
+  if (t >= 3.8 && t < 5.3) inp.d = 1;
+  if (t >= 7.8 && t < 8.9) inp.s = 1;
+  if (t >= 9.4 && t < 10.2) inp.a = 1;
+  if (t >= 1.6 && t < 7.4) inp.aim = sim.hull + Math.sin((t - 1.6) * 1.1) * 1.7;
+  if ((t >= 4.6 && t < 4.7) || (t >= 9.0 && t < 9.1)) inp.fire = 1;
+  return inp;
+}
+function step(dt) {
+  const H = HULLS[state.hull], A = AMMO[state.weapon];
+  let inp = { w: keys.w, s: keys.s, a: keys.a, d: keys.d, fire: keys.fire || mouse.down, aim: null };
+  if (sim.auto >= 0) { sim.auto += dt; inp = autoInput(sim.auto); if (sim.auto > 11) sim.auto = -1; }
+  const thr = inp.w ? 1 : inp.s ? -1 : 0, rot = (inp.d ? 1 : 0) - (inp.a ? 1 : 0);
+  sim.hull += rot * H.rot * dt;
+  const top = H.speed, target = thr > 0 ? top : thr < 0 ? -top * 0.65 : 0;
+  sim.speed += clamp(target - sim.speed, -700 * dt, 700 * dt);
+  const mx = Math.cos(sim.hull) * sim.speed * dt, my = Math.sin(sim.hull) * sim.speed * dt;
+  sim.x += mx; sim.y += my; sim.tread += sim.speed * dt;
+  sim.markAcc += Math.abs(sim.speed * dt);
+  if (sim.markAcc > 7) { sim.markAcc = 0; sim.marks.push({ x: sim.x, y: sim.y, a: sim.hull }); if (sim.marks.length > 140) sim.marks.shift(); }
+  const aim = inp.aim ?? Math.atan2(mouse.y - CY, mouse.x - CX);
+  const mv = clamp(angDiff(sim.turret, aim), -TURRET_ROT * dt, TURRET_ROT * dt);
+  sim.turret += mv;
+  sim.omega += (Math.abs(mv) / Math.max(dt, 1e-3) / TURRET_ROT - sim.omega) * Math.min(1, dt * 12);
+  // стрельба и перезарядка
+  if (sim.reload > 0) {
+    sim.reload -= dt;
+    if (sim.reload <= 0 && sim.reloadSnd) { sim.reloadSnd = false; if (state.mode === "new" && AC) NEW.reloadReady(A.k, state.gen); }
+  }
+  if (sim.railT > 0) { sim.railT -= dt; if (sim.railT <= 0) fireSound("rail"); }
+  if (sim.salvo > 0) { sim.salvoT -= dt; if (sim.salvoT <= 0) { sim.salvo--; sim.salvoT = 0.3; fireSound("mlrs"); } }
+  if (inp.fire && sim.reload <= 0 && AC) {
+    sim.reload = A.cd; sim.reloadMax = A.cd; sim.reloadSnd = A.cd >= 1 && !!RELOAD_SFX[A.k];
+    if (A.k === "rail") { sim.railT = 0.45; state.mode === "old" ? OLD.railCharge(0.45) : NEW.railCharge(0.45); }
+    else if (A.k === "mlrs") { sim.salvo = 6; sim.salvoT = 0.3; fireSound("mlrs"); }
+    else if (A.k === "flame" || A.k === "laser") { sim.tick++; sim.flash = 0.05; if (sim.tick % 2 === 0) fireSound(A.k); }
+    else fireSound(A.k);
+  }
+  sim.flash = Math.max(0, sim.flash - dt); sim.recoil = Math.max(0, sim.recoil - dt * 6);
+  sim.shake = Math.max(0, (sim.shake || 0) - dt * 30);
+  if (AC && state.mode === "new") {
+    NEW.engineSet(Math.abs(sim.speed) / top, thr !== 0 ? 1 : 0, rot !== 0 ? 1 : 0, clamp(sim.omega, 0, 1), dt);
+    NEW.update(dt);
+  }
+}
+function rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function drawPg() {
+  const k = fitCanvas(pg, PW, PH), g = pgG, H = HULLS[state.hull], P = GENS[state.gen], A = AMMO[state.weapon];
+  const sx = sim.shake ? (Math.random() - 0.5) * sim.shake : 0, sy = sim.shake ? (Math.random() - 0.5) * sim.shake : 0;
+  g.setTransform(k, 0, 0, k, sx * k, sy * k);
+  g.fillStyle = "#1c2015"; g.fillRect(-20, -20, PW + 40, PH + 40);
+  g.translate(CX, CY); g.scale(ZOOM, ZOOM); g.translate(-CX, -CY);
+  // сетка и камни
+  g.strokeStyle = "#252b1c"; g.lineWidth = 1;
+  const ox = ((-sim.x % 64) + 64) % 64, oy = ((-sim.y % 64) + 64) % 64;
+  for (let x = ox; x < PW; x += 64) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, PH); g.stroke(); }
+  for (let y = oy; y < PH; y += 64) { g.beginPath(); g.moveTo(0, y); g.lineTo(PW, y); g.stroke(); }
+  const tx0 = ((-sim.x % 512) + 512) % 512 - 512, ty0 = ((-sim.y % 512) + 512) % 512 - 512;
+  for (let tx = tx0; tx < PW; tx += 512) for (let ty = ty0; ty < PH; ty += 512) for (const [px, py, r, c] of PEBBLES) {
+    g.fillStyle = c < 0.5 ? "#2b3122" : "#323a27"; g.beginPath(); g.arc(tx + px, ty + py, r, 0, Math.PI * 2); g.fill();
+  }
+  // следы гусениц
+  g.fillStyle = "rgba(10,12,8,0.35)";
+  for (const m of sim.marks) {
+    const x = CX + m.x - sim.x, y = CY + m.y - sim.y, nx = -Math.sin(m.a), ny = Math.cos(m.a), o = H.W / 2 + 1;
+    g.fillRect(x + nx * o - 2, y + ny * o - 2, 4, 4); g.fillRect(x - nx * o - 2, y - ny * o - 2, 4, 4);
+  }
+  // корпус
+  const L = H.L, W = H.W;
+  g.save(); g.translate(CX, CY); g.rotate(sim.hull);
+  g.fillStyle = "#24271f"; g.fillRect(-L / 2 - 3, -W / 2 - 6, L + 6, 8); g.fillRect(-L / 2 - 3, W / 2 - 2, L + 6, 8);
+  g.strokeStyle = "#454a3b"; g.lineWidth = 1.5;
+  const ph = ((sim.tread % 6) + 6) % 6;
+  for (let x = -L / 2 - 3 + ph; x < L / 2 + 3; x += 6) { g.beginPath(); g.moveTo(x, -W / 2 - 6); g.lineTo(x, -W / 2 + 2); g.moveTo(x, W / 2 - 2); g.lineTo(x, W / 2 + 6); g.stroke(); }
+  g.fillStyle = P.body; rr(g, -L / 2, -W / 2 + 1, L, W - 2, 3); g.fill();
+  g.strokeStyle = "rgba(0,0,0,.35)"; g.lineWidth = 1; g.stroke();
+  g.fillStyle = "rgba(255,255,255,.08)"; g.fillRect(L / 2 - 7, -W / 2 + 3, 4, W - 6);
+  g.restore();
+  // башня
+  g.save(); g.translate(CX, CY); g.rotate(sim.turret);
+  const rec = sim.recoil * 4, bl = L * 0.78;
+  g.fillStyle = "#3b4032"; g.fillRect(4 - rec, -2.5, bl, 5);
+  g.fillStyle = "#2c3026"; g.fillRect(bl - 2 - rec, -3.5, 6, 7);
+  if (state.gen === 3) { g.fillStyle = P.top; g.beginPath(); g.moveTo(W * 0.55, 0); g.lineTo(-W * 0.3, -W * 0.42); g.lineTo(-W * 0.45, 0); g.lineTo(-W * 0.3, W * 0.42); g.closePath(); g.fill(); g.fillStyle = "#7fe0ff"; g.fillRect(-2, -1, 6, 2); }
+  else if (state.gen === 2) { g.fillStyle = P.top; g.beginPath(); for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2 + Math.PI / 6; g.lineTo(Math.cos(a) * W * 0.4, Math.sin(a) * W * 0.4); } g.closePath(); g.fill(); }
+  else { g.fillStyle = P.top; g.beginPath(); g.arc(0, 0, W * 0.38, 0, Math.PI * 2); g.fill(); g.fillStyle = "rgba(0,0,0,.25)"; for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2; g.fillRect(Math.cos(a) * W * 0.3 - 1, Math.sin(a) * W * 0.3 - 1, 2, 2); } }
+  if (sim.flash > 0) { g.fillStyle = `rgba(255,220,140,${sim.flash / 0.07})`; g.beginPath(); g.arc(bl + 6 - rec, 0, 7, 0, Math.PI * 2); g.fill(); }
+  g.restore();
+  // перезарядка
+  if (sim.reload > 0 && sim.reloadMax >= 0.5) {
+    g.strokeStyle = "rgba(226,180,79,.85)"; g.lineWidth = 3;
+    g.beginPath(); g.arc(CX, CY, L * 0.75, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (1 - sim.reload / sim.reloadMax)); g.stroke();
+  }
+  // прицел и показания: в экранных координатах
+  g.setTransform(k, 0, 0, k, 0, 0);
+  if (sim.auto < 0) { g.strokeStyle = "rgba(255,255,255,.5)"; g.lineWidth = 1; g.beginPath(); g.arc(mouse.x, mouse.y, 7, 0, Math.PI * 2); g.moveTo(mouse.x - 11, mouse.y); g.lineTo(mouse.x + 11, mouse.y); g.moveTo(mouse.x, mouse.y - 11); g.lineTo(mouse.x, mouse.y + 11); g.stroke(); }
+  g.fillStyle = "rgba(18,21,14,.72)"; g.fillRect(10, 10, 236, 86);
+  g.font = "500 12px 'JetBrains Mono', Consolas, monospace"; g.fillStyle = "#dde3d0";
+  const r = NEW && NEW.eng ? NEW.eng.r : 0;
+  g.fillText(`Скорость  ${String(Math.round(Math.abs(sim.speed))).padStart(3)} / ${H.speed}`, 20, 30);
+  g.fillText(`Обороты`, 20, 50);
+  for (let i = 0; i < 12; i++) { g.fillStyle = i < Math.round(r * 12) ? (i > 9 ? "#ff6a4d" : "#93d26a") : "#2f3626"; g.fillRect(96 + i * 11, 41, 8, 10); }
+  g.fillStyle = "#dde3d0"; g.fillText(`Башня     ${"▮".repeat(Math.round(clamp(sim.omega, 0, 1) * 6)).padEnd(6, "·")}`, 20, 70);
+  g.fillStyle = A.c; g.fillText(A.n, 20, 88);
+  const hpW = 120; g.fillStyle = "rgba(18,21,14,.72)"; g.fillRect(PW - hpW - 20, 10, hpW + 10, 26);
+  g.fillStyle = "#2f3626"; g.fillRect(PW - hpW - 15, 18, hpW, 10);
+  g.fillStyle = state.hp <= 0.3 ? "#ff6a4d" : "#93d26a"; g.fillRect(PW - hpW - 15, 18, hpW * state.hp, 10);
+  if (state.mode === "old") { g.fillStyle = "rgba(74,68,48,.9)"; g.fillRect(PW - 170, PH - 34, 160, 24); g.fillStyle = "#c4b795"; g.font = "600 12px Inter, sans-serif"; g.fillText("Режим «Было»", PW - 160, PH - 18); }
+  if (!sim.focused && sim.auto < 0) {
+    g.fillStyle = "rgba(18,21,14,.78)"; g.fillRect(0, PH - 44, PW, 44);
+    g.fillStyle = "#e2b44f"; g.font = "600 14px Inter, sans-serif";
+    const s = "Нажми на поле, чтобы управлять танком";
+    g.fillText(s, (PW - g.measureText(s).width) / 2, PH - 17);
+  }
+  if (sim.auto >= 0) { g.fillStyle = "#e2b44f"; g.font = "600 13px Inter, sans-serif"; g.fillText(`Автопроезд: ${sim.auto.toFixed(1)} / 11 с`, 20, PH - 16); }
+}
+
+// ---------- таблица выстрелов ----------
+const SEQ = { mg: [0, 0.095, 0.19, 0.285, 0.38, 0.475, 0.57], flame: [0, 0.2, 0.4, 0.6, 0.8], laser: [0, 0.2, 0.4, 0.6, 0.8], mlrs: [0, 0.3, 0.6, 0.9] };
+function demoShot(k, v) {
+  audio();
+  const H = HULLS[state.hull], seq = SEQ[k] || [0], t0 = AC.currentTime + 0.04;
+  for (const dt of seq) {
+    if (v === 0) { if (k === "rail") { OLD.at = t0; OLD.railCharge(0.45); OLD.at = t0 + 0.45; } else OLD.at = t0 + dt; OLD.shoot(k, 1); }
+    else { if (k === "rail") { NEW.at = t0; NEW.railCharge(0.45); NEW.at = t0 + 0.45; } else NEW.at = t0 + dt; NEW.shoot(k, null, { gen: v, pitch: H.pitch, prio: true }); }
+  }
+  OLD.at = NEW.at = null;
+}
+const rows = $("#shotRows");
+AMMO.forEach((a) => {
+  const tr = document.createElement("tr");
+  const rl = RELOAD_SFX[a.k] ? `<div class="rl">${[1, 2, 3].map((g) => `<button class="btn new" data-rl="${g}">${["I", "II", "III"][g - 1]}</button>`).join("")}</div>` : `<span class="small muted">нет, стреляет часто</span>`;
+  tr.innerHTML = `<td><span class="wname"><span class="dot" style="background:${a.c}"></span>${a.n}</span></td>` +
+    `<td><button class="btn old" data-v="0"><span class="tri"></span>Было</button></td>` +
+    [1, 2, 3].map((g) => `<td><button class="btn new" data-v="${g}"><span class="tri"></span>Mk.${["I", "II", "III"][g - 1]}</button></td>`).join("") +
+    `<td>${rl}</td>`;
+  for (const b of tr.querySelectorAll("[data-v]")) b.addEventListener("click", () => { pulseBtn(b); demoShot(a.k, +b.dataset.v); });
+  for (const b of tr.querySelectorAll("[data-rl]")) b.addEventListener("click", () => { audio(); pulseBtn(b); NEW.reloadReady(a.k, +b.dataset.rl); });
+  rows.appendChild(tr);
+});
+
+// ---------- цикл ----------
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  step(dt); drawPg(); drawMap(); meterTick(now);
+  requestAnimationFrame(frame);
+}
+updEngBtn();
+requestAnimationFrame(frame);
+</script>

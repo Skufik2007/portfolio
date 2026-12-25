@@ -1,0 +1,83 @@
+<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet"><style>*{margin:0;padding:0;box-sizing:border-box}
+body{width:1500px;height:1000px;overflow:hidden;font-family:Manrope,sans-serif}
+.slide{position:relative;width:1500px;height:1000px;overflow:hidden;color:#e9edf3;
+ background:radial-gradient(900px 600px at 85% 10%,color-mix(in srgb,var(--a) 35%,transparent),transparent 70%),radial-gradient(700px 500px at 0% 100%,color-mix(in srgb,var(--a) 18%,transparent),transparent 70%),#10131a}
+.slide:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:26px 26px}
+.head{position:absolute;left:60px;top:58px;width:640px}
+.tag{display:inline-block;background:var(--a);color:#fff;font-weight:700;font-size:15px;padding:8px 16px;border-radius:30px}
+h1{font-size:54px;line-height:1.05;font-weight:800;letter-spacing:-1.5px;margin:22px 0 16px}
+.head p{font-size:18px;line-height:1.5;color:#aab3c2}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);border-radius:10px;padding:7px 13px;font-size:14px;font-weight:600}
+.win{position:absolute;background:#1b1f29;border:1px solid #2c3240;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.bar{height:38px;background:#232835;display:flex;align-items:center;gap:7px;padding:0 14px;border-bottom:1px solid #2c3240}
+.bar i{width:12px;height:12px;border-radius:50%;background:#ff5f57}
+.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
+.bar span{margin-left:12px;font-size:13px;color:#8d96a8;font-weight:600}
+.x1{right:50px;top:60px;width:720px;height:520px;background:#fff}
+.c1{left:50px;top:500px;width:800px;height:450px;z-index:2}
+.x1 .bar,.wide .bar{background:#1e6e43;border-color:#1e6e43}
+.x1 .bar span,.wide .bar span{color:#e5f3ea}
+.code{display:flex;font-family:"JetBrains Mono",monospace;font-size:14.5px;line-height:1.62;padding:16px 0}
+.code pre{white-space:pre;color:#d6dbe5}
+.code .ln{color:#4c5468;text-align:right;padding:0 18px 0 16px;user-select:none}
+.kw{color:#c792ea;font-style:normal}.st{color:#c3e88d;font-style:normal}.cm{color:#6a7590}.nu{color:#f78c6c;font-style:normal}.fn{color:#82aaff;font-style:normal}
+.xl{background:#fff;color:#1d2430;font-size:13.5px;height:calc(100% - 38px);position:relative;overflow:hidden}
+.xl table{border-collapse:collapse;table-layout:fixed}
+.xl td,.xl th{border:1px solid #dde1e6;padding:6px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:30px}
+.xl .cl td,.xl .cl th{background:#f2f4f6;color:#6b7380;font-weight:600;text-align:center;font-size:12px;height:24px}
+.xl .rn{width:40px;background:#f2f4f6;color:#6b7380;text-align:center;font-size:12px}
+.xl tr.h td:not(.rn){color:#fff;font-weight:700}
+.xl tr:nth-child(odd):not(.h):not(.cl) td:not(.rn){background:#f8fafc}
+.xf{position:absolute;left:0;right:0;bottom:0;height:34px;background:#f2f4f6;border-top:1px solid #dde1e6;display:flex;justify-content:space-between;align-items:center;padding:0 14px;font-size:12.5px;color:#6b7380}
+.tabs{display:flex;gap:4px}
+.tabs span{padding:6px 14px}
+.tabs span.on{background:#fff;color:#1e6e43;font-weight:700;border-bottom:2px solid #1e6e43}
+.full .lbl{position:absolute;left:60px;top:44px;font-size:24px;font-weight:700;max-width:1380px}
+.full .lbl:before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--a);margin-right:14px;vertical-align:2px}
+.full>.win{left:60px;right:60px;top:110px;bottom:50px}
+.two{position:absolute;left:60px;right:60px;top:110px;bottom:50px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.two>.win{position:relative}
+.term{font-family:"JetBrains Mono",monospace;font-size:14.5px;line-height:1.7;color:#cfd6e2;padding:18px 20px;white-space:pre;background:#0e1117;height:calc(100% - 38px)}
+.term .pr{color:#5fb3ff;font-weight:600}.term .ok{color:#7ee787;font-weight:600}
+.json{font-family:"JetBrains Mono",monospace;font-size:13.5px;line-height:1.6;color:#c3e88d;padding:18px 20px;white-space:pre-wrap;word-break:break-all}
+.chart{display:block;width:100%;height:calc(100% - 38px);object-fit:contain;background:#fff}
+</style></head><body><div class="slide" style="--a:#3b9d5d">
+<div class="head"><div class="tag">Парсинг через скрытый API</div><h1>Сбор данных<br>через API сайта</h1><p>Сайт отдаёт контент через JavaScript. Парсер находит внутренний JSON-API и забирает данные напрямую: быстрее и надёжнее, чем HTML</p><div class="chips"><span>JSON</span><span>Excel</span><span>графики</span><span>100 записей за 3 сек</span></div></div>
+<div class="stage"><div class="win c1"><div class="bar"><i></i><i></i><i></i><span>quotes_api_parser.py</span></div><div class="code"><pre class="ln">22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40</pre><pre><i class="kw">def</i> <i class="fn">collect</i>():
+    s = requests.<i class="fn">Session</i>()
+    s.headers[<i class="st">&quot;User-Agent&quot;</i>] = <i class="st">&quot;Mozilla/5.0 ApiParser/1.0&quot;</i>
+    page, items = <i class="nu">1</i>, []
+    <i class="kw">while</i> <i class="kw">True</i>:
+        data = s.<i class="fn">get</i>(API.<i class="fn">format</i>(page), timeout=<i class="nu">20</i>).<i class="fn">json</i>()
+        <i class="kw">for</i> q <i class="kw">in</i> data[<i class="st">&quot;quotes&quot;</i>]:
+            items.<i class="fn">append</i>({
+                <i class="st">&quot;author&quot;</i>: q[<i class="st">&quot;author&quot;</i>][<i class="st">&quot;name&quot;</i>],
+                <i class="st">&quot;text&quot;</i>: q[<i class="st">&quot;text&quot;</i>].<i class="fn">strip</i>(<i class="st">&quot;“”&quot;</i>),
+                <i class="st">&quot;tags&quot;</i>: q[<i class="st">&quot;tags&quot;</i>],
+                <i class="st">&quot;author_url&quot;</i>: <i class="st">&quot;https://quotes.toscrape.com&quot;</i> + q[<i class="st">&quot;author&quot;</i>][<i class="st">&quot;goodreads_link&quot;</i>]
+                <i class="kw">if</i> q[<i class="st">&quot;author&quot;</i>][<i class="st">&quot;goodreads_link&quot;</i>].<i class="fn">startswith</i>(<i class="st">&quot;/&quot;</i>) <i class="kw">else</i> q[<i class="st">&quot;author&quot;</i>][<i class="st">&quot;goodreads_link&quot;</i>],
+            })
+        <i class="kw">print</i>(<i class="st">f&quot;page {page}: total {len(items)}&quot;</i>)
+        <i class="kw">if</i> <i class="kw">not</i> data[<i class="st">&quot;has_next&quot;</i>]:
+            <i class="kw">return</i> items
+        page += <i class="nu">1</i>
+</pre></div></div><div class="win x1"><div class="bar"><i></i><i></i><i></i><span>quotes.xlsx — Excel</span></div><div class="xl"><table><tr class="cl"><td class="rn"></td><th style="width:36px">A</th><th style="width:150px">B</th><th style="width:380px">C</th><th style="width:190px">D</th></tr><tr class="h"><td class='rn'>1</td><td style=background:#375623>№</td><td style=background:#375623>Автор</td><td style=background:#375623>Цитата</td><td style=background:#375623>Теги</td></tr><tr><td class='rn'>2</td><td>1</td><td>Albert Einstein</td><td>The world as we have created it is a process of our thinki…</td><td>change, deep-thoughts, thi…</td></tr><tr><td class='rn'>3</td><td>2</td><td>J.K. Rowling</td><td>It is our choices, Harry, that show what we truly are, far…</td><td>abilities, choices</td></tr><tr><td class='rn'>4</td><td>3</td><td>Albert Einstein</td><td>There are only two ways to live your life. One is as thoug…</td><td>inspirational, life, live,…</td></tr><tr><td class='rn'>5</td><td>4</td><td>Jane Austen</td><td>The person, be it gentleman or lady, who has not pleasure …</td><td>aliteracy, books, classic,…</td></tr><tr><td class='rn'>6</td><td>5</td><td>Marilyn Monroe</td><td>Imperfection is beauty, madness is genius and it&#x27;s better …</td><td>be-yourself, inspirational</td></tr><tr><td class='rn'>7</td><td>6</td><td>Albert Einstein</td><td>Try not to become a man of success. Rather become a man of…</td><td>adulthood, success, value</td></tr><tr><td class='rn'>8</td><td>7</td><td>André Gide</td><td>It is better to be hated for what you are than to be loved…</td><td>life, love</td></tr><tr><td class='rn'>9</td><td>8</td><td>Thomas A. Edison</td><td>I have not failed. I&#x27;ve just found 10,000 ways that won&#x27;t …</td><td>edison, failure, inspirati…</td></tr><tr><td class='rn'>10</td><td>9</td><td>Eleanor Roosevelt</td><td>A woman is like a tea bag; you never know how strong it is…</td><td>misattributed-eleanor-roos…</td></tr><tr><td class='rn'>11</td><td>10</td><td>Steve Martin</td><td>A day without sunshine is like, you know, night.</td><td>humor, obvious, simile</td></tr><tr><td class='rn'>12</td><td>11</td><td>Marilyn Monroe</td><td>This life is what you make it. No matter what, you&#x27;re goin…</td><td>friends, heartbreak, inspi…</td></tr><tr><td class='rn'>13</td><td>12</td><td>J.K. Rowling</td><td>It takes a great deal of bravery to stand up to our enemie…</td><td>courage, friends</td></tr><tr><td class='rn'>14</td><td>13</td><td>Albert Einstein</td><td>If you can&#x27;t explain it to a six year old, you don&#x27;t under…</td><td>simplicity, understand</td></tr><tr><td class='rn'>15</td><td>14</td><td>Bob Marley</td><td>You may not be her first, her last, or her only. She loved…</td><td>love</td></tr></table><div class="xf"><div class="tabs"><span class="on">Цитаты</span><span class="">Статистика</span></div><span>100 строк</span></div></div></div></div></div></body></html>

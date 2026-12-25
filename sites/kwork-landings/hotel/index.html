@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сосновый берег | Загородный отель у озера</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.hero{position:relative;height:900px;color:#fff}
+.hero>.bg{position:absolute;inset:0}
+.hero>.bg:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(12,22,17,.45),rgba(12,22,17,.15) 40%,rgba(12,22,17,.7))}
+.hero>.wrap{position:relative;padding-top:250px;text-align:center}
+.hero .k{color:#e6c49a}
+.hero h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:110px;line-height:.95;margin:22px 0 24px}
+.hero h1 i{display:block}
+.hero p{font-size:19px;max-width:600px;margin:0 auto;opacity:.92}
+.hero .btns{display:flex;gap:14px;justify-content:center;margin-top:40px}
+.bar{position:absolute;left:0;right:0;bottom:0}
+.bar>.wrap{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.25)}
+.bar>.wrap>div{padding:26px 0;text-align:center;border-right:1px solid rgba(255,255,255,.25)}
+.bar>.wrap>div:last-child{border:0}
+.bar b{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:34px;display:block;line-height:1.1}
+.bar span{font-size:13px;opacity:.8}
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.intro h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:56px;line-height:1.05;margin:14px 0 24px}
+.intro h2 i{color:var(--amber)}
+.intro p{color:var(--mute);font-size:17px;margin-bottom:14px}
+.intro .sig{display:flex;gap:40px;margin-top:30px;padding-top:30px;border-top:1px solid var(--line)}
+.intro .sig b{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:40px;color:var(--pine);display:block;line-height:1}
+.intro .sig span{font-size:14px;color:var(--mute)}
+.intro .ph{position:relative;height:620px}
+.intro .ph>div{position:absolute;overflow:hidden}
+.intro .ph>div:first-child{left:0;top:0;width:78%;height:82%}
+.intro .ph>div:last-child{right:0;bottom:0;width:48%;height:46%;border:10px solid var(--bg)}
+.rooms{background:var(--bg2)}
+.rg{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.rm{background:#fff}
+.rm .im{height:300px;overflow:hidden}
+.rm .tx{padding:28px 30px 32px}
+.rm h3{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:30px;line-height:1.1}
+.rm .meta{display:flex;gap:18px;color:var(--mute);font-size:14px;margin:10px 0 18px}
+.rm .pr{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:18px}
+.rm .pr b{font-size:20px;color:var(--pine)}
+.rm .pr small{color:var(--mute);font-size:13px;font-weight:400}
+.rm .pr a{font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--amber)}
+.spa{position:relative;color:#fff;padding:0}
+.spa>.wrap{display:grid;grid-template-columns:1fr 1fr;min-height:640px}
+.spa .bg{position:absolute;inset:0}
+.spa .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,32,25,.92) 40%,rgba(18,32,25,.2))}
+.spa .tx{position:relative;padding:110px 0}
+.spa h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:60px;line-height:1.02;margin:14px 0 22px}
+.spa p{opacity:.85;max-width:460px}
+.spa ul{list-style:none;margin:30px 0 36px;display:grid;grid-template-columns:1fr 1fr;gap:12px 30px;max-width:480px}
+.spa li{padding-left:22px;position:relative}
+.spa li:before{content:"";position:absolute;left:0;top:11px;width:10px;height:1px;background:#e6c49a}
+.act{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.ac .im{height:340px;overflow:hidden}
+.ac b{display:block;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:26px;margin-top:18px}
+.ac p{color:var(--mute);font-size:14px}
+.rev{background:var(--bg2)}
+.rv{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.rv>div{background:#fff;padding:36px}
+.rv .st{color:var(--amber);letter-spacing:3px}
+.rv p{font-family:"Cormorant Garamond",serif;font-size:23px;line-height:1.35;margin:14px 0 22px}
+.rv b{font-size:15px}
+.rv span{display:block;color:var(--mute);font-size:13px}
+</style>
+<link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+<div class="hero">
+  <div class="bg"><img src="https://images.unsplash.com/photo-1571743603761-0012dad9514c?w=2200&q=80&auto=format&fit=crop" alt=""></div>
+  <header><div class="wrap">
+    <a class="logo" href="index.html"><svg viewBox="0 0 34 34"><path d="M17 3l9 13h-5l7 10H6l7-10H8z"/><path d="M17 26v6"/></svg><span><b>Сосновый берег</b><small>загородный отель</small></span></a>
+    <nav><a class="on" href="index.html">Отель</a><a href="rooms.html">Номера и цены</a><a href="services.html">Услуги</a><a href="services.html#contacts">Контакты</a></nav>
+    <a class="btn btn-w" href="#book">Забронировать</a>
+  </div></header>
+  <div class="wrap">
+    <div class="k">Отдых у озера · 90 км от города</div>
+    <h1>Тишина, сосны <i>и озеро рядом</i></h1>
+    <p>Домики и номера на берегу лесного озера. Баня, СПА, прогулки на сапах и домашняя кухня из местных продуктов.</p>
+    <div class="btns"><a class="btn btn-a" href="#book">Выбрать даты</a><a class="btn btn-w" href="rooms.html">Смотреть номера</a></div>
+  </div>
+  <div class="bar"><div class="wrap">
+    <div><b>12 га</b><span>соснового леса</span></div>
+    <div><b>24</b><span>номера и домика</span></div>
+    <div><b>150 м</b><span>до собственного пляжа</span></div>
+    <div><b>9,6</b><span>оценка гостей</span></div>
+  </div></div>
+</div>
+
+<div class="book" id="book"><div class="wrap">
+  <div><h2>Забронируйте отдых напрямую</h2><p>Без комиссий агрегаторов. Лучшая цена и ранний заезд при наличии мест.</p></div>
+  <div class="f">
+    <div><small>Заезд</small><b>12 июля, сб</b></div>
+    <div><small>Выезд</small><b>14 июля, пн</b></div>
+    <div><small>Гости</small><b>2 взрослых</b></div>
+    <a class="btn btn-a" href="rooms.html">Проверить наличие</a>
+  </div>
+</div></div>
+
+<section><div class="wrap">
+  <div class="intro">
+    <div>
+      <div class="k">Об отеле</div>
+      <h2>Место, где хочется <i>замедлиться</i></h2>
+      <p>«Сосновый берег» стоит в старом сосновом бору на берегу чистого озера. Здесь нет шума трассы, а вечером слышно только воду и лес.</p>
+      <p>Мы строили отель для тех, кто устал от города: просторные номера с панорамными окнами, своя пекарня, баня на берегу и тропы для прогулок.</p>
+      <div class="sig"><div><b>2018</b><span>год открытия</span></div><div><b>3 из 4</b><span>гостей приезжают снова</span></div></div>
+    </div>
+    <div class="ph">
+      <div><img src="https://images.unsplash.com/photo-1786821964352-52e026d358f1?w=900&q=80&auto=format&fit=crop" alt=""></div>
+      <div><img src="https://images.unsplash.com/photo-1565357938981-b9201b389eaa?w=600&q=80&auto=format&fit=crop" alt=""></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="rooms"><div class="wrap">
+  <div class="sh"><div><div class="k">Размещение</div><h2>Номера и <i>домики</i></h2></div><a class="btn btn-o" href="rooms.html">Все варианты</a></div>
+  <div class="rg">
+    <div class="rm"><div class="im"><img src="https://images.unsplash.com/photo-1774280954999-9758f11f3d41?w=700&q=80&auto=format&fit=crop" alt=""></div><div class="tx"><h3>Стандарт с видом на лес</h3><div class="meta"><span>24 м²</span><span>до 2 гостей</span><span>балкон</span></div><div class="pr"><b>6 500 ₽ <small>/ ночь</small></b><a href="rooms.html">Подробнее</a></div></div></div>
+    <div class="rm"><div class="im"><img src="https://images.unsplash.com/photo-1761039265583-9489b4246454?w=700&q=80&auto=format&fit=crop" alt=""></div><div class="tx"><h3>Люкс с панорамой озера</h3><div class="meta"><span>42 м²</span><span>до 3 гостей</span><span>терраса</span></div><div class="pr"><b>11 900 ₽ <small>/ ночь</small></b><a href="rooms.html">Подробнее</a></div></div></div>
+    <div class="rm"><div class="im"><img src="https://images.unsplash.com/photo-1723663561534-9b129f182785?w=700&q=80&auto=format&fit=crop" alt=""></div><div class="tx"><h3>Домик A-frame</h3><div class="meta"><span>55 м²</span><span>до 4 гостей</span><span>печь</span></div><div class="pr"><b>15 500 ₽ <small>/ ночь</small></b><a href="rooms.html">Подробнее</a></div></div></div>
+  </div>
+</div></section>
+
+<section class="spa">
+  <div class="bg"><img src="https://images.unsplash.com/photo-1788515917792-790e6b1d9af5?w=2000&q=80&auto=format&fit=crop" alt=""></div>
+  <div class="wrap"><div class="tx">
+    <div class="k" style="color:#e6c49a">Баня и СПА</div>
+    <h2>Баня на берегу и купель под соснами</h2>
+    <p>Бочка-сауна в двух шагах от воды, русская баня на дровах и тёплый чан под открытым небом. После парилки можно сразу нырнуть в озеро.</p>
+    <ul><li>Русская баня на дровах</li><li>Сауна-бочка у озера</li><li>Горячий чан на 6 человек</li><li>Массаж и травяной чай</li></ul>
+    <a class="btn btn-a" href="services.html">Услуги и цены</a>
+  </div></div>
+</section>
+
+<section><div class="wrap">
+  <div class="sh"><div><div class="k">Чем заняться</div><h2>Отдых на <i>любой сезон</i></h2></div><p>Летом сапы и рыбалка, зимой лыжи и коньки на озере. Инвентарь выдаём бесплатно.</p></div>
+  <div class="act">
+    <div class="ac"><div class="im"><img src="https://images.unsplash.com/photo-1601919297600-8ffbfd160d2d?w=600&q=80&auto=format&fit=crop" alt=""></div><b>Лесные тропы</b><p>3 маршрута от 2 до 9 км</p></div>
+    <div class="ac"><div class="im"><img src="https://images.unsplash.com/photo-1626884258692-95f1b5302f67?w=600&q=80&auto=format&fit=crop" alt=""></div><b>Сапы и лодки</b><p>Прокат на пирсе с 9 до 21</p></div>
+    <div class="ac"><div class="im"><img src="https://images.unsplash.com/photo-1758861356142-546a3822ab1a?w=600&q=80&auto=format&fit=crop" alt=""></div><b>Вечер у камина</b><p>Чай, книги и вид на воду</p></div>
+    <div class="ac"><div class="im"><img src="https://images.unsplash.com/photo-1723663758069-f62e8a5db92e?w=600&q=80&auto=format&fit=crop" alt=""></div><b>Ужин на террасе</b><p>Кухня из фермерских продуктов</p></div>
+  </div>
+</div></section>
+
+<section class="rev"><div class="wrap">
+  <div class="sh"><div><div class="k">Отзывы</div><h2>Что говорят <i>гости</i></h2></div><p>Средняя оценка 9,6 по отзывам на популярных сервисах бронирования.</p></div>
+  <div class="rv">
+    <div><div class="st">★★★★★</div><p>«Приехали на выходные, остались на неделю. Утром туман над озером, вечером баня. Лучший перезапуск».</p><b>Анна и Сергей</b><span>Люкс с панорамой, июнь</span></div>
+    <div><div class="st">★★★★★</div><p>«Очень чисто, тихо и вкусно. Дети не вылезали с сапов, а мы наконец выспались».</p><b>Семья Кузнецовых</b><span>Домик A-frame, август</span></div>
+    <div><div class="st">★★★★★</div><p>«Отмечали годовщину. Персонал подготовил сюрприз с ужином на пирсе. Вернёмся зимой».</p><b>Ольга</b><span>Стандарт, сентябрь</span></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div><div class="logo"><svg viewBox="0 0 34 34"><path d="M17 3l9 13h-5l7 10H6l7-10H8z"/><path d="M17 26v6"/></svg><span><b>Сосновый берег</b><small>загородный отель</small></span></div><p style="margin-top:18px">Отдых у лесного озера<br>в 90 км от города</p></div>
+  <div><h4>Отель</h4><p>Номера и домики<br>Баня и СПА<br>Ресторан</p></div>
+  <div><h4>Гостям</h4><p>Бронирование<br>Правила проживания<br>Подарочные сертификаты</p></div>
+  <div><h4>Контакты</h4><p>д. Сосновка, ул. Озёрная, 1<br>+7 (999) 000-00-00<br>Ресепшен 24/7</p></div>
+  <div class="cp"><span>© 2026 Загородный отель «Сосновый берег»</span><span>Политика конфиденциальности</span></div>
+</div></footer>
+<script src="mobile.js"></script>
+</body>
+</html>

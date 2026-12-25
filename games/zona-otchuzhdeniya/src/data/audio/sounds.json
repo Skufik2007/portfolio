@@ -1,0 +1,346 @@
+{
+  "comment": "Сгенерировано tools/sounds/build-sounds.mjs из tools/sounds/library.json. Звуки без записи здесь синтезируются (AudioEngine).",
+  "sounds": {
+    "shot_pistol": {
+      "files": [
+        "shot_pistol_1.wav",
+        "shot_pistol_2.wav",
+        "shot_pistol_3.wav",
+        "shot_pistol_4.wav"
+      ],
+      "gain": 1
+    },
+    "shot_rifle": {
+      "files": [
+        "shot_rifle_1.wav",
+        "shot_rifle_2.wav",
+        "shot_rifle_3.wav",
+        "shot_rifle_4.wav"
+      ],
+      "gain": 1
+    },
+    "shot_heavy": {
+      "files": [
+        "shot_heavy_1.wav",
+        "shot_heavy_2.wav",
+        "shot_heavy_3.wav",
+        "shot_heavy_4.wav"
+      ],
+      "gain": 1
+    },
+    "shot_shotgun": {
+      "files": [
+        "shot_shotgun_1.wav"
+      ],
+      "gain": 1
+    },
+    "shot_far": {
+      "files": [
+        "shot_far_1.wav",
+        "shot_far_2.wav",
+        "shot_far_3.wav"
+      ],
+      "gain": 0.9,
+      "lowpass": 900
+    },
+    "step_grass": {
+      "files": [
+        "step_grass_1.ogg",
+        "step_grass_2.ogg",
+        "step_grass_3.ogg",
+        "step_grass_4.ogg",
+        "step_grass_5.ogg"
+      ],
+      "gain": 0.8
+    },
+    "step_dirt": {
+      "files": [
+        "step_grass_1.ogg",
+        "step_grass_2.ogg",
+        "step_grass_3.ogg",
+        "step_grass_4.ogg",
+        "step_grass_5.ogg"
+      ],
+      "gain": 0.8
+    },
+    "step_gravel": {
+      "files": [
+        "step_gravel_1.ogg",
+        "step_gravel_2.ogg",
+        "step_gravel_3.ogg",
+        "step_gravel_4.ogg",
+        "step_gravel_5.ogg"
+      ],
+      "gain": 0.8
+    },
+    "step_sand": {
+      "files": [
+        "step_gravel_1.ogg",
+        "step_gravel_2.ogg",
+        "step_gravel_3.ogg",
+        "step_gravel_4.ogg",
+        "step_gravel_5.ogg"
+      ],
+      "gain": 0.6
+    },
+    "step_concrete": {
+      "files": [
+        "step_concrete_1.ogg",
+        "step_concrete_2.ogg",
+        "step_concrete_3.ogg",
+        "step_concrete_4.ogg",
+        "step_concrete_5.ogg"
+      ],
+      "gain": 0.8
+    },
+    "step_asphalt": {
+      "files": [
+        "step_concrete_1.ogg",
+        "step_concrete_2.ogg",
+        "step_concrete_3.ogg",
+        "step_concrete_4.ogg",
+        "step_concrete_5.ogg"
+      ],
+      "gain": 0.75
+    },
+    "step_tile": {
+      "files": [
+        "step_concrete_1.ogg",
+        "step_concrete_2.ogg",
+        "step_concrete_3.ogg",
+        "step_concrete_4.ogg",
+        "step_concrete_5.ogg"
+      ],
+      "gain": 0.85
+    },
+    "step_wood": {
+      "files": [
+        "step_wood_1.ogg",
+        "step_wood_2.ogg",
+        "step_wood_3.ogg",
+        "step_wood_4.ogg",
+        "step_wood_5.ogg"
+      ],
+      "gain": 0.8
+    },
+    "step_linoleum": {
+      "files": [
+        "step_linoleum_1.ogg",
+        "step_linoleum_2.ogg",
+        "step_linoleum_3.ogg",
+        "step_linoleum_4.ogg",
+        "step_linoleum_5.ogg"
+      ],
+      "gain": 0.8
+    },
+    "step_metal": {
+      "files": [
+        "step_metal_1.ogg",
+        "step_metal_2.ogg",
+        "step_metal_3.ogg",
+        "step_metal_4.ogg",
+        "step_metal_5.ogg"
+      ],
+      "gain": 0.55
+    },
+    "impact_concrete": {
+      "files": [
+        "impact_concrete_1.ogg",
+        "impact_concrete_2.ogg",
+        "impact_concrete_3.ogg",
+        "impact_concrete_4.ogg",
+        "impact_concrete_5.ogg"
+      ],
+      "gain": 0.8
+    },
+    "impact_metal": {
+      "files": [
+        "impact_metal_1.ogg",
+        "impact_metal_2.ogg",
+        "impact_metal_3.ogg",
+        "impact_metal_4.ogg",
+        "impact_metal_5.ogg"
+      ],
+      "gain": 0.8
+    },
+    "impact_wood": {
+      "files": [
+        "impact_wood_1.ogg",
+        "impact_wood_2.ogg",
+        "impact_wood_3.ogg",
+        "impact_wood_4.ogg",
+        "impact_wood_5.ogg"
+      ],
+      "gain": 0.8
+    },
+    "impact_glass": {
+      "files": [
+        "impact_glass_1.ogg",
+        "impact_glass_2.ogg",
+        "impact_glass_3.ogg",
+        "impact_glass_4.ogg",
+        "impact_glass_5.ogg"
+      ],
+      "gain": 0.8
+    },
+    "impact_dirt": {
+      "files": [
+        "impact_dirt_1.ogg",
+        "impact_dirt_2.ogg",
+        "impact_dirt_3.ogg",
+        "impact_dirt_4.ogg",
+        "impact_dirt_5.ogg"
+      ],
+      "gain": 0.8
+    },
+    "impact_flesh": {
+      "files": [
+        "impact_flesh_1.ogg",
+        "impact_flesh_2.ogg",
+        "impact_flesh_3.ogg",
+        "impact_flesh_4.ogg",
+        "impact_flesh_5.ogg"
+      ],
+      "gain": 0.9
+    },
+    "hit_me": {
+      "files": [
+        "hit_me_1.ogg",
+        "hit_me_2.ogg",
+        "hit_me_3.ogg",
+        "hit_me_4.ogg",
+        "hit_me_5.ogg"
+      ],
+      "gain": 1
+    },
+    "grenade_bounce": {
+      "files": [
+        "grenade_bounce_1.ogg",
+        "grenade_bounce_2.ogg",
+        "grenade_bounce_3.ogg",
+        "grenade_bounce_4.ogg",
+        "grenade_bounce_5.ogg"
+      ],
+      "gain": 0.8
+    },
+    "mag_drop": {
+      "files": [
+        "mag_drop_1.ogg",
+        "mag_drop_2.ogg",
+        "mag_drop_3.ogg"
+      ],
+      "gain": 0.7
+    },
+    "mag_out": {
+      "files": [
+        "mag_out_1.wav"
+      ],
+      "gain": 0.8
+    },
+    "mag_in": {
+      "files": [
+        "mag_in_1.wav"
+      ],
+      "gain": 0.9
+    },
+    "bolt": {
+      "files": [
+        "bolt_1.wav",
+        "bolt_2.wav",
+        "bolt_3.wav"
+      ],
+      "gain": 0.95
+    },
+    "pump": {
+      "files": [
+        "pump_1.wav",
+        "pump_2.mp3"
+      ],
+      "gain": 0.95
+    },
+    "round_in": {
+      "files": [
+        "round_in_1.wav",
+        "round_in_2.wav",
+        "round_in_3.wav"
+      ],
+      "gain": 0.8
+    },
+    "dryfire": {
+      "files": [
+        "dryfire_1.ogg"
+      ],
+      "gain": 0.7
+    },
+    "door": {
+      "files": [
+        "door_1.ogg",
+        "door_2.ogg",
+        "door_3.ogg",
+        "door_4.ogg",
+        "door_5.ogg"
+      ],
+      "gain": 0.9
+    },
+    "door_unlock": {
+      "files": [
+        "door_unlock_1.ogg",
+        "door_unlock_2.ogg"
+      ],
+      "gain": 0.9
+    },
+    "search": {
+      "files": [
+        "search_1.ogg",
+        "search_2.ogg",
+        "search_3.ogg",
+        "search_4.ogg"
+      ],
+      "gain": 0.8
+    },
+    "meds": {
+      "files": [
+        "meds_1.ogg",
+        "meds_2.ogg"
+      ],
+      "gain": 0.8
+    },
+    "pickup": {
+      "files": [
+        "pickup_1.ogg",
+        "pickup_2.ogg"
+      ],
+      "gain": 0.8
+    },
+    "melee": {
+      "files": [
+        "melee_1.ogg",
+        "melee_2.ogg"
+      ],
+      "gain": 0.9
+    },
+    "switch": {
+      "files": [
+        "switch_1.ogg",
+        "switch_2.ogg"
+      ],
+      "gain": 0.8
+    },
+    "explosion": {
+      "files": [
+        "explosion_1.ogg",
+        "explosion_2.ogg",
+        "explosion_3.ogg"
+      ],
+      "gain": 1
+    },
+    "flashbang": {
+      "files": [
+        "flashbang_1.ogg",
+        "flashbang_2.ogg",
+        "flashbang_3.ogg"
+      ],
+      "gain": 1
+    }
+  }
+}

@@ -1,0 +1,33 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="SnowTD.uss" />
+    <ui:VisualElement class="hud" picking-mode="Ignore">
+        <ui:VisualElement class="hud-panel vitals" picking-mode="Ignore">
+            <ui:VisualElement class="bar-row">
+                <ui:Label text="Здоровье" class="bar-label" />
+                <ui:VisualElement class="bar"><ui:VisualElement name="hp-fill" class="bar-fill fill-hp" /></ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="bar-row">
+                <ui:Label text="Выносливость" class="bar-label" />
+                <ui:VisualElement class="bar"><ui:VisualElement name="stamina-fill" class="bar-fill fill-stamina" /></ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement class="hud-panel weapon" picking-mode="Ignore">
+            <ui:VisualElement class="weapon-head">
+                <ui:Label name="weapon-name" text="—" class="weapon-name" />
+                <ui:Label name="fire-mode" text="" class="fire-mode" />
+            </ui:VisualElement>
+            <ui:VisualElement class="ammo-row">
+                <ui:Label name="mag" text="0" class="mag" />
+                <ui:Label name="reserve" text="" class="reserve" />
+            </ui:VisualElement>
+            <ui:VisualElement class="bar"><ui:VisualElement name="reload-fill" class="bar-fill fill-reload" /></ui:VisualElement>
+            <ui:Label name="status" text="" class="status" />
+            <ui:Label name="grenade" text="" class="grenade" />
+        </ui:VisualElement>
+
+        <ui:Label name="prompt" text="" class="prompt" />
+        <ui:Label name="controls-hint" text="" class="controls-hint" />
+        <ui:VisualElement name="flash" class="flash" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Шины с установкой | Автосервис Мотор 24</title>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../autoservice/style.css">
+<link rel="stylesheet" href="../../autoservice/mobile.css">
+<link rel="stylesheet" href="catalog.css">
+</head>
+<body>
+<div class="top"><div class="wrap"><span>ул. Промышленная, 24 · Пн-Вс 8:00-21:00</span><span>Гарантия на все работы <b>12 месяцев</b></span></div></div>
+<header><div class="wrap">
+  <a class="logo" href="../../autoservice/index.html"><i><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></i><span><b>МОТОР 24</b><span>автосервис полного цикла</span></span></a>
+  <nav><a href="../../autoservice/index.html">Главная</a><a href="../../autoservice/services.html">Услуги и цены</a><a class="on" href="index.html">Шины</a><a href="../../autoservice/about.html">О сервисе</a><a href="../../autoservice/about.html#contacts">Контакты</a></nav>
+  <div class="hc"><div class="ph"><b>+7 (999) 000-00-00</b>звоните с 8:00 до 21:00</div><button class="btn btn-r" type="button" data-cart>Корзина <span class="cnt" data-count>0</span></button></div>
+</div></header>
+
+<div class="pick"><div class="wrap">
+  <div>
+    <div class="crumbs">Главная / <b>Шины</b></div>
+    <h1>Шины с установкой в день заказа</h1>
+    <p>Размер написан на боковине вашей шины. Отметьте три числа, и останутся только подходящие.</p>
+    <div class="size" data-size></div>
+    <button class="clear" type="button" data-clear-size hidden>Сбросить размер</button>
+  </div>
+  <div class="big" data-big aria-hidden="true"></div>
+</div></div>
+
+<main class="wrap shop">
+  <aside class="filters" id="filters" aria-label="Фильтры">
+    <div class="f-head"><b>Фильтры</b><button type="button" data-close-filters aria-label="Закрыть фильтры">×</button></div>
+    <fieldset><legend>Сезон</legend><div data-facet="season"></div></fieldset>
+    <fieldset><legend>Марка</legend><div data-facet="brand"></div></fieldset>
+    <fieldset><legend>Цена за шину</legend>
+      <div class="range"><i></i><input type="range" data-min aria-label="Цена от"><input type="range" data-max aria-label="Цена до"></div>
+      <div class="range-out"><output data-min-out></output><output data-max-out></output></div>
+    </fieldset>
+    <fieldset><legend>Наличие</legend>
+      <label class="ch"><input type="checkbox" data-four><span>Есть комплект, 4 шт</span><em data-four-count></em></label>
+    </fieldset>
+    <button class="btn btn-d f-show" type="button" data-close-filters></button>
+  </aside>
+
+  <section class="list">
+    <div class="bar">
+      <h2 aria-live="polite" data-found></h2>
+      <button class="open-f" type="button" data-open-filters>Фильтры<span data-active></span></button>
+      <label class="sort">Сначала <select data-sort><option value="cheap">дешёвые</option><option value="dear">дорогие</option><option value="stock">в наличии</option></select></label>
+    </div>
+    <div class="tags" data-tags></div>
+    <div class="grid" data-grid></div>
+    <div class="none" data-none hidden><b>Таких шин сейчас нет</b><p>Уберите один из фильтров или оставьте номер: привезём под заказ.</p><button class="btn btn-d" type="button" data-reset>Сбросить фильтры</button></div>
+  </section>
+</main>
+
+<dialog class="cart" data-drawer aria-label="Корзина">
+  <div class="c-head"><h2>Корзина</h2><button type="button" data-close-cart aria-label="Закрыть корзину">×</button></div>
+  <div class="c-body" data-body></div>
+  <form class="c-form" data-form>
+    <label class="fit"><input type="checkbox" data-fit checked><span><b>Установить у нас</b><small>снятие, монтаж, балансировка</small></span><em data-fit-price></em></label>
+    <div class="total"><span>Итого</span><b data-total></b></div>
+    <div data-field><input name="name" autocomplete="name" placeholder="Ваше имя" aria-label="Ваше имя"><small data-error></small></div>
+    <div data-field><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" aria-label="Телефон"><small data-error></small></div>
+    <button class="btn btn-r" type="submit">Оформить заказ</button>
+    <small class="fail" data-fail></small>
+    <small class="law">Нажимая кнопку, вы соглашаетесь на обработку персональных данных</small>
+  </form>
+  <div class="c-done" data-done hidden><b>Заказ принят</b><p></p><button class="btn btn-d" type="button" data-close-cart>Вернуться к шинам</button></div>
+</dialog>
+<button class="cart-bar" type="button" data-cart hidden><span data-bar></span><b>В корзину →</b></button>
+
+<footer><div class="wrap">
+  <div><div class="logo"><i><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></i><span><b>МОТОР 24</b></span></div><p style="margin-top:16px">Автосервис полного цикла.<br>Ремонт любой сложности с гарантией.</p></div>
+  <div><h4>Услуги</h4><ul><li>Диагностика</li><li>ТО</li><li>Ремонт двигателя</li><li>Шиномонтаж</li></ul></div>
+  <div><h4>Клиентам</h4><ul><li>Цены</li><li>Акции</li><li>Гарантия</li><li>Отзывы</li></ul></div>
+  <div><h4>Контакты</h4><p>ул. Промышленная, 24<br>+7 (999) 000-00-00<br>Пн-Вс 8:00-21:00</p></div>
+  <div class="cp"><span>© 2026 Автосервис «Мотор 24»</span><span>Политика конфиденциальности</span></div>
+</div></footer>
+<script src="../common/lead.js"></script>
+<script src="tires.js"></script>
+<script src="catalog.js"></script>
+<script src="../../autoservice/mobile.js"></script>
+</body>
+</html>

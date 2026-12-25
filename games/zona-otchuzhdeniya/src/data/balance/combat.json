@@ -1,0 +1,129 @@
+{
+  "comment": "Баланс стрельбы. Скорости пуль масштабируются (speedScale), чтобы снаряды были видимы на top-down экране; дистанции в метрах.",
+  "bullets": {
+    "speedScale": 0.12,
+    "minSpeedMps": 60,
+    "maxRangeMeters": 260,
+    "dragPerMeter": 0.0016,
+    "damageFalloff": 0.45,
+    "penetrationFalloff": 0.35,
+    "tracerLength": 30,
+    "hitRadiusMult": 1.0,
+    "ignoreShooterSeconds": 0.08
+  },
+  "spread": {
+    "hipBaseDeg": 4.2,
+    "pistolHipMult": 0.85,
+    "moaToDeg": 0.085,
+    "aimMinDeg": 0.35,
+    "aimTimeBase": 0.55,
+    "aimTimePerErgo": -0.0045,
+    "movingAddDeg": 2.6,
+    "sprintAddDeg": 9,
+    "crouchMult": 0.78,
+    "proneMult": 0.6,
+    "laserHipMult": 0.78,
+    "armsExhaustedAddDeg": 3.5,
+    "painAddDeg": 1.8,
+    "tremorAddDeg": 2.8,
+    "brokenArmAddDeg": 3.5,
+    "blackArmAddDeg": 5,
+    "swayArmsDrain": 1.0
+  },
+  "recoil": {
+    "verticalToBloomDeg": 0.0115,
+    "horizontalToDriftDeg": 0.0048,
+    "bloomMaxDeg": 14,
+    "bloomRecoverBase": 3.2,
+    "bloomRecoverPerErgo": 0.055,
+    "driftRecover": 3.5,
+    "noStockMult": 1.6,
+    "crouchMult": 0.85,
+    "proneMult": 0.7,
+    "aimMult": 0.82,
+    "skillMultAtElite": 0.7,
+    "cameraShakePerBloom": 0.0009
+  },
+  "malfunction": {
+    "baseChance": 0.0006,
+    "wearChanceMax": 0.07,
+    "wearCurve": 2.2,
+    "misfireShare": 0.4,
+    "fixTime": 1.6,
+    "wearPerShot": 0.03
+  },
+  "reload": {
+    "tacticalMult": 1.35,
+    "backpackMult": 1.9,
+    "chamberTime": 0.45,
+    "checkMagTime": 1.1,
+    "unloadTimePerRound": 0.22,
+    "doubleTapMs": 350,
+    "ergoTimeBonus": 0.004,
+    "weaponSwitchTime": 0.55,
+    "pistolSwitchTime": 0.35
+  },
+  "penetration": {
+    "atEqualChance": 0.75,
+    "overSlopePerPoint": 0.023,
+    "maxChance": 0.98,
+    "underDecay": 5,
+    "noChanceBelowDelta": -25,
+    "durabilityFloor": 0.3,
+    "penetratedDamageLossPerClass": 0.04,
+    "onPenArmorWearMult": 0.6,
+    "onBlockArmorWearMult": 1.0,
+    "helmetBluntContusionChance": 0.6
+  },
+  "hitZones": {
+    "front": { "thorax": 36, "stomach": 22, "leftArm": 9, "rightArm": 9, "leftLeg": 12, "rightLeg": 12 },
+    "side":  { "thorax": 24, "stomach": 16, "leftArm": 18, "rightArm": 18, "leftLeg": 12, "rightLeg": 12 },
+    "back":  { "thorax": 42, "stomach": 20, "leftArm": 7,  "rightArm": 7,  "leftLeg": 12, "rightLeg": 12 },
+    "sideAngleDeg": 45,
+    "backAngleDeg": 135,
+    "headBase": 0.09,
+    "headAimBonus": 0.035,
+    "headCloseBonus": 0.035,
+    "closeMeters": 8,
+    "headCrouchTargetMult": 1.0,
+    "aiVsPlayerHeadMultComment": "Множитель шанса попасть в голову, когда ИИ стреляет по игроку (бои дольше, но смерть от выстрела в голову возможна): обычные ИИ — regular, боссы и их свита — elite.",
+    "aiVsPlayerHeadMult": { "regular": 0.4, "elite": 0.7 },
+    "headSubzones": { "head": 0.6, "ears": 0.15, "face": 0.25 },
+    "lean": { "head": 40, "thorax": 25, "arm": 35 }
+  },
+  "lowCover": {
+    "blockChance": 0.6,
+    "crouchBonus": 0.25,
+    "shooterAdjacentMeters": 1.7,
+    "protectMeters": 2.2
+  },
+  "ricochet": {
+    "maxGrazingDeg": 28,
+    "speedKeep": 0.55,
+    "damageKeep": 0.5
+  },
+  "melee": {
+    "armsCost": 8,
+    "hitDelay": 0.12
+  },
+  "grenades": {
+    "throwSpeedMps": 12,
+    "maxThrowMeters": 20,
+    "minThrowMeters": 3,
+    "strengthRangePerLevel": 0.006,
+    "bounceKeep": 0.42,
+    "groundFriction": 2.4,
+    "fragmentSpeedMps": 380,
+    "fragmentRangeMeters": 16,
+    "flashRangeMeters": 12,
+    "flashContusionSeconds": 6,
+    "explosionDamageRadiusMeters": 3,
+    "explosionCoreDamage": 60,
+    "throwTime": 0.7,
+    "flareDetectRadius": 1
+  },
+  "impacts": {
+    "decalLifetime": 90,
+    "maxDecals": 260
+  }
+}

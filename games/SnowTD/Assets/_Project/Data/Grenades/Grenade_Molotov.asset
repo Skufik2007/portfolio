@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 293f3581b22bf7041b2ec4585eda1a83, type: 3}
+  m_Name: Grenade_Molotov
+  m_EditorClassIdentifier: SnowTD.Runtime::SnowTD.Combat.GrenadeDefinition
+  displayName: "\u041C\u043E\u043B\u043E\u0442\u043E\u0432"
+  kind: 1
+  tint: {r: 0.55, g: 0.75, b: 0.5, a: 1}
+  fuseSeconds: 4
+  detonateOnImpact: 1
+  maxThrowDistance: 11
+  flightDamping: 2.2
+  bounciness: 0
+  radius: 2.2
+  damage: 120
+  penetration: 1.5
+  stunSeconds: 4
+  areaSeconds: 8
+  areaDamagePerSecond: 18
+  igniteSeconds: 4
+  cameraShake: 0.15
+  noiseRadius: 15

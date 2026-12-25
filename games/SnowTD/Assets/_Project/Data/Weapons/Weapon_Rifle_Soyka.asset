@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 845cd65bab736704bb2479a14562c78d, type: 3}
+  m_Name: Weapon_Rifle_Soyka
+  m_EditorClassIdentifier: SnowTD.Runtime::SnowTD.Combat.WeaponDefinition
+  displayName: "\u0410\u0432\u0442\u043E\u043C\u0430\u0442 \xAB\u0421\u043E\u0439\u043A\u0430\xBB"
+  icon: {fileID: 0}
+  heldSprite: {fileID: 21300000, guid: 540c7a8e251c863498e10ffdb6d538a0, type: 3}
+  stats:
+    caliber: 3
+    fireModes: 7
+    burstCount: 3
+    roundsPerMinute: 650
+    magazineSize: 30
+    pelletsPerShot: 1
+    tacticalReloadSeconds: 2.3
+    fastReloadSeconds: 1.6
+    singleRoundReload: 0
+    perRoundSeconds: 0.5
+    baseSpread: 1.8
+    moveSpreadAdd: 3
+    sprintSpreadAdd: 9
+    aimSpreadMultiplier: 0.45
+    crouchSpreadMultiplier: 0.75
+    bloomPerShot: 0.9
+    bloomMax: 8
+    bloomRecoveryPerSecond: 10
+    pelletSpread: 0
+    recoilKick: 1.6
+    recoilRecoveryPerSecond: 12
+    cameraShake: 0.1
+    muzzleVelocity: 75
+    range: 32
+    damageMultiplier: 1
+    noiseRadius: 28
+  motion:
+    kickBack: 0.055
+    kickDegrees: 6
+    flashSize: 1.1
+    flashLength: 1.35
+    flashWidth: 1
+    casing: 1
+    casingDelay: 0
+    reloadDrop: 1
+    shot: 4
+    reload: 8
+    muzzle: {x: 0.59, y: -0.0075}
+    ejectPort: {x: 0.1525, y: 0.075}

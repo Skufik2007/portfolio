@@ -1,0 +1,91 @@
+{
+  "comment": "Дистанции в метрах (= тайлах). Углы в градусах. nvg.flare — засветка ПНВ (фонарь в лицо, светошумовая, вспышка взрыва): длительность, штрафы ИИ и игрока. nvg.glow — свечение ПНВ носителя, видимое игроку при прямой видимости.",
+  "vision": {
+    "fovDeg": 110,
+    "dayRange": 30,
+    "nightRange": 8,
+    "peripheryRadius": 1.5,
+    "nightPeripheryRadius": 1.2,
+    "flashlight": { "fovDeg": 32, "range": 22 },
+    "nvg": {
+      "range": 20,
+      "fovDeg": 90,
+      "flare": {
+        "flashlightSec": 2.5,
+        "flashlightMaxAngleDeg": 50,
+        "flashbangSec": 7,
+        "explosionSec": 3.5,
+        "explosionRadiusMeters": 12,
+        "aiAccuracyMult": 0.35,
+        "aiVisionRangeMeters": 3,
+        "playerVisionRangeMeters": 2.5,
+        "playerOverlayAlpha": 0.75
+      },
+      "glow": { "maxRangeMeters": 45, "backFactor": 0.3 }
+    },
+    "coneStepDeg": 0.4,
+    "outerStepDeg": 6,
+    "leanOffset": 0.55,
+    "leanSpeed": 5,
+    "fog": {
+      "exploredAlpha": 0.52,
+      "unexploredAlpha": 0.84,
+      "nightExploredAlpha": 0.78,
+      "nightUnexploredAlpha": 0.93
+    },
+    "nightAmbientAlpha": 0.35
+  },
+  "sound": {
+    "types": {
+      "step_walk":     { "radius": 9,   "volume": 0.25 },
+      "step_sprint":   { "radius": 18,  "volume": 0.45 },
+      "step_crouch":   { "radius": 3.5, "volume": 0.12 },
+      "gunshot":       { "radius": 110, "volume": 1.0 },
+      "gunshot_supp":  { "radius": 28,  "volume": 0.45 },
+      "reload":        { "radius": 7,   "volume": 0.3 },
+      "mag_drop":      { "radius": 9,   "volume": 0.3 },
+      "door":          { "radius": 13,  "volume": 0.45 },
+      "door_unlock":   { "radius": 5,   "volume": 0.25 },
+      "search":        { "radius": 8,   "volume": 0.25 },
+      "meds":          { "radius": 6,   "volume": 0.2 },
+      "breath":        { "radius": 10,  "volume": 0.3 },
+      "voice":         { "radius": 24,  "volume": 0.6 },
+      "pain":          { "radius": 16,  "volume": 0.5 },
+      "explosion":     { "radius": 140, "volume": 1.0 },
+      "flashbang":     { "radius": 110, "volume": 1.0 },
+      "bush":          { "radius": 7,   "volume": 0.25 },
+      "impact":        { "radius": 12,  "volume": 0.3 },
+      "pickup":        { "radius": 4,   "volume": 0.15 },
+      "grenade_bounce":{ "radius": 10,  "volume": 0.3 },
+      "switch":        { "radius": 14,  "volume": 0.5 },
+      "melee":         { "radius": 6,   "volume": 0.3 },
+      "dryfire":       { "radius": 4,   "volume": 0.2 },
+      "flare":         { "radius": 60,  "volume": 0.7 },
+      "rocket_launch": { "radius": 220, "volume": 1.0 },
+      "pzf_arm":       { "radius": 10,  "volume": 0.35 }
+    },
+    "hearing": {
+      "baseMult": 1.0,
+      "headphonesMult": 1.35,
+      "dirErrorDeg": 16,
+      "headphonesDirErrorDeg": 5,
+      "suppressedFarDirErrorDeg": 65,
+      "muffledExtraErrorDeg": 12,
+      "wallsMaxCounted": 8,
+      "contusionMult": 0.25
+    },
+    "indicator": {
+      "radiusPx": 110,
+      "lifetime": 1.3,
+      "minIntensity": 0.04
+    }
+  },
+  "ai": {
+    "stanceVisibility": { "stand": 1.0, "crouch": 0.75, "prone": 0.5 },
+    "movingVisibilityBonus": 1.15,
+    "flashlightVisibleRangeMult": 3.0,
+    "nightDetectMult": 0.45,
+    "nvgNightDetectMult": 0.9,
+    "bushHideRange": 2.2
+  }
+}

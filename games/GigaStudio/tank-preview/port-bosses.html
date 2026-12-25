@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Порт: макет боссов</title>
+<style>
+  body { margin: 0; background: #12151a; color: #cfd6dc; font: 13px "Segoe UI", sans-serif; }
+  h1 { font-size: 17px; margin: 16px 24px 4px; color: #fff; }
+  .sub { margin: 0 24px 10px; color: #8b95a0; max-width: 1180px; }
+  .bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 24px 12px; align-items: center; }
+  button { background: #222831; color: #cfd6dc; border: 1px solid #39424d; border-radius: 6px; padding: 6px 12px; font: 13px "Segoe UI", sans-serif; cursor: pointer; }
+  button.on { background: #ffd34d; color: #111; border-color: #ffd34d; font-weight: 600; }
+  button.play { background: #2f5f8a; border-color: #3f7ab0; color: #fff; }
+  .wrap { display: flex; gap: 18px; margin: 0 24px 24px; align-items: flex-start; flex-wrap: wrap; }
+  canvas { display: block; width: min(1200px, 100%); height: auto; border: 1px solid #2c333c; border-radius: 8px; background: #1b1f24; cursor: crosshair; }
+  .legend { width: 340px; background: #1a1e24; border: 1px solid #2c333c; border-radius: 8px; padding: 10px 14px; }
+  .legend h2 { font-size: 15px; margin: 4px 0 8px; color: #fff; }
+  .legend p { margin: 0 0 8px; color: #aab3bd; line-height: 1.45; }
+  .legend b { color: #e6ecf1; }
+  .plus { color: #8fd06a; } .minus { color: #e08a6a; }
+  .stats { margin: 10px 0 4px; padding: 8px 10px; background: #12151a; border-radius: 6px; color: #9aa6b0; line-height: 1.55; }
+  label { display: block; margin-top: 8px; color: #8b95a0; cursor: pointer; }
+  .hint { color: #6f7a85; margin-top: 10px; }
+</style>
+</head>
+<body>
+<h1>«Порт»: макет боссов 7-й и 14-й волны</h1>
+<p class="sub">Перед боссом порт открывает воду рядом с игроком: плиты двора расходятся, и под ними канал или док. Катсцена идёт как у «Молоха», управление на это время выключено. Кликни по карте, чтобы поставить игрока: босс будет целиться в него, а подлодка всплывёт в воде, ближайшей к нему. По умолчанию игрок стоит в левом нижнем углу, это самое «безопасное» место на старой карте.</p>
+<div class="bar" id="bar"></div>
+<div class="wrap">
+  <canvas id="c" width="1200" height="900"></canvas>
+  <div class="legend">
+    <h2 id="vt"></h2>
+    <div id="vd"></div>
+    <div class="stats" id="stats"></div>
+    <label><input type="checkbox" id="heat" checked> Тепловая карта дальности до босса</label>
+    <label><input type="checkbox" id="anim" checked> Анимация</label>
+    <p class="hint">Красное: дальше 1100 px от босса, оранжевое: 800-1100, жёлтое: 500-800. Крестик: самая дальняя точка суши.</p>
+  </div>
+</div>
+<script>
+"use strict";
+const cv = document.getElementById("c");
+const X = cv.getContext("2d");
+const W = 3000, H = 2250, S = 0.4;
+const TAU = Math.PI * 2;
+function rnd(seed) { let a = seed; return () => { a = (a * 16807) % 2147483647; return a / 2147483647; }; }
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const ease = (u) => u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+
+// ---------- геометрия карты (как в port-map.html) ----------
+const SEA_Y = 420, SEA_X = 2560, SHALLOW = 70;
+const B1 = { x: 900, y: SEA_Y, w: 420, h: 660 };
+const B2 = { x: 1960, y: 1230, w: SEA_X - 1960, h: 320 };
+const BRIDGES = [{ x: 2120, w: 110 }, { x: 2380, w: 110 }];
+const PIERS = [
+  { x: 280, y: 140, w: 100, h: SEA_Y - 140 },
+  { x: 1650, y: 110, w: 100, h: SEA_Y - 110 },
+  { x: SEA_X, y: 760, w: 330, h: 100 },
+];
+const LIGHT = { x: 2810, y: 170 };
+const WAREHOUSE = { x: 1420, y: 1180, w: 400, h: 360 };
+const ROAD_Y = 1960;
+const RAILS = [480, 570];
+const RAIL_SEGS = [[0, B1.x - 40], [B1.x + B1.w + 40, SEA_X - 40]];
+const WATER = [{ x: 0, y: 0, w: W, h: SEA_Y }, { x: SEA_X, y: SEA_Y, w: W - SEA_X, h: H - SEA_Y }, B1, B2];
+const COLORS = ["#a8432f", "#2f5f8a", "#3e7a4a", "#c07a22", "#7a3e6e", "#5a6a72", "#9a8a2a"];
+const CW = 140, CH = 58;
+const BASE_STACKS = [];
+(function () {
+  const r0 = rnd(23);
+  function stack(x, y, cols, rows, vert, tier) {
+    const cw = vert ? CH : CW, ch = vert ? CW : CH;
+    for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++)
+      BASE_STACKS.push({ x: x + i * (cw + 5), y: y + j * (ch + 5), w: cw, h: ch, vert,
+        c: COLORS[Math.floor(r0() * COLORS.length)], t: tier ?? (r0() < 0.45 ? 2 : 1) });
+  }
+  stack(300, 700, 2, 2, false); stack(260, 1000, 3, 1, true); stack(560, 1050, 2, 2, false, 2);
+  stack(330, 1400, 2, 2, false); stack(700, 1330, 3, 1, true);
+  stack(900, 1290, 2, 1, false, 2); stack(1060, 1500, 3, 1, true); stack(560, 1650, 4, 1, false, 1);
+  stack(1460, 700, 3, 1, true); stack(1800, 690, 2, 2, false, 2); stack(2200, 700, 3, 1, true);
+  stack(1500, 960, 2, 1, false); stack(2000, 980, 3, 1, false);
+  stack(1150, 1730, 3, 1, true, 2); stack(1600, 1700, 2, 2, false); stack(2050, 1700, 3, 1, true);
+})();
+const LAMPS = [[300, 640], [760, 640], [1500, 640], [2050, 640], [2450, 640], [700, 1240], [1400, 1080], [2150, 1640], [900, 1880], [400, 1880], [1700, 1880], [2350, 1880]];
+const SHIP_HOME = { x: 2260, y: 45, a: 0 }; // где корабль стоит на старой карте
+
+// ---------- варианты ----------
+// opening: плиты двора, которые расходятся; axis "x": половины уходят влево и вправо, "y": вверх и вниз
+const VARIANTS = {
+  base: {
+    tab: "До: старая карта", title: "Старая карта, босс в море",
+    desc: `<p>Контейнеровоз стоит в верхнем море, подлодка ходит только по морю и бассейнам. Игрок у старта в левом нижнем углу почти недосягаем, а издалека может спокойно стрелять.</p>`,
+    openings: [], boss: "ship", zone: "shipHome",
+  },
+  shipA: {
+    tab: "Контейнеровоз A: канал по центру", title: "Контейнеровоз A: «Канал по центру»",
+    desc: `<p><b>Катсцена:</b> воет сирена, плиты двора под северным бассейном расходятся в стороны. Открывается канал-тупик шириной 275 px, он не доходит до дороги. Корабль выходит из моря, проходит через бассейн и открытые ворота шлюза и швартуется носом в тупик. За его кормой ворота закрываются: порт запер корабль, уйти ему некуда.</p>
+<p><b>Три проезда</b> (зелёные стрелки): 1) поверху по закрытым воротам шлюза, 2) по полосе суши под тупиком, 3) по дороге. Корабль ни разу не проходит там, где потом ездит танк.</p>
+<p class="plus">+ Босс в самом центре, из любого угла до него близко.</p>
+<p class="plus">+ Его можно обстреливать с двух бортов, каждая башня держит свою половину карты.</p>
+<p class="minus">- Проезды узкие (ворота 64 px, полоса под тупиком 110 px), там легко попасть под башни. Это скорее плюс для босса, но надо проверить в игре.</p>
+<p>Идея на фазу 2 (в макете нет): ниже 50% корабль таранит ворота кормой, они ломаются, и северный проезд пропадает.</p>`,
+    openings: [{ x: 975, y: 1080, w: 275, h: 770, axis: "x", quay: ["bottom"] }],
+    gate: { y: 1150, x1: 975, x2: 1250, th: 64 },
+    crossings: [[1118, "1"], [1905, "2"], [2090, "3"]],
+    boss: "ship", shipPath: [[2260, 45], [1550, 150], [1112, 300], [1112, 1505]], shipRest: { x: 1112, y: 1505, a: Math.PI / 2 },
+    zone: "ship",
+  },
+  shipB: {
+    tab: "Контейнеровоз B: южный канал", title: "Контейнеровоз B: «Южный канал»",
+    desc: `<p><b>Катсцена:</b> поперёк юга карты плиты расходятся вверх и вниз, и от восточного моря до западного края открывается канал. Корабль заходит из правого моря, за ним опускается разводной мост. В бою корабль ходит по каналу взад-вперёд.</p>
+<p class="plus">+ Опасно и у старта, и в центре. Босс двигается, у боя есть ритм.</p>
+<p class="plus">+ Два моста (западный и разводной восточный) становятся точками прорыва.</p>
+<p class="minus">- Север карты у моря далеко от корабля. Там его дополнят катера и сброс контейнеров краном.</p>`,
+    openings: [{ x: 0, y: 1585, w: 400, h: 245, axis: "y" }, { x: 520, y: 1585, w: SEA_X - 520, h: 245, axis: "y", delay: 0.3 }],
+    newBridges: [{ x: 2100, y: 1585, w: 120, h: 245 }],
+    boss: "ship", shipPath: [[2260, 45], [2770, 260], [2790, 1707], [1310, 1707]], shipRest: { x: 1310, y: 1707, a: Math.PI },
+    patrol: [890, 1730], zone: "ship",
+  },
+  subA: {
+    tab: "Подлодка A: сухие доки", title: "Подлодка A: «Сухие доки»",
+    desc: `<p><b>Катсцена:</b> в двух местах двора раскрываются сухие доки: у старта и между складом и дорогой. Под землёй их соединяют шлюзы с морем и бассейнами (синий пунктир). Подлодка проходит по шлюзу и всплывает в доке.</p>
+<p class="plus">+ Карта почти не меняется, просто появляются две «ямы» с водой.</p>
+<p class="plus">+ Подлодка всплывает в воде, ближайшей к игроку, и спрятаться от неё негде.</p>
+<p class="minus">- Доки маленькие: всплытие видно заранее, и рядом с доком опаснее всего.</p>`,
+    openings: [{ x: 110, y: 1560, w: 300, h: 220, axis: "y" }, { x: 1360, y: 1600, w: 220, h: 280, axis: "x", delay: 0.5 }],
+    tunnels: [[[260, 1560], [330, SEA_Y]], [[1470, 1600], [1250, 1080]], [[1580, 1740], [1960, 1450]]],
+    boss: "sub", subPath: [[1500, 200], [1112, 600], [1112, 1000], [1470, 1740]], zone: "water",
+  },
+  subB: {
+    tab: "Подлодка B: канал вместо дороги", title: "Подлодка B: «Канал вместо дороги»",
+    desc: `<p><b>Катсцена:</b> дорога вдоль юга раскрывается, под ней канал до восточного моря. Две полосы асфальта остаются мостами. Подлодка заходит из правого моря и в бою ходит по всей воде карты, всплывая ближе к игроку.</p>
+<p class="plus">+ Юг, где старт и КПП, теперь у воды. С моря и бассейнами вода есть по всему краю.</p>
+<p class="plus">+ Под мостами подлодка проходит, а игрок может стрелять с моста почти в упор.</p>
+<p class="minus">- Пропадает дорога, на которой обычно спавнятся враги юга (их можно перенести на мосты).</p>`,
+    openings: [{ x: 0, y: 1990, w: 640, h: 210, axis: "y" }, { x: 760, y: 1990, w: 1080, h: 210, axis: "y", delay: 0.25 }, { x: 1960, y: 1990, w: SEA_X - 1960, h: 210, axis: "y", delay: 0.5 }],
+    boss: "sub", subPath: [[2790, 600], [2790, 2095], [1300, 2095]], zone: "water",
+  },
+};
+const ORDER = ["base", "shipA", "shipB", "subA", "subB"];
+
+// ---------- состояние ----------
+let cur = "base", V = VARIANTS[cur];
+let stacks = [], slide = []; // контейнеры на расходящихся плитах
+let T0 = 0, tNow = 0;
+let player = { x: 220, y: 2120 };
+let heat = null;
+let shipAng = 0, shipPos = { x: 0, y: 0 };
+let sub = { x: 0, y: 0, a: 0, from: null, to: null, cycle: -1, up: 0 };
+let drops = [];
+
+function inRect(p, r) { return p.x >= r.x && p.x <= r.x + r.w && p.y >= r.y && p.y <= r.y + r.h; }
+function hit(a, b) { return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y; }
+
+// контейнеры, задетые плитами: центр внутри — едут с плитой (целиком внутрь), снаружи — сдвигаются наружу
+function setupStacks() {
+  stacks = []; slide = [];
+  for (const b of BASE_STACKS) {
+    const c = { ...b };
+    let onPlate = null;
+    for (const o of V.openings) {
+      if (!hit(c, o)) continue;
+      const cx = c.x + c.w / 2, cy = c.y + c.h / 2;
+      if (inRect({ x: cx, y: cy }, o)) {
+        c.x = clamp(c.x, o.x + 4, o.x + o.w - c.w - 4); c.y = clamp(c.y, o.y + 4, o.y + o.h - c.h - 4);
+        onPlate = o;
+      } else {
+        const dl = c.x + c.w - o.x, dr = o.x + o.w - c.x, du = c.y + c.h - o.y, dd = o.y + o.h - c.y;
+        const m = Math.min(dl, dr, du, dd);
+        if (m === dl) c.x -= dl + 6; else if (m === dr) c.x += dr + 6; else if (m === du) c.y -= du + 6; else c.y += dd + 6;
+      }
+    }
+    if (onPlate) slide.push({ c, o: onPlate }); else stacks.push(c);
+  }
+}
+
+function openF(o, t) { return ease(clamp((t - 1.4 - (o.delay || 0)) / 2.6, 0, 1)); }
+const ENTRY0 = 4.4, ENTRY = 5.5;
+
+function allWater(includeOpen) { return includeOpen ? WATER.concat(V.openings) : WATER; }
+
+// ---------- дальность ----------
+function distRect(p, r) {
+  const dx = Math.max(r.x - p.x, 0, p.x - (r.x + r.w)), dy = Math.max(r.y - p.y, 0, p.y - (r.y + r.h));
+  return Math.hypot(dx, dy);
+}
+function distSeg(p, a, b) {
+  const vx = b[0] - a[0], vy = b[1] - a[1];
+  const u = clamp(((p.x - a[0]) * vx + (p.y - a[1]) * vy) / (vx * vx + vy * vy || 1), 0, 1);
+  return Math.hypot(p.x - a[0] - vx * u, p.y - a[1] - vy * u);
+}
+function shipSeg(v) {
+  if (v.zone === "shipHome") return [[SHIP_HOME.x - 310, SHIP_HOME.y], [SHIP_HOME.x + 310, SHIP_HOME.y]];
+  const r = v.shipRest;
+  if (v.patrol) return [[v.patrol[0] - 310, r.y], [v.patrol[1] + 310, r.y]];
+  const ca = Math.cos(r.a) * 310, sa = Math.sin(r.a) * 310;
+  return [[r.x - ca, r.y - sa], [r.x + ca, r.y + sa]];
+}
+function computeHeat(v, kind) {
+  const water = WATER.concat(v.openings);
+  const seg = kind === "ship" ? shipSeg(v) : null;
+  const cells = []; let far = { d: 0, x: 0, y: 0 };
+  const step = 40;
+  for (let y = step / 2; y < H; y += step) for (let x = step / 2; x < W; x += step) {
+    const p = { x, y };
+    if (water.some((r) => inRect(p, r)) || inRect(p, WAREHOUSE)) continue;
+    const d = seg ? distSeg(p, seg[0], seg[1]) : Math.min(...water.map((r) => distRect(p, r)));
+    cells.push([x, y, d]);
+    if (d > far.d) far = { d, x, y };
+  }
+  return { cells, far };
+}
+function bossKind(v) { return v.boss; }
+
+// ---------- рисование: основа ----------
+function rect(x, y, w, h, f, s, lw = 2) { X.fillStyle = f; X.fillRect(x, y, w, h); if (s) { X.strokeStyle = s; X.lineWidth = lw; X.strokeRect(x, y, w, h); } }
+
+function drawGround() {
+  rect(0, 0, W, H, "#2a2d31");
+  X.strokeStyle = "rgba(255,255,255,.035)"; X.lineWidth = 2;
+  for (let x = 0; x < W; x += 200) { X.beginPath(); X.moveTo(x, 0); X.lineTo(x, H); X.stroke(); }
+  for (let y = 0; y < H; y += 200) { X.beginPath(); X.moveTo(0, y); X.lineTo(W, y); X.stroke(); }
+  X.setLineDash([36, 28]); X.strokeStyle = "rgba(230,190,40,.28)"; X.lineWidth = 5;
+  for (const y of [880, 1620]) { X.beginPath(); X.moveTo(40, y); X.lineTo(SEA_X - 40, y); X.stroke(); }
+  X.setLineDash([]);
+  rect(0, ROAD_Y, SEA_X, 260, "#212326");
+  X.setLineDash([70, 50]); X.strokeStyle = "rgba(240,240,240,.35)"; X.lineWidth = 6;
+  X.beginPath(); X.moveTo(0, ROAD_Y + 130); X.lineTo(SEA_X, ROAD_Y + 130); X.stroke(); X.setLineDash([]);
+  rect(0, ROAD_Y, SEA_X, 10, "#45484c");
+  rect(1300, ROAD_Y - 80, 80, 60, "#3b4a58", "#14171a");
+  X.strokeStyle = "#d33"; X.lineWidth = 8; X.beginPath(); X.moveTo(1380, ROAD_Y - 45); X.lineTo(1620, ROAD_Y - 45); X.stroke();
+  X.strokeStyle = "#eee"; X.setLineDash([24, 24]); X.lineDashOffset = 24; X.stroke(); X.setLineDash([]); X.lineDashOffset = 0;
+}
+
+function waveLines(r, t) {
+  X.save(); X.beginPath(); X.rect(r.x, r.y, r.w, r.h); X.clip();
+  X.strokeStyle = "rgba(120,180,220,.16)"; X.lineWidth = 2.5;
+  for (let y = r.y + 20; y < r.y + r.h; y += 40) {
+    X.beginPath();
+    for (let x = r.x; x <= r.x + r.w; x += 24) { const yy = y + Math.sin(x * 0.018 + t * 1.4 + y) * 5; x === r.x ? X.moveTo(x, yy) : X.lineTo(x, yy); }
+    X.stroke();
+  }
+  X.restore();
+}
+
+function drawWater(t) {
+  for (const r of WATER) rect(r.x, r.y, r.w, r.h, "#0f2a3c");
+  X.fillStyle = "#1d4a5e";
+  X.fillRect(0, SEA_Y - SHALLOW, SEA_X, SHALLOW);
+  X.fillRect(SEA_X, SEA_Y - SHALLOW, SHALLOW, H - SEA_Y + SHALLOW);
+  X.fillRect(B1.x, B1.y, SHALLOW * 0.8, B1.h); X.fillRect(B1.x + B1.w - SHALLOW * 0.8, B1.y, SHALLOW * 0.8, B1.h);
+  if (cur !== "shipA" || openF(V.openings[0], tNow) <= 0) X.fillRect(B1.x, B1.y + B1.h - SHALLOW * 0.8, B1.w, SHALLOW * 0.8);
+  X.fillRect(B2.x, B2.y, B2.w, SHALLOW * 0.7); X.fillRect(B2.x, B2.y + B2.h - SHALLOW * 0.7, B2.w, SHALLOW * 0.7); X.fillRect(B2.x, B2.y, SHALLOW * 0.7, B2.h);
+  for (const r of WATER) waveLines(r, t);
+  X.fillStyle = "#4c5157";
+  X.fillRect(0, SEA_Y, B1.x, 24); X.fillRect(B1.x + B1.w, SEA_Y, SEA_X - B1.x - B1.w, 24);
+  X.fillRect(SEA_X - 24, SEA_Y, 24, B2.y - SEA_Y); X.fillRect(SEA_X - 24, B2.y + B2.h, 24, H - B2.y - B2.h);
+  X.fillRect(B1.x - 24, B1.y, 24, B1.h + 24); X.fillRect(B1.x + B1.w, B1.y, 24, B1.h + 24);
+  if (V.gate && openF(V.openings[0], tNow) > 0) { // нижняя набережная бассейна с проходом в канал
+    X.fillRect(B1.x - 24, B1.y + B1.h, V.gate.x1 - B1.x + 24, 24); X.fillRect(V.gate.x2, B1.y + B1.h, B1.x + B1.w + 24 - V.gate.x2, 24);
+  } else X.fillRect(B1.x - 24, B1.y + B1.h, B1.w + 48, 24);
+  X.fillRect(B2.x - 24, B2.y - 24, B2.w + 24, 24); X.fillRect(B2.x - 24, B2.y + B2.h, B2.w + 24, 24); X.fillRect(B2.x - 24, B2.y - 24, 24, B2.h + 48);
+  for (const b of BRIDGES) bridge(b.x, B2.y - 24, b.w, B2.h + 48, true);
+  for (const p of PIERS) {
+    rect(p.x, p.y, p.w, p.h, "#5a4a36", "#1a150f");
+    X.strokeStyle = "rgba(0,0,0,.35)"; X.lineWidth = 2;
+    if (p.h > p.w) for (let y = p.y + 14; y < p.y + p.h; y += 16) { X.beginPath(); X.moveTo(p.x, y); X.lineTo(p.x + p.w, y); X.stroke(); }
+    else for (let x = p.x + 14; x < p.x + p.w; x += 16) { X.beginPath(); X.moveTo(x, p.y); X.lineTo(x, p.y + p.h); X.stroke(); }
+  }
+  X.fillStyle = "#4a4d50"; X.beginPath(); X.moveTo(W, 60); X.lineTo(2700, 100); X.lineTo(2680, 240); X.lineTo(W, 280); X.fill();
+  X.fillStyle = "#5c5f62"; for (let i = 0; i < 12; i++) { X.beginPath(); X.arc(2700 + i * 26, 92 + (i % 2) * 160, 18, 0, TAU); X.fill(); }
+  X.fillStyle = "#e9e3d4"; X.beginPath(); X.arc(LIGHT.x, LIGHT.y, 44, 0, TAU); X.fill();
+  X.fillStyle = "#c0392b"; X.beginPath(); X.arc(LIGHT.x, LIGHT.y, 32, 0, TAU); X.fill();
+  X.fillStyle = "#fff4b0"; X.beginPath(); X.arc(LIGHT.x, LIGHT.y, 16, 0, TAU); X.fill();
+}
+
+// мост; vertical: настил поперёк воды сверху вниз
+function bridge(x, y, w, h, vertical) {
+  rect(x, y, w, h, "#55504a", "#141210", 3);
+  X.strokeStyle = "rgba(0,0,0,.3)"; X.lineWidth = 2;
+  if (vertical) for (let yy = y + 14; yy < y + h; yy += 18) { X.beginPath(); X.moveTo(x, yy); X.lineTo(x + w, yy); X.stroke(); }
+  X.fillStyle = "#c9a227";
+  if (vertical) { X.fillRect(x, y, 6, h); X.fillRect(x + w - 6, y, 6, h); }
+}
+
+// жёлто-чёрная полоса по отрезку
+function hazard(x1, y1, x2, y2, wdt) {
+  X.save();
+  const len = Math.hypot(x2 - x1, y2 - y1), a = Math.atan2(y2 - y1, x2 - x1);
+  X.translate(x1, y1); X.rotate(a);
+  X.beginPath(); X.rect(0, -wdt / 2, len, wdt); X.clip();
+  X.fillStyle = "#e0b52a"; X.fillRect(0, -wdt / 2, len, wdt);
+  X.fillStyle = "#16161a";
+  for (let s = -wdt; s < len + wdt; s += wdt * 1.6) { X.beginPath(); X.moveTo(s, -wdt / 2); X.lineTo(s + wdt * 0.8, -wdt / 2); X.lineTo(s + wdt * 0.8 - wdt, wdt / 2); X.lineTo(s - wdt, wdt / 2); X.closePath(); X.fill(); }
+  X.restore();
+}
+
+// плита двора, которая уезжает: бетон со швами и контейнеры на ней
+function plateContent(o, half) {
+  rect(o.x, o.y, o.w, o.h, "#30343a");
+  X.strokeStyle = "rgba(0,0,0,.35)"; X.lineWidth = 3;
+  for (let x = o.x + 100; x < o.x + o.w; x += 100) { X.beginPath(); X.moveTo(x, o.y); X.lineTo(x, o.y + o.h); X.stroke(); }
+  for (let y = o.y + 100; y < o.y + o.h; y += 100) { X.beginPath(); X.moveTo(o.x, y); X.lineTo(o.x + o.w, y); X.stroke(); }
+  if (o.y <= ROAD_Y + 200 && o.y + o.h >= ROAD_Y + 100) {
+    X.setLineDash([70, 50]); X.strokeStyle = "rgba(240,240,240,.35)"; X.lineWidth = 6;
+    X.beginPath(); X.moveTo(o.x, ROAD_Y + 130); X.lineTo(o.x + o.w, ROAD_Y + 130); X.stroke(); X.setLineDash([]);
+  }
+  for (const s of slide) if (s.o === o) {
+    const cx = s.c.x + s.c.w / 2, cy = s.c.y + s.c.h / 2;
+    const side = o.axis === "x" ? (cx < o.x + o.w / 2 ? 0 : 1) : (cy < o.y + o.h / 2 ? 0 : 1);
+    if (side === half) container(s.c);
+  }
+}
+
+function drawOpening(o, t) {
+  const f = openF(o, t);
+  const alarm = t > 0.2 && t < 4.2 && (Math.floor(t * 4) % 2 === 0);
+  if (f > 0) {
+    rect(o.x, o.y, o.w, o.h, "#0f2a3c");
+    waveLines(o, t);
+    // набережная вдоль длинных сторон
+    X.fillStyle = "#4c5157";
+    if (o.axis === "x") { X.fillRect(o.x - 18, o.y, 18, o.h); X.fillRect(o.x + o.w, o.y, 18, o.h); }
+    else { X.fillRect(o.x, o.y - 18, o.w, 18); X.fillRect(o.x, o.y + o.h, o.w, 18); }
+    if (o.quay && o.quay.includes("bottom")) {
+      X.fillRect(o.x - 18, o.y + o.h, o.w + 36, 18);
+      X.fillStyle = "#2b2e32"; for (let x = o.x + 30; x < o.x + o.w; x += 70) { X.beginPath(); X.arc(x, o.y + o.h + 9, 8, 0, TAU); X.fill(); } // кнехты
+    }
+  }
+  if (f < 1) {
+    const hz = 18;
+    if (o.axis === "x") {
+      const hw = o.w / 2, d = f * hw;
+      X.save(); X.beginPath(); X.rect(o.x, o.y, hw - d, o.h); X.clip(); X.translate(-d, 0); plateContent(o, 0); X.restore();
+      X.save(); X.beginPath(); X.rect(o.x + hw + d, o.y, hw - d, o.h); X.clip(); X.translate(d, 0); plateContent(o, 1); X.restore();
+      if (t > 0.2) { hazard(o.x + hw - d - hz / 2, o.y, o.x + hw - d - hz / 2, o.y + o.h, hz); hazard(o.x + hw + d + hz / 2, o.y, o.x + hw + d + hz / 2, o.y + o.h, hz); }
+    } else {
+      const hh = o.h / 2, d = f * hh;
+      X.save(); X.beginPath(); X.rect(o.x, o.y, o.w, hh - d); X.clip(); X.translate(0, -d); plateContent(o, 0); X.restore();
+      X.save(); X.beginPath(); X.rect(o.x, o.y + hh + d, o.w, hh - d); X.clip(); X.translate(0, d); plateContent(o, 1); X.restore();
+      if (t > 0.2) { hazard(o.x, o.y + hh - d - hz / 2, o.x + o.w, o.y + hh - d - hz / 2, hz); hazard(o.x, o.y + hh + d + hz / 2, o.x + o.w, o.y + hh + d + hz / 2, hz); }
+    }
+    if (alarm) { X.strokeStyle = "rgba(255,60,40,.9)"; X.lineWidth = 8; X.setLineDash([30, 20]); X.strokeRect(o.x, o.y, o.w, o.h); X.setLineDash([]); }
+  }
+  // мигалки по углам
+  if (t > 0.2 && t < 6) {
+    const on = Math.floor(t * 5) % 2 === 0;
+    for (const [x, y] of [[o.x, o.y], [o.x + o.w, o.y], [o.x, o.y + o.h], [o.x + o.w, o.y + o.h]]) {
+      X.fillStyle = on ? "rgba(255,70,40,.95)" : "rgba(120,30,20,.9)"; X.beginPath(); X.arc(x, y, 14, 0, TAU); X.fill();
+      if (on) { const g = X.createRadialGradient(x, y, 4, x, y, 120); g.addColorStop(0, "rgba(255,60,30,.35)"); g.addColorStop(1, "rgba(255,60,30,0)"); X.fillStyle = g; X.beginPath(); X.arc(x, y, 120, 0, TAU); X.fill(); }
+    }
+  }
+}
+
+function container(c) {
+  if (c.t === 2) { X.fillStyle = "rgba(0,0,0,.45)"; X.fillRect(c.x + 10, c.y + 10, c.w, c.h); }
+  rect(c.x, c.y, c.w, c.h, c.c, "#0e0f10", 2);
+  X.strokeStyle = "rgba(0,0,0,.25)"; X.lineWidth = 2;
+  if (c.vert) for (let y = c.y + 9; y < c.y + c.h; y += 9) { X.beginPath(); X.moveTo(c.x + 3, y); X.lineTo(c.x + c.w - 3, y); X.stroke(); }
+  else for (let x = c.x + 9; x < c.x + c.w; x += 9) { X.beginPath(); X.moveTo(x, c.y + 3); X.lineTo(x, c.y + c.h - 3); X.stroke(); }
+  if (c.t === 2) { X.fillStyle = "rgba(255,255,255,.18)"; X.fillRect(c.x, c.y, c.w, 4); X.fillRect(c.x, c.y, 4, c.h); }
+}
+
+function drawWarehouse() {
+  const w = WAREHOUSE;
+  rect(w.x + 12, w.y + 12, w.w, w.h, "rgba(0,0,0,.4)");
+  rect(w.x, w.y, w.w, w.h, "#4d5a52", "#121512", 3);
+  X.strokeStyle = "rgba(0,0,0,.3)"; X.lineWidth = 3;
+  for (let x = w.x + 24; x < w.x + w.w; x += 24) { X.beginPath(); X.moveTo(x, w.y); X.lineTo(x, w.y + w.h); X.stroke(); }
+  X.fillStyle = "#e8e8e8"; X.font = "bold 36px Segoe UI"; X.textAlign = "center"; X.textBaseline = "middle"; X.fillText("СКЛАД 3", w.x + w.w / 2, w.y + 48);
+}
+
+function drawRails() {
+  for (const [a, b] of RAIL_SEGS) for (const y of RAILS) {
+    X.fillStyle = "#3a3026"; for (let x = a; x < b; x += 24) X.fillRect(x, y - 11, 11, 22);
+    X.strokeStyle = "#8a8f94"; X.lineWidth = 3;
+    X.beginPath(); X.moveTo(a, y - 6); X.lineTo(b, y - 6); X.moveTo(a, y + 6); X.lineTo(b, y + 6); X.stroke();
+  }
+}
+
+function drawLamps() {
+  const water = allWater(true);
+  const L = LAMPS.filter(([x, y]) => !water.some((r) => inRect({ x, y }, r)));
+  for (const [x, y] of L) {
+    const g = X.createRadialGradient(x, y, 4, x, y, 200);
+    g.addColorStop(0, "rgba(255,200,110,.2)"); g.addColorStop(1, "rgba(255,200,110,0)");
+    X.fillStyle = g; X.beginPath(); X.arc(x, y, 200, 0, TAU); X.fill();
+  }
+  for (const [x, y] of L) { X.fillStyle = "#888"; X.beginPath(); X.arc(x, y, 9, 0, TAU); X.fill(); X.fillStyle = "#ffd88a"; X.beginPath(); X.arc(x, y, 5, 0, TAU); X.fill(); }
+}
+
+// ---------- боссы ----------
+const SHIP_TURRETS = [235, -150];
+function shipDraw(x, y, a, aim) {
+  X.save(); X.translate(x, y); X.rotate(a);
+  X.fillStyle = "rgba(200,230,255,.12)"; X.beginPath(); X.ellipse(-330, 0, 70, 110, 0, 0, TAU); X.fill();
+  X.fillStyle = "#30353c";
+  X.beginPath(); X.moveTo(-310, -85); X.lineTo(220, -95); X.quadraticCurveTo(330, 0, 220, 95); X.lineTo(-310, 85); X.quadraticCurveTo(-330, 0, -310, -85); X.closePath(); X.fill();
+  X.strokeStyle = "#6a1e1e"; X.lineWidth = 7; X.stroke();
+  X.fillStyle = "#262a30"; X.fillRect(-300, -70, 500, 140);
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) rect(-110 + i * 70, -64 + j * 66, 64, 60, COLORS[(i + j * 3) % COLORS.length], "rgba(0,0,0,.45)");
+  // рубка на корме
+  rect(-290, -62, 90, 124, "#d8d2c4", "#222", 3);
+  rect(-280, -50, 70, 14, "#3a5a78"); X.fillStyle = "#555"; X.beginPath(); X.arc(-245, 30, 16, 0, TAU); X.fill();
+  X.restore();
+  // башни целятся в мировых координатах
+  for (const lx of SHIP_TURRETS) {
+    const tx = x + Math.cos(a) * lx, ty = y + Math.sin(a) * lx;
+    const ta = aim ? Math.atan2(aim.y - ty, aim.x - tx) : a;
+    X.save(); X.translate(tx, ty); X.rotate(ta);
+    rect(0, -9, 92, 8, "#1c1f23", "#000", 1.5); rect(0, 2, 92, 8, "#1c1f23", "#000", 1.5);
+    X.fillStyle = "#4a525c"; X.beginPath(); X.arc(0, 0, 34, 0, TAU); X.fill(); X.strokeStyle = "#111"; X.lineWidth = 3; X.stroke();
+    X.restore();
+  }
+}
+
+function subDraw(x, y, a, up, aim) {
+  X.save(); X.translate(x, y); X.rotate(a);
+  X.globalAlpha = 0.25 + 0.75 * up;
+  if (up < 1) { X.fillStyle = `rgba(160,220,255,${0.35 * (1 - up)})`; X.beginPath(); X.ellipse(0, 0, 190, 50, 0, 0, TAU); X.fill(); }
+  X.fillStyle = up > 0.5 ? "#2a3138" : "#1a3446";
+  X.beginPath(); X.moveTo(-150, 0); X.quadraticCurveTo(-140, -26, -60, -28); X.lineTo(110, -26); X.quadraticCurveTo(170, -20, 175, 0); X.quadraticCurveTo(170, 20, 110, 26); X.lineTo(-60, 28); X.quadraticCurveTo(-140, 26, -150, 0); X.fill();
+  X.strokeStyle = "#0b0d10"; X.lineWidth = 3; X.stroke();
+  rect(-20, -16, 70, 32, "#3a434c", "#0b0d10");
+  X.fillStyle = "#888"; X.fillRect(10, -4, 6, 8);
+  // шахты ракет
+  for (let i = 0; i < 4; i++) { X.fillStyle = "#1c2026"; X.beginPath(); X.arc(-110 + i * 22, 0, 8, 0, TAU); X.fill(); }
+  X.globalAlpha = 1;
+  X.restore();
+  if (up > 0.9 && aim) {
+    const gx = x + Math.cos(a) * 110, gy = y + Math.sin(a) * 110;
+    X.save(); X.translate(gx, gy); X.rotate(Math.atan2(aim.y - gy, aim.x - gx));
+    rect(0, -5, 70, 10, "#1c1f23", "#000", 1.5); X.fillStyle = "#4a525c"; X.beginPath(); X.arc(0, 0, 20, 0, TAU); X.fill();
+    X.restore();
+  }
+}
+
+function bubbles(x, y, t, k) {
+  for (let i = 0; i < 3; i++) {
+    const r = 30 + ((t * 120 + i * 60) % 180);
+    X.strokeStyle = `rgba(200,240,255,${0.6 * (1 - r / 210) * k})`; X.lineWidth = 5;
+    X.beginPath(); X.arc(x, y, r, 0, TAU); X.stroke();
+  }
+}
+
+// точка на ломаной по доле пути
+function along(pts, f) {
+  let total = 0; const seg = [];
+  for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push(d); total += d; }
+  let k = f * total;
+  for (let i = 0; i < seg.length; i++) {
+    if (k <= seg[i]) { const a = pts[i], b = pts[i + 1], u = k / seg[i]; return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, Math.atan2(b[1] - a[1], b[0] - a[0])]; }
+    k -= seg[i];
+  }
+  const p = pts[pts.length - 1], q = pts[pts.length - 2];
+  return [p[0], p[1], Math.atan2(p[1] - q[1], p[0] - q[0])];
+}
+function turnTo(a, b, k) { let d = ((b - a + Math.PI * 3) % TAU) - Math.PI; return a + d * k; }
+
+// ближайшая к игроку точка в воде (для всплытия подлодки)
+function surfaceSpot(p) {
+  let best = null;
+  for (const r of allWater(true)) {
+    const m = Math.min(70, r.w / 2 - 1, r.h / 2 - 1);
+    const x = clamp(p.x, r.x + m, r.x + r.w - m), y = clamp(p.y, r.y + m, r.y + r.h - m);
+    const d = Math.hypot(x - p.x, y - p.y);
+    if (!best || d < best.d) best = { x, y, d, a: r.w >= r.h ? 0 : Math.PI / 2 };
+  }
+  return best;
+}
+
+function drawShipBoss(t) {
+  const fight = t > ENTRY0 + ENTRY;
+  if (cur === "base") { shipDraw(SHIP_HOME.x, SHIP_HOME.y, 0, player); aimLines(SHIP_HOME.x, SHIP_HOME.y, 0); return; }
+  let x, y, a;
+  if (t < ENTRY0) { x = V.shipPath[0][0]; y = V.shipPath[0][1]; a = 0; shipAng = 0; }
+  else if (!fight) {
+    const u = ease(clamp((t - ENTRY0) / ENTRY, 0, 1));
+    [x, y, a] = along(V.shipPath, u);
+    shipAng = turnTo(shipAng, a, 0.06); a = shipAng;
+  } else {
+    const r = V.shipRest; y = r.y; a = r.a; x = r.x;
+    if (V.patrol) {
+      const ph = (t - ENTRY0 - ENTRY) * 0.12;
+      const m = (V.patrol[0] + V.patrol[1]) / 2, amp = (V.patrol[1] - V.patrol[0]) / 2;
+      x = m + Math.sin(ph) * amp;
+      a = Math.PI;
+    }
+    shipAng = a;
+  }
+  shipPos = { x, y };
+  shipDraw(x, y, a, fight ? player : null);
+  if (fight) aimLines(x, y, a);
+}
+
+function aimLines(x, y, a) {
+  for (const lx of SHIP_TURRETS) {
+    const tx = x + Math.cos(a) * lx, ty = y + Math.sin(a) * lx;
+    X.strokeStyle = "rgba(255,70,50,.45)"; X.lineWidth = 3; X.setLineDash([18, 14]);
+    X.beginPath(); X.moveTo(tx, ty); X.lineTo(player.x, player.y); X.stroke(); X.setLineDash([]);
+  }
+  const d = Math.round(distSeg(player, ...shipSeg({ ...V, shipRest: { x, y, a }, patrol: null, zone: cur === "base" ? "shipHome" : "ship" })));
+  label(`до корабля ${d} px`, player.x, player.y - 70);
+}
+
+function drawSubBoss(t) {
+  const fight = t > ENTRY0 + ENTRY;
+  if (t < ENTRY0) return;
+  if (!fight) {
+    const u = clamp((t - ENTRY0) / (ENTRY - 1.2), 0, 1);
+    const [x, y, a] = along(V.subPath, ease(u));
+    const up = clamp((t - ENTRY0 - ENTRY + 1.2) / 1.2, 0, 1);
+    if (up > 0 && up < 1) bubbles(x, y, t, 1);
+    subDraw(x, y, a, up, null);
+    sub = { x, y, a, from: null, to: null, cycle: -1, up };
+    return;
+  }
+  // цикл боя: 3 с под водой к точке у игрока, 1 с пузыри, 3 с наверху
+  const ft = t - ENTRY0 - ENTRY, P = 7, cyc = Math.floor(ft / P), k = ft - cyc * P;
+  if (cyc !== sub.cycle) {
+    const to = surfaceSpot(player);
+    sub.from = { x: sub.x, y: sub.y }; sub.to = to; sub.cycle = cyc;
+  }
+  let x, y, a, up;
+  if (k < 3) {
+    up = clamp(1 - k / 0.5, 0, 1);
+    const u = ease(clamp(k / 3, 0, 1));
+    x = sub.from.x + (sub.to.x - sub.from.x) * u; y = sub.from.y + (sub.to.y - sub.from.y) * u;
+    a = Math.atan2(sub.to.y - sub.from.y, sub.to.x - sub.from.x) || sub.to.a;
+    X.strokeStyle = "rgba(120,200,255,.5)"; X.lineWidth = 4; X.setLineDash([16, 14]);
+    X.beginPath(); X.moveTo(sub.from.x, sub.from.y); X.lineTo(sub.to.x, sub.to.y); X.stroke(); X.setLineDash([]);
+  } else if (k < 4) { x = sub.to.x; y = sub.to.y; a = sub.to.a; up = 0; bubbles(x, y, t, 1); }
+  else { x = sub.to.x; y = sub.to.y; a = sub.to.a; up = clamp((k - 4) / 0.4, 0, 1); }
+  sub.x = x; sub.y = y; sub.a = a; sub.up = up;
+  subDraw(x, y, a, up, player);
+  if (up > 0.9) {
+    X.strokeStyle = "rgba(255,70,50,.5)"; X.lineWidth = 3; X.setLineDash([18, 14]);
+    X.beginPath(); X.moveTo(x, y); X.lineTo(player.x, player.y); X.stroke(); X.setLineDash([]);
+  }
+  label(`до всплытия ${Math.round(sub.to.d)} px`, player.x, player.y - 70);
+}
+
+function drawBaseSub() {
+  // старая карта: где подлодка всплыла бы ближе всего к игроку
+  const s = surfaceSpot(player);
+  X.strokeStyle = "rgba(120,200,255,.6)"; X.lineWidth = 3; X.setLineDash([16, 14]);
+  X.beginPath(); X.moveTo(s.x, s.y); X.lineTo(player.x, player.y); X.stroke(); X.setLineDash([]);
+  subDraw(s.x, s.y, s.a, 1, player);
+  label(`подлодка: ${Math.round(s.d)} px`, player.x, player.y - 110);
+}
+
+function label(txt, x, y) {
+  X.font = "bold 30px Segoe UI"; X.textAlign = "center"; X.textBaseline = "middle";
+  const w = X.measureText(txt).width + 24;
+  X.fillStyle = "rgba(10,12,16,.85)"; X.fillRect(x - w / 2, y - 22, w, 44);
+  X.fillStyle = "#ffd34d"; X.fillText(txt, x, y);
+}
+
+function drawPlayer(t) {
+  const { x, y } = player;
+  X.save(); X.translate(x, y);
+  X.fillStyle = "rgba(0,0,0,.3)"; X.beginPath(); X.ellipse(4, 6, 38, 28, 0, 0, TAU); X.fill();
+  rect(-36, -27, 72, 12, "#181b14"); rect(-36, 15, 72, 12, "#181b14");
+  rect(-33, -18, 66, 36, "#4f6b3a", "#111", 2);
+  rect(0, -4, 44, 8, "#3f5530", "#111", 1.5);
+  X.fillStyle = "#6d8f4c"; X.beginPath(); X.arc(0, 0, 13, 0, TAU); X.fill(); X.strokeStyle = "#111"; X.lineWidth = 2; X.stroke();
+  X.restore();
+  X.strokeStyle = `rgba(143,208,106,${0.5 + 0.3 * Math.sin(t * 4)})`; X.lineWidth = 3;
+  X.beginPath(); X.arc(x, y, 56, 0, TAU); X.stroke();
+}
+
+// сброс контейнеров у игрока (корабль в бою)
+function drawDrops(t) {
+  const ft = t - ENTRY0 - ENTRY;
+  if (ft < 0 || V.boss !== "ship" || cur === "base") return;
+  const P = 2.4, cyc = Math.floor(ft / P), k = ft - cyc * P;
+  const r = rnd(cyc * 7919 + 13); r();
+  const x = player.x + (r() - 0.5) * 360, y = player.y + (r() - 0.5) * 300;
+  if (k < 1.2) {
+    const s = 0.4 + 0.6 * (k / 1.2);
+    X.fillStyle = `rgba(0,0,0,${0.25 + 0.35 * k})`; X.fillRect(x - 70 * s, y - 29 * s, 140 * s, 58 * s);
+    X.strokeStyle = "rgba(255,70,50,.8)"; X.lineWidth = 4; X.strokeRect(x - 75, y - 33, 150, 66);
+  } else if (k < 2.2) {
+    if (k < 1.4) { X.fillStyle = "rgba(255,230,160,.5)"; X.beginPath(); X.arc(x, y, 120, 0, TAU); X.fill(); }
+    container({ x: x - 70, y: y - 29, w: CW, h: CH, vert: false, c: "#a8432f", t: 1 });
+  }
+}
+
+function drawTunnels() {
+  if (!V.tunnels) return;
+  X.strokeStyle = "rgba(90,180,255,.4)"; X.lineWidth = 10; X.setLineDash([26, 20]);
+  for (const [a, b] of V.tunnels) { X.beginPath(); X.moveTo(a[0], a[1]); X.lineTo(b[0], b[1]); X.stroke(); }
+  X.setLineDash([]);
+}
+
+function drawNewBridges(t) {
+  if (!V.newBridges) return;
+  const f = ease(clamp((t - ENTRY0 - ENTRY + 0.6) / 1.2, 0, 1));
+  if (f <= 0) return;
+  for (const b of V.newBridges) {
+    X.save(); X.beginPath(); X.rect(b.x - 20, b.y - 20, b.w + 40, b.h * f + 20); X.clip();
+    bridge(b.x, b.y - 18, b.w, b.h + 36, true);
+    X.restore();
+  }
+}
+
+// ворота шлюза: две створки на петлях у стенок канала. Открыты: стоят вдоль стенок бассейна.
+// Закрыты: сходятся поперёк канала, сверху проезжая часть.
+const GATE_T0 = ENTRY0 + ENTRY - 0.2, GATE_DUR = 1.4;
+function gateClose(t) { return ease(clamp((t - GATE_T0) / GATE_DUR, 0, 1)); }
+function drawGate(t) {
+  const g = V.gate; if (!g) return;
+  const appear = clamp((openF(V.openings[0], t) - 0.5) / 0.5, 0, 1);
+  if (appear <= 0) return;
+  const c = gateClose(t), L = (g.x2 - g.x1) / 2 + 2;
+  X.globalAlpha = appear;
+  // петли-опоры
+  for (const x of [g.x1, g.x2]) { rect(x - 16, g.y - g.th - 6, 32, g.th + 12, "#5c6168", "#111", 2); }
+  const leaves = [
+    { x: g.x1, a: -Math.PI / 2 + (Math.PI / 2) * c, y0: -g.th, y1: 0 },
+    { x: g.x2, a: -Math.PI / 2 - (Math.PI / 2) * c, y0: 0, y1: g.th },
+  ];
+  for (const lf of leaves) {
+    X.save(); X.translate(lf.x, g.y); X.rotate(lf.a);
+    X.fillStyle = "rgba(0,0,0,.35)"; X.fillRect(6, lf.y0 + 6, L, g.th);
+    rect(0, lf.y0, L, g.th, "#3c4148", "#0d0f12", 3);
+    // проезжая часть сверху створки
+    rect(4, lf.y0 + 8, L - 8, g.th - 16, "#26292d");
+    X.strokeStyle = "rgba(0,0,0,.4)"; X.lineWidth = 2;
+    for (let x = 20; x < L; x += 26) { X.beginPath(); X.moveTo(x, lf.y0 + 4); X.lineTo(x, lf.y0 + 8); X.moveTo(x, lf.y1 - 8); X.lineTo(x, lf.y1 - 4); X.stroke(); }
+    X.fillStyle = "#c9a227"; X.fillRect(0, lf.y0, L, 4); X.fillRect(0, lf.y1 - 4, L, 4);
+    X.restore();
+  }
+  if (c > 0 && c < 1) { // предупреждение: ворота движутся
+    const on = Math.floor(t * 6) % 2 === 0;
+    X.fillStyle = on ? "rgba(255,70,40,.95)" : "rgba(120,30,20,.9)";
+    for (const x of [g.x1, g.x2]) { X.beginPath(); X.arc(x, g.y - g.th / 2, 12, 0, TAU); X.fill(); }
+  }
+  if (c >= 1) { // разметка проезда по закрытым воротам
+    X.setLineDash([26, 18]); X.strokeStyle = "rgba(240,240,240,.45)"; X.lineWidth = 4;
+    X.beginPath(); X.moveTo(g.x1 + 6, g.y - g.th / 2); X.lineTo(g.x2 - 6, g.y - g.th / 2); X.stroke(); X.setLineDash([]);
+  }
+  X.globalAlpha = 1;
+}
+
+// зелёные стрелки проездов через канал (после закрытия ворот)
+function drawCrossings(t) {
+  if (!V.crossings) return;
+  const a = clamp((t - GATE_T0 - GATE_DUR) / 0.6, 0, 1);
+  if (a <= 0) return;
+  const o = V.openings[0], x1 = o.x - 170, x2 = o.x + o.w + 170;
+  for (const [y, n] of V.crossings) {
+    X.globalAlpha = a * (0.75 + 0.25 * Math.sin(t * 3));
+    X.strokeStyle = "#8fd06a"; X.fillStyle = "#8fd06a"; X.lineWidth = 9;
+    X.beginPath(); X.moveTo(x1 + 30, y); X.lineTo(x2 - 30, y); X.stroke();
+    for (const [x, d] of [[x1, -1], [x2, 1]]) { X.beginPath(); X.moveTo(x, y); X.lineTo(x - d * 40, y - 24); X.lineTo(x - d * 40, y + 24); X.closePath(); X.fill(); }
+    X.fillStyle = "rgba(10,12,16,.9)"; X.beginPath(); X.arc(x1 - 40, y, 28, 0, TAU); X.fill();
+    X.strokeStyle = "#8fd06a"; X.lineWidth = 3; X.stroke();
+    X.fillStyle = "#8fd06a"; X.font = "bold 30px Segoe UI"; X.textAlign = "center"; X.textBaseline = "middle"; X.fillText(n, x1 - 40, y + 1);
+  }
+  X.globalAlpha = 1;
+}
+
+function drawHeat() {
+  if (!document.getElementById("heat").checked || !heat) return;
+  for (const [x, y, d] of heat.cells) {
+    if (d < 500) continue;
+    X.fillStyle = d > 1100 ? "rgba(230,50,40,.32)" : d > 800 ? "rgba(240,140,40,.24)" : "rgba(240,220,60,.12)";
+    X.fillRect(x - 20, y - 20, 40, 40);
+  }
+  const { x, y } = heat.far;
+  X.strokeStyle = "#ff5a4a"; X.lineWidth = 8;
+  X.beginPath(); X.moveTo(x - 30, y - 30); X.lineTo(x + 30, y + 30); X.moveTo(x + 30, y - 30); X.lineTo(x - 30, y + 30); X.stroke();
+}
+
+function drawBanner(t) {
+  const name = V.boss === "ship" ? "КОНТЕЙНЕРОВОЗ" : "ПОДЛОДКА";
+  const a = clamp((t - ENTRY0 - ENTRY + 2) / 0.6, 0, 1) * clamp((ENTRY0 + ENTRY + 1.6 - t) / 0.6, 0, 1);
+  X.setTransform(1, 0, 0, 1, 0, 0);
+  if (t < ENTRY0 + ENTRY) {
+    X.fillStyle = "rgba(0,0,0,.85)"; X.fillRect(0, 0, 1200, 48); X.fillRect(0, 852, 1200, 48);
+    X.fillStyle = "#8b95a0"; X.font = "13px Segoe UI"; X.textAlign = "left"; X.textBaseline = "middle";
+    const step = t < 1.4 ? "сирена" : t < ENTRY0 ? "плиты расходятся" : "босс заходит";
+    X.fillText(`катсцена ${t.toFixed(1)} с · ${step} · управление выключено`, 16, 24);
+  }
+  if (a > 0) {
+    X.fillStyle = `rgba(0,0,0,${0.6 * a})`; X.fillRect(0, 760, 1200, 70);
+    X.fillStyle = `rgba(255,211,77,${a})`; X.font = "bold 40px Segoe UI"; X.textAlign = "center"; X.textBaseline = "middle";
+    X.fillText(name, 600, 795);
+  }
+  X.setTransform(S, 0, 0, S, 0, 0);
+}
+
+// ---------- кадр ----------
+function frame(ms) {
+  const anim = document.getElementById("anim").checked;
+  if (anim) tNow = (ms - T0) / 1000;
+  const t = tNow;
+  X.setTransform(S, 0, 0, S, 0, 0);
+  drawGround();
+  drawWater(t);
+  for (const o of V.openings) drawOpening(o, cur === "base" ? 0 : t);
+  drawNewBridges(t);
+  drawTunnels();
+  drawRails();
+  drawLamps();
+  for (const c of stacks) container(c);
+  drawWarehouse();
+  drawDrops(t);
+  if (cur === "base") { shipDraw(SHIP_HOME.x, SHIP_HOME.y, 0, player); aimLines(SHIP_HOME.x, SHIP_HOME.y, 0); drawBaseSub(); }
+  else if (V.boss === "ship") drawShipBoss(t);
+  else drawSubBoss(t);
+  drawPlayer(t);
+  X.fillStyle = "rgba(5,10,25,.2)"; X.fillRect(0, 0, W, H);
+  drawGate(t);
+  if (cur === "base" || t > ENTRY0 + ENTRY) drawHeat();
+  drawCrossings(t);
+  if (cur !== "base") drawBanner(t);
+  requestAnimationFrame(frame);
+}
+
+// игрок не может стоять на открывшейся воде: выталкиваем на ближайший берег (в игре так же в катсцене)
+function pushPlayerOut() {
+  for (const o of V.openings) {
+    if (!inRect(player, o)) continue;
+    const opts = [[o.x - 70, player.y], [o.x + o.w + 70, player.y], [player.x, o.y - 70], [player.x, o.y + o.h + 70]]
+      .filter(([x, y]) => x > 0 && x < W && y > 0 && y < H);
+    opts.sort((a, b) => Math.hypot(a[0] - player.x, a[1] - player.y) - Math.hypot(b[0] - player.x, b[1] - player.y));
+    player = { x: opts[0][0], y: opts[0][1] };
+  }
+}
+cv.addEventListener("click", () => setTimeout(pushPlayerOut, 0));
+
+// ---------- интерфейс ----------
+const bar = document.getElementById("bar");
+function select(k) {
+  cur = k; V = VARIANTS[k];
+  setupStacks();
+  pushPlayerOut();
+  heat = computeHeat(V, V.boss);
+  T0 = performance.now(); tNow = 0;
+  shipAng = 0; sub = { x: 0, y: 0, a: 0, from: null, to: null, cycle: -1, up: 0 };
+  [...bar.querySelectorAll("button[data-k]")].forEach((b) => b.classList.toggle("on", b.dataset.k === k));
+  document.getElementById("vt").textContent = V.title;
+  document.getElementById("vd").innerHTML = V.desc;
+  const was = computeHeat(VARIANTS.base, V.boss);
+  const fmt = (h) => Math.round(h.far.d);
+  const share = (h) => Math.round(h.cells.filter((c) => c[2] > 1100).length / h.cells.length * 100);
+  if (k === "base") {
+    const s = computeHeat(VARIANTS.base, "sub");
+    document.getElementById("stats").innerHTML =
+      `Самая дальняя суша от корабля: <b>${fmt(heat)} px</b>, дальше 1100 px: <b>${share(heat)}%</b> суши.<br>` +
+      `От любой воды (подлодка): <b>${fmt(s)} px</b>, дальше 1100 px: <b>${share(s)}%</b>.`;
+  } else {
+    document.getElementById("stats").innerHTML =
+      `Самая дальняя точка суши от босса: было <b>${fmt(was)} px</b>, стало <b>${fmt(heat)} px</b>.<br>` +
+      `Суши дальше 1100 px: было <b>${share(was)}%</b>, стало <b>${share(heat)}%</b>.<br>` +
+      `Катсцена ~${(ENTRY0 + ENTRY + 1.6).toFixed(0)} с, потом бой по кругу.`;
+  }
+}
+for (const k of ORDER) {
+  const b = document.createElement("button"); b.textContent = VARIANTS[k].tab; b.dataset.k = k;
+  b.onclick = () => select(k); bar.appendChild(b);
+}
+const replay = document.createElement("button"); replay.className = "play"; replay.textContent = "▶ Катсцена заново";
+replay.onclick = () => select(cur); bar.appendChild(replay);
+
+cv.addEventListener("click", (e) => {
+  const r = cv.getBoundingClientRect();
+  player = { x: (e.clientX - r.left) * (cv.width / r.width) / S, y: (e.clientY - r.top) * (cv.height / r.height) / S };
+});
+
+select("base");
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

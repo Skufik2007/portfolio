@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пульс | Фитнес-клуб</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,500;0,800;0,900;1,800;1,900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.hero{position:relative;height:860px;overflow:hidden}
+.hero .bg{position:absolute;right:0;top:0;bottom:0;width:62%}
+.hero .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(13,14,16,.6) 35%,rgba(13,14,16,.1) 100%)}
+.hero>.wrap{position:relative;padding-top:200px}
+.hero .tag{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:rgba(20,21,24,.8);padding:9px 18px;border-radius:30px;font-size:14px;font-weight:600}
+.hero .tag b{color:var(--lime)}
+.hero h1{font-family:Rubik;font-weight:900;text-transform:uppercase;font-size:118px;line-height:.88;letter-spacing:-4px;margin:28px 0 28px}
+.hero h1 em{color:var(--lime);font-style:italic;display:block}
+.hero p{font-size:19px;color:#b8bcc4;max-width:470px}
+.hero .btns{display:flex;gap:14px;margin-top:38px}
+.hero .live{position:absolute;right:0;bottom:70px;background:rgba(20,21,24,.9);border:1px solid var(--line);border-radius:20px;padding:20px 26px;display:flex;gap:26px;backdrop-filter:blur(6px)}
+.hero .live div b{font-family:Rubik;font-weight:800;font-size:32px;display:block;line-height:1.1}
+.hero .live div span{color:var(--mute);font-size:13px}
+.run{background:var(--lime);color:#0d0e10;overflow:hidden;white-space:nowrap;padding:18px 0;font-family:Rubik;font-weight:800;font-style:italic;text-transform:uppercase;font-size:26px}
+.run span{margin:0 26px}
+.zones{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.zn{position:relative;height:460px;border-radius:22px;overflow:hidden}
+.zn:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.85))}
+.zn .t{position:absolute;left:24px;right:24px;bottom:24px;z-index:2}
+.zn .t small{color:var(--lime);font-weight:700;letter-spacing:2px;font-size:12px}
+.zn .t h3{font-family:Rubik;font-weight:800;text-transform:uppercase;font-size:26px;line-height:1.05;margin:6px 0}
+.zn .t p{color:#c2c6cd;font-size:14px}
+.why{background:var(--bg2)}
+.why .wrap{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.why .pic{height:600px;border-radius:26px;overflow:hidden;position:relative}
+.why .pic .q{position:absolute;left:24px;right:24px;bottom:24px;background:rgba(13,14,16,.88);border-radius:18px;padding:22px 24px;font-size:15px}
+.why .pic .q b{color:var(--lime)}
+.why h2{font-family:Rubik;font-weight:800;text-transform:uppercase;font-size:48px;line-height:1;letter-spacing:-1px;margin:14px 0 30px}
+.why h2 em{color:var(--lime);font-style:italic}
+.pts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pts div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.pts b{font-family:Rubik;font-weight:800;font-size:36px;color:var(--lime);display:block;line-height:1}
+.pts span{display:block;font-weight:700;margin-top:10px}
+.pts p{color:var(--mute);font-size:14px}
+.tr{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.tc .im{height:340px;border-radius:22px;overflow:hidden;position:relative}
+.tc .im span{position:absolute;left:14px;top:14px;background:var(--lime);color:#0d0e10;font-size:12px;font-weight:700;padding:4px 12px;border-radius:20px}
+.tc b{display:block;font-family:Rubik;font-weight:800;text-transform:uppercase;font-size:20px;margin-top:16px}
+.tc p{color:var(--mute);font-size:14px}
+</style>
+<link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+<div class="hero">
+  <div class="bg"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600&q=80&auto=format&fit=crop" alt=""></div>
+  <header><div class="wrap">
+    <a class="logo" href="index.html"><i></i>ПУЛЬС</a>
+    <nav><a class="on" href="index.html">Клуб</a><a href="schedule.html">Расписание и тренеры</a><a href="prices.html">Абонементы</a><a href="prices.html#contacts">Контакты</a></nav>
+    <a class="btn btn-l" href="#trial">Пробная тренировка</a>
+  </div></header>
+  <div class="wrap">
+    <div class="tag">Открыто <b>24/7</b> · 2 этажа · 1 800 м²</div>
+    <h1>Двигайся <em>в своём</em> ритме</h1>
+    <p>Тренажёрный зал, функциональные тренировки, йога и бассейн. Первая тренировка с тренером бесплатно.</p>
+    <div class="btns"><a class="btn btn-l" href="#trial">Записаться бесплатно</a><a class="btn btn-o" href="prices.html">Выбрать абонемент</a></div>
+    <div class="live"><div><b>40+</b><span>групповых занятий в неделю</span></div><div><b>18</b><span>тренеров</span></div><div><b>4,9</b><span>рейтинг клуба</span></div></div>
+  </div>
+</div>
+<div class="run"><span>Силовые</span>●<span>Функционал</span>●<span>Йога</span>●<span>Бокс</span>●<span>Кардио</span>●<span>Растяжка</span>●<span>Бассейн</span>●<span>Силовые</span>●<span>Функционал</span></div>
+
+<section><div class="wrap">
+  <div class="sh"><div><div class="k">Направления</div><h2>Тренируйся <em>как хочешь</em></h2></div><p>Четыре зоны на двух этажах. Абонемент даёт доступ ко всем.</p></div>
+  <div class="zones">
+    <div class="zn"><img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=600&q=80&auto=format&fit=crop" alt=""><div class="t"><small>ЗОНА 01</small><h3>Тренажёрный зал</h3><p>120 тренажёров и свободные веса до 60 кг</p></div></div>
+    <div class="zn"><img src="https://images.unsplash.com/photo-1536922246289-88c42f957773?w=600&q=80&auto=format&fit=crop" alt=""><div class="t"><small>ЗОНА 02</small><h3>Функционал</h3><p>Круговые и интервальные тренировки</p></div></div>
+    <div class="zn"><img src="https://images.unsplash.com/photo-1787647089633-37e49ee2e054?w=600&q=80&auto=format&fit=crop" alt=""><div class="t"><small>ЗОНА 03</small><h3>Йога и растяжка</h3><p>Светлая студия с видом на парк</p></div></div>
+    <div class="zn"><img src="https://images.unsplash.com/photo-1757924284732-4189190321cf?w=600&q=80&auto=format&fit=crop" alt=""><div class="t"><small>ЗОНА 04</small><h3>Кардио</h3><p>Беговые дорожки у панорамных окон</p></div></div>
+  </div>
+</div></section>
+
+<section class="why"><div class="wrap">
+  <div class="pic"><img src="https://images.unsplash.com/photo-1758875569256-f37c438cac65?w=1000&q=80&auto=format&fit=crop" alt=""><div class="q">«За 4 месяца с тренером минус 11 кг и плюс к уверенности. Здесь никто не смотрит косо на новичков». <b>Марина, клиент клуба</b></div></div>
+  <div>
+    <div class="k">Почему Пульс</div>
+    <h2>Результат, а не <em>просто зал</em></h2>
+    <div class="pts">
+      <div><b>01</b><span>Вводная бесплатно</span><p>Тренер покажет зал и составит план</p></div>
+      <div><b>02</b><span>Замер прогресса</span><p>Анализ состава тела раз в месяц</p></div>
+      <div><b>03</b><span>Заморозка</span><p>До 60 дней в годовом абонементе</p></div>
+      <div><b>04</b><span>Открыто 24/7</span><p>Тренируйся до работы или ночью</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sh"><div><div class="k">Команда</div><h2>Наши <em>тренеры</em></h2></div><a class="btn btn-o" href="schedule.html">Все тренеры и расписание</a></div>
+  <div class="tr">
+    <div class="tc"><div class="im"><img src="https://images.unsplash.com/photo-1611672585731-fa10603fb9e0?w=600&q=80&auto=format&fit=crop" alt=""><span>Мастер-тренер</span></div><b>Артём Волков</b><p>Силовой тренинг, набор массы</p></div>
+    <div class="tc"><div class="im"><img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?w=600&q=80&auto=format&fit=crop" alt=""><span>Персональный</span></div><b>Ксения Лебедева</b><p>Снижение веса, функционал</p></div>
+    <div class="tc"><div class="im"><img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=600&q=80&auto=format&fit=crop" alt=""><span>Персональный</span></div><b>Максим Орехов</b><p>Пауэрлифтинг, реабилитация</p></div>
+    <div class="tc"><div class="im"><img src="https://images.unsplash.com/photo-1548690312-e3b507d8c110?w=600&q=80&auto=format&fit=crop" alt=""><span>Групповые</span></div><b>Дарья Миронова</b><p>Кроссфит, круговые тренировки</p></div>
+  </div>
+</div></section>
+
+<div class="wrap" id="trial">
+  <div class="trial">
+    <div><h2>Первая тренировка бесплатно</h2><p>Оставьте номер: администратор подберёт время, а тренер составит программу под вашу цель.</p></div>
+    <div class="f"><input placeholder="Ваше имя"><input placeholder="Телефон"><a class="btn" href="#">Записаться на пробную</a></div>
+  </div>
+</div>
+
+<footer><div class="wrap">
+  <div><div class="logo"><i></i>ПУЛЬС</div><p style="margin-top:14px">Фитнес-клуб 24/7<br>для тех, кто любит двигаться</p></div>
+  <div><h4>Клуб</h4><p>Направления<br>Тренеры<br>Расписание</p></div>
+  <div><h4>Клиентам</h4><p>Абонементы<br>Заморозка<br>Правила клуба</p></div>
+  <div><h4>Контакты</h4><p>пр. Спортивный, 7<br>+7 (999) 000-00-00<br>Открыто 24/7</p></div>
+  <div class="cp"><span>© 2026 Фитнес-клуб «Пульс»</span><span>Политика конфиденциальности</span></div>
+</div></footer>
+<script src="mobile.js"></script>
+</body>
+</html>

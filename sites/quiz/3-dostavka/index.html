@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Прямой путь: калькулятор доставки грузов</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@500;600;700&family=Fira+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--road:#24292d;--road2:#31383d;--sign:#00693e;--mark:#ffc81a;--bg:#e6eaec;--card:#fff;--ink:#1a2024;--mute:#5b676e;--line:#c5ced3}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font:400 16px/1.45 "Fira Sans",sans-serif;color:var(--ink);background:var(--bg)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
+.wrap{max-width:1220px;margin:0 auto;padding:0 26px}
+.stage{background:var(--road);color:#fff;padding-bottom:88px}
+header{display:flex;justify-content:space-between;align-items:center;height:72px}
+.logo{font:700 24px "Fira Sans Condensed";display:flex;gap:12px;align-items:center}
+.logo i{width:34px;height:34px;background:var(--sign);border:2px solid #fff;border-radius:5px;display:grid;place-items:center}
+.logo i:after{content:"";width:0;height:0;border:7px solid transparent;border-bottom:12px solid #fff;margin-top:-7px}
+header span{color:#b6c1c8;font-size:15px}
+.hero{display:grid;grid-template-columns:400px minmax(0,1fr);gap:36px;align-items:center;padding-top:16px}
+/* The headline is a distance road sign with the points of the route. */
+.sign{background:var(--sign);border-radius:14px;padding:7px;box-shadow:0 18px 40px rgba(0,0,0,.4);position:relative}
+.sign>div{border:4px solid #fff;border-radius:9px;padding:22px 24px 18px}
+.sign h1{font:700 40px/1.02 "Fira Sans Condensed";margin-bottom:16px}
+.sign ul{list-style:none;font:600 23px/1.2 "Fira Sans Condensed"}
+.sign li{display:flex;justify-content:space-between;gap:16px;padding:5px 0}
+.sign li.end{border-top:3px solid #fff;margin-top:8px;padding-top:11px;font-size:30px}
+.map{width:100%;display:block;overflow:visible}
+.map text{font-family:"Fira Sans Condensed";font-weight:500;font-size:14px;fill:#c9d3d9}
+.map text.on{fill:#fff;font-weight:700;font-size:17px}
+.map .hit{cursor:pointer}
+.go{stroke-dasharray:10 9;animation:go 1s linear infinite}
+@keyframes go{to{stroke-dashoffset:-19}}
+.form{background:var(--card);border-radius:14px;margin-top:-56px;position:relative;padding:26px 28px;box-shadow:0 10px 30px rgba(26,32,36,.12);display:grid;grid-template-columns:1.1fr 44px 1.1fr 1.3fr;gap:16px;align-items:end}
+label.f{display:block;font-size:14.5px;color:var(--mute)}
+.f select,.f input{display:block;width:100%;height:54px;border:2px solid var(--line);border-radius:8px;background:#fff;padding:0 14px;font-size:18px;font-weight:500;color:var(--ink);margin-top:5px}
+.f select:hover,.f input:hover{border-color:var(--mute)}
+.swap{height:54px;border:0;border-radius:8px;background:var(--bg);cursor:pointer;font-size:22px}
+.swap:hover{background:var(--line)}
+.dims{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.extras{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 26px;border-top:1px solid var(--bg);padding-top:18px;align-items:center}
+.ch{display:flex;gap:10px;align-items:center;cursor:pointer}
+.ch input{width:22px;height:22px;accent-color:var(--sign)}
+.vol{margin-left:auto;color:var(--mute);font-size:15px}
+.vol b{color:var(--ink);font-weight:600}
+h2{font:700 32px/1.1 "Fira Sans Condensed";margin:42px 0 18px}
+.tar{display:grid;gap:10px}
+.t{display:grid;grid-template-columns:64px minmax(0,1.5fr) minmax(0,1.2fr) auto;gap:24px;align-items:center;background:var(--card);border:3px solid transparent;border-radius:12px;padding:18px 24px 18px 20px;cursor:pointer;position:relative;text-align:left;width:100%}
+.t:hover{border-color:var(--line)}
+.t[aria-pressed=true]{border-color:var(--sign)}
+.t svg{width:64px;height:40px}
+.t strong{font:600 23px/1.15 "Fira Sans Condensed";display:block}
+.t em{font-style:normal;color:var(--mute);font-size:15px}
+.t .when b{display:block;font-weight:600;font-size:18px}
+.t .sum{font:700 34px/1 "Fira Sans Condensed";white-space:nowrap;text-align:right;min-width:150px}
+.badge{display:inline-block;background:var(--mark);border-radius:5px;padding:2px 9px;font:600 14px "Fira Sans Condensed";margin-left:10px;vertical-align:3px}
+.order{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:30px;background:var(--road);color:#fff;border-radius:14px;padding:30px;margin:26px 0 60px;align-items:center}
+.order h3{font:700 30px/1.1 "Fira Sans Condensed";margin-bottom:8px}
+.order p{color:#c9d3d9}
+.order form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.order label{color:#c9d3d9}
+.order .f input{border-color:#56626a}
+.order .btn{grid-column:1/-1;height:56px;border:0;border-radius:8px;background:var(--mark);color:var(--ink);font-weight:600;font-size:18px;cursor:pointer}
+.order .btn:hover{background:#ffd84f}
+.agree{display:flex;gap:10px;font-size:14px}
+.agree input{width:18px;height:18px;accent-color:var(--mark)}
+.wide{grid-column:1/-1}
+.bad input{border-color:#ff8f7a!important}
+[data-error],[data-fail]{color:#ffb4a5;font-size:13.5px;display:block}
+.done{font-size:18px}
+.done b{font:700 28px/1.1 "Fira Sans Condensed";display:block;margin-bottom:6px;color:var(--mark)}
+@media(max-width:980px){.hero{grid-template-columns:1fr}.map{max-width:640px}.form{grid-template-columns:1fr 44px 1fr}.form>.dims{grid-column:1/-1}.order{grid-template-columns:1fr}}
+@media(max-width:640px){
+ .wrap{padding:0 14px}header span{display:none}.hero{gap:18px;padding-top:4px}.sign h1{font-size:32px}.sign ul{font-size:19px}.sign li.end{font-size:24px}
+ .map{display:none}.stage{padding-bottom:74px}.form{padding:18px;grid-template-columns:1fr;gap:12px}.swap{height:40px}.dims{gap:6px}.f input,.f select{padding:0 10px}
+ .vol{margin-left:0}h2{font-size:27px;margin:30px 0 14px}
+ .t{grid-template-columns:1fr auto;gap:6px 12px;padding:16px}.t svg{display:none}.t .when{grid-column:1/-1;display:flex;gap:8px;align-items:baseline}.t .sum{font-size:27px;min-width:0;grid-row:1;grid-column:2}.badge{margin:4px 0 0;display:table}
+ .order{padding:20px 16px;margin-bottom:30px}.order form{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.go{animation:none}}
+</style>
+</head>
+<body>
+<div class="stage"><div class="wrap">
+ <header><div class="logo"><i></i>Прямой путь</div><span>Сборные грузы и отдельные машины по России</span></header>
+ <div class="hero">
+  <div class="sign"><div><h1 id="title"></h1><ul id="stops"></ul></div></div>
+  <svg class="map" id="map" viewBox="0 0 740 400" role="img" aria-label="Карта дорог и маршрут"></svg>
+ </div>
+</div></div>
+
+<div class="wrap">
+ <div class="form" id="form">
+  <label class="f">Откуда<select id="from"></select></label>
+  <button class="swap" id="swap" type="button" aria-label="Поменять города местами">⇄</button>
+  <label class="f">Куда<select id="to"></select></label>
+  <div class="dims">
+   <label class="f">Вес, кг<input id="kg" type="number" min="1" max="20000" value="120" inputmode="numeric"></label>
+   <label class="f">Длина, см<input id="l" type="number" min="1" max="1360" value="120" inputmode="numeric"></label>
+   <label class="f">Ширина<input id="w" type="number" min="1" max="245" value="80" inputmode="numeric"></label>
+   <label class="f">Высота<input id="h" type="number" min="1" max="270" value="90" inputmode="numeric"></label>
+  </div>
+  <div class="extras">
+   <label class="ch"><input type="checkbox" id="pick" checked>Забрать у двери</label>
+   <label class="ch"><input type="checkbox" id="door" checked>Привезти до двери</label>
+   <label class="ch"><input type="checkbox" id="crate">Обрешётка</label>
+   <label class="ch"><input type="checkbox" id="ins">Страховка груза</label>
+   <span class="vol" id="vol"></span>
+  </div>
+ </div>
+ <h2>Три способа доставить</h2>
+ <div class="tar" id="tar"></div>
+ <div class="order"><div><h3 id="oTitle"></h3><p id="oText"></p></div><div id="oForm">
+  <form id="lead">
+   <div data-field><label class="f">Имя<input name="name" autocomplete="name"></label><span data-error></span></div>
+   <div data-field><label class="f">Телефон<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__"></label><span data-error></span></div>
+   <div data-field class="wide"><label class="agree"><input type="checkbox" name="agree" checked><span>Согласен на обработку персональных данных</span></label><span data-error></span></div>
+   <button class="btn" type="submit">Заказать перевозку</button><span data-fail class="wide"></span>
+  </form></div>
+ </div>
+</div>
+
+<script src="../common/lead.js"></script>
+<script>
+// name: [longitude, latitude, label side]
+const C = { 'Санкт-Петербург': [30.3, 59.9, 'r'], 'Москва': [37.6, 55.75, 'l'], 'Нижний Новгород': [44, 56.3, [12, -17, 'end']], 'Казань': [49.1, 55.8, [-10, 23, 'end']], 'Воронеж': [39.2, 51.7, 'l'], 'Ростов-на-Дону': [39.7, 47.2, 'l'], 'Краснодар': [39, 45, 'l'], 'Волгоград': [44.5, 48.7, 'r'], 'Саратов': [46, 51.5, 'r'], 'Пенза': [45, 53.2, 'b'], 'Самара': [50.1, 53.2, 'b'], 'Уфа': [56, 54.7, 'b'], 'Пермь': [56.2, 58, 't'], 'Екатеринбург': [60.6, 56.8, [15, 24, 'start']], 'Челябинск': [61.4, 55.2, [4, 26, 'middle']], 'Тюмень': [65.5, 57.15, 't'], 'Омск': [73.4, 55, 'b'], 'Новосибирск': [82.9, 55, 'b'], 'Красноярск': [92.9, 56, 't'] };
+// road segments between neighbours, km
+const E = [['Санкт-Петербург', 'Москва', 710], ['Москва', 'Нижний Новгород', 420], ['Нижний Новгород', 'Казань', 400], ['Казань', 'Уфа', 530], ['Казань', 'Самара', 360], ['Казань', 'Пермь', 650], ['Москва', 'Воронеж', 520], ['Воронеж', 'Ростов-на-Дону', 560], ['Ростов-на-Дону', 'Краснодар', 280], ['Ростов-на-Дону', 'Волгоград', 475], ['Воронеж', 'Саратов', 510], ['Саратов', 'Волгоград', 390], ['Саратов', 'Самара', 430], ['Москва', 'Пенза', 640], ['Пенза', 'Самара', 410], ['Пенза', 'Саратов', 240], ['Самара', 'Уфа', 460], ['Уфа', 'Челябинск', 420], ['Пермь', 'Екатеринбург', 360], ['Челябинск', 'Екатеринбург', 210], ['Екатеринбург', 'Тюмень', 330], ['Тюмень', 'Омск', 620], ['Омск', 'Новосибирск', 650], ['Новосибирск', 'Красноярск', 800]];
+const $ = id => document.getElementById(id), names = Object.keys(C);
+const S = { from: 'Москва', to: 'Екатеринбург', pick: 'ltl' };
+for (const id of ['from', 'to']) { $(id).innerHTML = [...names].sort((a, b) => a.localeCompare(b, 'ru')).map(n => `<option>${n}</option>`).join(''); $(id).value = S[id]; }
+
+function route(a, b) { // Dijkstra
+  const dist = Object.fromEntries(names.map(n => [n, Infinity])), prev = {}, left = new Set(names);
+  dist[a] = 0;
+  while (left.size) {
+    const u = [...left].reduce((m, n) => dist[n] < dist[m] ? n : m);
+    left.delete(u);
+    if (u === b) break;
+    for (const [x, y, d] of E) { const v = x === u ? y : y === u ? x : null; if (v && dist[u] + d < dist[v]) { dist[v] = dist[u] + d; prev[v] = u; } }
+  }
+  const path = [b];
+  while (path[0] !== a) path.unshift(prev[path[0]]);
+  return { km: dist[b], path, at: path.map(n => dist[n]) };
+}
+
+const XY = n => { const [lo, la] = C[n]; return [36 + (lo - 30) * 10.55, 372 - (la - 44.4) * 21.6]; };
+function drawMap(r) {
+  const on = new Set(r.path), line = a => a.map((n, i) => (i ? 'L' : 'M') + XY(n).map(v => v.toFixed(1)).join(' ')).join('');
+  let g = E.map(([a, b]) => `<path d="${line([a, b])}" stroke="#4a555c" stroke-width="5" stroke-linecap="round"/>`).join('');
+  g += `<path d="${line(r.path)}" fill="none" stroke="#00935a" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/><path class="go" d="${line(r.path)}" fill="none" stroke="#fff" stroke-width="2.6"/>`;
+  for (const n of names) {
+    const [x, y] = XY(n), end = n === r.path[0] || n === r.path.at(-1), side = C[n][2], big = end ? 13 : 9;
+    const [tx, ty, an] = { l: [x - big - 3, y + 5, 'end'], r: [x + big + 3, y + 5, 'start'], t: [x, y - big - 6, 'middle'], b: [x, y + big + 15, 'middle'] }[side] || [x + side[0], y + side[1], side[2]];
+    g += `<g class="hit" data-city="${n}"><circle cx="${x}" cy="${y}" r="20" fill="transparent"/><circle cx="${x}" cy="${y}" r="${end ? 9 : on.has(n) ? 6 : 5}" fill="${end ? '#ffc81a' : on.has(n) ? '#fff' : '#7d8a92'}" stroke="#24292d" stroke-width="3"/><text x="${tx}" y="${ty}" text-anchor="${an}" class="${end ? 'on' : ''}" stroke="#24292d" stroke-width="4" paint-order="stroke">${n}</text></g>`;
+  }
+  $('map').innerHTML = g + '<text x="700" y="372" text-anchor="end">Нажмите на город, чтобы везти туда</text>';
+}
+
+const val = id => Math.max(1, Math.min(+$(id).max, +$(id).value || 1));
+function date(days) { const d = new Date(); d.setDate(d.getDate() + days); if (!d.getDay()) d.setDate(d.getDate() + 1); return d.toLocaleDateString('ru-RU', { weekday: 'short', day: 'numeric', month: 'long' }); }
+function tariffs(km) {
+  const kg = val('kg'), v = val('l') * val('w') * val('h') / 1e6, road = Math.max(kg, v * 250);
+  const add = ($('pick').checked ? 650 : 0) + ($('door').checked ? 850 : 0) + ($('crate').checked ? Math.max(900, v * 1900) : 0) + ($('ins').checked ? 490 : 0);
+  const car = road <= 1500 && v <= 9 ? ['до 1,5 т', 34] : road <= 5000 && v <= 36 ? ['до 5 т', 52] : ['до 20 т', 78];
+  return { v, road, list: [
+    { id: 'ltl', t: 'Сборный груз', d: 'Едет вместе с другими, платите за своё место', sum: 650 + road * km * .0095 + add, days: Math.ceil(km / 480) + 2 },
+    { id: 'fast', t: 'Экспресс', d: 'Без перегрузок на складах, приоритет в рейсе', sum: 1300 + road * km * .0165 + add, days: Math.ceil(km / 850) + 1 },
+    { id: 'car', t: 'Отдельная машина', d: `Газель или фура ${car[0]}, только ваш груз`, sum: Math.max(6500, km * car[1]) + ($('crate').checked ? Math.max(900, v * 1900) : 0) + ($('ins').checked ? 490 : 0), days: Math.ceil(km / 700) },
+  ] };
+}
+const ICON = {
+  ltl: '<path d="M2 32V10h34v22M36 16h12l10 9v7H36" fill="none"/><path d="M17 32V19h8v13zM25 32V14h8v18z" fill="#cfe3d9"/><circle cx="10" cy="34" r="5" fill="#fff"/><circle cx="48" cy="34" r="5" fill="#fff"/>',
+  fast: '<path d="M14 32V10h24v22M38 16h10l10 9v7H38" fill="none"/><path d="M2 14h8M0 21h10M4 28h6"/><circle cx="24" cy="34" r="5" fill="#fff"/><circle cx="49" cy="34" r="5" fill="#fff"/>',
+  car: '<path d="M2 32V8h38v24z" fill="#cfe3d9"/><path d="M40 16h11l9 9v7H40" fill="none"/><circle cx="12" cy="34" r="5" fill="#fff"/><circle cx="23" cy="34" r="5" fill="#fff"/><circle cx="51" cy="34" r="5" fill="#fff"/>',
+};
+function render() {
+  if (S.from === S.to) { S.to = names.find(n => n !== S.from); $('to').value = S.to; }
+  const r = route(S.from, S.to), { v, road, list } = tariffs(r.km), nf = n => n.toLocaleString('ru-RU');
+  $('title').innerHTML = `Сколько стоит довезти груз`;
+  const mid = r.path.slice(1, -1), keep = mid.length > 3 ? [mid[0], mid[mid.length >> 1], mid.at(-1)] : mid;
+  $('stops').innerHTML = keep.map(n => `<li><span>${n}</span><span>${nf(r.at[r.path.indexOf(n)])}</span></li>`).join('') + `<li class="end"><span>${S.to}</span><span>${nf(r.km)} км</span></li>`;
+  $('vol').innerHTML = `Объём <b>${v.toFixed(2).replace('.', ',')} м³</b>, считаем как <b>${nf(Math.round(road))} кг</b>`;
+  const cheap = Math.min(...list.map(t => t.sum)), quick = Math.min(...list.map(t => t.days));
+  $('tar').innerHTML = list.map(t => `<button type="button" class="t" data-t="${t.id}" aria-pressed="${S.pick === t.id}"><svg viewBox="0 0 64 40" stroke="#1a2024" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${ICON[t.id]}</svg><span><strong>${t.t}${t.sum === cheap ? '<span class="badge">дешевле всех</span>' : t.days === quick ? '<span class="badge">быстрее всех</span>' : ''}</strong><em>${t.d}</em></span><span class="when"><b>${date(t.days)}</b><em>${t.days} ${plural(t.days, 'день', 'дня', 'дней')} в пути</em></span><span class="sum">${rub(t.sum)}</span></button>`).join('');
+  const t = list.find(x => x.id === S.pick);
+  $('oTitle').textContent = `${S.from} – ${S.to}, ${t.t.toLowerCase()}`;
+  $('oText').textContent = `${rub(t.sum)}, привезём ${date(t.days)}. Подтвердим цену по телефону до отправки.`;
+  drawMap(r);
+  return { t, r };
+}
+['from', 'to'].forEach(id => $(id).addEventListener('change', e => { const other = id === 'from' ? 'to' : 'from'; if (e.target.value === S[other]) { S[other] = S[id]; $(other).value = S[other]; } S[id] = e.target.value; render(); }));
+$('swap').onclick = () => { [S.from, S.to] = [S.to, S.from]; $('from').value = S.from; $('to').value = S.to; render(); };
+$('form').addEventListener('input', e => { if (e.target.tagName === 'INPUT') render(); });
+$('tar').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) { S.pick = b.dataset.t; render(); $('tar').querySelector(`[data-t=${S.pick}]`).focus({ preventScroll: true }); } });
+$('map').addEventListener('click', e => { const g = e.target.closest('[data-city]'); if (g && g.dataset.city !== S.from) { S.to = g.dataset.city; $('to').value = S.to; render(); } });
+Lead.bind($('lead'), () => { const { t, r } = render(); return { from: S.from, to: S.to, km: r.km, tariff: t.id, price: Math.round(t.sum), kg: val('kg'), size: [val('l'), val('w'), val('h')] }; }, lead => {
+  $('oForm').innerHTML = `<div class="done" role="status"><b>Заявка принята</b>Диспетчер позвонит на ${lead.phone}, уточнит адреса и время загрузки.</div>`;
+});
+render();
+</script>
+</body>
+</html>

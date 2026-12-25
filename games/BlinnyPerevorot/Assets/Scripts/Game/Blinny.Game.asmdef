@@ -1,0 +1,5 @@
+{
+    "name": "Blinny.Game",
+    "rootNamespace": "Blinny.Game",
+    "references": ["Blinny.Core"]
+}

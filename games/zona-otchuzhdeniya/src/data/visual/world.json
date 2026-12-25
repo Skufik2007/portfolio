@@ -1,0 +1,60 @@
+{
+  "comment": "Внешний вид мира. tex — ключ текстуры из манифеста (или procedural:*), size — сколько пикселей мира (32 px = 1 м) занимает текстура, sat/bright/tint — цветокоррекция, prio/spill — кто на кого «наползает» на границах (природные покрытия), hard — рукотворное покрытие с чёткой кромкой.",
+  "chunkTiles": 8,
+  "maxChunks": 150,
+  "bakePerFrameMs": 4,
+  "variation": { "scale": 7, "amount": 0.16, "tintAmount": 0.05, "edgeWobble": 1.6, "edgeMacro": 1.4 },
+  "wallVariation": { "scale": 6, "amount": 0.22 },
+  "light": { "shadowX": 7, "shadowY": 9, "shadowBlur": 7, "shadowAlpha": 0.42, "aoBlur": 10, "aoAlpha": 0.28, "southFace": 5 },
+  "floor": {
+    "grass":          { "tex": "grass",       "size": 256, "sat": 0.62, "bright": 0.8,  "tint": [0.8, 1.0, 0.72], "prio": 6, "spill": 12 },
+    "grass_dark":     { "tex": "forest",      "size": 256, "sat": 0.42, "bright": 0.62, "tint": [0.84, 1.0, 0.7], "prio": 7, "spill": 14 },
+    "dirt":           { "tex": "dirt",        "size": 256, "sat": 0.85, "bright": 0.82, "tint": [1, 1, 1],          "prio": 4, "spill": 10 },
+    "gravel":         { "tex": "gravel",      "size": 192, "sat": 0.55, "bright": 0.82, "tint": [1, 1, 1],          "prio": 3, "spill": 8 },
+    "sand":           { "tex": "sand",        "size": 256, "sat": 0.55, "bright": 0.85, "tint": [1.0, 0.96, 0.84], "prio": 5, "spill": 12 },
+    "asphalt":        { "tex": "asphalt",     "size": 256, "sat": 0.4,  "bright": 0.7,  "tint": [1, 1, 1],          "hard": true },
+    "road_line_h":    { "tex": "asphalt",     "size": 256, "sat": 0.4,  "bright": 0.7,  "tint": [1, 1, 1],          "hard": true, "overlay": "road_h" },
+    "road_line_v":    { "tex": "asphalt",     "size": 256, "sat": 0.4,  "bright": 0.7,  "tint": [1, 1, 1],          "hard": true, "overlay": "road_v" },
+    "concrete_floor": { "tex": "concrete",    "size": 256, "sat": 0.5,  "bright": 0.82, "tint": [1, 1, 1],          "hard": true },
+    "wood_floor":     { "tex": "planks",      "size": 192, "sat": 0.9,  "bright": 1.0,  "tint": [1.06, 0.98, 0.88],          "hard": true },
+    "metal_floor":    { "tex": "metalplate",  "size": 192, "sat": 0.35, "bright": 0.8,  "tint": [1, 1, 1],          "hard": true },
+    "tile_floor":     { "tex": "pavement",    "size": 192, "sat": 0.45, "bright": 0.85, "tint": [1, 1, 1],          "hard": true },
+    "linoleum":       { "tex": "concrete",    "size": 256, "sat": 0.3,  "bright": 0.62, "tint": [0.86, 0.95, 0.86], "hard": true, "overlay": "linoleum" },
+    "water":          { "tex": "procedural:water", "size": 128, "sat": 1, "bright": 1, "tint": [1, 1, 1],          "hard": true },
+    "rails_h":        { "tex": "gravel",      "size": 192, "sat": 0.5,  "bright": 0.72, "tint": [1, 1, 1],          "prio": 2, "spill": 6, "overlay": "rails_h" },
+    "rails_v":        { "tex": "gravel",      "size": 192, "sat": 0.5,  "bright": 0.72, "tint": [1, 1, 1],          "prio": 2, "spill": 6, "overlay": "rails_v" }
+  },
+  "walls": {
+    "wall_concrete": { "tex": "concrete_wall", "size": 512, "sat": 0.4,  "bright": 0.9,  "tint": [1, 1, 1], "contrast": 0.55 },
+    "wall_brick":    { "tex": "brick",         "size": 128, "sat": 0.8,  "bright": 0.85, "tint": [1, 1, 1] },
+    "wall_wood":     { "tex": "planks",        "size": 128, "sat": 0.55, "bright": 1.45, "tint": [1.05, 1.0, 0.9], "rotate": true },
+    "wall_metal":    { "tex": "corrugated",    "size": 128, "sat": 0.5,  "bright": 0.9,  "tint": [0.95, 1.0, 1.02] },
+    "wagon":         { "tex": "rust",          "size": 128, "sat": 0.75, "bright": 0.8,  "tint": [1, 1, 1] },
+    "machinery":     { "tex": "metalplate",    "size": 128, "sat": 0.3,  "bright": 0.72, "tint": [0.95, 1.0, 1.05] }
+  },
+  "props": {
+    "crate":     { "tex": "planks",   "size": 128, "sat": 0.85, "bright": 1.15, "tint": [1.08, 1.0, 0.85] },
+    "rock":      { "tex": "rocks",    "size": 256, "sat": 0.55, "bright": 0.9,  "tint": [1, 1, 1] },
+    "wreck":     { "tex": "rust",     "size": 128, "sat": 0.6,  "bright": 0.62, "tint": [1, 1, 1] }
+  },
+  "post": {
+    "comment": "Постобработка камеры: цветокоррекция (насыщенность −1..1, контраст, яркость-множитель, оттенок RGB), свечение ярких мест, виньетка.",
+    "day":   { "saturation": -0.12, "contrast": 0.06, "brightness": 1.03, "tint": [1.03, 1.0, 0.94] },
+    "night": { "saturation": -0.4,  "contrast": 0.04, "brightness": 1.0,  "tint": [0.84, 0.94, 1.14] },
+    "menu":  { "saturation": -0.25, "contrast": 0.05, "brightness": 0.95, "tint": [1.02, 1.0, 0.92] },
+    "bloom": { "enabled": false, "blur": 1, "strength": 0.35, "steps": 3 },
+    "vignette": { "radius": 0.72, "strength": 0.28 }
+  },
+  "vegetation": {
+    "canopyRadius": 25,
+    "bushRadius": 19,
+    "bushAlpha": 0.92,
+    "swayAmount": 0.06,
+    "swaySpeed": 1.3,
+    "canopySway": 0.05,
+    "canopyShift": 2.2,
+    "canopySpeed": 1.4,
+    "gustSpeed": 0.5,
+    "gustWave": 0.004
+  }
+}

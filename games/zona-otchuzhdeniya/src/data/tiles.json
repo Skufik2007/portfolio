@@ -1,0 +1,50 @@
+{
+  "tileSize": 32,
+  "columns": 8,
+  "tiles": [
+    { "id": 0, "key": "grass", "kind": "floor", "surface": "grass", "paint": { "pattern": "speckle", "base": "#3b5230", "a": "#465f38", "b": "#2f4426" } },
+    { "id": 1, "key": "grass_dark", "kind": "floor", "surface": "grass", "paint": { "pattern": "speckle", "base": "#33472a", "a": "#3c5331", "b": "#2a3a22" } },
+    { "id": 2, "key": "dirt", "kind": "floor", "surface": "dirt", "paint": { "pattern": "speckle", "base": "#5a4a36", "a": "#665440", "b": "#4b3d2c" } },
+    { "id": 3, "key": "gravel", "kind": "floor", "surface": "gravel", "paint": { "pattern": "gravel", "base": "#65615a", "a": "#7c776e", "b": "#4e4a44" } },
+    { "id": 4, "key": "asphalt", "kind": "floor", "surface": "asphalt", "paint": { "pattern": "speckle", "base": "#3a3b3d", "a": "#444547", "b": "#313234" } },
+    { "id": 5, "key": "concrete_floor", "kind": "floor", "surface": "concrete", "paint": { "pattern": "slab", "base": "#6f6e68", "a": "#77766f", "b": "#5f5e59" } },
+    { "id": 6, "key": "wood_floor", "kind": "floor", "surface": "wood", "paint": { "pattern": "planks_h", "base": "#6b4f33", "a": "#77593a", "b": "#523b26" } },
+    { "id": 7, "key": "metal_floor", "kind": "floor", "surface": "metal", "paint": { "pattern": "grating", "base": "#50565b", "a": "#646b71", "b": "#3b4044" } },
+
+    { "id": 8, "key": "water", "kind": "floor", "surface": "water", "paint": { "pattern": "water", "base": "#2b4a58", "a": "#35596a", "b": "#243e4a" } },
+    { "id": 9, "key": "tile_floor", "kind": "floor", "surface": "tile", "paint": { "pattern": "tiles", "base": "#7e7e76", "a": "#8a8a82", "b": "#65655e" } },
+    { "id": 10, "key": "rails_h", "kind": "floor", "surface": "gravel", "paint": { "pattern": "rails_h", "base": "#5c5850", "a": "#8b8f94", "b": "#4a3a2a" } },
+    { "id": 11, "key": "rails_v", "kind": "floor", "surface": "gravel", "paint": { "pattern": "rails_v", "base": "#5c5850", "a": "#8b8f94", "b": "#4a3a2a" } },
+    { "id": 12, "key": "road_line_h", "kind": "floor", "surface": "asphalt", "paint": { "pattern": "line_h", "base": "#3a3b3d", "a": "#b9b49a", "b": "#313234" } },
+    { "id": 13, "key": "road_line_v", "kind": "floor", "surface": "asphalt", "paint": { "pattern": "line_v", "base": "#3a3b3d", "a": "#b9b49a", "b": "#313234" } },
+    { "id": 14, "key": "sand", "kind": "floor", "surface": "sand", "paint": { "pattern": "speckle", "base": "#7f7152", "a": "#8b7d5c", "b": "#6f6246" } },
+    { "id": 15, "key": "linoleum", "kind": "floor", "surface": "linoleum", "paint": { "pattern": "checker", "base": "#56604f", "a": "#5e6957", "b": "#4c5546" } },
+
+    { "id": 16, "key": "wall_concrete", "kind": "wall", "material": "concrete", "paint": { "pattern": "panel", "base": "#8d8c86", "a": "#9b9a93", "b": "#5e5d58" } },
+    { "id": 17, "key": "wall_brick", "kind": "wall", "material": "brick", "paint": { "pattern": "bricks", "base": "#7a3f2c", "a": "#8c4a34", "b": "#4f2a1e" } },
+    { "id": 18, "key": "wall_wood", "kind": "wall", "material": "wood", "paint": { "pattern": "planks_v", "base": "#5c4128", "a": "#6a4b2f", "b": "#3d2a19" } },
+    { "id": 19, "key": "wall_metal", "kind": "wall", "material": "metal_thin", "paint": { "pattern": "corrugated", "base": "#5d6e73", "a": "#6f8187", "b": "#43504f" } },
+    { "id": 20, "key": "machinery", "kind": "wall", "material": "metal_thick", "paint": { "pattern": "machine", "base": "#4a5055", "a": "#5d656b", "b": "#2d3134" } },
+    { "id": 21, "key": "window", "kind": "wall", "material": "glass", "paint": { "pattern": "window", "base": "#7fa9b8", "a": "#b6d6e0", "b": "#3c4a50" } },
+    { "id": 22, "key": "fence_chain", "kind": "wall", "material": "chain", "paint": { "pattern": "chain", "base": "#00000000", "a": "#9aa0a3", "b": "#6d7275" } },
+    { "id": 23, "key": "tree", "kind": "wall", "material": "tree", "paint": { "pattern": "tree", "base": "#00000000", "a": "#1f3319", "b": "#2c4523" } },
+
+    { "id": 24, "key": "crate", "kind": "wall", "material": "crate", "paint": { "pattern": "crate", "base": "#7a5a33", "a": "#8f6b3e", "b": "#4c3820" } },
+    { "id": 25, "key": "sandbags", "kind": "wall", "material": "sandbags", "paint": { "pattern": "sandbags", "base": "#00000000", "a": "#8c7c58", "b": "#5f533a" } },
+    { "id": 26, "key": "wreck", "kind": "wall", "material": "wreck", "paint": { "pattern": "wreck", "base": "#5a3b2a", "a": "#7a4e35", "b": "#2f221a" } },
+    { "id": 27, "key": "rock", "kind": "wall", "material": "rock", "paint": { "pattern": "rock", "base": "#00000000", "a": "#77766f", "b": "#55544e" } },
+    { "id": 28, "key": "wagon", "kind": "wall", "material": "metal_thin", "paint": { "pattern": "corrugated", "base": "#6b3a2a", "a": "#7d4633", "b": "#45261b" } },
+    { "id": 29, "key": "locker", "kind": "wall", "material": "metal_thin", "paint": { "pattern": "locker", "base": "#5f6a6f", "a": "#727e84", "b": "#3c4448" } },
+    { "id": 30, "key": "fuel_pump", "kind": "wall", "material": "wreck", "paint": { "pattern": "pump", "base": "#8a2f25", "a": "#c9c3b0", "b": "#3a1d18" } },
+    { "id": 31, "key": "barrel", "kind": "wall", "material": "wreck", "paint": { "pattern": "barrel", "base": "#00000000", "a": "#3e5a78", "b": "#26384b" } },
+
+    { "id": 32, "key": "bush", "kind": "vegetation", "vegetation": "bush", "paint": { "pattern": "bush", "base": "#00000000", "a": "#2e4d24", "b": "#3d6330" } },
+    { "id": 33, "key": "bush2", "kind": "vegetation", "vegetation": "bush", "paint": { "pattern": "bush", "base": "#00000000", "a": "#34522a", "b": "#476d36" } },
+    { "id": 34, "key": "debris", "kind": "decor", "paint": { "pattern": "debris", "base": "#00000000", "a": "#6b6760", "b": "#403d38" } },
+    { "id": 35, "key": "oil", "kind": "decor", "paint": { "pattern": "stain", "base": "#00000000", "a": "#1a1a1c", "b": "#232326" } },
+    { "id": 36, "key": "hazard", "kind": "decor", "paint": { "pattern": "hazard", "base": "#00000000", "a": "#b89a2a", "b": "#1d1d1d" } },
+    { "id": 37, "key": "stain_old", "kind": "decor", "paint": { "pattern": "stain", "base": "#00000000", "a": "#3a1f1a", "b": "#2c1714" } },
+    { "id": 38, "key": "manhole", "kind": "decor", "paint": { "pattern": "manhole", "base": "#00000000", "a": "#4a4b4d", "b": "#2a2b2d" } },
+    { "id": 39, "key": "grass_tuft", "kind": "decor", "paint": { "pattern": "tuft", "base": "#00000000", "a": "#56713e", "b": "#40592f" } }
+  ]
+}

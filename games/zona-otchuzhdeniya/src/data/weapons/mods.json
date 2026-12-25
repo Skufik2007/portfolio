@@ -1,0 +1,51 @@
+{
+  "comment": "Модули оружия. recoilPct — изменение отдачи в процентах (минус — меньше), ergonomics — прибавка эргономики, scope.lookAhead — дополнительный вынос камеры при прицеливании (доля экрана), scope.aimSpreadMult — множитель разброса при прицеливании. irLaser — инфракрасный лазер: луч виден только в ПНВ, бонус к стрельбе от бедра — только у стрелка с включённым ПНВ.",
+  "mods": [
+    { "id": "mz_fh_545",   "name": "Пламегаситель АК-545", "short": "ПГ", "w": 1, "h": 1, "weight": 0.05, "price": 1500, "rarity": 1, "mod": { "slot": "muzzle", "recoilPct": -3, "ergonomics": -1 } },
+    { "id": "mz_comp_545", "name": "ДТК «Штиль-545»", "short": "ДТК", "w": 1, "h": 1, "weight": 0.09, "price": 9000, "rarity": 2, "mod": { "slot": "muzzle", "recoilPct": -10, "ergonomics": -2 } },
+    { "id": "mz_supp_545", "name": "Глушитель ПБС-545", "short": "ПБС", "w": 2, "h": 1, "weight": 0.45, "price": 32000, "rarity": 4, "mod": { "slot": "muzzle", "recoilPct": -12, "ergonomics": -9, "suppressor": true, "velocityMult": 0.97, "lengthAdd": 7 } },
+    { "id": "mz_fh_762",   "name": "Пламегаситель АК-762", "short": "ПГ", "w": 1, "h": 1, "weight": 0.06, "price": 1600, "rarity": 1, "mod": { "slot": "muzzle", "recoilPct": -3, "ergonomics": -1 } },
+    { "id": "mz_comp_762", "name": "ДТК «Штиль-762»", "short": "ДТК", "w": 1, "h": 1, "weight": 0.1, "price": 9500, "rarity": 2, "mod": { "slot": "muzzle", "recoilPct": -10, "ergonomics": -2 } },
+    { "id": "mz_supp_762", "name": "Глушитель ПБС-762", "short": "ПБС", "w": 2, "h": 1, "weight": 0.5, "price": 34000, "rarity": 4, "mod": { "slot": "muzzle", "recoilPct": -12, "ergonomics": -9, "suppressor": true, "velocityMult": 0.97, "lengthAdd": 7 } },
+    { "id": "mz_fh_556",   "name": "Пламегаситель «Клетка»", "short": "ПГ", "w": 1, "h": 1, "weight": 0.05, "price": 1800, "rarity": 1, "mod": { "slot": "muzzle", "recoilPct": -4, "ergonomics": -1 } },
+    { "id": "mz_comp_556", "name": "Компенсатор «Клин-556»", "short": "Комп", "w": 1, "h": 1, "weight": 0.08, "price": 11000, "rarity": 3, "mod": { "slot": "muzzle", "recoilPct": -11, "ergonomics": -2 } },
+    { "id": "mz_supp_556", "name": "Глушитель «Тишина-556»", "short": "Глуш", "w": 2, "h": 1, "weight": 0.42, "price": 42000, "rarity": 4, "mod": { "slot": "muzzle", "recoilPct": -14, "ergonomics": -8, "suppressor": true, "velocityMult": 0.98, "lengthAdd": 7 } },
+    { "id": "mz_supp_9",   "name": "Глушитель 9 мм «Шёпот»", "short": "Глуш", "w": 2, "h": 1, "weight": 0.3, "price": 18000, "rarity": 3, "mod": { "slot": "muzzle", "recoilPct": -6, "ergonomics": -5, "suppressor": true, "velocityMult": 0.96, "lengthAdd": 6 } },
+    { "id": "mz_supp_54r", "name": "Глушитель «Филин-С»", "short": "Глуш", "w": 2, "h": 1, "weight": 0.6, "price": 36000, "rarity": 4, "mod": { "slot": "muzzle", "recoilPct": -8, "ergonomics": -8, "suppressor": true, "velocityMult": 0.97, "lengthAdd": 8 } },
+    { "id": "mz_comp_366", "name": "ДТК .366", "short": "ДТК", "w": 1, "h": 1, "weight": 0.1, "price": 7000, "rarity": 2, "mod": { "slot": "muzzle", "recoilPct": -8, "ergonomics": -2 } },
+
+    { "id": "hg_ak_wood", "name": "Цевьё АК деревянное", "short": "Цевьё", "w": 2, "h": 1, "weight": 0.2, "price": 900, "rarity": 1, "mod": { "slot": "handguard", "ergonomics": 0 } },
+    { "id": "hg_ak_rail", "name": "Цевьё АК с планками", "short": "Цевьё", "w": 2, "h": 1, "weight": 0.3, "price": 5200, "rarity": 2, "mod": { "slot": "handguard", "ergonomics": 3, "recoilPct": -1 } },
+    { "id": "hg_ak_tac",  "name": "Цевьё АК тактическое «Грань»", "short": "Цевьё", "w": 2, "h": 1, "weight": 0.28, "price": 8600, "rarity": 3, "mod": { "slot": "handguard", "ergonomics": 5, "recoilPct": -2 } },
+    { "id": "hg_556_std", "name": "Цевьё ШВ «Стандарт»", "short": "Цевьё", "w": 2, "h": 1, "weight": 0.25, "price": 1500, "rarity": 1, "mod": { "slot": "handguard", "ergonomics": 0 } },
+    { "id": "hg_556_mlok","name": "Цевьё ШВ модульное", "short": "Цевьё", "w": 2, "h": 1, "weight": 0.3, "price": 11500, "rarity": 3, "mod": { "slot": "handguard", "ergonomics": 6, "recoilPct": -2 } },
+
+    { "id": "gr_vert",  "name": "Рукоятка вертикальная", "short": "РВ", "w": 1, "h": 1, "weight": 0.1, "price": 3500, "rarity": 1, "mod": { "slot": "grip", "ergonomics": 4, "recoilPct": -3 } },
+    { "id": "gr_angle", "name": "Рукоятка угловая", "short": "РУ", "w": 1, "h": 1, "weight": 0.08, "price": 5600, "rarity": 2, "mod": { "slot": "grip", "ergonomics": 6, "recoilPct": -1 } },
+    { "id": "gr_tac",   "name": "Рукоятка тактическая «Упор»", "short": "Упор", "w": 1, "h": 1, "weight": 0.12, "price": 7800, "rarity": 3, "mod": { "slot": "grip", "ergonomics": 2, "recoilPct": -5 } },
+
+    { "id": "st_ak_wood", "name": "Приклад АК деревянный", "short": "Прикл", "w": 2, "h": 1, "weight": 0.5, "price": 1300, "rarity": 1, "mod": { "slot": "stock", "ergonomics": 0 } },
+    { "id": "st_ak_fold", "name": "Приклад АК складной", "short": "Прикл", "w": 2, "h": 1, "weight": 0.35, "price": 4600, "rarity": 2, "mod": { "slot": "stock", "ergonomics": 3, "recoilPct": 4 } },
+    { "id": "st_ak_tac",  "name": "Приклад АК тактический «Опора»", "short": "Прикл", "w": 2, "h": 1, "weight": 0.45, "price": 14500, "rarity": 3, "mod": { "slot": "stock", "ergonomics": -2, "recoilPct": -8 } },
+    { "id": "st_556_tele","name": "Приклад телескопический", "short": "Прикл", "w": 2, "h": 1, "weight": 0.25, "price": 2500, "rarity": 1, "mod": { "slot": "stock", "ergonomics": 0 } },
+    { "id": "st_556_prs", "name": "Приклад прецизионный", "short": "Прикл", "w": 2, "h": 1, "weight": 0.6, "price": 16500, "rarity": 4, "mod": { "slot": "stock", "ergonomics": -3, "recoilPct": -9 } },
+    { "id": "st_pp_fold", "name": "Приклад ПП-9 складной", "short": "Прикл", "w": 2, "h": 1, "weight": 0.25, "price": 1800, "rarity": 1, "mod": { "slot": "stock", "ergonomics": 0 } },
+    { "id": "st_mp5_a3",  "name": "Приклад MP5 выдвижной", "short": "Прикл", "w": 2, "h": 1, "weight": 0.3, "price": 3200, "rarity": 2, "mod": { "slot": "stock", "ergonomics": 2 } },
+    { "id": "st_mp5_a2",  "name": "Приклад MP5 постоянный", "short": "Прикл", "w": 2, "h": 1, "weight": 0.45, "price": 9800, "rarity": 3, "mod": { "slot": "stock", "ergonomics": -1, "recoilPct": -10 } },
+    { "id": "st_g36_fold","name": "Приклад G36 складной", "short": "Прикл", "w": 2, "h": 1, "weight": 0.35, "price": 4200, "rarity": 2, "mod": { "slot": "stock", "ergonomics": 0 } },
+    { "id": "st_sg_wood", "name": "Приклад ружья деревянный", "short": "Прикл", "w": 2, "h": 1, "weight": 0.6, "price": 1200, "rarity": 1, "mod": { "slot": "stock", "ergonomics": 0 } },
+    { "id": "st_vb_wood", "name": "Ложа «Филин» деревянная", "short": "Ложа", "w": 3, "h": 1, "weight": 0.9, "price": 2000, "rarity": 1, "mod": { "slot": "stock", "ergonomics": 0 } },
+    { "id": "st_vb_tac",  "name": "Ложа «Филин» тактическая", "short": "Ложа", "w": 3, "h": 1, "weight": 1.1, "price": 22500, "rarity": 4, "mod": { "slot": "stock", "ergonomics": 6, "recoilPct": -10 } },
+
+    { "id": "sc_dot",  "name": "Коллиматор «Точка»", "short": "Колл", "w": 1, "h": 1, "weight": 0.12, "price": 6200, "rarity": 2, "mod": { "slot": "scope", "ergonomics": -1, "scope": { "lookAhead": 0.08, "aimSpreadMult": 0.85 } } },
+    { "id": "sc_holo", "name": "Голографический прицел «Луч»", "short": "Голо", "w": 1, "h": 1, "weight": 0.3, "price": 12500, "rarity": 3, "mod": { "slot": "scope", "ergonomics": -2, "scope": { "lookAhead": 0.1, "aimSpreadMult": 0.78 } } },
+    { "id": "sc_po4",  "name": "Оптический прицел ПО-4х", "short": "4х", "w": 2, "h": 1, "weight": 0.5, "price": 18500, "rarity": 3, "mod": { "slot": "scope", "ergonomics": -4, "scope": { "lookAhead": 0.35, "aimSpreadMult": 0.68 } } },
+    { "id": "sc_8x",   "name": "Оптика «Орёл-8х»", "short": "8х", "w": 2, "h": 1, "weight": 0.7, "price": 39000, "rarity": 4, "mod": { "slot": "scope", "ergonomics": -6, "scope": { "lookAhead": 0.62, "aimSpreadMult": 0.5 } } },
+
+    { "id": "tac_light",   "name": "Фонарь тактический «Луч-2»", "short": "Фон", "w": 1, "h": 1, "weight": 0.12, "price": 4200, "rarity": 1, "mod": { "slot": "tactical", "flashlight": true } },
+    { "id": "tac_laser",   "name": "ЛЦУ «Игла»", "short": "ЛЦУ", "w": 1, "h": 1, "weight": 0.1, "price": 9200, "rarity": 3, "mod": { "slot": "tactical", "laser": true } },
+    { "id": "tac_combo",   "name": "Блок фонарь + ЛЦУ «Тандем»", "short": "Тан", "w": 1, "h": 1, "weight": 0.2, "price": 16500, "rarity": 4, "mod": { "slot": "tactical", "flashlight": true, "laser": true, "ergonomics": -1 } },
+    { "id": "tac_light_p", "name": "Пистолетный фонарь «Искра»", "short": "Фон", "w": 1, "h": 1, "weight": 0.08, "price": 3200, "rarity": 2, "mod": { "slot": "tactical", "flashlight": true } },
+    { "id": "tac_ir",      "name": "ИК-целеуказатель «Ночник» (луч виден в ПНВ)", "short": "ИК", "w": 1, "h": 1, "weight": 0.15, "price": 28000, "rarity": 4, "mod": { "slot": "tactical", "irLaser": true } }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "comment": "Скорости в м/с (1 м = 1 тайл = 32 px). Вес в кг.",
+  "radius": 0.36,
+  "speeds": {
+    "walk": 2.9,
+    "sprint": 5.0,
+    "crouch": 1.45,
+    "prone": 0.6,
+    "aimMult": 0.62,
+    "backwardMult": 0.78,
+    "strafeMult": 0.92,
+    "actionMult": 0.5,
+    "legBrokenMult": 0.6,
+    "legBlackMult": 0.55,
+    "accel": 14,
+    "turnRateDeg": 900,
+    "aimTurnRateDeg": 420
+  },
+  "stamina": {
+    "legsMax": 100,
+    "armsMax": 100,
+    "sprintDrain": 11,
+    "legsRegen": 7,
+    "legsRegenStill": 11,
+    "legsExhaustedRecover": 25,
+    "armsAimDrainBase": 3.2,
+    "armsAimDrainPerWeightKg": 0.7,
+    "armsRegen": 9,
+    "armsExhaustedRecover": 30,
+    "breathSoundInterval": 1.4,
+    "jumpCost": 12
+  },
+  "weight": {
+    "lightOverload": 70,
+    "heavyOverload": 95,
+    "critical": 120,
+    "lightSpeedMult": 0.86,
+    "heavySpeedMult": 0.62,
+    "criticalSpeedMult": 0.3,
+    "lightStaminaMult": 1.45,
+    "heavyStaminaMult": 2.4,
+    "noisePerKg": 0.008,
+    "strengthBonusPerLevel": 0.006
+  },
+  "camera": {
+    "lookAhead": 0.18,
+    "aimLookAhead": 0.42,
+    "scopeLookAheadBonus": 0.25,
+    "lerp": 0.12,
+    "zoom": 1.0
+  },
+  "footsteps": {
+    "strideMeters": 1.35,
+    "sprintStrideMeters": 1.9,
+    "crouchStrideMeters": 1.0
+  }
+}

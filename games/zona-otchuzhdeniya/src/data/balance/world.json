@@ -1,0 +1,43 @@
+{
+  "tileSize": 32,
+  "comment": "1 тайл = 1 метр = 32 px. penResist — минимальное пробитие патрона, чтобы пройти материал; damageLoss — доля потерянного урона/пробития при прохождении; ricochet — базовый шанс рикошета при остром угле.",
+  "materials": {
+    "concrete":    { "name": "бетон",            "solid": true, "opaque": true,  "penResist": 999, "damageLoss": 1,    "ricochet": 0.2,  "impact": "concrete", "soundDamp": 0.45 },
+    "rock":        { "name": "камень",           "solid": true, "opaque": true,  "penResist": 999, "damageLoss": 1,    "ricochet": 0.25, "impact": "concrete", "soundDamp": 0.5 },
+    "brick":       { "name": "кирпич",           "solid": true, "opaque": true,  "penResist": 46,  "damageLoss": 0.55, "ricochet": 0.08, "impact": "concrete", "soundDamp": 0.55 },
+    "wood":        { "name": "дерево",           "solid": true, "opaque": true,  "penResist": 9,   "damageLoss": 0.22, "ricochet": 0,    "impact": "wood",     "soundDamp": 0.75 },
+    "crate":       { "name": "ящики",            "solid": true, "opaque": true,  "penResist": 15,  "damageLoss": 0.3,  "ricochet": 0,    "impact": "wood",     "soundDamp": 0.8 },
+    "metal_thin":  { "name": "тонкий металл",    "solid": true, "opaque": true,  "penResist": 24,  "damageLoss": 0.35, "ricochet": 0.35, "impact": "metal",    "soundDamp": 0.7 },
+    "metal_thick": { "name": "толстый металл",   "solid": true, "opaque": true,  "penResist": 999, "damageLoss": 1,    "ricochet": 0.55, "impact": "metal",    "soundDamp": 0.6 },
+    "glass":       { "name": "стекло",           "solid": true, "opaque": false, "penResist": 0,   "damageLoss": 0.05, "ricochet": 0,    "impact": "glass",    "soundDamp": 0.85 },
+    "chain":       { "name": "сетка-рабица",     "solid": true, "opaque": false, "penResist": 0,   "damageLoss": 0.02, "ricochet": 0.05, "impact": "metal",    "soundDamp": 1.0, "passChance": 0.9 },
+    "tree":        { "name": "ствол дерева",     "solid": true, "opaque": true,  "penResist": 999, "damageLoss": 1,    "ricochet": 0,    "impact": "wood",     "soundDamp": 0.9 },
+    "sandbags":    { "name": "мешки с песком",   "solid": true, "opaque": false, "penResist": 999, "damageLoss": 1,    "ricochet": 0,    "impact": "dirt",     "soundDamp": 0.95, "lowCover": true },
+    "wreck":       { "name": "остов/бочка",      "solid": true, "opaque": false, "penResist": 30,  "damageLoss": 0.5,  "ricochet": 0.4,  "impact": "metal",    "soundDamp": 0.95, "lowCover": true },
+    "door_wood":   { "name": "деревянная дверь", "solid": true, "opaque": true,  "penResist": 7,   "damageLoss": 0.2,  "ricochet": 0,    "impact": "wood",     "soundDamp": 0.7 },
+    "door_metal":  { "name": "стальная дверь",   "solid": true, "opaque": true,  "penResist": 34,  "damageLoss": 0.45, "ricochet": 0.35, "impact": "metal",    "soundDamp": 0.55 }
+  },
+  "surfaces": {
+    "grass":    { "name": "трава",    "noise": 0.7,  "speed": 1.0 },
+    "dirt":     { "name": "грунт",    "noise": 0.8,  "speed": 1.0 },
+    "gravel":   { "name": "гравий",   "noise": 1.3,  "speed": 0.97 },
+    "asphalt":  { "name": "асфальт",  "noise": 0.95, "speed": 1.0 },
+    "concrete": { "name": "бетон",    "noise": 1.0,  "speed": 1.0 },
+    "wood":     { "name": "доски",    "noise": 1.15, "speed": 1.0 },
+    "metal":    { "name": "металл",   "noise": 1.55, "speed": 1.0 },
+    "water":    { "name": "вода",     "noise": 1.6,  "speed": 0.68 },
+    "tile":     { "name": "плитка",   "noise": 1.05, "speed": 1.0 },
+    "sand":     { "name": "песок",    "noise": 0.75, "speed": 0.9 },
+    "linoleum": { "name": "линолеум", "noise": 0.9,  "speed": 1.0 }
+  },
+  "vegetation": {
+    "bush": { "name": "кусты", "opaque": true, "speedMult": 0.78, "rustleRadius": 7 }
+  },
+  "doors": {
+    "openTime": 0.35,
+    "unlockTime": 2.0,
+    "breachKickTime": 1.2,
+    "soundRadius": 12,
+    "unlockSoundRadius": 5
+  }
+}

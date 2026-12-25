@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet"><style>*{margin:0;padding:0;box-sizing:border-box}
+body{width:1500px;height:1000px;overflow:hidden;font-family:Manrope,sans-serif}
+.slide{position:relative;width:1500px;height:1000px;overflow:hidden;color:#e9edf3;
+ background:radial-gradient(900px 600px at 85% 10%,color-mix(in srgb,var(--a) 35%,transparent),transparent 70%),radial-gradient(700px 500px at 0% 100%,color-mix(in srgb,var(--a) 18%,transparent),transparent 70%),#10131a}
+.slide:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:26px 26px}
+.head{position:absolute;left:60px;top:58px;width:640px}
+.tag{display:inline-block;background:var(--a);color:#fff;font-weight:700;font-size:15px;padding:8px 16px;border-radius:30px}
+h1{font-size:54px;line-height:1.05;font-weight:800;letter-spacing:-1.5px;margin:22px 0 16px}
+.head p{font-size:18px;line-height:1.5;color:#aab3c2}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);border-radius:10px;padding:7px 13px;font-size:14px;font-weight:600}
+.win{position:absolute;background:#1b1f29;border:1px solid #2c3240;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.bar{height:38px;background:#232835;display:flex;align-items:center;gap:7px;padding:0 14px;border-bottom:1px solid #2c3240}
+.bar i{width:12px;height:12px;border-radius:50%;background:#ff5f57}
+.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
+.bar span{margin-left:12px;font-size:13px;color:#8d96a8;font-weight:600}
+.x1{right:50px;top:60px;width:720px;height:520px;background:#fff}
+.c1{left:50px;top:500px;width:800px;height:450px;z-index:2}
+.x1 .bar,.wide .bar{background:#1e6e43;border-color:#1e6e43}
+.x1 .bar span,.wide .bar span{color:#e5f3ea}
+.code{display:flex;font-family:"JetBrains Mono",monospace;font-size:14.5px;line-height:1.62;padding:16px 0}
+.code pre{white-space:pre;color:#d6dbe5}
+.code .ln{color:#4c5468;text-align:right;padding:0 18px 0 16px;user-select:none}
+.kw{color:#c792ea;font-style:normal}.st{color:#c3e88d;font-style:normal}.cm{color:#6a7590}.nu{color:#f78c6c;font-style:normal}.fn{color:#82aaff;font-style:normal}
+.xl{background:#fff;color:#1d2430;font-size:13.5px;height:calc(100% - 38px);position:relative;overflow:hidden}
+.xl table{border-collapse:collapse;table-layout:fixed}
+.xl td,.xl th{border:1px solid #dde1e6;padding:6px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:30px}
+.xl .cl td,.xl .cl th{background:#f2f4f6;color:#6b7380;font-weight:600;text-align:center;font-size:12px;height:24px}
+.xl .rn{width:40px;background:#f2f4f6;color:#6b7380;text-align:center;font-size:12px}
+.xl tr.h td:not(.rn){color:#fff;font-weight:700}
+.xl tr:nth-child(odd):not(.h):not(.cl) td:not(.rn){background:#f8fafc}
+.xf{position:absolute;left:0;right:0;bottom:0;height:34px;background:#f2f4f6;border-top:1px solid #dde1e6;display:flex;justify-content:space-between;align-items:center;padding:0 14px;font-size:12.5px;color:#6b7380}
+.tabs{display:flex;gap:4px}
+.tabs span{padding:6px 14px}
+.tabs span.on{background:#fff;color:#1e6e43;font-weight:700;border-bottom:2px solid #1e6e43}
+.full .lbl{position:absolute;left:60px;top:44px;font-size:24px;font-weight:700;max-width:1380px}
+.full .lbl:before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--a);margin-right:14px;vertical-align:2px}
+.full>.win{left:60px;right:60px;top:110px;bottom:50px}
+.two{position:absolute;left:60px;right:60px;top:110px;bottom:50px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.two>.win{position:relative}
+.term{font-family:"JetBrains Mono",monospace;font-size:14.5px;line-height:1.7;color:#cfd6e2;padding:18px 20px;white-space:pre;background:#0e1117;height:calc(100% - 38px)}
+.term .pr{color:#5fb3ff;font-weight:600}.term .ok{color:#7ee787;font-weight:600}
+.json{font-family:"JetBrains Mono",monospace;font-size:13.5px;line-height:1.6;color:#c3e88d;padding:18px 20px;white-space:pre-wrap;word-break:break-all}
+.chart{display:block;width:100%;height:calc(100% - 38px);object-fit:contain;background:#fff}
+</style></head><body><div class="slide full" style="--a:#e0523f"><div class="lbl">Второй лист: 582 сезона хоккейных команд со всех страниц поисковой формы</div><div class="win wide"><div class="bar"><i></i><i></i><i></i><span>ajax_data.xlsx — Excel</span></div><div class="xl"><table><tr class="cl"><td class="rn"></td><th style="width:420px">A</th><th style="width:130px">B</th><th style="width:140px">C</th><th style="width:160px">D</th><th style="width:130px">E</th><th style="width:150px">F</th><th style="width:170px">G</th></tr><tr class="h"><td class='rn'>1</td><td style=background:#1F4E78>Команда</td><td style=background:#1F4E78>Сезон</td><td style=background:#1F4E78>Победы</td><td style=background:#1F4E78>Поражения</td><td style=background:#1F4E78>% побед</td><td style=background:#1F4E78>Забито</td><td style=background:#1F4E78>Пропущено</td></tr><tr><td class='rn'>2</td><td>Boston Bruins</td><td>1990</td><td>44</td><td>24</td><td>0.55</td><td>299</td><td>264</td></tr><tr><td class='rn'>3</td><td>Buffalo Sabres</td><td>1990</td><td>31</td><td>30</td><td>0.388</td><td>292</td><td>278</td></tr><tr><td class='rn'>4</td><td>Calgary Flames</td><td>1990</td><td>46</td><td>26</td><td>0.575</td><td>344</td><td>263</td></tr><tr><td class='rn'>5</td><td>Chicago Blackhawks</td><td>1990</td><td>49</td><td>23</td><td>0.613</td><td>284</td><td>211</td></tr><tr><td class='rn'>6</td><td>Detroit Red Wings</td><td>1990</td><td>34</td><td>38</td><td>0.425</td><td>273</td><td>298</td></tr><tr><td class='rn'>7</td><td>Edmonton Oilers</td><td>1990</td><td>37</td><td>37</td><td>0.463</td><td>272</td><td>272</td></tr><tr><td class='rn'>8</td><td>Hartford Whalers</td><td>1990</td><td>31</td><td>38</td><td>0.388</td><td>238</td><td>276</td></tr><tr><td class='rn'>9</td><td>Los Angeles Kings</td><td>1990</td><td>46</td><td>24</td><td>0.575</td><td>340</td><td>254</td></tr><tr><td class='rn'>10</td><td>Minnesota North Stars</td><td>1990</td><td>27</td><td>39</td><td>0.338</td><td>256</td><td>266</td></tr><tr><td class='rn'>11</td><td>Montreal Canadiens</td><td>1990</td><td>39</td><td>30</td><td>0.487</td><td>273</td><td>249</td></tr><tr><td class='rn'>12</td><td>New Jersey Devils</td><td>1990</td><td>32</td><td>33</td><td>0.4</td><td>272</td><td>264</td></tr><tr><td class='rn'>13</td><td>New York Islanders</td><td>1990</td><td>25</td><td>45</td><td>0.312</td><td>223</td><td>290</td></tr><tr><td class='rn'>14</td><td>New York Rangers</td><td>1990</td><td>36</td><td>31</td><td>0.45</td><td>297</td><td>265</td></tr><tr><td class='rn'>15</td><td>Philadelphia Flyers</td><td>1990</td><td>33</td><td>37</td><td>0.412</td><td>252</td><td>267</td></tr><tr><td class='rn'>16</td><td>Pittsburgh Penguins</td><td>1990</td><td>41</td><td>33</td><td>0.512</td><td>342</td><td>305</td></tr><tr><td class='rn'>17</td><td>Quebec Nordiques</td><td>1990</td><td>16</td><td>50</td><td>0.2</td><td>236</td><td>354</td></tr><tr><td class='rn'>18</td><td>St. Louis Blues</td><td>1990</td><td>47</td><td>22</td><td>0.588</td><td>310</td><td>250</td></tr><tr><td class='rn'>19</td><td>Toronto Maple Leafs</td><td>1990</td><td>23</td><td>46</td><td>0.287</td><td>241</td><td>318</td></tr><tr><td class='rn'>20</td><td>Vancouver Canucks</td><td>1990</td><td>28</td><td>43</td><td>0.35</td><td>243</td><td>315</td></tr><tr><td class='rn'>21</td><td>Washington Capitals</td><td>1990</td><td>37</td><td>36</td><td>0.463</td><td>258</td><td>258</td></tr><tr><td class='rn'>22</td><td>Winnipeg Jets</td><td>1990</td><td>26</td><td>43</td><td>0.325</td><td>260</td><td>288</td></tr><tr><td class='rn'>23</td><td>Boston Bruins</td><td>1991</td><td>36</td><td>32</td><td>0.45</td><td>270</td><td>275</td></tr></table><div class="xf"><div class="tabs"><span class="on">Хоккейные команды</span><span class="">Оскар 2010-2015</span><span class="">Топ по наградам</span></div><span>582 строки</span></div></div></div></div></body></html>

@@ -1,0 +1,20 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="SnowTD.uss" />
+    <Style src="AlliesHud.uss" />
+    <ui:VisualElement class="hud" picking-mode="Ignore">
+        <ui:VisualElement name="bubbles" class="bubbles" picking-mode="Ignore" />
+        <ui:VisualElement name="squad" class="hud-panel squad">
+            <ui:VisualElement class="squad-head" picking-mode="Ignore">
+                <ui:Label name="squad-title" text="Отряд" class="squad-title" picking-mode="Ignore" />
+                <ui:Label name="squad-hint" text="[V] приказы" class="squad-hint" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="members" class="members" />
+            <ui:VisualElement name="orders" class="orders" />
+            <ui:Label name="pick-hint" text="" class="pick-hint" picking-mode="Ignore" />
+            <ui:Label text="Рация" name="radio-title" class="radio-title" picking-mode="Ignore" />
+            <ui:VisualElement name="radio" class="radio" />
+            <ui:Label text="Арсенал" name="arsenal-title" class="radio-title" picking-mode="Ignore" />
+            <ui:VisualElement name="arsenal" class="radio" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,91 @@
+<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet"><style>*{margin:0;padding:0;box-sizing:border-box}
+body{width:1500px;height:1000px;overflow:hidden;font-family:Manrope,sans-serif}
+.slide{position:relative;width:1500px;height:1000px;overflow:hidden;color:#e9edf3;
+ background:radial-gradient(900px 600px at 85% 10%,color-mix(in srgb,var(--a) 35%,transparent),transparent 70%),radial-gradient(700px 500px at 0% 100%,color-mix(in srgb,var(--a) 18%,transparent),transparent 70%),#10131a}
+.slide:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:26px 26px}
+.head{position:absolute;left:60px;top:58px;width:640px}
+.tag{display:inline-block;background:var(--a);color:#fff;font-weight:700;font-size:15px;padding:8px 16px;border-radius:30px}
+h1{font-size:54px;line-height:1.05;font-weight:800;letter-spacing:-1.5px;margin:22px 0 16px}
+.head p{font-size:18px;line-height:1.5;color:#aab3c2}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);border-radius:10px;padding:7px 13px;font-size:14px;font-weight:600}
+.win{position:absolute;background:#1b1f29;border:1px solid #2c3240;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.bar{height:38px;background:#232835;display:flex;align-items:center;gap:7px;padding:0 14px;border-bottom:1px solid #2c3240}
+.bar i{width:12px;height:12px;border-radius:50%;background:#ff5f57}
+.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
+.bar span{margin-left:12px;font-size:13px;color:#8d96a8;font-weight:600}
+.x1{right:50px;top:60px;width:720px;height:520px;background:#fff}
+.c1{left:50px;top:500px;width:800px;height:450px;z-index:2}
+.x1 .bar,.wide .bar{background:#1e6e43;border-color:#1e6e43}
+.x1 .bar span,.wide .bar span{color:#e5f3ea}
+.code{display:flex;font-family:"JetBrains Mono",monospace;font-size:14.5px;line-height:1.62;padding:16px 0}
+.code pre{white-space:pre;color:#d6dbe5}
+.code .ln{color:#4c5468;text-align:right;padding:0 18px 0 16px;user-select:none}
+.kw{color:#c792ea;font-style:normal}.st{color:#c3e88d;font-style:normal}.cm{color:#6a7590}.nu{color:#f78c6c;font-style:normal}.fn{color:#82aaff;font-style:normal}
+.xl{background:#fff;color:#1d2430;font-size:13.5px;height:calc(100% - 38px);position:relative;overflow:hidden}
+.xl table{border-collapse:collapse;table-layout:fixed}
+.xl td,.xl th{border:1px solid #dde1e6;padding:6px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:30px}
+.xl .cl td,.xl .cl th{background:#f2f4f6;color:#6b7380;font-weight:600;text-align:center;font-size:12px;height:24px}
+.xl .rn{width:40px;background:#f2f4f6;color:#6b7380;text-align:center;font-size:12px}
+.xl tr.h td:not(.rn){color:#fff;font-weight:700}
+.xl tr:nth-child(odd):not(.h):not(.cl) td:not(.rn){background:#f8fafc}
+.xf{position:absolute;left:0;right:0;bottom:0;height:34px;background:#f2f4f6;border-top:1px solid #dde1e6;display:flex;justify-content:space-between;align-items:center;padding:0 14px;font-size:12.5px;color:#6b7380}
+.tabs{display:flex;gap:4px}
+.tabs span{padding:6px 14px}
+.tabs span.on{background:#fff;color:#1e6e43;font-weight:700;border-bottom:2px solid #1e6e43}
+.full .lbl{position:absolute;left:60px;top:44px;font-size:24px;font-weight:700;max-width:1380px}
+.full .lbl:before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--a);margin-right:14px;vertical-align:2px}
+.full>.win{left:60px;right:60px;top:110px;bottom:50px}
+.two{position:absolute;left:60px;right:60px;top:110px;bottom:50px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.two>.win{position:relative}
+.term{font-family:"JetBrains Mono",monospace;font-size:14.5px;line-height:1.7;color:#cfd6e2;padding:18px 20px;white-space:pre;background:#0e1117;height:calc(100% - 38px)}
+.term .pr{color:#5fb3ff;font-weight:600}.term .ok{color:#7ee787;font-weight:600}
+.json{font-family:"JetBrains Mono",monospace;font-size:13.5px;line-height:1.6;color:#c3e88d;padding:18px 20px;white-space:pre-wrap;word-break:break-all}
+.chart{display:block;width:100%;height:calc(100% - 38px);object-fit:contain;background:#fff}
+</style></head><body><div class="slide" style="--a:#e0523f">
+<div class="head"><div class="tag">Динамические сайты и формы</div><h1>Парсер AJAX-сайта<br>и поисковой формы</h1><p>Данные подгружаются скриптами и через форму поиска с пагинацией. Парсер вызывает запросы напрямую и собирает всё в одну книгу Excel</p><div class="chips"><span>AJAX</span><span>формы и пагинация</span><span>Excel + диаграмма</span><span>669 записей</span></div></div>
+<div class="stage"><div class="win c1"><div class="bar"><i></i><i></i><i></i><span>ajax_parser.py</span></div><div class="code"><pre class="ln">22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44</pre><pre><i class="kw">def</i> <i class="fn">films</i>():
+    rows = []
+    <i class="kw">for</i> year <i class="kw">in</i> <i class="kw">range</i>(<i class="nu">2010</i>, <i class="nu">2016</i>):
+        <i class="kw">for</i> f <i class="kw">in</i> s.<i class="fn">get</i>(<i class="st">f&quot;{BASE}/ajax-javascript/&quot;</i>, params={<i class="st">&quot;ajax&quot;</i>: <i class="st">&quot;true&quot;</i>, <i class="st">&quot;year&quot;</i>: year}, timeout=<i class="nu">20</i>).<i class="fn">json</i>():
+            rows.<i class="fn">append</i>([year, f[<i class="st">&quot;title&quot;</i>].<i class="fn">strip</i>(), f[<i class="st">&quot;nominations&quot;</i>], f[<i class="st">&quot;awards&quot;</i>], <i class="st">&quot;да&quot;</i> <i class="kw">if</i> f.<i class="fn">get</i>(<i class="st">&quot;best_picture&quot;</i>) <i class="kw">else</i> <i class="st">&quot;&quot;</i>])
+        <i class="kw">print</i>(<i class="st">f&quot;films {year}: {len(rows)}&quot;</i>)
+    <i class="kw">return</i> rows
+
+
+<i class="kw">def</i> <i class="fn">hockey</i>(query=<i class="st">&quot;&quot;</i>):
+    rows, page = [], <i class="nu">1</i>
+    <i class="kw">while</i> <i class="kw">True</i>:
+        doc = html.<i class="fn">fromstring</i>(s.<i class="fn">get</i>(<i class="st">f&quot;{BASE}/forms/&quot;</i>, params={<i class="st">&quot;q&quot;</i>: query, <i class="st">&quot;page_num&quot;</i>: page, <i class="st">&quot;per_page&quot;</i>: <i class="nu">100</i>}, timeout=<i class="nu">20</i>).text)
+        trs = doc.<i class="fn">xpath</i>(<i class="st">&quot;//tr[@class=&#x27;team&#x27;]&quot;</i>)
+        <i class="kw">if</i> <i class="kw">not</i> trs:
+            <i class="kw">return</i> rows
+        <i class="kw">for</i> tr <i class="kw">in</i> trs:
+            cell = <i class="kw">lambda</i> c: tr.<i class="fn">xpath</i>(<i class="st">f&quot;string(td[contains(concat(&#x27; &#x27;, @class, &#x27; &#x27;), &#x27; {c} &#x27;)])&quot;</i>).<i class="fn">strip</i>()  <i class="cm"># noqa: E731</i>
+            rows.<i class="fn">append</i>([<i class="fn">cell</i>(<i class="st">&quot;name&quot;</i>), <i class="kw">int</i>(<i class="fn">cell</i>(<i class="st">&quot;year&quot;</i>)), <i class="kw">int</i>(<i class="fn">cell</i>(<i class="st">&quot;wins&quot;</i>)), <i class="kw">int</i>(<i class="fn">cell</i>(<i class="st">&quot;losses&quot;</i>)),
+                         <i class="kw">float</i>(<i class="fn">cell</i>(<i class="st">&quot;pct&quot;</i>) <i class="kw">or</i> <i class="nu">0</i>), <i class="kw">int</i>(<i class="fn">cell</i>(<i class="st">&quot;gf&quot;</i>)), <i class="kw">int</i>(<i class="fn">cell</i>(<i class="st">&quot;ga&quot;</i>))])
+        <i class="kw">print</i>(<i class="st">f&quot;hockey page {page}: {len(rows)}&quot;</i>)
+        page += <i class="nu">1</i>
+</pre></div></div><div class="win x1"><div class="bar"><i></i><i></i><i></i><span>ajax_data.xlsx — Excel</span></div><div class="xl"><table><tr class="cl"><td class="rn"></td><th style="width:60px">A</th><th style="width:330px">B</th><th style="width:110px">C</th><th style="width:90px">D</th><th style="width:120px">E</th></tr><tr class="h"><td class='rn'>1</td><td style=background:#C00000>Год</td><td style=background:#C00000>Фильм</td><td style=background:#C00000>Номинаций</td><td style=background:#C00000>Наград</td><td style=background:#C00000>Лучший фильм</td></tr><tr><td class='rn'>2</td><td>2010</td><td>The King&#x27;s Speech</td><td>12</td><td>4</td><td>да</td></tr><tr><td class='rn'>3</td><td>2010</td><td>Inception</td><td>8</td><td>4</td><td></td></tr><tr><td class='rn'>4</td><td>2010</td><td>The Social Network</td><td>8</td><td>3</td><td></td></tr><tr><td class='rn'>5</td><td>2010</td><td>The Fighter</td><td>7</td><td>2</td><td></td></tr><tr><td class='rn'>6</td><td>2010</td><td>Toy Story 3</td><td>5</td><td>2</td><td></td></tr><tr><td class='rn'>7</td><td>2010</td><td>Alice in Wonderland</td><td>3</td><td>2</td><td></td></tr><tr><td class='rn'>8</td><td>2010</td><td>Black Swan</td><td>5</td><td>1</td><td></td></tr><tr><td class='rn'>9</td><td>2010</td><td>In a Better World</td><td>1</td><td>1</td><td></td></tr><tr><td class='rn'>10</td><td>2010</td><td>The Lost Thing</td><td>1</td><td>1</td><td></td></tr><tr><td class='rn'>11</td><td>2010</td><td>God of Love</td><td>1</td><td>1</td><td></td></tr><tr><td class='rn'>12</td><td>2010</td><td>The Wolfman</td><td>1</td><td>1</td><td></td></tr><tr><td class='rn'>13</td><td>2010</td><td>Strangers No More</td><td>1</td><td>1</td><td></td></tr><tr><td class='rn'>14</td><td>2010</td><td>Inside Job</td><td>1</td><td>1</td><td></td></tr><tr><td class='rn'>15</td><td>2011</td><td>The Artist</td><td>10</td><td>5</td><td>да</td></tr></table><div class="xf"><div class="tabs"><span class="on">Оскар 2010-2015</span><span class="">Хоккейные команды</span><span class="">Топ по наградам</span></div><span>87 строк</span></div></div></div></div></div></body></html>

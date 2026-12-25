@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Контейнеровоз: варианты</title>
+<style>
+  body { margin: 0; background: #12151a; color: #cfd6dc; font: 13px "Segoe UI", sans-serif; }
+  h1 { font-size: 17px; margin: 18px 24px 4px; color: #fff; }
+  .sub { margin: 0 24px 10px; color: #8b95a0; max-width: 1100px; }
+  .bar { margin: 0 24px 12px; display: flex; gap: 18px; flex-wrap: wrap; }
+  label { color: #aab3bd; cursor: pointer; }
+  .row { display: flex; flex-wrap: wrap; gap: 14px; margin: 0 24px 16px; }
+  .card { background: #1a1e24; border: 1px solid #2c333c; border-radius: 10px; overflow: hidden; width: 760px; max-width: 100%; }
+  .card h2 { margin: 10px 14px 0; font-size: 15px; color: #fff; }
+  .card p { margin: 4px 14px 12px; color: #9aa6b0; line-height: 1.45; }
+  canvas { display: block; width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<h1>Мини-босс «Контейнеровоз»: три варианта модели</h1>
+<p class="sub">Масштаб 1:1, как в игре: корабль 650×190 стоит в канале шириной 275 px, сверху и снизу набережные. Для сравнения внизу стоит Mk.III. Сверху ездит танк игрока: башни наводятся на него и стреляют по очереди, а кран снимает контейнер с палубы и роняет его на набережную (красная рамка = место падения, ~1,2 с). Скажи букву, и я перенесу модель в игру.</p>
+<div class="bar">
+  <label><input type="checkbox" id="weak" checked> Показать слабые места и цели</label>
+  <label><input type="checkbox" id="anim" checked> Анимация</label>
+</div>
+<div class="row" id="cards"></div>
+<script>
+"use strict";
+const TAU = Math.PI * 2;
+const OL = "#101317";
+const CW = 760, CHh = 420, MID = 210, QUAY = 72, CANAL = 275;
+const SX = 380; // центр корабля
+const TOPQ = MID - CANAL / 2 - QUAY / 2; // середина верхней набережной (в мире)
+let X;
+
+function rr(x, y, w, h, r) { X.beginPath(); X.roundRect(x, y, w, h, r); }
+function fs(fill, stroke, lw = 1.5) {
+  if (fill) { X.fillStyle = fill; X.fill(); }
+  if (stroke) { X.strokeStyle = stroke; X.lineWidth = lw; X.stroke(); }
+}
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const ease = (u) => u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+
+// контейнер по центру (x, y); tier 2 — второй ярус: тень и светлая кромка
+function box(x, y, w, h, col, tier = 1) {
+  if (tier === 2) { X.fillStyle = "rgba(0,0,0,.4)"; X.fillRect(x - w / 2 + 5, y - h / 2 + 5, w, h); }
+  rr(x - w / 2, y - h / 2, w, h, 1.5); fs(col, OL, 1.5);
+  X.strokeStyle = "rgba(0,0,0,.26)"; X.lineWidth = 1.2;
+  if (h > w) for (let k = y - h / 2 + 5; k < y + h / 2; k += 5) { X.beginPath(); X.moveTo(x - w / 2 + 2, k); X.lineTo(x + w / 2 - 2, k); X.stroke(); }
+  else for (let k = x - w / 2 + 5; k < x + w / 2; k += 5) { X.beginPath(); X.moveTo(k, y - h / 2 + 2); X.lineTo(k, y + h / 2 - 2); X.stroke(); }
+  X.fillStyle = "rgba(255,255,255,.14)"; X.fillRect(x - w / 2 + 1, y - h / 2 + 1, w - 2, 2.5); X.fillRect(x - w / 2 + 1, y - h / 2 + 1, 2.5, h - 2);
+  if (tier === 2) { X.fillStyle = "rgba(255,255,255,.1)"; X.fillRect(x - w / 2, y - h / 2, w, h); }
+}
+
+// башня: style "single" — один длинный ствол, "twin" — спарка, "heavy" — толстая спарка
+function turret(x, y, aim, rec, style, col = "#59626b") {
+  X.save(); X.translate(x, y); X.rotate(aim);
+  const R = style === "heavy" ? 27 : style === "single" ? 25 : 21;
+  X.fillStyle = "rgba(0,0,0,.35)"; X.beginPath(); X.arc(4, 5, R + 2, 0, TAU); X.fill();
+  if (style === "single") { rr(-4 - rec, -5, 78, 10, 2); fs("#2f353b", OL, 1.5); X.fillStyle = "#14171a"; X.fillRect(68 - rec, -6.5, 8, 13); }
+  else {
+    const off = style === "heavy" ? 8 : 6.5, th = style === "heavy" ? 8 : 6, L = style === "heavy" ? 66 : 54;
+    for (const s of [-1, 1]) { rr(-4 - rec, s * off - th / 2, L, th, 2); fs("#2f353b", OL, 1.5); X.fillStyle = "#14171a"; X.fillRect(L - 9 - rec, s * off - th / 2 - 1.5, 6, th + 3); }
+  }
+  X.beginPath(); X.arc(0, 0, R, 0, TAU); fs(col, OL, 2);
+  // щит башни: светлая грань сверху слева
+  X.beginPath(); X.arc(0, 0, R - 5, Math.PI * 0.95, Math.PI * 1.6); X.strokeStyle = "rgba(255,255,255,.18)"; X.lineWidth = 3; X.stroke();
+  rr(-R + 6, -6, 12, 12, 2); fs("rgba(0,0,0,.28)");
+  X.restore();
+}
+function smoke(x, y, t, n = 5) {
+  for (let i = 0; i < n; i++) {
+    const k = (t * 0.35 + i / n) % 1;
+    X.fillStyle = `rgba(60,62,66,${0.45 * (1 - k)})`;
+    X.beginPath(); X.arc(x - k * 120, y + Math.sin(i * 3 + t) * 6 - k * 10, 10 + k * 22, 0, TAU); X.fill();
+  }
+}
+function wake(t) {
+  for (let i = 0; i < 5; i++) {
+    const k = (t * 0.6 + i / 5) % 1;
+    X.strokeStyle = `rgba(210,235,255,${0.25 * (1 - k)})`; X.lineWidth = 3;
+    X.beginPath(); X.ellipse(-335 - k * 30, 0, 10 + k * 25, 60 + k * 30, 0, Math.PI * 0.5, Math.PI * 1.5); X.stroke();
+  }
+}
+
+// ---------- крюк с контейнером: общий для всех кранов ----------
+// lift 0..1 — насколько поднят (поднятый крупнее и с тенью дальше)
+function hanging(x, y, lift, col) {
+  X.fillStyle = "rgba(0,0,0,.35)"; X.fillRect(x - 56 + lift * 16, y - 25 + lift * 14, 112, 50);
+  X.save(); X.translate(x, y); X.scale(1 + lift * 0.1, 1 + lift * 0.1);
+  box(0, 0, 112, 50, col);
+  X.strokeStyle = "#111"; X.lineWidth = 1.5; rr(-50, -20, 100, 40, 2); X.stroke(); // спредер
+  X.restore();
+}
+
+// ---------- цикл крана: P секунд; target — точка сброса в координатах корабля ----------
+const CRANE_P = 4;
+function craneState(t, target) {
+  const k = (t % CRANE_P) / CRANE_P;
+  return { k, carry: k < 0.55, lift: k < 0.12 ? k / 0.12 : k < 0.45 ? 1 : k < 0.55 ? 1 - (k - 0.45) / 0.1 : 0,
+    out: k < 0.12 ? 0 : k < 0.45 ? ease((k - 0.12) / 0.33) : k < 0.55 ? 1 : 1 - ease((k - 0.55) / 0.45), target };
+}
+
+// ================= A «Сухогруз» =================
+function hullPathA() {
+  X.beginPath();
+  X.moveTo(-315, -90); X.lineTo(200, -95);
+  X.bezierCurveTo(290, -95, 335, -40, 338, 0); X.bezierCurveTo(335, 40, 290, 95, 200, 95);
+  X.lineTo(-315, 90); X.quadraticCurveTo(-330, 0, -315, -90); X.closePath();
+}
+const A = {
+  name: "A. Сухогруз",
+  desc: "Обычный гражданский контейнеровоз, захваченный и наспех вооружённый: чёрный корпус с красной ватерлинией, пёстрые контейнеры в три ряда, белая надстройка с трубой на корме. По палубе на рельсах ездит жёлтый портальный кран с вылетом за борт: он подъезжает к игроку вдоль корабля и роняет контейнер на берег. На носу длинное одиночное орудие, перед рубкой спарка. Слабое место: белая рубка.",
+  turrets: [{ x: 262, y: 0, style: "single" }, { x: -192, y: 0, style: "twin" }],
+  bridge: { x: -306, y: -80, w: 72, h: 160 },
+  draw(t, aims, rec, cs) {
+    wake(t);
+    X.save(); X.translate(6, 8); hullPathA(); X.fillStyle = "rgba(0,0,0,.4)"; X.fill(); X.restore();
+    hullPathA(); fs("#7a2420", "#7a2420", 10);
+    hullPathA(); fs("#23272c", OL, 2.5);
+    X.save(); hullPathA(); X.clip();
+    X.fillStyle = "#30353c"; X.fillRect(-310, -80, 610, 160);
+    X.strokeStyle = "rgba(255,255,255,.12)"; X.lineWidth = 3; X.beginPath(); X.moveTo(-310, -86); X.lineTo(210, -90); X.stroke();
+    X.restore();
+    // рельсы крана вдоль бортов
+    X.strokeStyle = "#8a8f94"; X.lineWidth = 2;
+    for (const y of [-80, 80]) { X.beginPath(); X.moveTo(-178, y); X.lineTo(200, y); X.stroke(); }
+    // контейнеры: 3 пролёта × 3 ряда
+    const cols = ["#a8432f", "#2f5f8a", "#3e7a4a", "#c07a22", "#7a3e6e", "#5a6a72", "#9a8a2a", "#2f5f8a", "#a8432f"];
+    let i = 0;
+    for (const bx of [-110, 8, 126]) for (const by of [-54, 0, 54]) {
+      if (!(cs.carry && bx === 126 && by === 54)) box(bx, by, 112, 50, cols[i % cols.length], (i * 7) % 3 === 0 ? 2 : 1);
+      i++;
+    }
+    // бак: брашпиль и якорные цепи
+    X.fillStyle = "#3a4048"; X.beginPath(); X.arc(300, -18, 7, 0, TAU); X.arc(300, 18, 7, 0, TAU); X.fill();
+    // надстройка на корме
+    const b = this.bridge;
+    rr(b.x + 4, b.y + 6, b.w, b.h, 4); fs("rgba(0,0,0,.35)");
+    rr(b.x + 46, -100, 14, 200, 3); fs("#d8d2c4", OL, 1.5); // крылья мостика
+    rr(b.x, b.y, b.w, b.h, 4); fs("#e2ddd0", OL, 2);
+    X.fillStyle = "rgba(255,255,255,.35)"; X.fillRect(b.x + 3, b.y + 3, b.w - 6, 4);
+    X.fillStyle = "#2c4a66"; X.fillRect(b.x + b.w - 10, b.y + 10, 6, b.h - 20); // окна мостика к носу
+    X.fillStyle = "rgba(0,0,0,.18)"; for (let y = b.y + 18; y < b.y + b.h - 10; y += 16) X.fillRect(b.x + 8, y, 30, 3);
+    // труба
+    X.beginPath(); X.ellipse(-285, 0, 15, 22, 0, 0, TAU); fs("#2a2c30", OL, 2);
+    X.beginPath(); X.ellipse(-285, 0, 15, 22, 0, 0, TAU); X.strokeStyle = "#b8302a"; X.lineWidth = 5; X.stroke();
+    X.fillStyle = "#0d0e10"; X.beginPath(); X.ellipse(-285, 0, 8, 13, 0, 0, TAU); X.fill();
+    // башни
+    this.turrets.forEach((tr, j) => turret(tr.x, tr.y, aims[j], rec[j], tr.style));
+    // портальный кран: ездит вдоль палубы, тележка выезжает за борт
+    const gx = 126 + (clamp(cs.target.x, -170, 190) - 126) * cs.out;
+    const trolleyY = 54 + (cs.target.y - 54) * cs.out; // тележка от палубы до точки сброса за бортом
+    X.fillStyle = "rgba(0,0,0,.3)"; X.fillRect(gx - 14 + 10, -190 + 12, 28, 290);
+    for (const s of [-1, 1]) { rr(gx - 4 + s * 10, -188, 8, 286, 2); fs("#e0b02a", OL, 1.5); }
+    X.strokeStyle = "rgba(0,0,0,.35)"; X.lineWidth = 1.5;
+    for (let y = -180; y < 96; y += 14) { X.beginPath(); X.moveTo(gx - 14, y); X.lineTo(gx + 14, y + 14); X.stroke(); }
+    for (const y of [-80, 80]) { rr(gx - 18, y - 8, 36, 16, 3); fs("#c08f14", OL, 1.5); } // ноги на рельсах
+    rr(gx - 22, 88, 44, 22, 3); fs("#c08f14", OL, 1.5); // машинное отделение
+    rr(gx - 15, trolleyY - 11, 30, 22, 3); fs("#3a434c", OL, 1.5);
+    if (cs.carry) hanging(gx, trolleyY, cs.lift, "#7a3e6e");
+    return { craneX: gx, craneY: -40 };
+  },
+};
+
+// ================= B «Рейдер» =================
+function hullPathB() {
+  X.beginPath();
+  X.moveTo(-318, -88); X.lineTo(170, -95); X.lineTo(340, 0); X.lineTo(170, 95); X.lineTo(-318, 88); X.lineTo(-328, 0); X.closePath();
+}
+// контейнер-ловушка: стенки откинуты в стороны, внутри башня
+function trapBox(x, col, open) {
+  const o = 20 * open;
+  for (const s of [-1, 1]) {
+    rr(x - 56, s < 0 ? -25 - o : 25, 112, o, 1); fs(col, OL, 1.2); // откинутая стенка
+    X.strokeStyle = "rgba(0,0,0,.25)"; X.lineWidth = 1;
+    for (let k = x - 51; k < x + 56; k += 5) { X.beginPath(); X.moveTo(k, s < 0 ? -25 - o : 25); X.lineTo(k, s < 0 ? -25 : 25 + o); X.stroke(); }
+  }
+  rr(x - 56, -25, 112, 50, 1.5); fs("#24282d", OL, 1.5);
+  rr(x - 56, -25, 6, 50, 1); fs(col, OL, 1); rr(x + 50, -25, 6, 50, 1); fs(col, OL, 1); // торцы
+}
+const B = {
+  name: "B. Рейдер (выбран)",
+  desc: "Вспомогательный крейсер в военной «рябой» раскраске, с угловатым носом. Выглядит как торговец, но два контейнера на палубе ловушки: в начале боя у них откидываются стенки, а внутри башни. Сброс контейнеров делает поворотный кран со стрелой посередине борта, стрела меняет вылет. Рубка серая, бронированная, со щелями вместо окон и вращающимся радаром. Слабое место: рубка.",
+  turrets: [{ x: 205, y: 0, style: "heavy" }, { x: -150, y: 0, style: "twin" }],
+  bridge: { x: -312, y: -72, w: 76, h: 144 },
+  draw(t, aims, rec, cs) {
+    wake(t);
+    X.save(); X.translate(6, 8); hullPathB(); X.fillStyle = "rgba(0,0,0,.4)"; X.fill(); X.restore();
+    hullPathB(); fs("#3c444c", "#2a3036", 8);
+    hullPathB(); fs("#5f6973", OL, 2.5);
+    // рябой камуфляж
+    X.save(); hullPathB(); X.clip();
+    X.fillStyle = "#4a535c"; X.fillRect(-330, -100, 680, 200);
+    const zig = [[-330, -100, -250, -100, -290, 100, -330, 100], [-200, -100, -120, -100, -200, 100, -260, 100], [-40, -100, 40, -100, -60, 100, -120, 100], [120, -100, 200, -100, 110, 100, 40, 100], [260, -100, 340, -100, 280, 100, 200, 100]];
+    zig.forEach((p, i) => { X.fillStyle = i % 2 ? "rgba(25,28,32,.75)" : "rgba(200,206,212,.55)"; X.beginPath(); X.moveTo(p[0], p[1]); X.lineTo(p[2], p[3]); X.lineTo(p[4], p[5]); X.lineTo(p[6], p[7]); X.closePath(); X.fill(); });
+    X.fillStyle = "#555f68"; X.fillRect(-308, -76, 600, 152);
+    X.restore();
+    X.strokeStyle = "rgba(255,255,255,.14)"; X.lineWidth = 3; X.beginPath(); X.moveTo(-318, -85); X.lineTo(170, -91); X.stroke();
+    // обычные контейнеры посередине (маскировка под торговца)
+    const cols = ["#c07a22", "#2f5f8a", "#3e7a4a", "#a8432f", "#5a6a72", "#9a8a2a"];
+    let i = 0;
+    for (const bx of [-30, 85]) for (const by of [-54, 0, 54]) {
+      if (!(cs.carry && bx === -30 && by === 54)) box(bx, by, 108, 48, cols[i % cols.length], i % 3 === 1 ? 2 : 1);
+      i++;
+    }
+    // контейнеры-ловушки с башнями
+    trapBox(205, "#a8432f", 1);
+    trapBox(-150, "#2f5f8a", 1);
+    this.turrets.forEach((tr, j) => turret(tr.x, tr.y, aims[j], rec[j], tr.style, "#5d6670"));
+    // бронированная рубка
+    const b = this.bridge;
+    rr(b.x + 5, b.y + 6, b.w, b.h, 3); fs("rgba(0,0,0,.35)");
+    X.beginPath(); X.moveTo(b.x, b.y + 10); X.lineTo(b.x + b.w - 14, b.y); X.lineTo(b.x + b.w, b.y + 20); X.lineTo(b.x + b.w, b.y + b.h - 20); X.lineTo(b.x + b.w - 14, b.y + b.h); X.lineTo(b.x, b.y + b.h - 10); X.closePath();
+    fs("#6b757f", OL, 2);
+    X.fillStyle = "rgba(255,255,255,.18)"; X.fillRect(b.x + 4, b.y + 10, b.w - 22, 3);
+    X.fillStyle = "#14171a"; for (let y = b.y + 26; y < b.y + b.h - 22; y += 18) X.fillRect(b.x + b.w - 7, y, 3, 10); // смотровые щели
+    X.strokeStyle = "rgba(0,0,0,.35)"; X.lineWidth = 1.5; X.strokeRect(b.x + 10, b.y + 22, b.w - 28, b.h - 44);
+    // мачта и радар
+    X.beginPath(); X.arc(b.x + 30, 0, 9, 0, TAU); fs("#3a434c", OL, 1.5);
+    X.save(); X.translate(b.x + 30, 0); X.rotate(t * 2.2); rr(-3, -30, 6, 60, 2); fs("#c9ced3", OL, 1.2); X.restore();
+    X.strokeStyle = "rgba(200,200,200,.5)"; X.lineWidth = 1; X.beginPath(); X.moveTo(b.x + 30, 0); X.lineTo(-320, -70); X.moveTo(b.x + 30, 0); X.lineTo(-320, 70); X.stroke();
+    // поворотный кран: колонна у верхнего борта, стрела меняет вылет
+    const px = 30, py = -78;
+    const rest = { x: -30, y: 54 };
+    const tgt = { x: clamp(cs.target.x, px - 200, px + 200), y: cs.target.y };
+    const u = cs.out;
+    const tx = rest.x + (tgt.x - rest.x) * u, ty = rest.y + (tgt.y - rest.y) * u;
+    const a = Math.atan2(ty - py, tx - px), r = Math.hypot(tx - px, ty - py);
+    X.fillStyle = "rgba(0,0,0,.3)"; X.save(); X.translate(px + 10, py + 12); X.rotate(a); X.fillRect(0, -8, r, 16); X.restore();
+    X.save(); X.translate(px, py); X.rotate(a);
+    rr(-34, -12, 30, 24, 3); fs("#4a525c", OL, 1.5); // противовес
+    rr(0, -7, r, 14, 3); fs("#e0b02a", OL, 1.5);
+    X.strokeStyle = "rgba(0,0,0,.35)"; X.lineWidth = 1.2;
+    for (let k = 6; k < r - 6; k += 12) { X.beginPath(); X.moveTo(k, -7); X.lineTo(k + 12, 7); X.stroke(); }
+    X.restore();
+    X.beginPath(); X.arc(px, py, 16, 0, TAU); fs("#c08f14", OL, 2);
+    rr(px - 8, py - 6, 16, 12, 2); fs("#2c4a66", OL, 1);
+    if (cs.carry) hanging(tx, ty, cs.lift, "#7a3e6e");
+    return { craneX: px, craneY: py };
+  },
+};
+
+// ================= C «Крепость» =================
+function hullPathC() {
+  X.beginPath();
+  X.moveTo(-318, -94); X.lineTo(210, -96);
+  X.quadraticCurveTo(330, -70, 342, 0); X.quadraticCurveTo(330, 70, 210, 96);
+  X.lineTo(-318, 94); X.lineTo(-326, 60); X.lineTo(-326, -60); X.closePath();
+}
+const C = {
+  name: "C. Крепость",
+  desc: "Ржавый корабль, превращённый в плавучий форт. По бортам стоят стены из сваренных контейнеров (броня от огня с берега), посередине открытая палуба с бронелистами на заклёпках. Тяжёлая спарка на носу и спарка на корме, между ними поворотный кран на высокой колонне. Рубка с двумя трубами густо дымит. Самый массивный силуэт, бить его стоит в рубку и в просветы между контейнерами.",
+  turrets: [{ x: 168, y: 0, style: "heavy" }, { x: -150, y: 0, style: "twin" }],
+  bridge: { x: -312, y: -64, w: 82, h: 128 },
+  draw(t, aims, rec, cs) {
+    wake(t);
+    X.save(); X.translate(6, 8); hullPathC(); X.fillStyle = "rgba(0,0,0,.4)"; X.fill(); X.restore();
+    hullPathC(); fs("#3a2018", "#3a2018", 9);
+    hullPathC(); fs("#6b3b2a", OL, 2.5);
+    X.save(); hullPathC(); X.clip();
+    // бронелисты с заклёпками
+    for (let x = -320; x < 340; x += 56) for (let y = -96; y < 96; y += 48) {
+      X.fillStyle = ((x / 56 + y / 48) & 1) ? "#6f4130" : "#64382a"; X.fillRect(x, y, 54, 46);
+      X.fillStyle = "rgba(0,0,0,.35)"; for (const [dx, dy] of [[4, 4], [50, 4], [4, 42], [50, 42]]) X.fillRect(x + dx - 1, y + dy - 1, 2.5, 2.5);
+    }
+    X.fillStyle = "rgba(160,90,40,.25)"; for (let j = 0; j < 9; j++) { X.beginPath(); X.ellipse(-250 + j * 64, Math.sin(j * 5) * 50, 18, 9, j, 0, TAU); X.fill(); } // потёки ржавчины
+    X.restore();
+    X.strokeStyle = "rgba(255,200,160,.14)"; X.lineWidth = 3; X.beginPath(); X.moveTo(-318, -91); X.lineTo(210, -93); X.stroke();
+    // стены из контейнеров вдоль бортов
+    const wall = ["#7a4a35", "#5a6a72", "#8a5a2a", "#6a3e3e", "#7a7040"];
+    let i = 0;
+    for (const bx of [-180, -66, 48, 162]) for (const s of [-1, 1]) {
+      if (!(cs.carry && bx === -66 && s === 1)) box(bx, s * 70, 108, 40, wall[i % wall.length], 2);
+      i++;
+    }
+    // колючая проволока по верху стен
+    X.strokeStyle = "rgba(180,180,180,.5)"; X.lineWidth = 1;
+    for (const s of [-1, 1]) { X.beginPath(); for (let x = -232; x < 216; x += 6) X.lineTo(x, s * 92 + Math.sin(x) * 2); X.stroke(); }
+    // бак с брашпилем
+    X.fillStyle = "#3a2a22"; X.beginPath(); X.arc(290, -16, 8, 0, TAU); X.arc(290, 16, 8, 0, TAU); X.fill();
+    this.turrets.forEach((tr, j) => {
+      X.beginPath(); X.arc(tr.x, tr.y, tr.style === "heavy" ? 36 : 30, 0, TAU); fs("#4a3028", OL, 2); // барбет
+      turret(tr.x, tr.y, aims[j], rec[j], tr.style, "#7a5040");
+    });
+    // рубка и две трубы
+    const b = this.bridge;
+    rr(b.x + 5, b.y + 6, b.w, b.h, 4); fs("rgba(0,0,0,.35)");
+    rr(b.x, b.y, b.w, b.h, 4); fs("#8a8070", OL, 2);
+    X.fillStyle = "rgba(255,255,255,.2)"; X.fillRect(b.x + 3, b.y + 3, b.w - 6, 4);
+    X.fillStyle = "#2c3a46"; X.fillRect(b.x + b.w - 9, b.y + 12, 5, b.h - 24);
+    for (const y of [-30, 30]) {
+      X.beginPath(); X.arc(b.x + 26, y, 14, 0, TAU); fs("#2a2420", OL, 2);
+      X.fillStyle = "#0d0c0b"; X.beginPath(); X.arc(b.x + 26, y, 8, 0, TAU); X.fill();
+    }
+    // поворотный кран на колонне в центре
+    const px = 10, py = 0;
+    const rest = { x: -66, y: 70 };
+    const tgt = { x: clamp(cs.target.x, px - 230, px + 230), y: cs.target.y };
+    const u = cs.out;
+    const tx = rest.x + (tgt.x - rest.x) * u, ty = rest.y + (tgt.y - rest.y) * u;
+    const a = Math.atan2(ty - py, tx - px), r = Math.hypot(tx - px, ty - py);
+    X.fillStyle = "rgba(0,0,0,.3)"; X.save(); X.translate(px + 14, py + 16); X.rotate(a); X.fillRect(0, -9, r, 18); X.restore();
+    X.save(); X.translate(px, py); X.rotate(a);
+    rr(-40, -15, 34, 30, 3); fs("#3a3d40", OL, 1.5);
+    rr(0, -8, r, 16, 3); fs("#c9a227", OL, 1.5);
+    X.strokeStyle = "rgba(0,0,0,.4)"; X.lineWidth = 1.2;
+    for (let k = 6; k < r - 6; k += 12) { X.beginPath(); X.moveTo(k, -8); X.lineTo(k + 12, 8); X.stroke(); }
+    X.restore();
+    X.beginPath(); X.arc(px, py, 20, 0, TAU); fs("#8a6a14", OL, 2);
+    rr(px - 9, py - 7, 18, 14, 2); fs("#2c4a66", OL, 1);
+    if (cs.carry) hanging(tx, ty, cs.lift, "#5a6a72");
+    return { craneX: px, craneY: py };
+  },
+  smoke: (t) => { const b = C.bridge; smoke(b.x + 26, -30, t, 6); smoke(b.x + 26, 30, t + 0.5, 6); },
+};
+A.smoke = (t) => smoke(-285, 0, t, 5);
+B.smoke = () => {};
+
+// ---------- сцена ----------
+function scene(t) {
+  // вода канала
+  X.fillStyle = "#0f2a3c"; X.fillRect(0, 0, CW, CHh);
+  X.strokeStyle = "rgba(120,180,220,.16)"; X.lineWidth = 1.5;
+  for (let y = 12; y < CHh; y += 18) { X.beginPath(); for (let x = 0; x <= CW; x += 10) { const yy = y + Math.sin(x * 0.04 + t * 1.5 + y) * 2.5; x ? X.lineTo(x, yy) : X.moveTo(x, yy); } X.stroke(); }
+  // набережные
+  for (const y0 of [0, CHh - QUAY]) {
+    X.fillStyle = "#2a2d31"; X.fillRect(0, y0, CW, QUAY);
+    X.strokeStyle = "rgba(255,255,255,.035)"; X.lineWidth = 1;
+    for (let x = 0; x < CW; x += 40) { X.beginPath(); X.moveTo(x, y0); X.lineTo(x, y0 + QUAY); X.stroke(); }
+    X.fillStyle = "#4c5157"; X.fillRect(0, y0 === 0 ? QUAY - 12 : y0, CW, 12);
+    X.fillStyle = "#2b2e32"; for (let x = 30; x < CW; x += 90) { X.beginPath(); X.arc(x, y0 === 0 ? QUAY - 6 : y0 + 6, 5, 0, TAU); X.fill(); }
+  }
+}
+function tank(x, y, ang, r, col, tAng = 0) {
+  X.save(); X.translate(x, y); X.rotate(ang);
+  X.fillStyle = "rgba(0,0,0,.3)"; X.beginPath(); X.ellipse(3, 4, r * 1.6, r * 1.2, 0, 0, TAU); X.fill();
+  rr(-r * 1.55, -r * 1.15, r * 3.1, r * 0.5, 2); fs("#181b14", OL); rr(-r * 1.55, r * 0.65, r * 3.1, r * 0.5, 2); fs("#181b14", OL);
+  rr(-r * 1.4, -r * 0.78, r * 2.8, r * 1.56, 3); fs(col, OL, 1.5);
+  X.rotate(tAng);
+  rr(0, -r * 0.13, r * 1.9, r * 0.26, 1); fs("#3f5530", OL, 1);
+  X.beginPath(); X.arc(0, 0, r * 0.62, 0, TAU); fs("#6d8f4c", OL, 1.5);
+  X.restore();
+}
+
+const SHOT_P = 2.6, SHOTS = [0.35, 1.65];
+function demo(V) {
+  return (t) => {
+    scene(t);
+    const bob = Math.sin(t * 0.8) * 1.5;
+    const sy = MID + bob;
+    // танк игрока ездит по верхней набережной
+    const px = SX + Math.sin(t * 0.45) * 250, py = TOPQ;
+    // точка сброса фиксируется в начале цикла крана
+    const c0 = Math.floor(t / CRANE_P) * CRANE_P;
+    const dropX = SX + Math.sin(c0 * 0.45) * 250;
+    const cs = craneState(t, { x: dropX - SX, y: TOPQ - sy });
+    const k = cs.k;
+    // красная рамка на месте падения
+    if (k > 0.25 && k < 0.55) {
+      X.fillStyle = `rgba(0,0,0,${0.15 + (k - 0.25)})`; X.fillRect(dropX - 56, TOPQ - 25, 112, 50);
+      X.strokeStyle = `rgba(255,60,40,${0.6 + 0.4 * Math.sin(t * 20)})`; X.lineWidth = 3; X.strokeRect(dropX - 60, TOPQ - 29, 120, 58);
+    }
+    // упавший контейнер лежит до конца цикла
+    if (k >= 0.55) {
+      box(dropX, TOPQ, 112, 50, V === A ? "#7a3e6e" : V === B ? "#7a3e6e" : "#5a6a72");
+      if (k < 0.62) { const g = X.createRadialGradient(dropX, TOPQ, 0, dropX, TOPQ, 90); g.addColorStop(0, "rgba(255,230,160,.6)"); g.addColorStop(1, "rgba(255,230,160,0)"); X.fillStyle = g; X.beginPath(); X.arc(dropX, TOPQ, 90, 0, TAU); X.fill(); }
+    }
+    // Mk.III для сравнения на нижней набережной
+    tank(120, CHh - QUAY / 2 + 4, 0, 22, "#6a8a44");
+    X.fillStyle = "#8b95a0"; X.font = "11px Segoe UI"; X.textAlign = "left"; X.fillText("Mk.III", 160, CHh - 10);
+    // выстрелы башен
+    const ev = [];
+    const n0 = Math.floor(t / SHOT_P);
+    for (const n of [n0 - 1, n0]) SHOTS.forEach((ts, j) => ev.push({ j, age: t - (n * SHOT_P + ts) }));
+    const rec = [0, 0];
+    for (const e of ev) if (e.age >= 0 && e.age < 0.2) rec[e.j] = (1 - e.age / 0.2) * 9;
+    const aims = V.turrets.map((tr) => Math.atan2(py - (sy + tr.y), px - (SX + tr.x)));
+    X.save(); X.translate(SX, sy);
+    V.draw(t, aims, rec, cs);
+    X.restore();
+    X.save(); X.translate(SX, sy); V.smoke(t); X.restore();
+    // снаряды
+    for (const e of ev) {
+      if (e.age < 0) continue;
+      const tr = V.turrets[e.j], a = aims[e.j];
+      const mx = SX + tr.x + Math.cos(a) * 72, my = sy + tr.y + Math.sin(a) * 72;
+      const dist = Math.hypot(px - mx, py - my), travel = dist / 650;
+      if (e.age < travel) {
+        const d = e.age * 650, x = mx + Math.cos(a) * d, y = my + Math.sin(a) * d;
+        X.strokeStyle = "rgba(255,200,90,.5)"; X.lineWidth = 6; X.beginPath(); X.moveTo(x - Math.cos(a) * 18, y - Math.sin(a) * 18); X.lineTo(x, y); X.stroke();
+        X.fillStyle = "#ffd34d"; X.beginPath(); X.arc(x, y, 4.5, 0, TAU); X.fill();
+      } else if (e.age < travel + 0.3) {
+        const q = (e.age - travel) / 0.3, x = mx + Math.cos(a) * dist, y = my + Math.sin(a) * dist;
+        const g = X.createRadialGradient(x, y, 0, x, y, 30 * (0.4 + q));
+        g.addColorStop(0, `rgba(255,240,170,${1 - q})`); g.addColorStop(0.5, `rgba(255,130,40,${0.8 * (1 - q)})`); g.addColorStop(1, "rgba(120,40,10,0)");
+        X.fillStyle = g; X.beginPath(); X.arc(x, y, 30 * (0.4 + q), 0, TAU); X.fill();
+      }
+      if (e.age < 0.08) {
+        const g = X.createRadialGradient(mx, my, 0, mx, my, 22);
+        g.addColorStop(0, "rgba(255,250,200,1)"); g.addColorStop(0.5, "rgba(255,170,50,.8)"); g.addColorStop(1, "rgba(255,100,20,0)");
+        X.fillStyle = g; X.beginPath(); X.arc(mx, my, 22, 0, TAU); X.fill();
+      }
+    }
+    tank(px, py, Math.cos(t * 0.45) > 0 ? 0 : Math.PI, 15, "#4f6b3a", Math.atan2(sy - py, SX - px) - (Math.cos(t * 0.45) > 0 ? 0 : Math.PI));
+    // слабые места
+    if (document.getElementById("weak").checked) {
+      const b = V.bridge;
+      X.strokeStyle = `rgba(255,150,40,${0.6 + 0.4 * Math.sin(t * 4)})`; X.lineWidth = 3; X.setLineDash([8, 6]);
+      X.strokeRect(SX + b.x - 6, sy + b.y - 6, b.w + 12, b.h + 12); X.setLineDash([]);
+      tag("рубка x1.5", SX + b.x + b.w / 2, sy + b.y + b.h + 22, "#ff9628");
+      V.turrets.forEach((tr, j) => tag(j === 0 ? "носовая башня" : "кормовая башня", SX + tr.x, sy + tr.y + 44, "#cfd6dc"));
+    }
+  };
+}
+function tag(s, x, y, col) {
+  X.font = "bold 12px Segoe UI"; X.textAlign = "center"; X.textBaseline = "middle";
+  const w = X.measureText(s).width + 10;
+  X.fillStyle = "rgba(10,12,16,.8)"; X.fillRect(x - w / 2, y - 9, w, 18);
+  X.fillStyle = col; X.fillText(s, x, y);
+}
+
+const cards = [];
+for (const V of [A, B, C]) {
+  const div = document.createElement("div"); div.className = "card";
+  div.innerHTML = `<canvas width="${CW}" height="${CHh}"></canvas><h2>${V.name}</h2><p>${V.desc}</p>`;
+  document.getElementById("cards").appendChild(div);
+  cards.push({ draw: demo(V), c: div.querySelector("canvas") });
+}
+let tFrozen = 3.2;
+function frame(ms) {
+  const t = document.getElementById("anim").checked ? ms / 1000 : tFrozen;
+  if (document.getElementById("anim").checked) tFrozen = t;
+  for (const { draw, c } of cards) { X = c.getContext("2d"); X.save(); draw(t); X.restore(); }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+{
+  "comment": "Убежище. Модули с уровнями: requirements (предметы, деньги, уровень торговца, другие модули), buildMinutes (реальное время), bonuses. Рецепты крафта: модуль/уровень, входы, выходы, время в минутах реального времени (идёт и во время рейда).",
+  "modules": [
+    {
+      "id": "generator", "name": "Генератор", "desc": "Даёт электричество. Нужен почти для всего.",
+      "levels": [
+        { "level": 1, "buildMinutes": 5, "money": 40000, "items": [ { "id": "b_wires", "count": 2 }, { "id": "b_plug", "count": 1 } ], "modules": {}, "traders": {}, "bonuses": {} },
+        { "level": 2, "buildMinutes": 30, "money": 150000, "items": [ { "id": "b_motor", "count": 1 }, { "id": "b_fuel_small", "count": 2 }, { "id": "b_hose", "count": 1 } ], "modules": {}, "traders": { "quartermaster": 2 }, "bonuses": { "craftSpeed": 0.05 } },
+        { "level": 3, "buildMinutes": 90, "money": 400000, "items": [ { "id": "b_transformer", "count": 1 }, { "id": "b_accum", "count": 2 }, { "id": "b_fuel", "count": 1 } ], "modules": {}, "traders": { "quartermaster": 3 }, "bonuses": { "craftSpeed": 0.1 } }
+      ]
+    },
+    {
+      "id": "medstation", "name": "Медпункт", "desc": "Ускоряет восстановление здоровья между рейдами, позволяет делать медикаменты.",
+      "levels": [
+        { "level": 1, "buildMinutes": 10, "money": 30000, "items": [ { "id": "b_meds_pack", "count": 1 }, { "id": "b_antiseptic", "count": 1 } ], "modules": { "generator": 1 }, "traders": {}, "bonuses": { "healthRegen": 1.0, "fixFractures": 1 } },
+        { "level": 2, "buildMinutes": 45, "money": 120000, "items": [ { "id": "b_saline", "count": 2 }, { "id": "b_syringe", "count": 3 } ], "modules": { "generator": 2 }, "traders": { "doctor": 2 }, "bonuses": { "healthRegen": 2.0, "fixFractures": 1 } }
+      ]
+    },
+    {
+      "id": "kitchen", "name": "Кухня", "desc": "Восполняет энергию и воду между рейдами, готовит пайки.",
+      "levels": [
+        { "level": 1, "buildMinutes": 8, "money": 25000, "items": [ { "id": "b_matches", "count": 2 }, { "id": "b_hose", "count": 1 } ], "modules": {}, "traders": {}, "bonuses": { "survivalRegen": 1.0 } },
+        { "level": 2, "buildMinutes": 40, "money": 90000, "items": [ { "id": "b_filter", "count": 1 }, { "id": "b_pipe", "count": 1 } ], "modules": { "generator": 1 }, "traders": { "doctor": 2 }, "bonuses": { "survivalRegen": 2.0 } }
+      ]
+    },
+    {
+      "id": "workbench", "name": "Верстак", "desc": "Крафт патронов и модулей.",
+      "levels": [
+        { "level": 1, "buildMinutes": 10, "money": 50000, "items": [ { "id": "b_wrench", "count": 1 }, { "id": "b_bolts", "count": 2 } ], "modules": { "generator": 1 }, "traders": {}, "bonuses": {} },
+        { "level": 2, "buildMinutes": 45, "money": 180000, "items": [ { "id": "b_drill", "count": 1 }, { "id": "b_toolset", "count": 1 } ], "modules": { "generator": 2 }, "traders": { "gunsmith": 2 }, "bonuses": {} },
+        { "level": 3, "buildMinutes": 120, "money": 450000, "items": [ { "id": "b_motor", "count": 1 }, { "id": "b_chips", "count": 2 }, { "id": "b_gunpowder", "count": 3 } ], "modules": { "generator": 3 }, "traders": { "gunsmith": 3 }, "bonuses": {} }
+      ]
+    },
+    {
+      "id": "workshop", "name": "Мастерская", "desc": "Инструменты, ремкомплекты, сигнальные ракеты и особые контейнеры.",
+      "levels": [
+        { "level": 1, "buildMinutes": 10, "money": 45000, "items": [ { "id": "b_screwdriver", "count": 1 }, { "id": "b_pliers", "count": 1 }, { "id": "b_tape", "count": 2 } ], "modules": {}, "traders": {}, "bonuses": {} },
+        { "level": 2, "buildMinutes": 60, "money": 200000, "items": [ { "id": "b_saw", "count": 1 }, { "id": "b_hammer", "count": 1 }, { "id": "b_capacitor", "count": 2 } ], "modules": { "generator": 2 }, "traders": { "radioman": 2 }, "bonuses": {} }
+      ]
+    },
+    {
+      "id": "range", "name": "Тир", "desc": "Открывает тренировочный рейд в тир: проверка оружия и брони без потерь.",
+      "levels": [
+        { "level": 1, "buildMinutes": 5, "money": 20000, "items": [ { "id": "b_bolts", "count": 1 } ], "modules": {}, "traders": {}, "bonuses": { "rangeAccess": 1 } }
+      ]
+    },
+    {
+      "id": "ventilation", "name": "Вентиляция", "desc": "Ускоряет производство во всех модулях.",
+      "levels": [
+        { "level": 1, "buildMinutes": 10, "money": 30000, "items": [ { "id": "b_pipe", "count": 1 }, { "id": "b_tape", "count": 1 } ], "modules": { "generator": 1 }, "traders": {}, "bonuses": { "craftSpeed": 0.1 } },
+        { "level": 2, "buildMinutes": 50, "money": 120000, "items": [ { "id": "b_motor", "count": 1 }, { "id": "b_filter", "count": 2 } ], "modules": { "generator": 2 }, "traders": {}, "bonuses": { "craftSpeed": 0.2 } }
+      ]
+    },
+    {
+      "id": "stash", "name": "Тайник", "desc": "Расширяет тайник.",
+      "levels": [
+        { "level": 1, "buildMinutes": 15, "money": 80000, "items": [ { "id": "b_bolts", "count": 3 }, { "id": "b_nuts", "count": 3 } ], "modules": {}, "traders": {}, "bonuses": { "stashRows": 10 } },
+        { "level": 2, "buildMinutes": 60, "money": 300000, "items": [ { "id": "b_hammer", "count": 1 }, { "id": "b_saw", "count": 1 } ], "modules": {}, "traders": { "quartermaster": 2 }, "bonuses": { "stashRows": 20 } },
+        { "level": 3, "buildMinutes": 180, "money": 900000, "items": [ { "id": "b_toolset", "count": 1 }, { "id": "b_drill", "count": 1 } ], "modules": {}, "traders": { "quartermaster": 3 }, "bonuses": { "stashRows": 35 } }
+      ]
+    },
+    {
+      "id": "miner", "name": "Криптоферма", "desc": "Добывает криптовалюту на видеокартах. Чем больше видеокарт — тем быстрее.",
+      "levels": [
+        { "level": 1, "buildMinutes": 30, "money": 250000, "items": [ { "id": "b_gpu", "count": 1 }, { "id": "b_wires", "count": 3 } ], "modules": { "generator": 2 }, "traders": {}, "bonuses": { "gpuSlots": 3 } },
+        { "level": 2, "buildMinutes": 120, "money": 600000, "items": [ { "id": "b_chips", "count": 3 }, { "id": "b_transformer", "count": 1 } ], "modules": { "generator": 3 }, "traders": {}, "bonuses": { "gpuSlots": 6 } }
+      ]
+    },
+    {
+      "id": "heating", "name": "Отопление", "desc": "Тепло — это жизнь: быстрее восстанавливаются энергия и здоровье.",
+      "levels": [
+        { "level": 1, "buildMinutes": 8, "money": 20000, "items": [ { "id": "b_pipe", "count": 1 }, { "id": "b_matches", "count": 3 } ], "modules": {}, "traders": {}, "bonuses": { "healthRegen": 0.3, "survivalRegen": 0.3 } }
+      ]
+    },
+    {
+      "id": "gym", "name": "Спортзал", "desc": "Тренировки: навыки «Сила» и «Выносливость» растут быстрее.",
+      "levels": [
+        { "level": 1, "buildMinutes": 20, "money": 70000, "items": [ { "id": "b_bolts", "count": 4 }, { "id": "b_hose", "count": 1 } ], "modules": {}, "traders": {}, "bonuses": { "gymTraining": 1 } }
+      ]
+    }
+  ],
+  "miner": { "baseMinutes": 180, "perGpuSpeed": 0.45, "output": "v_cryptokey", "maxStored": 3 },
+  "gym": { "cooldownMinutes": 30, "points": 6 },
+  "recipes": [
+    { "id": "r_545ps", "module": "workbench", "level": 1, "minutes": 20, "inputs": [ { "id": "b_gunpowder", "count": 1 }, { "id": "b_bolts", "count": 1 } ], "outputs": [ { "id": "a_545_ps", "count": 120 } ] },
+    { "id": "r_9pso", "module": "workbench", "level": 1, "minutes": 15, "inputs": [ { "id": "b_gunpowder", "count": 1 } ], "outputs": [ { "id": "a_9_pso", "count": 100 } ] },
+    { "id": "r_12slug", "module": "workbench", "level": 1, "minutes": 20, "inputs": [ { "id": "b_gunpowder", "count": 1 }, { "id": "b_nuts", "count": 1 } ], "outputs": [ { "id": "a_12_slug", "count": 40 } ] },
+    { "id": "r_762ps", "module": "workbench", "level": 2, "minutes": 30, "inputs": [ { "id": "b_gunpowder", "count": 2 }, { "id": "b_bolts", "count": 1 } ], "outputs": [ { "id": "a_762_ps", "count": 120 } ] },
+    { "id": "r_545pp", "module": "workbench", "level": 2, "minutes": 35, "inputs": [ { "id": "b_gunpowder", "count": 2 }, { "id": "b_nuts", "count": 2 } ], "outputs": [ { "id": "a_545_pp", "count": 90 } ] },
+    { "id": "r_comp545", "module": "workbench", "level": 2, "minutes": 40, "inputs": [ { "id": "b_wrench", "count": 1 }, { "id": "b_pipe", "count": 1 } ], "outputs": [ { "id": "mz_comp_545", "count": 1 } ] },
+    { "id": "r_545bs", "module": "workbench", "level": 3, "minutes": 60, "inputs": [ { "id": "b_gunpowder", "count": 3 }, { "id": "b_capacitor", "count": 1 }, { "id": "b_bolts", "count": 2 } ], "outputs": [ { "id": "a_545_bs", "count": 60 } ] },
+    { "id": "r_556ap", "module": "workbench", "level": 3, "minutes": 60, "inputs": [ { "id": "b_gunpowder", "count": 3 }, { "id": "b_chips", "count": 1 } ], "outputs": [ { "id": "a_556_ap", "count": 60 } ] },
+    { "id": "r_salva", "module": "medstation", "level": 1, "minutes": 25, "inputs": [ { "id": "b_saline", "count": 1 }, { "id": "b_antiseptic", "count": 1 } ], "outputs": [ { "id": "med_salva", "count": 1 } ] },
+    { "id": "r_bandage", "module": "medstation", "level": 1, "minutes": 10, "inputs": [ { "id": "b_tp", "count": 1 }, { "id": "b_antiseptic", "count": 1 } ], "outputs": [ { "id": "med_bandage", "count": 3 } ] },
+    { "id": "r_surgery", "module": "medstation", "level": 2, "minutes": 60, "inputs": [ { "id": "med_salva", "count": 1 }, { "id": "b_meds_pack", "count": 2 }, { "id": "b_syringe", "count": 2 } ], "outputs": [ { "id": "med_surgery", "count": 1 } ] },
+    { "id": "r_ryvok", "module": "medstation", "level": 2, "minutes": 90, "inputs": [ { "id": "b_syringe", "count": 2 }, { "id": "f_energy", "count": 2 } ], "outputs": [ { "id": "stim_ryvok", "count": 1 } ] },
+    { "id": "r_irp", "module": "kitchen", "level": 1, "minutes": 15, "inputs": [ { "id": "f_tushenka", "count": 2 }, { "id": "f_galety", "count": 2 } ], "outputs": [ { "id": "f_irp", "count": 1 } ] },
+    { "id": "r_water", "module": "kitchen", "level": 2, "minutes": 20, "inputs": [ { "id": "b_filter", "count": 1 } ], "outputs": [ { "id": "f_water", "count": 4 } ] },
+    { "id": "r_kvas", "module": "kitchen", "level": 1, "minutes": 30, "inputs": [ { "id": "f_galety", "count": 2 }, { "id": "b_candle", "count": 1 } ], "outputs": [ { "id": "f_kvas", "count": 2 } ] },
+    { "id": "r_toolset", "module": "workshop", "level": 1, "minutes": 30, "inputs": [ { "id": "b_wrench", "count": 1 }, { "id": "b_screwdriver", "count": 1 }, { "id": "b_pliers", "count": 1 } ], "outputs": [ { "id": "b_toolset", "count": 1 } ] },
+    { "id": "r_flare", "module": "workshop", "level": 1, "minutes": 20, "inputs": [ { "id": "b_matches", "count": 2 }, { "id": "b_gunpowder", "count": 1 } ], "outputs": [ { "id": "gr_flare", "count": 1 } ] },
+    { "id": "r_rk_weapon", "module": "workshop", "level": 1, "minutes": 45, "inputs": [ { "id": "b_toolset", "count": 1 }, { "id": "b_oil", "count": 1 } ], "outputs": [ { "id": "rk_weapon", "count": 1 } ] },
+    { "id": "r_rk_armor", "module": "workshop", "level": 2, "minutes": 60, "inputs": [ { "id": "b_toolset", "count": 1 }, { "id": "b_tape", "count": 3 } ], "outputs": [ { "id": "rk_armor", "count": 1 } ] },
+    { "id": "r_gamma", "module": "workshop", "level": 2, "minutes": 360, "inputs": [ { "id": "sc_beta", "count": 1 }, { "id": "v_goldbar", "count": 2 }, { "id": "b_chips", "count": 4 } ], "outputs": [ { "id": "sc_gamma", "count": 1 } ] }
+  ]
+}

@@ -1,0 +1,47 @@
+.squad { left: 20px; top: 300px; width: 340px; padding: 8px 12px; }
+.squad-head { flex-direction: row; justify-content: space-between; align-items: center; }
+.squad-title { font-size: 16px; -unity-font-style: bold; color: rgb(232, 238, 242); }
+.squad-hint { font-size: 13px; color: rgb(140, 155, 168); }
+.members { margin-top: 4px; }
+.member {
+    flex-direction: column; padding: 3px 6px; margin: 2px 0; border-radius: 3px; border-width: 1px;
+    border-color: rgba(255, 255, 255, 0); background-color: rgba(34, 42, 52, 0.6);
+}
+.member:hover { background-color: rgb(44, 56, 70); }
+.member-on { border-color: rgb(255, 178, 77); }
+.member-down { background-color: rgba(110, 40, 32, 0.7); }
+.member-top { flex-direction: row; justify-content: space-between; }
+.member-name { flex-shrink: 0; font-size: 14px; color: rgb(232, 238, 242); -unity-font-style: bold; }
+.member-info { flex-shrink: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: rgb(170, 185, 196); }
+.member-hp { height: 4px; margin-top: 2px; background-color: rgb(42, 52, 64); border-radius: 2px; }
+.member-hp-fill { height: 4px; background-color: rgb(200, 69, 59); border-radius: 2px; }
+.orders { flex-direction: row; flex-wrap: wrap; margin-top: 6px; }
+.order {
+    font-size: 13px; height: 26px; margin: 2px 4px 2px 0; padding: 0 8px;
+    color: rgb(232, 238, 242); background-color: rgb(42, 52, 64); border-width: 0; border-radius: 3px;
+}
+.order:hover { background-color: rgb(62, 95, 122); }
+.order-on { background-color: rgb(62, 95, 122); }
+.pick-hint { font-size: 13px; color: rgb(255, 200, 120); white-space: normal; }
+.radio-title { font-size: 14px; -unity-font-style: bold; color: rgb(232, 238, 242); margin-top: 6px; }
+.radio { flex-direction: column; }
+.radio-call {
+    flex-direction: column; align-items: stretch; height: auto; margin: 2px 0; padding: 3px 8px; white-space: normal;
+    background-color: rgb(42, 52, 64); border-width: 0; border-radius: 3px;
+}
+.radio-call:hover { background-color: rgb(62, 95, 122); }
+.radio-call-off { opacity: 0.55; }
+.radio-name { font-size: 13px; color: rgb(232, 238, 242); -unity-font-style: bold; margin: 0; padding: 0; white-space: normal; -unity-text-align: upper-left; }
+.radio-info { font-size: 12px; color: rgb(170, 185, 196); margin: 0; padding: 0; white-space: normal; -unity-text-align: upper-left; }
+.bubbles { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.bubble {
+    position: absolute; font-size: 14px; color: rgb(30, 34, 40); background-color: rgba(250, 250, 245, 0.92);
+    border-radius: 6px; padding: 2px 8px; translate: -50% -100%;
+}
+.collapsed .orders, .collapsed .radio, .collapsed .radio-title, .collapsed .pick-hint { display: none; }
+
+.arsenal-row { flex-direction: row; flex-wrap: wrap; align-items: center; margin: 2px 0; padding: 3px 6px; background-color: rgb(42, 52, 64); border-radius: 3px; }
+.arsenal-name { font-size: 13px; color: rgb(232, 238, 242); -unity-font-style: bold; width: 100%; margin: 0 0 2px 0; padding: 0; }
+.arsenal-give { font-size: 12px; height: 22px; margin: 1px 4px 1px 0; padding: 0 6px; color: rgb(232, 238, 242); background-color: rgb(62, 95, 122); border-width: 0; border-radius: 3px; }
+.arsenal-give:hover { background-color: rgb(82, 125, 160); }
+.arsenal-empty { font-size: 12px; color: rgb(140, 155, 168); white-space: normal; }

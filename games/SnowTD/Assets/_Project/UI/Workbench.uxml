@@ -1,0 +1,49 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="SnowTD.uss" />
+    <Style src="Workbench.uss" />
+    <ui:VisualElement name="wb-overlay" class="wb-overlay" picking-mode="Ignore">
+        <ui:VisualElement name="wb-window" class="wb-window">
+            <ui:VisualElement class="wb-head">
+                <ui:Label text="Верстак" class="wb-title" />
+                <ui:Label name="wb-worker" text="" class="wb-worker" />
+                <ui:VisualElement class="wb-spacer" />
+                <ui:Button name="wb-close" text="Закрыть [K]" class="wb-button" />
+            </ui:VisualElement>
+            <ui:VisualElement name="wb-res" class="wb-res" />
+            <ui:VisualElement class="wb-tabs">
+                <ui:Button name="wb-tab-tree" text="Исследования" class="wb-tab" />
+                <ui:Button name="wb-tab-craft" text="Крафт" class="wb-tab" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="wb-tree-page" class="wb-page">
+                <ui:VisualElement class="wb-cur">
+                    <ui:Label name="wb-cur-label" text="" class="wb-cur-label" />
+                    <ui:VisualElement name="wb-cur-bar" class="wb-bar"><ui:VisualElement name="wb-cur-fill" class="wb-bar-fill" /></ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="wb-cols">
+                    <ui:VisualElement name="wb-tree" class="wb-tree" />
+                    <ui:VisualElement name="wb-detail" class="wb-detail">
+                        <ui:Label name="wb-d-title" text="" class="wb-d-title" />
+                        <ui:Label name="wb-d-opens" text="" class="wb-d-text" />
+                        <ui:Label name="wb-d-parent" text="" class="wb-d-req" />
+                        <ui:Label name="wb-d-blueprint" text="" class="wb-d-req" />
+                        <ui:VisualElement name="wb-d-cost" class="wb-d-cost" />
+                        <ui:Button name="wb-d-go" text="" class="wb-go" />
+                        <ui:Label text="Ресурсы списываются при старте, отмена их возвращает. Открытое остаётся на весь путь до Северска." class="wb-d-hint" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement name="wb-craft-page" class="wb-page">
+                <ui:VisualElement class="wb-cols">
+                    <ui:VisualElement name="wb-recipes" class="wb-recipes" />
+                    <ui:VisualElement class="wb-queue">
+                        <ui:Label text="Очередь" class="wb-d-title" />
+                        <ui:VisualElement name="wb-queue" />
+                        <ui:Label name="wb-q-state" text="" class="wb-d-hint" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

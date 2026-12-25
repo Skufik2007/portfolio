@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talkie | Школа иностранных языков</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.hero{padding:40px 0 90px}
+.hero>.wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:50px;align-items:center}
+.hero h1{font-family:Unbounded;font-weight:700;font-size:70px;line-height:1.02;letter-spacing:-3px;margin:22px 0 24px}
+.hero h1 u{text-decoration:none;background:linear-gradient(transparent 60%,var(--yel) 60%)}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero p{font-size:19px;color:var(--mute);max-width:500px}
+.hero .btns{display:flex;gap:14px;margin-top:36px}
+.hero .proof{display:flex;align-items:center;gap:16px;margin-top:40px}
+.av{display:flex}
+.av>span{width:46px;height:46px;border-radius:50%;border:3px solid var(--bg);overflow:hidden;margin-left:-12px}
+.av>span:first-child{margin-left:0}
+.hero .proof b{display:block}
+.hero .proof small{color:var(--mute)}
+.vis{position:relative;height:600px}
+.vis .ph{position:absolute;left:30px;right:0;top:0;bottom:30px;border-radius:40px 40px 40px 120px;overflow:hidden}
+.vis .bub{position:absolute;background:#fff;border-radius:20px;padding:16px 20px;box-shadow:0 20px 40px rgba(22,24,43,.12);font-weight:600}
+.vis .bub small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+.vis .b1{left:0;top:70px}
+.vis .b1 span{display:inline-block;background:var(--mint);border-radius:8px;padding:2px 8px;margin-right:6px}
+.vis .b2{right:-20px;bottom:90px;background:var(--yel)}
+.vis .b2 b{font-family:Unbounded;font-size:30px;display:block;line-height:1.1}
+.langs{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.lg{border-radius:28px;padding:30px;min-height:250px;display:flex;flex-direction:column}
+.lg .fl{align-self:flex-start;background:#fff;border-radius:14px;padding:10px 14px;font-family:Unbounded;font-weight:700;font-size:20px;line-height:1}
+.lg h3{font-family:Unbounded;font-weight:700;font-size:24px;margin:22px 0 6px}
+.lg p{font-size:15px;opacity:.75;flex:1}
+.lg span{font-weight:700;margin-top:18px}
+.fmt{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.fm{position:relative;height:420px;border-radius:32px;overflow:hidden;color:#fff}
+.fm:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(22,24,43,.85))}
+.fm .t{position:absolute;left:34px;right:34px;bottom:30px;z-index:2}
+.fm .t .tag{background:var(--yel);color:var(--ink)}
+.fm h3{font-family:Unbounded;font-weight:700;font-size:30px;margin:14px 0 6px}
+.fm p{opacity:.85}
+.how{background:#fff}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.st{border:2px solid var(--line);border-radius:28px;padding:30px}
+.st b{font-family:Unbounded;font-size:44px;color:var(--blue);display:block;line-height:1}
+.st h4{font-size:19px;margin:22px 0 8px}
+.st p{color:var(--mute);font-size:15px}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.res .im{height:520px;border-radius:36px;overflow:hidden}
+.res h2{font-family:Unbounded;font-weight:700;font-size:44px;line-height:1.1;letter-spacing:-1px;margin:16px 0 30px}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.nums>div{border-radius:24px;padding:26px}
+.nums b{font-family:Unbounded;font-size:38px;display:block;line-height:1.1}
+.nums span{font-size:15px;opacity:.8}
+.rv{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.rv>div{background:#fff;border-radius:28px;padding:32px;border:2px solid var(--line)}
+.rv p{font-size:17px;margin-bottom:22px}
+.rv .who{display:flex;gap:12px;align-items:center}
+.rv .who>span{width:48px;height:48px;border-radius:50%;overflow:hidden}
+.rv .who b{display:block}
+.rv .who small{color:var(--mute)}
+</style>
+<link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="index.html"><i>T</i>talkie</a>
+  <nav><a class="on" href="index.html">Школа</a><a href="courses.html">Курсы и цены</a><a href="teachers.html">Преподаватели</a><a href="teachers.html#contacts">Контакты</a></nav>
+  <div class="hdr-r"><span>+7 (999) 000-00-00</span><a class="btn btn-b" href="#lead">Пробный урок</a></div>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <div>
+    <span class="tag">Английский, немецкий, испанский, китайский</span>
+    <h1>Заговорите <em>свободно</em> <u>через 6 месяцев</u></h1>
+    <p>Живые уроки в группах до 6 человек и индивидуально. Разговорный подход: с первого занятия говорите больше, чем слушаете.</p>
+    <div class="btns"><a class="btn btn-b" href="#lead">Пробный урок бесплатно</a><a class="btn btn-o" href="courses.html">Курсы и цены</a></div>
+    <div class="proof">
+      <div class="av"><span><img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=120&q=80&auto=format&fit=crop" alt=""></span><span><img src="https://images.unsplash.com/photo-1568602471122-7832951cc4c5?w=120&q=80&auto=format&fit=crop" alt=""></span><span><img src="https://images.unsplash.com/photo-1590650213165-c1fef80648c4?w=120&q=80&auto=format&fit=crop" alt=""></span><span><img src="https://images.unsplash.com/photo-1574281570877-bd815ebb50a4?w=120&q=80&auto=format&fit=crop" alt=""></span></div>
+      <div><b>3 200+ выпускников</b><small>рейтинг 4,9 по отзывам учеников</small></div>
+    </div>
+  </div>
+  <div class="vis">
+    <div class="ph"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1100&q=80&auto=format&fit=crop" alt=""></div>
+    <div class="bub b1"><span>A2 → B1</span>за один курс<small>средний результат ученика</small></div>
+    <div class="bub b2"><b>6 чел.</b>максимум в группе</div>
+  </div>
+</div></div>
+
+<section style="padding-top:20px"><div class="wrap">
+  <div class="sh"><div><span class="tag">Языки</span><h2>Выберите <u>свой язык</u></h2></div><p>Программы для любого уровня: от нуля до подготовки к международным экзаменам.</p></div>
+  <div class="langs">
+    <div class="lg" style="background:var(--sky)"><div class="fl">EN</div><h3>Английский</h3><p>Разговорный, бизнес, IELTS и TOEFL</p><span>от 3 900 ₽ / мес</span></div>
+    <div class="lg" style="background:var(--yel)"><div class="fl">DE</div><h3>Немецкий</h3><p>Для учёбы, работы и переезда, Goethe</p><span>от 4 200 ₽ / мес</span></div>
+    <div class="lg" style="background:var(--mint)"><div class="fl">ES</div><h3>Испанский</h3><p>Для путешествий и общения, DELE</p><span>от 4 200 ₽ / мес</span></div>
+    <div class="lg" style="background:#ffd9d2"><div class="fl">中文</div><h3>Китайский</h3><p>Иероглифы, произношение и HSK</p><span>от 4 900 ₽ / мес</span></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="sh"><div><span class="tag">Форматы</span><h2>Как удобно <u>именно вам</u></h2></div><p>Можно совмещать: группа в будни и разговорный клуб в субботу.</p></div>
+  <div class="fmt">
+    <div class="fm"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=900&q=80&auto=format&fit=crop" alt=""><div class="t"><span class="tag">2 раза в неделю</span><h3>Мини-группы до 6 человек</h3><p>Подбираем группу по уровню и целям. Занятия в классе или онлайн.</p></div></div>
+    <div class="fm"><img src="https://images.unsplash.com/photo-1758270705518-b61b40527e76?w=900&q=80&auto=format&fit=crop" alt=""><div class="t"><span class="tag">гибкий график</span><h3>Индивидуально с преподавателем</h3><p>Программа под вашу задачу: собеседование, переезд, экзамен.</p></div></div>
+  </div>
+</div></section>
+
+<section class="how"><div class="wrap">
+  <div class="sh"><div><span class="tag">Как начать</span><h2>Четыре шага <u>до первого урока</u></h2></div></div>
+  <div class="steps">
+    <div class="st"><b>01</b><h4>Заявка</h4><p>Оставляете номер, администратор перезванивает за 15 минут</p></div>
+    <div class="st"><b>02</b><h4>Тест уровня</h4><p>Бесплатно, 30 минут: письменная часть и беседа</p></div>
+    <div class="st"><b>03</b><h4>Пробный урок</h4><p>Знакомитесь с преподавателем и группой</p></div>
+    <div class="st"><b>04</b><h4>Обучение</h4><p>Учитесь по плану и видите прогресс каждый месяц</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="res">
+    <div class="im"><img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?w=1000&q=80&auto=format&fit=crop" alt=""></div>
+    <div>
+      <span class="tag">Результаты</span>
+      <h2>Учим говорить, а не просто зубрить правила</h2>
+      <div class="nums">
+        <div style="background:var(--sky)"><b>70%</b><span>времени урока ученик говорит сам</span></div>
+        <div style="background:var(--yel)"><b>94%</b><span>сдают IELTS на целевой балл</span></div>
+        <div style="background:var(--mint)"><b>11 лет</b><span>учим взрослых и детей</span></div>
+        <div style="background:#ffd9d2"><b>32</b><span>преподавателя и носителя</span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="sh"><div><span class="tag">Отзывы</span><h2>Ученики <u>о Talkie</u></h2></div></div>
+  <div class="rv">
+    <div><p>«За полгода с нуля дошла до уровня, на котором спокойно общаюсь с коллегами из Берлина. Очень бережные преподаватели».</p><div class="who"><span><img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=120&q=80&auto=format&fit=crop" alt=""></span><div><b>Екатерина</b><small>немецкий, 6 месяцев</small></div></div></div>
+    <div><p>«Готовился к IELTS 2 месяца, получил 7.5. Отдельное спасибо за пробные экзамены каждую неделю».</p><div class="who"><span><img src="https://images.unsplash.com/photo-1568602471122-7832951cc4c5?w=120&q=80&auto=format&fit=crop" alt=""></span><div><b>Дмитрий</b><small>английский, IELTS</small></div></div></div>
+    <div><p>«Сын ходит в детскую группу с удовольствием. Игры, песни и никакой скучной зубрёжки».</p><div class="who"><span><img src="https://images.unsplash.com/photo-1590650213165-c1fef80648c4?w=120&q=80&auto=format&fit=crop" alt=""></span><div><b>Марина</b><small>мама ученика, 9 лет</small></div></div></div>
+  </div>
+</div></section>
+
+<div class="wrap" id="lead">
+  <div class="lead">
+    <div><h2>Пробный урок и тест уровня бесплатно</h2><p>Оставьте заявку: определим уровень, подберём группу и время занятий.</p></div>
+    <div class="f"><input placeholder="Ваше имя"><input placeholder="Телефон"><select class="w2"><option>Какой язык хотите изучать?</option></select><a class="btn btn-y w2" href="#">Записаться на пробный урок</a><small>Перезвоним в течение 15 минут в рабочее время</small></div>
+  </div>
+</div>
+
+<footer><div class="wrap">
+  <div><div class="logo"><i>T</i>talkie</div><p style="margin-top:18px">Школа иностранных языков<br>для взрослых и детей</p></div>
+  <div><h4>Курсы</h4><p>Английский<br>Немецкий<br>Испанский<br>Китайский</p></div>
+  <div><h4>Ученикам</h4><p>Тест уровня<br>Разговорный клуб<br>Подготовка к экзаменам</p></div>
+  <div><h4>Контакты</h4><p>ул. Ленина, 15, 3 этаж<br>+7 (999) 000-00-00<br>Пн-Сб 9:00-21:00</p></div>
+  <div class="cp"><span>© 2026 Школа иностранных языков Talkie</span><span>Политика конфиденциальности</span></div>
+</div></footer>
+<script src="mobile.js"></script>
+</body>
+</html>

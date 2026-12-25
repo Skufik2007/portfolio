@@ -1,0 +1,11 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="SnowTD.uss" />
+    <ui:VisualElement name="pause-overlay" class="overlay screen">
+        <ui:VisualElement class="panel">
+            <ui:Label text="Пауза" class="title" />
+            <ui:Button name="resume" text="Продолжить" class="menu-button" />
+            <ui:Button name="to-menu" text="В главное меню" class="menu-button" />
+            <ui:VisualElement name="volume" class="volume" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

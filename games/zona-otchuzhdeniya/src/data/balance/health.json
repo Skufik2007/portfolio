@@ -1,0 +1,62 @@
+{
+  "comment": "Здоровье по частям тела. blackMult — множитель урона, перераспределяемого на остальные части при попадании в «чёрную» часть. lethal — смерть при 0.",
+  "parts": {
+    "head":     { "hp": 35, "lethal": true,  "blackMult": 1.0 },
+    "thorax":   { "hp": 85, "lethal": true,  "blackMult": 1.0 },
+    "stomach":  { "hp": 70, "lethal": false, "blackMult": 1.5 },
+    "leftArm":  { "hp": 60, "lethal": false, "blackMult": 0.7 },
+    "rightArm": { "hp": 60, "lethal": false, "blackMult": 0.7 },
+    "leftLeg":  { "hp": 65, "lethal": false, "blackMult": 0.7 },
+    "rightLeg": { "hp": 65, "lethal": false, "blackMult": 0.7 }
+  },
+  "bleeding": {
+    "lightDps": 1.0,
+    "heavyDps": 3.6,
+    "bleedOnBlackMult": 0.5
+  },
+  "fracture": {
+    "limbHitChancePer10Dmg": 0.045,
+    "maxChance": 0.45,
+    "legSpeedMult": 0.62,
+    "armReloadMult": 1.35
+  },
+  "pain": {
+    "onHitSeconds": 25,
+    "fractureSeconds": 999999,
+    "blackSeconds": 999999,
+    "aimSwayMult": 1.0,
+    "vignette": 0.45
+  },
+  "contusion": {
+    "helmetHitSeconds": 4,
+    "hearingMult": 0.3
+  },
+  "survival": {
+    "energyMax": 100,
+    "hydrationMax": 100,
+    "energyDrainPerMin": 1.0,
+    "hydrationDrainPerMin": 1.6,
+    "sprintDrainMult": 1.6,
+    "stomachBlackMult": 3,
+    "zeroDamagePerSec": 0.25,
+    "startEnergy": 90,
+    "startHydration": 90
+  },
+  "blackPenalty": {
+    "legSpeedMult": 0.55,
+    "armSwayAddDeg": 5,
+    "armReloadMult": 1.5
+  },
+  "surgery": {
+    "defaultMaxPenalty": 0.3
+  },
+  "betweenRaids": {
+    "regenPercentPerHour": 12,
+    "energyRegenPerHour": 20,
+    "hydrationRegenPerHour": 20,
+    "doctorCostPerHp": 35,
+    "doctorCostPerStatus": 2500,
+    "doctorBlackCost": 9000
+  },
+  "damageLogSize": 20
+}

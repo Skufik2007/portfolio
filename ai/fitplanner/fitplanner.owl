@@ -1,0 +1,1287 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://example.org/fitplanner.owl"
+         xmlns="http://example.org/fitplanner.owl#">
+
+<owl:Ontology rdf:about="http://example.org/fitplanner.owl"/>
+
+<owl:ObjectProperty rdf:about="#targetsMuscle">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Exercise"/>
+  <rdfs:range rdf:resource="#BodyPart"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#partOf">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+  <rdfs:domain rdf:resource="#BodyPart"/>
+  <rdfs:range rdf:resource="#BodyPart"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#requiresEquipment">
+  <rdfs:domain rdf:resource="#Exercise"/>
+  <rdfs:range rdf:resource="#Equipment"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#loadsJoint">
+  <rdfs:domain rdf:resource="#Exercise"/>
+  <rdfs:range rdf:resource="#Joint"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#highLoadOn">
+  <rdfs:subPropertyOf rdf:resource="#loadsJoint"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#mediumLoadOn">
+  <rdfs:subPropertyOf rdf:resource="#loadsJoint"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#lowLoadOn">
+  <rdfs:subPropertyOf rdf:resource="#loadsJoint"/>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#hasDifficulty">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Exercise"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#needsEquipment">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Exercise"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#technique">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Exercise"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#maxDifficulty">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#FitnessLevel"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:Class rdf:about="#Exercise">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#CompoundExercise">
+  <rdfs:subClassOf rdf:resource="#Exercise"/>
+  <owl:disjointWith rdf:resource="#IsolationExercise"/>
+</owl:Class>
+
+<owl:Class rdf:about="#IsolationExercise">
+  <rdfs:subClassOf rdf:resource="#Exercise"/>
+</owl:Class>
+
+<owl:Class rdf:about="#BodyPart">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Equipment">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Joint">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#FitnessLevel">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#TrainingGoal">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Split">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#LowerBodyExercise">
+  <rdfs:subClassOf rdf:resource="#Exercise"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Exercise"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#targetsMuscle"/>
+          <owl:someValuesFrom>
+            <owl:Restriction>
+              <owl:onProperty rdf:resource="#partOf"/>
+              <owl:hasValue rdf:resource="#lower_body"/>
+            </owl:Restriction>
+          </owl:someValuesFrom>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#UpperBodyExercise">
+  <rdfs:subClassOf rdf:resource="#Exercise"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Exercise"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#targetsMuscle"/>
+          <owl:someValuesFrom>
+            <owl:Restriction>
+              <owl:onProperty rdf:resource="#partOf"/>
+              <owl:hasValue rdf:resource="#upper_body"/>
+            </owl:Restriction>
+          </owl:someValuesFrom>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#CoreExercise">
+  <rdfs:subClassOf rdf:resource="#Exercise"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Exercise"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#targetsMuscle"/>
+          <owl:someValuesFrom>
+            <owl:Restriction>
+              <owl:onProperty rdf:resource="#partOf"/>
+              <owl:hasValue rdf:resource="#core"/>
+            </owl:Restriction>
+          </owl:someValuesFrom>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#ChestExercise">
+  <rdfs:subClassOf rdf:resource="#Exercise"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Exercise"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#targetsMuscle"/>
+          <owl:someValuesFrom>
+            <owl:Restriction>
+              <owl:onProperty rdf:resource="#partOf"/>
+              <owl:hasValue rdf:resource="#chest"/>
+            </owl:Restriction>
+          </owl:someValuesFrom>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#UpperBodyExercise"/>
+</owl:Class>
+
+<owl:Class rdf:about="#BackExercise">
+  <rdfs:subClassOf rdf:resource="#Exercise"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Exercise"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#targetsMuscle"/>
+          <owl:someValuesFrom>
+            <owl:Restriction>
+              <owl:onProperty rdf:resource="#partOf"/>
+              <owl:hasValue rdf:resource="#back"/>
+            </owl:Restriction>
+          </owl:someValuesFrom>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#UpperBodyExercise"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ShoulderExercise">
+  <rdfs:subClassOf rdf:resource="#Exercise"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Exercise"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#targetsMuscle"/>
+          <owl:someValuesFrom>
+            <owl:Restriction>
+              <owl:onProperty rdf:resource="#partOf"/>
+              <owl:hasValue rdf:resource="#shoulders"/>
+            </owl:Restriction>
+          </owl:someValuesFrom>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#UpperBodyExercise"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ArmExercise">
+  <rdfs:subClassOf rdf:resource="#Exercise"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Exercise"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#targetsMuscle"/>
+          <owl:someValuesFrom>
+            <owl:Restriction>
+              <owl:onProperty rdf:resource="#partOf"/>
+              <owl:hasValue rdf:resource="#arms"/>
+            </owl:Restriction>
+          </owl:someValuesFrom>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#UpperBodyExercise"/>
+</owl:Class>
+
+<owl:Class rdf:about="#LegExercise">
+  <rdfs:subClassOf rdf:resource="#Exercise"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Exercise"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#targetsMuscle"/>
+          <owl:someValuesFrom>
+            <owl:Restriction>
+              <owl:onProperty rdf:resource="#partOf"/>
+              <owl:hasValue rdf:resource="#legs"/>
+            </owl:Restriction>
+          </owl:someValuesFrom>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#LowerBodyExercise"/>
+</owl:Class>
+
+<owl:Class rdf:about="#BodyweightExercise">
+  <rdfs:subClassOf rdf:resource="#Exercise"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Exercise"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#needsEquipment"/>
+          <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</owl:hasValue>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#KneeRiskExercise">
+  <rdfs:subClassOf rdf:resource="#Exercise"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Exercise"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#highLoadOn"/>
+          <owl:hasValue rdf:resource="#knee"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#ShoulderRiskExercise">
+  <rdfs:subClassOf rdf:resource="#Exercise"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Exercise"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#highLoadOn"/>
+          <owl:hasValue rdf:resource="#shoulder"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#SpineRiskExercise">
+  <rdfs:subClassOf rdf:resource="#Exercise"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Exercise"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#highLoadOn"/>
+          <owl:hasValue rdf:resource="#spine"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#AdvancedExercise">
+  <rdfs:subClassOf rdf:resource="#Exercise"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Exercise"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasDifficulty"/>
+          <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</owl:hasValue>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#whole_body">
+  <rdf:type rdf:resource="#BodyPart"/>
+  <rdfs:label xml:lang="ru">Всё тело</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#upper_body">
+  <rdf:type rdf:resource="#BodyPart"/>
+  <partOf rdf:resource="#whole_body"/>
+  <rdfs:label xml:lang="ru">Верх тела</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#lower_body">
+  <rdf:type rdf:resource="#BodyPart"/>
+  <partOf rdf:resource="#whole_body"/>
+  <rdfs:label xml:lang="ru">Низ тела</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#chest">
+  <rdf:type rdf:resource="#BodyPart"/>
+  <partOf rdf:resource="#upper_body"/>
+  <partOf rdf:resource="#whole_body"/>
+  <rdfs:label xml:lang="ru">Грудные</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#back">
+  <rdf:type rdf:resource="#BodyPart"/>
+  <partOf rdf:resource="#upper_body"/>
+  <partOf rdf:resource="#whole_body"/>
+  <rdfs:label xml:lang="ru">Спина</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#shoulders">
+  <rdf:type rdf:resource="#BodyPart"/>
+  <partOf rdf:resource="#upper_body"/>
+  <partOf rdf:resource="#whole_body"/>
+  <rdfs:label xml:lang="ru">Плечи</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#arms">
+  <rdf:type rdf:resource="#BodyPart"/>
+  <partOf rdf:resource="#upper_body"/>
+  <partOf rdf:resource="#whole_body"/>
+  <rdfs:label xml:lang="ru">Руки</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#legs">
+  <rdf:type rdf:resource="#BodyPart"/>
+  <partOf rdf:resource="#lower_body"/>
+  <partOf rdf:resource="#whole_body"/>
+  <rdfs:label xml:lang="ru">Ноги</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#core">
+  <rdf:type rdf:resource="#BodyPart"/>
+  <partOf rdf:resource="#whole_body"/>
+  <rdfs:label xml:lang="ru">Пресс (кор)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#pecs">
+  <rdf:type rdf:resource="#BodyPart"/>
+  <partOf rdf:resource="#chest"/>
+  <partOf rdf:resource="#upper_body"/>
+  <partOf rdf:resource="#whole_body"/>
+  <rdfs:label xml:lang="ru">Большая грудная мышца</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#upper_chest">
+  <rdf:type rdf:resource="#BodyPart"/>
+  <partOf rdf:resource="#chest"/>
+  <partOf rdf:resource="#upper_body"/>
+  <partOf rdf:resource="#whole_body"/>
+  <rdfs:label xml:lang="ru">Верх груди</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#lats">
+  <rdf:type rdf:resource="#BodyPart"/>
+  <partOf rdf:resource="#back"/>
+  <partOf rdf:resource="#upper_body"/>
+  <partOf rdf:resource="#whole_body"/>
+  <rdfs:label xml:lang="ru">Широчайшие</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#mid_back">
+  <rdf:type rdf:resource="#BodyPart"/>
+  <partOf rdf:resource="#back"/>
+  <partOf rdf:resource="#upper_body"/>
+  <partOf rdf:resource="#whole_body"/>
+  <rdfs:label xml:lang="ru">Середина спины</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#lower_back">
+  <rdf:type rdf:resource="#BodyPart"/>
+  <partOf rdf:resource="#back"/>
+  <partOf rdf:resource="#upper_body"/>
+  <partOf rdf:resource="#whole_body"/>
+  <rdfs:label xml:lang="ru">Разгибатели спины</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#front_delts">
+  <rdf:type rdf:resource="#BodyPart"/>
+  <partOf rdf:resource="#shoulders"/>
+  <partOf rdf:resource="#upper_body"/>
+  <partOf rdf:resource="#whole_body"/>
+  <rdfs:label xml:lang="ru">Передние дельты</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#side_delts">
+  <rdf:type rdf:resource="#BodyPart"/>
+  <partOf rdf:resource="#shoulders"/>
+  <partOf rdf:resource="#upper_body"/>
+  <partOf rdf:resource="#whole_body"/>
+  <rdfs:label xml:lang="ru">Средние дельты</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#rear_delts">
+  <rdf:type rdf:resource="#BodyPart"/>
+  <partOf rdf:resource="#shoulders"/>
+  <partOf rdf:resource="#upper_body"/>
+  <partOf rdf:resource="#whole_body"/>
+  <rdfs:label xml:lang="ru">Задние дельты</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#biceps">
+  <rdf:type rdf:resource="#BodyPart"/>
+  <partOf rdf:resource="#arms"/>
+  <partOf rdf:resource="#upper_body"/>
+  <partOf rdf:resource="#whole_body"/>
+  <rdfs:label xml:lang="ru">Бицепс</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#triceps">
+  <rdf:type rdf:resource="#BodyPart"/>
+  <partOf rdf:resource="#arms"/>
+  <partOf rdf:resource="#upper_body"/>
+  <partOf rdf:resource="#whole_body"/>
+  <rdfs:label xml:lang="ru">Трицепс</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#forearms">
+  <rdf:type rdf:resource="#BodyPart"/>
+  <partOf rdf:resource="#arms"/>
+  <partOf rdf:resource="#upper_body"/>
+  <partOf rdf:resource="#whole_body"/>
+  <rdfs:label xml:lang="ru">Предплечья</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#quads">
+  <rdf:type rdf:resource="#BodyPart"/>
+  <partOf rdf:resource="#legs"/>
+  <partOf rdf:resource="#lower_body"/>
+  <partOf rdf:resource="#whole_body"/>
+  <rdfs:label xml:lang="ru">Квадрицепс</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hamstrings">
+  <rdf:type rdf:resource="#BodyPart"/>
+  <partOf rdf:resource="#legs"/>
+  <partOf rdf:resource="#lower_body"/>
+  <partOf rdf:resource="#whole_body"/>
+  <rdfs:label xml:lang="ru">Бицепс бедра</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#glutes">
+  <rdf:type rdf:resource="#BodyPart"/>
+  <partOf rdf:resource="#legs"/>
+  <partOf rdf:resource="#lower_body"/>
+  <partOf rdf:resource="#whole_body"/>
+  <rdfs:label xml:lang="ru">Ягодичные</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#calves">
+  <rdf:type rdf:resource="#BodyPart"/>
+  <partOf rdf:resource="#legs"/>
+  <partOf rdf:resource="#lower_body"/>
+  <partOf rdf:resource="#whole_body"/>
+  <rdfs:label xml:lang="ru">Икроножные</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#abs">
+  <rdf:type rdf:resource="#BodyPart"/>
+  <partOf rdf:resource="#core"/>
+  <partOf rdf:resource="#whole_body"/>
+  <rdfs:label xml:lang="ru">Прямая мышца живота</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#obliques">
+  <rdf:type rdf:resource="#BodyPart"/>
+  <partOf rdf:resource="#core"/>
+  <partOf rdf:resource="#whole_body"/>
+  <rdfs:label xml:lang="ru">Косые мышцы живота</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#barbell">
+  <rdf:type rdf:resource="#Equipment"/>
+  <rdfs:label xml:lang="ru">Штанга</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#dumbbells">
+  <rdf:type rdf:resource="#Equipment"/>
+  <rdfs:label xml:lang="ru">Гантели</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#machine">
+  <rdf:type rdf:resource="#Equipment"/>
+  <rdfs:label xml:lang="ru">Тренажёры (блоки)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bands">
+  <rdf:type rdf:resource="#Equipment"/>
+  <rdfs:label xml:lang="ru">Резиновые петли (резина)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#pullup_bar">
+  <rdf:type rdf:resource="#Equipment"/>
+  <rdfs:label xml:lang="ru">Турник / брусья</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bench">
+  <rdf:type rdf:resource="#Equipment"/>
+  <rdfs:label xml:lang="ru">Скамья</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#knee">
+  <rdf:type rdf:resource="#Joint"/>
+  <rdfs:label xml:lang="ru">Колено</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#shoulder">
+  <rdf:type rdf:resource="#Joint"/>
+  <rdfs:label xml:lang="ru">Плечевой сустав</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#spine">
+  <rdf:type rdf:resource="#Joint"/>
+  <rdfs:label xml:lang="ru">Поясничный отдел позвоночника</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#wrist">
+  <rdf:type rdf:resource="#Joint"/>
+  <rdfs:label xml:lang="ru">Запястье</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#elbow">
+  <rdf:type rdf:resource="#Joint"/>
+  <rdfs:label xml:lang="ru">Локоть</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#beginner">
+  <rdf:type rdf:resource="#FitnessLevel"/>
+  <rdfs:label xml:lang="ru">Новичок</rdfs:label>
+  <maxDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</maxDifficulty>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#intermediate">
+  <rdf:type rdf:resource="#FitnessLevel"/>
+  <rdfs:label xml:lang="ru">Средний</rdfs:label>
+  <maxDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</maxDifficulty>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#advanced">
+  <rdf:type rdf:resource="#FitnessLevel"/>
+  <rdfs:label xml:lang="ru">Продвинутый</rdfs:label>
+  <maxDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</maxDifficulty>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#strength">
+  <rdf:type rdf:resource="#TrainingGoal"/>
+  <rdfs:label xml:lang="ru">Развитие силы</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hypertrophy">
+  <rdf:type rdf:resource="#TrainingGoal"/>
+  <rdfs:label xml:lang="ru">Набор мышечной массы</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#fat_loss">
+  <rdf:type rdf:resource="#TrainingGoal"/>
+  <rdfs:label xml:lang="ru">Снижение веса</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#endurance">
+  <rdf:type rdf:resource="#TrainingGoal"/>
+  <rdfs:label xml:lang="ru">Общая выносливость</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#full_body">
+  <rdf:type rdf:resource="#Split"/>
+  <rdfs:label xml:lang="ru">Full Body (всё тело за тренировку)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#upper_lower">
+  <rdf:type rdf:resource="#Split"/>
+  <rdfs:label xml:lang="ru">Верх / Низ (Upper / Lower)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ppl">
+  <rdf:type rdf:resource="#Split"/>
+  <rdfs:label xml:lang="ru">Жим / Тяга / Ноги (Push / Pull / Legs)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#strong5x5">
+  <rdf:type rdf:resource="#Split"/>
+  <rdfs:label xml:lang="ru">Силовая программа 5x5 (по типу StrongLifts)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#squat">
+  <rdf:type rdf:resource="#CompoundExercise"/>
+  <targetsMuscle rdf:resource="#quads"/>
+  <requiresEquipment rdf:resource="#barbell"/>
+  <highLoadOn rdf:resource="#knee"/>
+  <mediumLoadOn rdf:resource="#spine"/>
+  <rdf:type rdf:resource="#KneeRiskExercise"/>
+  <rdf:type rdf:resource="#LegExercise"/>
+  <rdfs:label xml:lang="ru">Приседания со штангой</rdfs:label>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasDifficulty>
+  <needsEquipment rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</needsEquipment>
+  <technique rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Штанга на трапециях, спина прямая, присед до параллели бедра с полом, колени по линии носков</technique>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#goblet_squat">
+  <rdf:type rdf:resource="#CompoundExercise"/>
+  <targetsMuscle rdf:resource="#quads"/>
+  <requiresEquipment rdf:resource="#dumbbells"/>
+  <mediumLoadOn rdf:resource="#knee"/>
+  <rdf:type rdf:resource="#LegExercise"/>
+  <rdfs:label xml:lang="ru">Гоблет-присед с гантелью</rdfs:label>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hasDifficulty>
+  <needsEquipment rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</needsEquipment>
+  <technique rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Гантель у груди, локти внутрь, присед с прямой спиной, пятки не отрываются</technique>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bodyweight_squat">
+  <rdf:type rdf:resource="#CompoundExercise"/>
+  <targetsMuscle rdf:resource="#quads"/>
+  <lowLoadOn rdf:resource="#knee"/>
+  <rdf:type rdf:resource="#BodyweightExercise"/>
+  <rdf:type rdf:resource="#LegExercise"/>
+  <rdfs:label xml:lang="ru">Приседания без веса</rdfs:label>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hasDifficulty>
+  <needsEquipment rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</needsEquipment>
+  <technique rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Руки перед собой, таз назад, присед до параллели, вес на пятках</technique>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#leg_press">
+  <rdf:type rdf:resource="#CompoundExercise"/>
+  <targetsMuscle rdf:resource="#quads"/>
+  <requiresEquipment rdf:resource="#machine"/>
+  <mediumLoadOn rdf:resource="#knee"/>
+  <rdf:type rdf:resource="#LegExercise"/>
+  <rdfs:label xml:lang="ru">Жим ногами в тренажёре</rdfs:label>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hasDifficulty>
+  <needsEquipment rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</needsEquipment>
+  <technique rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Стопы на ширине плеч, опускать платформу до угла 90 градусов, колени не сводить</technique>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#lunges">
+  <rdf:type rdf:resource="#CompoundExercise"/>
+  <targetsMuscle rdf:resource="#quads"/>
+  <requiresEquipment rdf:resource="#dumbbells"/>
+  <highLoadOn rdf:resource="#knee"/>
+  <rdf:type rdf:resource="#KneeRiskExercise"/>
+  <rdf:type rdf:resource="#LegExercise"/>
+  <rdfs:label xml:lang="ru">Выпады с гантелями</rdfs:label>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasDifficulty>
+  <needsEquipment rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</needsEquipment>
+  <technique rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Шаг вперёд, оба колена под 90 градусов, корпус вертикально</technique>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#deadlift">
+  <rdf:type rdf:resource="#CompoundExercise"/>
+  <targetsMuscle rdf:resource="#glutes"/>
+  <requiresEquipment rdf:resource="#barbell"/>
+  <highLoadOn rdf:resource="#spine"/>
+  <lowLoadOn rdf:resource="#knee"/>
+  <rdf:type rdf:resource="#SpineRiskExercise"/>
+  <rdf:type rdf:resource="#LegExercise"/>
+  <rdfs:label xml:lang="ru">Становая тяга</rdfs:label>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasDifficulty>
+  <needsEquipment rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</needsEquipment>
+  <technique rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Гриф у голеней, спина нейтральная, подъём за счёт ног и таза, гриф скользит по ногам</technique>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#romanian_dl">
+  <rdf:type rdf:resource="#CompoundExercise"/>
+  <targetsMuscle rdf:resource="#hamstrings"/>
+  <requiresEquipment rdf:resource="#dumbbells"/>
+  <mediumLoadOn rdf:resource="#spine"/>
+  <rdf:type rdf:resource="#LegExercise"/>
+  <rdfs:label xml:lang="ru">Румынская тяга с гантелями</rdfs:label>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasDifficulty>
+  <needsEquipment rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</needsEquipment>
+  <technique rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Колени слегка согнуты, наклон с отведением таза назад до растяжения бицепса бедра</technique>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#glute_bridge">
+  <rdf:type rdf:resource="#CompoundExercise"/>
+  <targetsMuscle rdf:resource="#glutes"/>
+  <lowLoadOn rdf:resource="#spine"/>
+  <rdf:type rdf:resource="#BodyweightExercise"/>
+  <rdf:type rdf:resource="#LegExercise"/>
+  <rdfs:label xml:lang="ru">Ягодичный мост</rdfs:label>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hasDifficulty>
+  <needsEquipment rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</needsEquipment>
+  <technique rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Лёжа на спине, стопы у таза, подъём таза до прямой линии, пауза вверху</technique>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#leg_curl">
+  <rdf:type rdf:resource="#IsolationExercise"/>
+  <targetsMuscle rdf:resource="#hamstrings"/>
+  <requiresEquipment rdf:resource="#machine"/>
+  <lowLoadOn rdf:resource="#knee"/>
+  <rdf:type rdf:resource="#LegExercise"/>
+  <rdfs:label xml:lang="ru">Сгибание ног в тренажёре</rdfs:label>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hasDifficulty>
+  <needsEquipment rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</needsEquipment>
+  <technique rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Валик над пятками, сгибание ног без отрыва таза, медленное опускание</technique>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#band_abduction">
+  <rdf:type rdf:resource="#IsolationExercise"/>
+  <targetsMuscle rdf:resource="#glutes"/>
+  <requiresEquipment rdf:resource="#bands"/>
+  <rdf:type rdf:resource="#LegExercise"/>
+  <rdfs:label xml:lang="ru">Отведение ног с резиной</rdfs:label>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hasDifficulty>
+  <needsEquipment rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</needsEquipment>
+  <technique rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Резина над коленями, отведение ноги в сторону без наклона корпуса</technique>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#calf_raise">
+  <rdf:type rdf:resource="#IsolationExercise"/>
+  <targetsMuscle rdf:resource="#calves"/>
+  <rdf:type rdf:resource="#BodyweightExercise"/>
+  <rdf:type rdf:resource="#LegExercise"/>
+  <rdfs:label xml:lang="ru">Подъёмы на носки</rdfs:label>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hasDifficulty>
+  <needsEquipment rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</needsEquipment>
+  <technique rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Подъём на носки на возвышении, пауза вверху, полная амплитуда</technique>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#single_leg_bridge">
+  <rdf:type rdf:resource="#CompoundExercise"/>
+  <targetsMuscle rdf:resource="#glutes"/>
+  <lowLoadOn rdf:resource="#spine"/>
+  <rdf:type rdf:resource="#BodyweightExercise"/>
+  <rdf:type rdf:resource="#LegExercise"/>
+  <rdfs:label xml:lang="ru">Ягодичный мост на одной ноге</rdfs:label>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasDifficulty>
+  <needsEquipment rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</needsEquipment>
+  <technique rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Одна нога на полу, вторая вытянута, подъём таза за счёт ягодицы опорной ноги</technique>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slider_curl">
+  <rdf:type rdf:resource="#IsolationExercise"/>
+  <targetsMuscle rdf:resource="#hamstrings"/>
+  <mediumLoadOn rdf:resource="#knee"/>
+  <rdf:type rdf:resource="#BodyweightExercise"/>
+  <rdf:type rdf:resource="#LegExercise"/>
+  <rdfs:label xml:lang="ru">Сгибание ног лёжа со скольжением (на полотенце)</rdfs:label>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasDifficulty>
+  <needsEquipment rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</needsEquipment>
+  <technique rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Лёжа на спине, пятки на полотенце, подъём таза и подтягивание пяток к ягодицам</technique>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bench_press">
+  <rdf:type rdf:resource="#CompoundExercise"/>
+  <targetsMuscle rdf:resource="#pecs"/>
+  <requiresEquipment rdf:resource="#barbell"/>
+  <requiresEquipment rdf:resource="#bench"/>
+  <highLoadOn rdf:resource="#shoulder"/>
+  <mediumLoadOn rdf:resource="#wrist"/>
+  <rdf:type rdf:resource="#ChestExercise"/>
+  <rdf:type rdf:resource="#ShoulderRiskExercise"/>
+  <rdfs:label xml:lang="ru">Жим штанги лёжа</rdfs:label>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasDifficulty>
+  <needsEquipment rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</needsEquipment>
+  <technique rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Лопатки сведены, гриф опускать к низу груди, локти под 45 градусов к корпусу</technique>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#db_bench">
+  <rdf:type rdf:resource="#CompoundExercise"/>
+  <targetsMuscle rdf:resource="#pecs"/>
+  <requiresEquipment rdf:resource="#bench"/>
+  <requiresEquipment rdf:resource="#dumbbells"/>
+  <mediumLoadOn rdf:resource="#shoulder"/>
+  <rdf:type rdf:resource="#ChestExercise"/>
+  <rdfs:label xml:lang="ru">Жим гантелей лёжа</rdfs:label>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hasDifficulty>
+  <needsEquipment rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</needsEquipment>
+  <technique rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Гантели над грудью, опускание до уровня груди, локти под 45 градусов</technique>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#incline_db_press">
+  <rdf:type rdf:resource="#CompoundExercise"/>
+  <targetsMuscle rdf:resource="#upper_chest"/>
+  <requiresEquipment rdf:resource="#bench"/>
+  <requiresEquipment rdf:resource="#dumbbells"/>
+  <mediumLoadOn rdf:resource="#shoulder"/>
+  <rdf:type rdf:resource="#ChestExercise"/>
+  <rdfs:label xml:lang="ru">Жим гантелей на наклонной скамье</rdfs:label>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasDifficulty>
+  <needsEquipment rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</needsEquipment>
+  <technique rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Скамья 30-45 градусов, жим гантелей вверх над верхом груди</technique>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#pushups">
+  <rdf:type rdf:resource="#CompoundExercise"/>
+  <targetsMuscle rdf:resource="#pecs"/>
+  <mediumLoadOn rdf:resource="#wrist"/>
+  <lowLoadOn rdf:resource="#shoulder"/>
+  <rdf:type rdf:resource="#ChestExercise"/>
+  <rdf:type rdf:resource="#BodyweightExercise"/>
+  <rdfs:label xml:lang="ru">Отжимания от пола</rdfs:label>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hasDifficulty>
+  <needsEquipment rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</needsEquipment>
+  <technique rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Тело прямое, руки чуть шире плеч, грудь почти касается пола</technique>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#chest_fly">
+  <rdf:type rdf:resource="#IsolationExercise"/>
+  <targetsMuscle rdf:resource="#pecs"/>
+  <requiresEquipment rdf:resource="#machine"/>
+  <lowLoadOn rdf:resource="#shoulder"/>
+  <rdf:type rdf:resource="#ChestExercise"/>
+  <rdfs:label xml:lang="ru">Сведение рук в тренажёре</rdfs:label>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hasDifficulty>
+  <needsEquipment rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</needsEquipment>
+  <technique rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Руки слегка согнуты в локтях, сведение перед собой по дуге</technique>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#dips">
+  <rdf:type rdf:resource="#CompoundExercise"/>
+  <targetsMuscle rdf:resource="#pecs"/>
+  <requiresEquipment rdf:resource="#pullup_bar"/>
+  <highLoadOn rdf:resource="#shoulder"/>
+  <mediumLoadOn rdf:resource="#elbow"/>
+  <rdf:type rdf:resource="#ChestExercise"/>
+  <rdf:type rdf:resource="#AdvancedExercise"/>
+  <rdf:type rdf:resource="#ShoulderRiskExercise"/>
+  <rdfs:label xml:lang="ru">Отжимания на брусьях</rdfs:label>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasDifficulty>
+  <needsEquipment rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</needsEquipment>
+  <technique rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Корпус слегка наклонён вперёд, опускание до 90 градусов в локтях</technique>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#band_chest_press">
+  <rdf:type rdf:resource="#CompoundExercise"/>
+  <targetsMuscle rdf:resource="#pecs"/>
+  <requiresEquipment rdf:resource="#bands"/>
+  <lowLoadOn rdf:resource="#shoulder"/>
+  <rdf:type rdf:resource="#ChestExercise"/>
+  <rdfs:label xml:lang="ru">Жим резины от груди</rdfs:label>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hasDifficulty>
+  <needsEquipment rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</needsEquipment>
+  <technique rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Резина за спиной, жим вперёд от груди до выпрямления рук</technique>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#incline_pushups">
+  <rdf:type rdf:resource="#CompoundExercise"/>
+  <targetsMuscle rdf:resource="#pecs"/>
+  <lowLoadOn rdf:resource="#wrist"/>
+  <rdf:type rdf:resource="#ChestExercise"/>
+  <rdf:type rdf:resource="#BodyweightExercise"/>
+  <rdfs:label xml:lang="ru">Отжимания от опоры (наклонные)</rdfs:label>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hasDifficulty>
+  <needsEquipment rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</needsEquipment>
+  <technique rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Руки на опоре (скамья, стол), тело прямое, грудь к краю опоры</technique>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#pullups">
+  <rdf:type rdf:resource="#CompoundExercise"/>
+  <targetsMuscle rdf:resource="#lats"/>
+  <requiresEquipment rdf:resource="#pullup_bar"/>
+  <mediumLoadOn rdf:resource="#shoulder"/>
+  <mediumLoadOn rdf:resource="#elbow"/>
+  <rdf:type rdf:resource="#BackExercise"/>
+  <rdf:type rdf:resource="#AdvancedExercise"/>
+  <rdfs:label xml:lang="ru">Подтягивания</rdfs:label>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasDifficulty>
+  <needsEquipment rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</needsEquipment>
+  <technique rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Хват шире плеч, подтягивание до подбородка над перекладиной без рывков</technique>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#lat_pulldown">
+  <rdf:type rdf:resource="#CompoundExercise"/>
+  <targetsMuscle rdf:resource="#lats"/>
+  <requiresEquipment rdf:resource="#machine"/>
+  <lowLoadOn rdf:resource="#shoulder"/>
+  <rdf:type rdf:resource="#BackExercise"/>
+  <rdfs:label xml:lang="ru">Тяга верхнего блока</rdfs:label>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hasDifficulty>
+  <needsEquipment rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</needsEquipment>
+  <technique rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Тяга рукояти к верху груди, лопатки сводятся и опускаются</technique>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#barbell_row">
+  <rdf:type rdf:resource="#CompoundExercise"/>
+  <targetsMuscle rdf:resource="#mid_back"/>
+  <requiresEquipment rdf:resource="#barbell"/>
+  <highLoadOn rdf:resource="#spine"/>
+  <rdf:type rdf:resource="#BackExercise"/>
+  <rdf:type rdf:resource="#SpineRiskExercise"/>
+  <rdfs:label xml:lang="ru">Тяга штанги в наклоне</rdfs:label>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasDifficulty>
+  <needsEquipment rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</needsEquipment>
+  <technique rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Наклон около 45 градусов, спина прямая, тяга грифа к поясу</technique>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#db_row">
+  <rdf:type rdf:resource="#CompoundExercise"/>
+  <targetsMuscle rdf:resource="#mid_back"/>
+  <requiresEquipment rdf:resource="#bench"/>
+  <requiresEquipment rdf:resource="#dumbbells"/>
+  <lowLoadOn rdf:resource="#spine"/>
+  <rdf:type rdf:resource="#BackExercise"/>
+  <rdfs:label xml:lang="ru">Тяга гантели одной рукой</rdfs:label>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hasDifficulty>
+  <needsEquipment rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</needsEquipment>
+  <technique rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Опора коленом и рукой на скамью, тяга гантели к поясу локтем назад</technique>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#band_row">
+  <rdf:type rdf:resource="#CompoundExercise"/>
+  <targetsMuscle rdf:resource="#mid_back"/>
+  <requiresEquipment rdf:resource="#bands"/>
+  <rdf:type rdf:resource="#BackExercise"/>
+  <rdfs:label xml:lang="ru">Тяга резины к поясу</rdfs:label>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hasDifficulty>
+  <needsEquipment rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</needsEquipment>
+  <technique rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Резина закреплена перед собой, тяга к поясу со сведением лопаток</technique>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#cable_row">
+  <rdf:type rdf:resource="#CompoundExercise"/>
+  <targetsMuscle rdf:resource="#mid_back"/>
+  <requiresEquipment rdf:resource="#machine"/>
+  <lowLoadOn rdf:resource="#spine"/>
+  <rdf:type rdf:resource="#BackExercise"/>
+  <rdfs:label xml:lang="ru">Горизонтальная тяга в тренажёре</rdfs:label>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hasDifficulty>
+  <needsEquipment rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</needsEquipment>
+  <technique rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Спина прямая, тяга рукояти к животу, лопатки сводятся</technique>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#inverted_row">
+  <rdf:type rdf:resource="#CompoundExercise"/>
+  <targetsMuscle rdf:resource="#lats"/>
+  <requiresEquipment rdf:resource="#pullup_bar"/>
+  <lowLoadOn rdf:resource="#shoulder"/>
+  <rdf:type rdf:resource="#BackExercise"/>
+  <rdfs:label xml:lang="ru">Австралийские подтягивания</rdfs:label>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hasDifficulty>
+  <needsEquipment rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</needsEquipment>
+  <technique rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Под низкой перекладиной, тело прямое, подтягивание грудью к перекладине</technique>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#superman">
+  <rdf:type rdf:resource="#IsolationExercise"/>
+  <targetsMuscle rdf:resource="#lower_back"/>
+  <mediumLoadOn rdf:resource="#spine"/>
+  <rdf:type rdf:resource="#BackExercise"/>
+  <rdf:type rdf:resource="#BodyweightExercise"/>
+  <rdfs:label xml:lang="ru">Гиперэкстензия на полу («супермен»)</rdfs:label>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hasDifficulty>
+  <needsEquipment rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</needsEquipment>
+  <technique rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Лёжа на животе, одновременный подъём рук и ног, пауза 2 секунды</technique>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ytw_raises">
+  <rdf:type rdf:resource="#IsolationExercise"/>
+  <targetsMuscle rdf:resource="#mid_back"/>
+  <lowLoadOn rdf:resource="#shoulder"/>
+  <rdf:type rdf:resource="#BackExercise"/>
+  <rdf:type rdf:resource="#BodyweightExercise"/>
+  <rdfs:label xml:lang="ru">Подъёмы рук Y-T-W лёжа на животе</rdfs:label>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hasDifficulty>
+  <needsEquipment rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</needsEquipment>
+  <technique rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Лёжа на животе, подъём прямых рук буквами Y, T и W со сведением лопаток</technique>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ohp">
+  <rdf:type rdf:resource="#CompoundExercise"/>
+  <targetsMuscle rdf:resource="#front_delts"/>
+  <requiresEquipment rdf:resource="#barbell"/>
+  <highLoadOn rdf:resource="#shoulder"/>
+  <mediumLoadOn rdf:resource="#spine"/>
+  <rdf:type rdf:resource="#ShoulderRiskExercise"/>
+  <rdf:type rdf:resource="#ShoulderExercise"/>
+  <rdfs:label xml:lang="ru">Жим штанги стоя</rdfs:label>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasDifficulty>
+  <needsEquipment rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</needsEquipment>
+  <technique rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Стоя, пресс напряжён, жим грифа от груди над головой без прогиба в пояснице</technique>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#db_press">
+  <rdf:type rdf:resource="#CompoundExercise"/>
+  <targetsMuscle rdf:resource="#front_delts"/>
+  <requiresEquipment rdf:resource="#bench"/>
+  <requiresEquipment rdf:resource="#dumbbells"/>
+  <highLoadOn rdf:resource="#shoulder"/>
+  <rdf:type rdf:resource="#ShoulderRiskExercise"/>
+  <rdf:type rdf:resource="#ShoulderExercise"/>
+  <rdfs:label xml:lang="ru">Жим гантелей сидя</rdfs:label>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasDifficulty>
+  <needsEquipment rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</needsEquipment>
+  <technique rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Сидя со спинкой, жим гантелей от плеч вверх до почти полного выпрямления</technique>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#lateral_raise">
+  <rdf:type rdf:resource="#IsolationExercise"/>
+  <targetsMuscle rdf:resource="#side_delts"/>
+  <requiresEquipment rdf:resource="#dumbbells"/>
+  <mediumLoadOn rdf:resource="#shoulder"/>
+  <rdf:type rdf:resource="#ShoulderExercise"/>
+  <rdfs:label xml:lang="ru">Махи гантелями в стороны</rdfs:label>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hasDifficulty>
+  <needsEquipment rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</needsEquipment>
+  <technique rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Подъём гантелей через стороны до уровня плеч, локти чуть согнуты</technique>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#face_pull">
+  <rdf:type rdf:resource="#IsolationExercise"/>
+  <targetsMuscle rdf:resource="#rear_delts"/>
+  <requiresEquipment rdf:resource="#bands"/>
+  <lowLoadOn rdf:resource="#shoulder"/>
+  <rdf:type rdf:resource="#ShoulderExercise"/>
+  <rdfs:label xml:lang="ru">Тяга резины к лицу</rdfs:label>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hasDifficulty>
+  <needsEquipment rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</needsEquipment>
+  <technique rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Тяга резины к лицу с разведением локтей в стороны</technique>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#pike_pushups">
+  <rdf:type rdf:resource="#CompoundExercise"/>
+  <targetsMuscle rdf:resource="#front_delts"/>
+  <highLoadOn rdf:resource="#shoulder"/>
+  <mediumLoadOn rdf:resource="#wrist"/>
+  <rdf:type rdf:resource="#BodyweightExercise"/>
+  <rdf:type rdf:resource="#ShoulderRiskExercise"/>
+  <rdf:type rdf:resource="#ShoulderExercise"/>
+  <rdfs:label xml:lang="ru">Отжимания «пайком»</rdfs:label>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasDifficulty>
+  <needsEquipment rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</needsEquipment>
+  <technique rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Таз поднят вверх, опускание головы к полу между рук</technique>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#rear_delt_fly">
+  <rdf:type rdf:resource="#IsolationExercise"/>
+  <targetsMuscle rdf:resource="#rear_delts"/>
+  <requiresEquipment rdf:resource="#dumbbells"/>
+  <lowLoadOn rdf:resource="#spine"/>
+  <rdf:type rdf:resource="#ShoulderExercise"/>
+  <rdfs:label xml:lang="ru">Разведение гантелей в наклоне</rdfs:label>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hasDifficulty>
+  <needsEquipment rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</needsEquipment>
+  <technique rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Наклон корпуса, разведение гантелей в стороны до уровня плеч</technique>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#barbell_curl">
+  <rdf:type rdf:resource="#IsolationExercise"/>
+  <targetsMuscle rdf:resource="#biceps"/>
+  <requiresEquipment rdf:resource="#barbell"/>
+  <mediumLoadOn rdf:resource="#elbow"/>
+  <mediumLoadOn rdf:resource="#wrist"/>
+  <rdf:type rdf:resource="#ArmExercise"/>
+  <rdfs:label xml:lang="ru">Подъём штанги на бицепс</rdfs:label>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hasDifficulty>
+  <needsEquipment rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</needsEquipment>
+  <technique rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Локти прижаты к корпусу, подъём штанги без раскачки</technique>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#db_curl">
+  <rdf:type rdf:resource="#IsolationExercise"/>
+  <targetsMuscle rdf:resource="#biceps"/>
+  <requiresEquipment rdf:resource="#dumbbells"/>
+  <lowLoadOn rdf:resource="#elbow"/>
+  <rdf:type rdf:resource="#ArmExercise"/>
+  <rdfs:label xml:lang="ru">Сгибания рук с гантелями</rdfs:label>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hasDifficulty>
+  <needsEquipment rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</needsEquipment>
+  <technique rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Попеременное сгибание рук с супинацией кисти</technique>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hammer_curl">
+  <rdf:type rdf:resource="#IsolationExercise"/>
+  <targetsMuscle rdf:resource="#forearms"/>
+  <requiresEquipment rdf:resource="#dumbbells"/>
+  <lowLoadOn rdf:resource="#elbow"/>
+  <rdf:type rdf:resource="#ArmExercise"/>
+  <rdfs:label xml:lang="ru">Молотки с гантелями</rdfs:label>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hasDifficulty>
+  <needsEquipment rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</needsEquipment>
+  <technique rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Нейтральный хват, сгибание рук без раскачки</technique>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#band_curl">
+  <rdf:type rdf:resource="#IsolationExercise"/>
+  <targetsMuscle rdf:resource="#biceps"/>
+  <requiresEquipment rdf:resource="#bands"/>
+  <rdf:type rdf:resource="#ArmExercise"/>
+  <rdfs:label xml:lang="ru">Сгибания рук с резиной</rdfs:label>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hasDifficulty>
+  <needsEquipment rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</needsEquipment>
+  <technique rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Стоя на резине, сгибание рук, локти неподвижны</technique>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#triceps_pushdown">
+  <rdf:type rdf:resource="#IsolationExercise"/>
+  <targetsMuscle rdf:resource="#triceps"/>
+  <requiresEquipment rdf:resource="#machine"/>
+  <lowLoadOn rdf:resource="#elbow"/>
+  <rdf:type rdf:resource="#ArmExercise"/>
+  <rdfs:label xml:lang="ru">Разгибания рук на блоке</rdfs:label>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hasDifficulty>
+  <needsEquipment rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</needsEquipment>
+  <technique rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Локти прижаты, разгибание рук вниз до полного выпрямления</technique>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#french_press">
+  <rdf:type rdf:resource="#IsolationExercise"/>
+  <targetsMuscle rdf:resource="#triceps"/>
+  <requiresEquipment rdf:resource="#bench"/>
+  <requiresEquipment rdf:resource="#dumbbells"/>
+  <highLoadOn rdf:resource="#elbow"/>
+  <rdf:type rdf:resource="#ArmExercise"/>
+  <rdfs:label xml:lang="ru">Французский жим с гантелью</rdfs:label>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasDifficulty>
+  <needsEquipment rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</needsEquipment>
+  <technique rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Лёжа, гантель за голову за счёт сгибания в локтях, плечи неподвижны</technique>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#diamond_pushups">
+  <rdf:type rdf:resource="#CompoundExercise"/>
+  <targetsMuscle rdf:resource="#triceps"/>
+  <highLoadOn rdf:resource="#wrist"/>
+  <mediumLoadOn rdf:resource="#elbow"/>
+  <rdf:type rdf:resource="#BodyweightExercise"/>
+  <rdf:type rdf:resource="#ArmExercise"/>
+  <rdfs:label xml:lang="ru">Отжимания узким хватом</rdfs:label>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasDifficulty>
+  <needsEquipment rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</needsEquipment>
+  <technique rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Кисти вместе под грудью, локти вдоль корпуса</technique>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#band_extension">
+  <rdf:type rdf:resource="#IsolationExercise"/>
+  <targetsMuscle rdf:resource="#triceps"/>
+  <requiresEquipment rdf:resource="#bands"/>
+  <rdf:type rdf:resource="#ArmExercise"/>
+  <rdfs:label xml:lang="ru">Разгибания рук с резиной</rdfs:label>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hasDifficulty>
+  <needsEquipment rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</needsEquipment>
+  <technique rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Резина закреплена сверху, разгибание рук вниз</technique>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#plank">
+  <rdf:type rdf:resource="#IsolationExercise"/>
+  <targetsMuscle rdf:resource="#abs"/>
+  <lowLoadOn rdf:resource="#spine"/>
+  <lowLoadOn rdf:resource="#shoulder"/>
+  <rdf:type rdf:resource="#CoreExercise"/>
+  <rdf:type rdf:resource="#BodyweightExercise"/>
+  <rdfs:label xml:lang="ru">Планка</rdfs:label>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hasDifficulty>
+  <needsEquipment rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</needsEquipment>
+  <technique rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Упор на предплечья, тело прямое, пресс и ягодицы напряжены</technique>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#crunches">
+  <rdf:type rdf:resource="#IsolationExercise"/>
+  <targetsMuscle rdf:resource="#abs"/>
+  <rdf:type rdf:resource="#CoreExercise"/>
+  <rdf:type rdf:resource="#BodyweightExercise"/>
+  <rdfs:label xml:lang="ru">Скручивания</rdfs:label>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hasDifficulty>
+  <needsEquipment rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</needsEquipment>
+  <technique rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Лёжа, подъём лопаток от пола за счёт пресса, поясница прижата</technique>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#dead_bug">
+  <rdf:type rdf:resource="#IsolationExercise"/>
+  <targetsMuscle rdf:resource="#abs"/>
+  <rdf:type rdf:resource="#CoreExercise"/>
+  <rdf:type rdf:resource="#BodyweightExercise"/>
+  <rdfs:label xml:lang="ru">Мёртвый жук</rdfs:label>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hasDifficulty>
+  <needsEquipment rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</needsEquipment>
+  <technique rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Лёжа на спине, попеременное опускание противоположных руки и ноги</technique>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#leg_raises">
+  <rdf:type rdf:resource="#IsolationExercise"/>
+  <targetsMuscle rdf:resource="#abs"/>
+  <requiresEquipment rdf:resource="#pullup_bar"/>
+  <mediumLoadOn rdf:resource="#spine"/>
+  <lowLoadOn rdf:resource="#shoulder"/>
+  <rdf:type rdf:resource="#CoreExercise"/>
+  <rdf:type rdf:resource="#AdvancedExercise"/>
+  <rdfs:label xml:lang="ru">Подъём ног в висе</rdfs:label>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasDifficulty>
+  <needsEquipment rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</needsEquipment>
+  <technique rdf:datatype="http://www.w3.org/2001/XMLSchema#string">В висе на турнике подъём прямых или согнутых ног без раскачки</technique>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#russian_twist">
+  <rdf:type rdf:resource="#IsolationExercise"/>
+  <targetsMuscle rdf:resource="#obliques"/>
+  <mediumLoadOn rdf:resource="#spine"/>
+  <rdf:type rdf:resource="#CoreExercise"/>
+  <rdf:type rdf:resource="#BodyweightExercise"/>
+  <rdfs:label xml:lang="ru">Русские скручивания</rdfs:label>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasDifficulty>
+  <needsEquipment rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</needsEquipment>
+  <technique rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Сидя с наклоном назад, повороты корпуса в стороны</technique>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#side_plank">
+  <rdf:type rdf:resource="#IsolationExercise"/>
+  <targetsMuscle rdf:resource="#obliques"/>
+  <lowLoadOn rdf:resource="#shoulder"/>
+  <rdf:type rdf:resource="#CoreExercise"/>
+  <rdf:type rdf:resource="#BodyweightExercise"/>
+  <rdfs:label xml:lang="ru">Боковая планка</rdfs:label>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hasDifficulty>
+  <needsEquipment rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</needsEquipment>
+  <technique rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Упор на предплечье боком, тело в одну линию</technique>
+</owl:NamedIndividual>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Exercise"/>
+    <rdf:Description rdf:about="#BodyPart"/>
+    <rdf:Description rdf:about="#Equipment"/>
+    <rdf:Description rdf:about="#Joint"/>
+    <rdf:Description rdf:about="#FitnessLevel"/>
+    <rdf:Description rdf:about="#TrainingGoal"/>
+    <rdf:Description rdf:about="#Split"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+
+</rdf:RDF>

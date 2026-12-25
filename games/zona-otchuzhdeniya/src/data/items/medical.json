@@ -1,0 +1,45 @@
+{
+  "comment": "Медицина. resource — очки аптечки/кол-во применений. Аптечка за одно применение (useTime сек) сначала снимает кровотечения (lightBleedCost/heavyBleedCost очков), затем восстанавливает до hpRate HP наиболее повреждённым частям. Эффекты стимуляторов: effect, value, duration (сек), delay (сек, для побочных эффектов).",
+  "items": [
+    { "id": "med_ai3",   "name": "Аптечка АИ-3", "short": "АИ-3", "w": 1, "h": 1, "weight": 0.2, "price": 4200, "rarity": 1, "color": "#a13a2e",
+      "med": { "kind": "medkit", "resource": 100, "useTime": 2.2, "hpRate": 50, "cures": [] } },
+    { "id": "med_salva", "name": "Аптечка «Сальва»", "short": "Сальва", "w": 1, "h": 2, "weight": 0.4, "price": 18500, "rarity": 2, "color": "#b84535",
+      "med": { "kind": "medkit", "resource": 400, "useTime": 3.0, "hpRate": 85, "lightBleedCost": 40, "heavyBleedCost": 170, "cures": ["lightBleed", "heavyBleed"] } },
+    { "id": "med_medved","name": "Аптечка «Медведь»", "short": "Медв", "w": 2, "h": 2, "weight": 1.3, "price": 56000, "rarity": 4, "color": "#7a5a2a",
+      "med": { "kind": "medkit", "resource": 1800, "useTime": 4.5, "hpRate": 150, "lightBleedCost": 40, "heavyBleedCost": 130, "fractureCost": 50, "cures": ["lightBleed", "heavyBleed", "fracture"] } },
+    { "id": "med_bandage", "name": "Бинт стерильный", "short": "Бинт", "w": 1, "h": 1, "weight": 0.05, "price": 1300, "rarity": 1, "color": "#d8d0c0",
+      "med": { "kind": "bandage", "resource": 1, "useTime": 2.5, "cures": ["lightBleed"] } },
+    { "id": "med_tourniquet", "name": "Жгут кровоостанавливающий", "short": "Жгут", "w": 1, "h": 1, "weight": 0.08, "price": 2600, "rarity": 1, "color": "#c26a2a",
+      "med": { "kind": "tourniquet", "resource": 1, "useTime": 3.0, "cures": ["heavyBleed"] } },
+    { "id": "med_splint", "name": "Шина иммобилизационная", "short": "Шина", "w": 1, "h": 1, "weight": 0.15, "price": 3200, "rarity": 1, "color": "#c9a44a",
+      "med": { "kind": "splint", "resource": 1, "useTime": 4.0, "cures": ["fracture"] } },
+    { "id": "med_surgery", "name": "Малый хирургический набор", "short": "Хир", "w": 1, "h": 2, "weight": 0.9, "price": 44000, "rarity": 4, "color": "#4a6a7a",
+      "med": { "kind": "surgery", "resource": 3, "useTime": 12.0, "maxHpPenalty": 0.3, "cures": ["blacked"] } },
+    { "id": "med_surgery_big", "name": "Большой хирургический набор", "short": "Хир+", "w": 1, "h": 3, "weight": 2.1, "price": 118000, "rarity": 5, "color": "#35596b",
+      "med": { "kind": "surgery", "resource": 9, "useTime": 10.0, "maxHpPenalty": 0.3, "cures": ["blacked"] } },
+    { "id": "med_analgin", "name": "Обезболивающее «Анальгин»", "short": "Аналг", "w": 1, "h": 1, "weight": 0.03, "price": 2100, "rarity": 1, "color": "#e0e0e0",
+      "med": { "kind": "painkiller", "resource": 4, "useTime": 1.5, "duration": 90, "cures": ["pain"] } },
+    { "id": "med_morphine", "name": "Шприц-тюбик с морфином", "short": "Морф", "w": 1, "h": 1, "weight": 0.03, "price": 9200, "rarity": 3, "color": "#9ab0c0",
+      "med": { "kind": "painkiller", "resource": 1, "useTime": 2.0, "duration": 240, "cures": ["pain"], "effects": [ { "effect": "hydration", "value": -15, "duration": 0 } ] } },
+    { "id": "stim_ryvok", "name": "Стимулятор «Рывок»", "short": "Рывок", "w": 1, "h": 1, "weight": 0.03, "price": 24000, "rarity": 4, "color": "#3a8a5a", "unknown": true,
+      "desc": "2 мин: выносливость восстанавливается быстрее, ноги +40 к запасу сил. После действия — жажда (−25 воды) и тремор рук на 1 мин.",
+      "med": { "kind": "stim", "resource": 1, "useTime": 2.0, "effects": [
+        { "effect": "staminaRegen", "value": 1.2, "duration": 120 },
+        { "effect": "legsMax", "value": 40, "duration": 120 },
+        { "effect": "hydration", "value": -25, "duration": 0, "delay": 120 },
+        { "effect": "tremor", "value": 1, "duration": 60, "delay": 120 } ] } },
+    { "id": "stim_krov", "name": "Стимулятор «Кровь»", "short": "Кровь", "w": 1, "h": 1, "weight": 0.03, "price": 31000, "rarity": 4, "color": "#8a2a4a", "unknown": true,
+      "desc": "1 мин: восстанавливает здоровье и останавливает кровотечения. После действия — упадок сил (−30 энергии).",
+      "med": { "kind": "stim", "resource": 1, "useTime": 2.0, "effects": [
+        { "effect": "hpRegen", "value": 1.6, "duration": 60 },
+        { "effect": "stopBleed", "value": 1, "duration": 60 },
+        { "effect": "energy", "value": -30, "duration": 0, "delay": 60 } ] } },
+    { "id": "stim_sila", "name": "Стимулятор «Сила»", "short": "Сила", "w": 1, "h": 1, "weight": 0.03, "price": 28000, "rarity": 4, "color": "#8a6a2a", "unknown": true,
+      "desc": "3 мин: +20 кг к переносимому весу, отдача −15%, снимает боль. После действия — тремор рук на 1,5 мин.",
+      "med": { "kind": "stim", "resource": 1, "useTime": 2.0, "effects": [
+        { "effect": "carryWeight", "value": 20, "duration": 180 },
+        { "effect": "recoil", "value": -0.15, "duration": 180 },
+        { "effect": "painRelief", "value": 1, "duration": 180 },
+        { "effect": "tremor", "value": 1, "duration": 90, "delay": 180 } ] } }
+  ]
+}

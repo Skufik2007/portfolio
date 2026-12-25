@@ -1,0 +1,14 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="SnowTD.uss" />
+    <ui:VisualElement name="departure-overlay" class="overlay screen">
+        <ui:VisualElement class="panel">
+            <ui:Label name="dep-title" text="В путь" class="title" />
+            <ui:Label name="dep-people" text="" class="subtitle" />
+            <ui:Label name="dep-capacity" text="" class="subtitle" />
+            <ui:Label name="dep-take" text="" class="hint" />
+            <ui:Label name="dep-leave" text="" class="hint" />
+            <ui:Button name="dep-go" text="Отправиться" class="menu-button" />
+            <ui:Button name="dep-stay" text="Остаться" class="menu-button" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Меню | Ресторан «Угли»</title>
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.cats{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--line)}
+.cats .wrap{display:flex;gap:10px;justify-content:center;padding:20px 0}
+.cats a{padding:10px 22px;border-radius:30px;border:1px solid var(--line);font-size:15px;color:var(--mute)}
+.cats a.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.blk{display:grid;grid-template-columns:420px 1fr;gap:70px;align-items:start;padding:80px 0;border-bottom:1px solid var(--line)}
+.blk:nth-child(even){grid-template-columns:1fr 420px}
+.blk:nth-child(even) .ph{order:2}
+.blk .ph{height:520px;border-radius:200px 200px 18px 18px;overflow:hidden;position:sticky;top:100px}
+.blk h2{font-family:Prata,serif;font-weight:400;font-size:44px;margin:10px 0 26px}
+.it{padding:18px 0;border-bottom:1px dashed var(--line)}
+.it .r{display:flex;align-items:baseline;gap:14px}
+.it b{font-family:Prata,serif;font-weight:400;font-size:21px}
+.it i{flex:1;border-bottom:1px dotted #4a3e34;transform:translateY(-6px)}
+.it span{color:var(--acc);font-weight:700;font-size:18px}
+.it p{color:var(--mute);font-size:15px;margin-top:2px}
+.it em{font-style:normal;font-size:12px;letter-spacing:1px;text-transform:uppercase;border:1px solid var(--acc);color:var(--acc);border-radius:20px;padding:2px 10px;margin-left:10px;vertical-align:middle}
+.note{color:var(--mute);font-size:14px;text-align:center;margin-top:40px}
+</style>
+<link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+<header class="solid"><div class="wrap">
+  <a class="logo" href="index.html">Угли<small>ресторан</small></a>
+  <nav><a href="index.html">Главная</a><a class="on" href="menu.html">Меню</a><a href="about.html">О нас</a><a href="about.html#book">Бронирование</a></nav>
+  <a class="btn btn-a" href="about.html#book">Забронировать стол</a>
+</div></header>
+
+<div class="phead" style="background-image:url('https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?w=2000&q=80&auto=format&fit=crop')"><div class="wrap">
+  <div class="k">Зимнее меню 2026</div>
+  <h1>Меню ресторана</h1>
+  <p>Сезонные продукты, живой огонь и немного смелости. Всё готовим при вас на открытой кухне.</p>
+</div></div>
+
+<div class="cats"><div class="wrap"><a class="on" href="#">Закуски</a><a href="#">С огня</a><a href="#">Паста</a><a href="#">Десерты</a><a href="#">Бар</a></div></div>
+
+<div class="wrap">
+  <div class="blk">
+    <div class="ph"><img src="https://images.unsplash.com/photo-1519077336050-4ca5cac9d64f?w=800&q=80&auto=format&fit=crop" alt=""></div>
+    <div>
+      <div class="k">Начните ужин</div><h2>Закуски</h2>
+      <div class="it"><div class="r"><b>Тартар из говядины<em>хит</em></b><i></i><span>790 ₽</span></div><p>Желток, каперсы, хрустящий хлеб с углей</p></div>
+      <div class="it"><div class="r"><b>Печёные овощи с фетой</b><i></i><span>590 ₽</span></div><p>Перец, баклажан, кабачок, мятная заправка</p></div>
+      <div class="it"><div class="r"><b>Строганина из муксуна</b><i></i><span>890 ₽</span></div><p>Соль, перец, брусничный соус</p></div>
+      <div class="it"><div class="r"><b>Хлеб из печи</b><i></i><span>290 ₽</span></div><p>Подаётся с топлёным маслом и солью</p></div>
+    </div>
+  </div>
+  <div class="blk">
+    <div class="ph"><img src="https://images.unsplash.com/photo-1514326640560-7d063ef2aed5?w=800&q=80&auto=format&fit=crop" alt=""></div>
+    <div>
+      <div class="k">Главное у нас</div><h2>С огня</h2>
+      <div class="it"><div class="r"><b>Стейк рибай<em>шеф</em></b><i></i><span>2 900 ₽</span></div><p>300 г, мраморная говядина, соус демиглас</p></div>
+      <div class="it"><div class="r"><b>Утиная грудка</b><i></i><span>1 290 ₽</span></div><p>Вишнёвый соус, печёная свёкла, тимьян</p></div>
+      <div class="it"><div class="r"><b>Лосось на углях</b><i></i><span>1 450 ₽</span></div><p>Томатная сальса, лимон, молодой картофель</p></div>
+      <div class="it"><div class="r"><b>Цыплёнок табака</b><i></i><span>990 ₽</span></div><p>Аджика, маринованный лук, лаваш</p></div>
+    </div>
+  </div>
+  <div class="blk">
+    <div class="ph"><img src="https://images.unsplash.com/photo-1546549032-9571cd6b27df?w=800&q=80&auto=format&fit=crop" alt=""></div>
+    <div>
+      <div class="k">Домашняя</div><h2>Паста</h2>
+      <div class="it"><div class="r"><b>Тальятелле с белыми грибами</b><i></i><span>890 ₽</span></div><p>Сливки, пармезан, трюфельное масло</p></div>
+      <div class="it"><div class="r"><b>Паста с говяжьим рагу</b><i></i><span>840 ₽</span></div><p>Томлёная говядина, томаты, базилик</p></div>
+      <div class="it"><div class="r"><b>Карбонара<em>хит</em></b><i></i><span>760 ₽</span></div><p>Гуанчиале, желток, пекорино</p></div>
+    </div>
+  </div>
+  <div class="blk" style="border:0">
+    <div class="ph"><img src="https://images.unsplash.com/photo-1476887334197-56adbf254e1a?w=800&q=80&auto=format&fit=crop" alt=""></div>
+    <div>
+      <div class="k">Сладкое</div><h2>Десерты</h2>
+      <div class="it"><div class="r"><b>Ягодный тарт</b><i></i><span>520 ₽</span></div><p>Песочное тесто, ягоды, ванильный крем</p></div>
+      <div class="it"><div class="r"><b>Печёное яблоко</b><i></i><span>460 ₽</span></div><p>Мёд, грецкий орех, мороженое</p></div>
+      <div class="it"><div class="r"><b>Шоколадный фондан</b><i></i><span>590 ₽</span></div><p>Тёплый центр, солёная карамель</p></div>
+    </div>
+  </div>
+  <p class="note">Цены указаны в рублях с учётом НДС. Информацию об аллергенах уточняйте у официанта.</p>
+</div>
+
+<footer><div class="wrap">
+  <div><div class="logo">Угли<small>ресторан</small></div><p style="margin-top:14px">Ресторан открытого огня<br>на набережной</p></div>
+  <div><h4>Адрес</h4><p>Набережная, 3<br>парковка для гостей</p></div>
+  <div><h4>Часы работы</h4><p>Пн-Чт 12:00-00:00<br>Пт-Вс 12:00-02:00</p></div>
+  <div><h4>Бронирование</h4><p>+7 (999) 000-00-00<br>банкеты и события</p></div>
+  <div class="cp"><span>© 2026 Ресторан «Угли»</span><span>Политика конфиденциальности</span></div>
+</div></footer>
+<script src="mobile.js"></script>
+</body>
+</html>

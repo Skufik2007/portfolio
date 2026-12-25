@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Страница уже тёмная: браузер (Opera GX «тёмные страницы», авто-тема Chrome) и Dark Reader
+         не должны её перекрашивать — иначе тёмные иконки предметов инвертируются в белые -->
+    <meta name="color-scheme" content="dark" />
+    <meta name="darkreader-lock" />
+    <!-- SDK Яндекс Игр. На хостинге Яндекса /sdk.js отдаёт сама платформа (скачивать не нужно), путь именно
+         абсолютный и обычный (без async): к моменту запуска игры YaGames уже определён. Локально файла нет (404) —
+         это нормально: window.YaGames не появится, и src/platform/YandexSdk.ts работает как заглушка. -->
+    <script src="/sdk.js"></script>
+    <title>Мёртвая полоса</title>
+  </head>
+  <body>
+    <div id="game-root"></div>
+    <div id="ui-root"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

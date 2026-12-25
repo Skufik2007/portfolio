@@ -1,0 +1,416 @@
+<title>Блинный переворот</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Rubik:wght@400;500;700&display=swap">
+<style>
+/* Layout: one-screen game on blue enamelware; header, stack on a plate, action bar. Single deliberate look. */
+:root {
+  --enamel: #1f4f9c;
+  --enamel-deep: #163a76;
+  --speck: rgba(255,255,255,.07);
+  --rim: #f4f6fb;
+  --ink: #f4f6fb;
+  --ink-soft: #b9c9e8;
+  --gold: #f0b54a;
+  --gold-hi: #ffd987;
+  --burnt: #7a3f1b;
+  --accent: #ff7a3d;
+  --panel: #fbfaf6;
+  --panel-ink: #1b2a44;
+  --font-display: "Yeseva One", Georgia, "Times New Roman", serif;
+  --font-body: "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+html, body { height: 100%; }
+body {
+  background: var(--enamel);
+  background-image:
+    radial-gradient(circle at 20% 30%, var(--speck) 0 2px, transparent 3px),
+    radial-gradient(circle at 70% 80%, var(--speck) 0 1.5px, transparent 2.5px),
+    radial-gradient(ellipse at 50% 120%, var(--enamel-deep), transparent 70%);
+  background-size: 37px 41px, 53px 47px, 100% 100%;
+  color: var(--ink);
+  font-family: var(--font-body);
+  overflow: hidden;
+}
+.app {
+  height: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 12px;
+  box-sizing: border-box;
+  gap: 10px;
+}
+header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+h1 { font-family: var(--font-display); font-weight: 400; font-size: 1.6rem; margin: 0; letter-spacing: .01em; line-height: 1; }
+.lvl { font-size: .78rem; text-transform: uppercase; letter-spacing: .12em; color: var(--ink-soft); text-align: right; }
+.lvl b { display: block; font-size: 1.5rem; color: var(--ink); letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.goal {
+  font-size: .9rem; color: var(--ink-soft); line-height: 1.35; min-height: 2.7em;
+  text-wrap: balance;
+}
+.goal strong { color: var(--gold-hi); font-weight: 500; }
+.stats { display: flex; gap: 16px; font-size: .85rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.stats b { color: var(--ink); font-weight: 700; }
+.board { flex: 1; position: relative; min-height: 260px; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.plate {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  bottom: 18px; width: 92%; height: 26px; border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 40%, #ffffff 0 55%, #dfe5f1 56% 68%, var(--rim) 69%);
+  box-shadow: 0 8px 18px rgba(0,0,0,.25);
+}
+.row {
+  position: absolute; left: 0; right: 0; height: var(--rowh);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+}
+.cake {
+  height: 58%; border-radius: 999px;
+  background: linear-gradient(to bottom, var(--top) 0 50%, var(--bot) 50% 100%);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.35), inset 0 -2px 0 rgba(0,0,0,.18), 0 2px 3px rgba(0,0,0,.2);
+  transition: filter .12s, transform .12s;
+  pointer-events: none;
+}
+.row.hl .cake { filter: brightness(1.15); transform: translateY(-2px); }
+.row.cut::after {
+  content: ""; position: absolute; left: 4%; right: 4%; bottom: -3px; height: 5px; border-radius: 3px;
+  background: #c9d2e3; box-shadow: 0 1px 0 rgba(0,0,0,.3);
+}
+.row.cut::before {
+  content: ""; position: absolute; right: -2%; bottom: -5px; width: 18%; height: 9px; border-radius: 5px;
+  background: var(--burnt);
+}
+.group { position: absolute; left: 0; right: 0; }
+.bar { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+button {
+  font: inherit; font-weight: 500; font-size: .92rem;
+  border: 0; border-radius: 14px; padding: 12px 8px; cursor: pointer;
+  background: rgba(255,255,255,.12); color: var(--ink);
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+}
+button small { font-size: .68rem; font-weight: 400; color: var(--ink-soft); letter-spacing: .04em; }
+button.ad small { color: var(--gold-hi); }
+button:focus-visible { outline: 3px solid var(--gold-hi); outline-offset: 2px; }
+button:disabled { opacity: .4; cursor: default; }
+.banner {
+  height: 50px; border: 1px dashed rgba(255,255,255,.35); border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft);
+}
+.overlay {
+  position: fixed; inset: 0; background: rgba(9,20,45,.72);
+  display: flex; align-items: center; justify-content: center; z-index: 20;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.card {
+  background: var(--panel); color: var(--panel-ink); border-radius: 20px;
+  padding: 24px 22px; width: 100%; max-width: 340px; text-align: center;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.card h2 { font-family: var(--font-display); font-weight: 400; font-size: 1.7rem; margin: 0; text-wrap: balance; }
+.card p { margin: 0; line-height: 1.45; color: #45557a; }
+.stars { font-size: 2.4rem; letter-spacing: .15em; color: var(--gold); }
+.stars .off { color: #d9dde7; }
+.card button { background: var(--accent); color: #fff; font-size: 1rem; padding: 14px; }
+.card button.ghost { background: #eef1f7; color: var(--panel-ink); }
+.card button.ghost small { color: #8a96b3; }
+.adbox { background: #111; color: #eee; }
+.adbox p { color: #aaa; }
+.adbox .count { font-size: 2.6rem; font-family: var(--font-display); }
+@media (prefers-reduced-motion: reduce) { .cake { transition: none; } }
+</style>
+
+<div class="app">
+  <header>
+    <h1>Блинный<br>переворот</h1>
+    <div class="lvl">Уровень<b id="lvl">1</b></div>
+  </header>
+  <div class="goal" id="goal"></div>
+  <div class="stats">
+    <span>Ходов: <b id="moves">0</b></span>
+    <span>Минимум: <b id="opt">0</b></span>
+    <span>Звезды: <b id="best">0</b></span>
+  </div>
+  <div class="board" id="board"><div class="plate"></div></div>
+  <div class="bar">
+    <button id="undo">Отменить<small>бесплатно</small></button>
+    <button id="restart">Заново<small>бесплатно</small></button>
+    <button id="hint" class="ad">Подсказка<small>реклама</small></button>
+  </div>
+  <div class="banner">Баннер 320×50</div>
+</div>
+
+<div class="overlay" id="win" hidden>
+  <div class="card">
+    <h2 id="winTitle">Ровная стопка!</h2>
+    <div class="stars" id="winStars"></div>
+    <p id="winText"></p>
+    <button id="next">Следующий уровень</button>
+    <button id="retry" class="ghost">Переиграть на 3 звезды</button>
+  </div>
+</div>
+
+<div class="overlay" id="intro" hidden>
+  <div class="card">
+    <h2>Как играть</h2>
+    <p>Тапни по блину: лопатка перевернет его вместе со всеми блинами сверху.</p>
+    <p>Собери пирамиду: самый маленький сверху, самый большой снизу.</p>
+    <button id="introGo">Печь блины</button>
+  </div>
+</div>
+
+<div class="overlay" id="ad" hidden>
+  <div class="card adbox">
+    <p id="adKind">Реклама</p>
+    <div class="count" id="adCount">3</div>
+    <p>Заглушка. В релизе здесь будет показ Yandex Mobile Ads.</p>
+  </div>
+</div>
+
+<script>
+(() => {
+  // ---------- seeded RNG ----------
+  function rng(seed) {
+    let a = seed >>> 0;
+    return () => {
+      a = (a + 0x6D2B79F5) >>> 0;
+      let t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  // ---------- puzzle core ----------
+  // stack: array top -> bottom of {s: size 1..n, u: golden side up}
+  function flip(stack, k, burnt) {
+    const top = stack.slice(0, k).reverse().map(p => ({ s: p.s, u: burnt ? !p.u : p.u }));
+    return top.concat(stack.slice(k));
+  }
+  function solved(stack) {
+    return stack.every((p, i) => p.s === i + 1 && p.u);
+  }
+  const key = st => st.map(p => (p.u ? p.s : -p.s)).join(',');
+
+  // BFS: returns array of k values (moves) from start to goal
+  function solve(start, burnt) {
+    if (solved(start)) return [];
+    const n = start.length;
+    const seen = new Map([[key(start), null]]);
+    let frontier = [start];
+    while (frontier.length) {
+      const nextF = [];
+      for (const st of frontier) {
+        const kst = key(st);
+        for (let k = burnt ? 1 : 2; k <= n; k++) {
+          const nx = flip(st, k, burnt);
+          const kn = key(nx);
+          if (seen.has(kn)) continue;
+          seen.set(kn, [kst, k]);
+          if (solved(nx)) {
+            const path = [];
+            let cur = kn;
+            while (seen.get(cur)) { const [prev, mv] = seen.get(cur); path.push(mv); cur = prev; }
+            return path.reverse();
+          }
+          nextF.push(nx);
+        }
+      }
+      frontier = nextF;
+    }
+    return null;
+  }
+
+  // level design: size and mode ramp; minimum optimal moves keeps levels from being trivial
+  function spec(L) {
+    const table = [
+      [3, 0, 2], [4, 0, 3], [4, 0, 3], [5, 0, 4], [5, 0, 4], [5, 0, 5],
+      [6, 0, 5], [6, 0, 6], [6, 0, 6], [3, 1, 4], [3, 1, 5], [4, 1, 5],
+      [4, 1, 6], [4, 1, 7], [7, 0, 6], [7, 0, 7], [5, 1, 7], [5, 1, 8],
+    ];
+    if (L <= table.length) { const [n, b, m] = table[L - 1]; return { n, burnt: !!b, min: m }; }
+    return L % 2 ? { n: 8, burnt: false, min: 7 } : { n: 6, burnt: true, min: 9 };
+  }
+
+  function makeLevel(L) {
+    const { n, burnt, min } = spec(L);
+    const r = rng(L * 7919 + 13);
+    let best = null;
+    for (let tries = 0; tries < 40; tries++) {
+      const sizes = Array.from({ length: n }, (_, i) => i + 1);
+      for (let i = n - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [sizes[i], sizes[j]] = [sizes[j], sizes[i]]; }
+      const st = sizes.map(s => ({ s, u: burnt ? r() < 0.5 : true }));
+      if (solved(st)) continue;
+      const path = solve(st, burnt);
+      if (!best || path.length > best.path.length) best = { st, path };
+      if (path.length >= min) break;
+    }
+    return { n, burnt, start: best.st, opt: best.path.length };
+  }
+
+  // ---------- storage ----------
+  const SAVE = 'blin-save-v1';
+  function load() { try { return JSON.parse(localStorage.getItem(SAVE)) || {}; } catch (e) { return {}; } }
+  function save() { try { localStorage.setItem(SAVE, JSON.stringify({ level: G.level, stars: G.stars, wins: G.wins, seenIntro: true })); } catch (e) {} }
+
+  // ---------- state ----------
+  const saved = Object.assign({ level: 1, stars: {}, wins: 0 }, load());
+  const G = { level: saved.level, stars: saved.stars || {}, wins: saved.wins || 0, cur: null, stack: [], history: [], moves: 0, busy: false };
+
+  const $ = id => document.getElementById(id);
+  const board = $('board');
+  const COLORS = { gold: getComputedStyle(document.documentElement).getPropertyValue('--gold').trim(), burnt: getComputedStyle(document.documentElement).getPropertyValue('--burnt').trim() };
+
+  function rowH() { return Math.max(30, Math.min(44, Math.floor((board.clientHeight - 60) / Math.max(G.cur.n, 6)))); }
+
+  function startLevel(L) {
+    G.level = L;
+    G.cur = makeLevel(L);
+    G.stack = G.cur.start.map(p => ({ ...p }));
+    G.history = [];
+    G.moves = 0;
+    render();
+    save();
+  }
+
+  function render() {
+    $('lvl').textContent = G.level;
+    $('moves').textContent = G.moves;
+    $('opt').textContent = G.cur.opt;
+    $('best').textContent = '★'.repeat(G.stars[G.level] || 0) || '—';
+    $('goal').innerHTML = G.cur.burnt
+      ? 'Маленький сверху, большой снизу, <strong>и все подгоревшей стороной вниз</strong>. Тапни блин, чтобы перевернуть его и все, что выше.'
+      : 'Собери пирамиду: <strong>маленький сверху, большой снизу</strong>. Тапни блин, чтобы перевернуть его и все, что выше.';
+    $('undo').disabled = !G.history.length;
+    board.querySelectorAll('.row, .group').forEach(e => e.remove());
+    const h = rowH();
+    board.style.setProperty('--rowh', h + 'px');
+    const n = G.stack.length;
+    G.stack.forEach((p, i) => {
+      const row = document.createElement('div');
+      row.className = 'row';
+      row.style.bottom = (40 + (n - 1 - i) * h) + 'px';
+      row.dataset.i = i;
+      const c = document.createElement('div');
+      c.className = 'cake';
+      c.style.width = (28 + (p.s / G.cur.n) * 62) + '%';
+      const burntSide = G.cur.burnt ? COLORS.burnt : COLORS.gold;
+      c.style.setProperty('--top', p.u ? COLORS.gold : burntSide);
+      c.style.setProperty('--bot', p.u ? burntSide : COLORS.gold);
+      row.appendChild(c);
+      board.appendChild(row);
+    });
+  }
+
+  function highlight(i) {
+    board.querySelectorAll('.row').forEach(r => {
+      const j = +r.dataset.i;
+      r.classList.toggle('hl', i != null && j <= i);
+      r.classList.toggle('cut', i != null && j === i);
+    });
+  }
+
+  function doFlip(k, fromHint) {
+    if (G.busy) return;
+    if (!G.cur.burnt && k < 2) return; // flipping one plain pancake changes nothing
+    G.busy = true;
+    highlight(null);
+    const h = rowH();
+    const n = G.stack.length;
+    const group = document.createElement('div');
+    group.className = 'group';
+    group.style.bottom = (40 + (n - k) * h) + 'px';
+    group.style.height = (k * h) + 'px';
+    board.appendChild(group);
+    board.querySelectorAll('.row').forEach(r => {
+      const j = +r.dataset.i;
+      if (j < k) { r.style.bottom = ((k - 1 - j) * h) + 'px'; group.appendChild(r); }
+    });
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const lift = Math.min(60, 20 + k * 6);
+    const anim = group.animate([
+      { transform: 'translateY(0) rotate(0deg)' },
+      { transform: `translateY(-${lift}px) rotate(0deg)`, offset: .2 },
+      { transform: `translateY(-${lift}px) rotate(180deg)`, offset: .8 },
+      { transform: 'translateY(0) rotate(180deg)' },
+    ], { duration: reduce ? 1 : 260 + k * 40, easing: 'ease-in-out', fill: 'forwards' });
+    // commit on a timer, not anim.finished: animations freeze in a backgrounded tab/app
+    setTimeout(() => {
+      anim.cancel();
+      G.history.push(G.stack);
+      G.stack = flip(G.stack, k, G.cur.burnt);
+      G.moves++;
+      render();
+      G.busy = false;
+      if (solved(G.stack)) setTimeout(win, 250);
+    }, (reduce ? 1 : 260 + k * 40) + 20);
+  }
+
+  function win() {
+    const extra = G.moves - G.cur.opt;
+    const stars = extra <= 0 ? 3 : extra <= 2 ? 2 : 1;
+    G.stars[G.level] = Math.max(G.stars[G.level] || 0, stars);
+    G.wins++;
+    save();
+    $('winStars').innerHTML = [1, 2, 3].map(i => `<span class="${i <= stars ? '' : 'off'}">★</span>`).join('');
+    $('winTitle').textContent = stars === 3 ? 'Идеальная стопка!' : 'Ровная стопка!';
+    $('winText').textContent = stars === 3
+      ? `${G.moves} ${plural(G.moves)}, быстрее нельзя.`
+      : `${G.moves} ${plural(G.moves)}. Можно за ${G.cur.opt}.`;
+    $('retry').hidden = stars === 3;
+    $('win').hidden = false;
+  }
+  function plural(n) { const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? 'ход' : a >= 2 && a <= 4 && (b < 12 || b > 14) ? 'хода' : 'ходов'; }
+
+  // ---------- ads (stubs) ----------
+  // Release build: replace with Yandex Mobile Ads InterstitialAd / RewardedAd calls.
+  function showAd(kind, done) {
+    $('adKind').textContent = kind === 'rewarded' ? 'Реклама за награду' : 'Межстраничная реклама';
+    $('ad').hidden = false;
+    let t = 3;
+    $('adCount').textContent = t;
+    const timer = setInterval(() => {
+      t--;
+      $('adCount').textContent = t;
+      if (t <= 0) { clearInterval(timer); $('ad').hidden = true; done && done(); }
+    }, 1000);
+  }
+  // Interstitial: every 3rd win, never in the first 3 levels
+  function maybeInterstitial(then) {
+    if (G.level > 3 && G.wins % 3 === 0) showAd('interstitial', then); else then();
+  }
+
+  // ---------- input ----------
+  function rowFromEvent(e) { const r = e.target.closest('.row'); return r ? +r.dataset.i : null; }
+  board.addEventListener('pointermove', e => { if (!G.busy && e.pointerType === 'mouse') highlight(rowFromEvent(e)); });
+  board.addEventListener('pointerleave', () => highlight(null));
+  board.addEventListener('click', e => { const i = rowFromEvent(e); if (i != null) doFlip(i + 1); });
+
+  $('undo').onclick = () => { if (G.busy || !G.history.length) return; G.stack = G.history.pop(); G.moves++; render(); };
+  $('restart').onclick = () => { if (G.busy) return; G.stack = G.cur.start.map(p => ({ ...p })); G.history = []; G.moves = 0; render(); };
+  $('hint').onclick = () => {
+    if (G.busy) return;
+    showAd('rewarded', () => {
+      const path = solve(G.stack, G.cur.burnt);
+      if (!path || !path.length) return;
+      const i = path[0] - 1;
+      highlight(i);
+      const row = board.querySelector(`.row[data-i="${i}"]`);
+      row && row.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.06)' }, { transform: 'scale(1)' }], { duration: 500, iterations: 3 });
+    });
+  };
+  $('next').onclick = () => { $('win').hidden = true; maybeInterstitial(() => startLevel(G.level + 1)); };
+  $('retry').onclick = () => { $('win').hidden = true; startLevel(G.level); };
+  $('introGo').onclick = () => { $('intro').hidden = true; };
+  addEventListener('resize', () => G.cur && !G.busy && render());
+
+
+  const firstRun = !load().seenIntro;
+  startLevel(G.level);
+  if (firstRun) $('intro').hidden = false;
+})();
+</script>

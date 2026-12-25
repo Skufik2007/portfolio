@@ -1,0 +1,776 @@
+{
+  "_comment": "Drop models. Source of truth for src/ReplicatedStorage/DropModelData.lua and preview/models.html (run: py tools/gen_models.py). Units are studs, model faces +X (conveyor direction), origin = hitbox center. rot = degrees, applied as CFrame.Angles(rx, ry, rz). Shapes: Block, Cylinder (axis along X), Ball, Oval (an ellipsoid of the given size), Wedge (full height at local +Z, none at -Z). step = assembly step 1-5 at which the part appears on the drone. beltParts = models of the parts that the droppers of this drone's line drop.",
+  "junk": {
+    "title": "Дрон из хлама",
+    "hitbox": [2.0, 0.6, 2.0],
+    "beltParts": ["junk_stick", "junk_can", "junk_battery", "junk_prop"],
+    "parts": [
+      {"name": "Stick", "shape": "Cylinder", "size": [2.687, 0.17, 0.17], "pos": [0, -0.185, 0], "rot": [0, -45, 0.64], "color": [156, 114, 70], "material": "Wood", "step": 1},
+      {"name": "Stick", "shape": "Cylinder", "size": [2.687, 0.17, 0.17], "pos": [0, -0.185, 0], "rot": [0, 45, -0.64], "color": [137, 100, 61], "material": "Wood", "step": 1},
+      {"name": "TinCan", "shape": "Cylinder", "size": [0.36, 0.36, 0.36], "pos": [0.76, -0.02, 0.76], "rot": [0, 0, 90], "color": [195, 199, 204], "material": "Metal", "step": 2},
+      {"name": "TinCan", "shape": "Cylinder", "size": [0.36, 0.36, 0.36], "pos": [0.76, -0.02, -0.76], "rot": [0, 0, 90], "color": [196, 82, 62], "material": "Metal", "step": 2},
+      {"name": "TinCan", "shape": "Cylinder", "size": [0.36, 0.36, 0.36], "pos": [-0.76, -0.02, 0.76], "rot": [0, 0, 90], "color": [92, 142, 96], "material": "Metal", "step": 2},
+      {"name": "TinCan", "shape": "Cylinder", "size": [0.36, 0.36, 0.36], "pos": [-0.76, -0.02, -0.76], "rot": [0, 0, 90], "color": [195, 199, 204], "material": "Metal", "step": 2},
+      {"name": "Battery", "shape": "Block", "size": [0.74, 0.34, 0.5], "pos": [-0.02, 0, 0], "color": [52, 84, 176], "material": "SmoothPlastic", "step": 3},
+      {"name": "BatteryTop", "shape": "Block", "size": [0.2, 0.35, 0.51], "pos": [0.26, 0, 0], "color": [206, 146, 62], "material": "SmoothPlastic", "step": 3},
+      {"name": "Tape", "shape": "Block", "size": [0.13, 0.38, 0.54], "pos": [-0.14, 0, 0], "color": [188, 190, 194], "material": "Fabric", "step": 3},
+      {"name": "WireRed", "shape": "Cylinder", "size": [0.753, 0.05, 0.05], "pos": [-0.46, 0.1, 0.36], "rot": [0, -135, -12.275], "color": [205, 45, 40], "material": "SmoothPlastic", "step": 3},
+      {"name": "WireBlue", "shape": "Cylinder", "size": [0.753, 0.05, 0.05], "pos": [-0.46, 0.1, -0.36], "rot": [0, 135, -12.275], "color": [50, 90, 200], "material": "SmoothPlastic", "step": 3},
+      {"name": "RulerProp", "shape": "Block", "size": [1, 0.04, 0.15], "pos": [0.76, 0.2, 0.76], "rot": [0, 15, 0], "color": [244, 214, 92], "material": "SmoothPlastic", "step": 4},
+      {"name": "PropHub", "shape": "Ball", "size": [0.13, 0.13, 0.13], "pos": [0.76, 0.23, 0.76], "color": [205, 45, 40], "material": "SmoothPlastic", "step": 4},
+      {"name": "RulerProp", "shape": "Block", "size": [1, 0.04, 0.15], "pos": [0.76, 0.2, -0.76], "rot": [0, 70, 0], "color": [244, 214, 92], "material": "SmoothPlastic", "step": 4},
+      {"name": "PropHub", "shape": "Ball", "size": [0.13, 0.13, 0.13], "pos": [0.76, 0.23, -0.76], "color": [205, 45, 40], "material": "SmoothPlastic", "step": 4},
+      {"name": "RulerProp", "shape": "Block", "size": [1, 0.04, 0.15], "pos": [-0.76, 0.2, 0.76], "rot": [0, 120, 0], "color": [244, 214, 92], "material": "SmoothPlastic", "step": 4},
+      {"name": "PropHub", "shape": "Ball", "size": [0.13, 0.13, 0.13], "pos": [-0.76, 0.23, 0.76], "color": [205, 45, 40], "material": "SmoothPlastic", "step": 4},
+      {"name": "RulerProp", "shape": "Block", "size": [1, 0.04, 0.15], "pos": [-0.76, 0.2, -0.76], "rot": [0, 40, 0], "color": [244, 214, 92], "material": "SmoothPlastic", "step": 4},
+      {"name": "PropHub", "shape": "Ball", "size": [0.13, 0.13, 0.13], "pos": [-0.76, 0.23, -0.76], "color": [205, 45, 40], "material": "SmoothPlastic", "step": 4},
+      {"name": "ButtonEye", "shape": "Cylinder", "size": [0.08, 0.34, 0.34], "pos": [0.44, 0.17, 0.16], "color": [240, 238, 230], "material": "SmoothPlastic", "step": 5},
+      {"name": "Pupil", "shape": "Ball", "size": [0.13, 0.13, 0.13], "pos": [0.48, 0.16, 0.13], "color": [28, 28, 30], "material": "SmoothPlastic", "step": 5},
+      {"name": "ButtonEye", "shape": "Cylinder", "size": [0.08, 0.25, 0.25], "pos": [0.44, 0.13, -0.16], "color": [250, 226, 130], "material": "SmoothPlastic", "step": 5},
+      {"name": "Pupil", "shape": "Ball", "size": [0.11, 0.11, 0.11], "pos": [0.48, 0.12, -0.13], "color": [28, 28, 30], "material": "SmoothPlastic", "step": 5},
+      {"name": "Fork", "shape": "Cylinder", "size": [0.439, 0.05, 0.05], "pos": [-0.41, 0.32, 0], "rot": [0, -180, 65.772], "color": [195, 199, 204], "material": "Metal", "step": 5},
+      {"name": "ForkHead", "shape": "Block", "size": [0.05, 0.04, 0.2], "pos": [-0.51, 0.54, 0], "rot": [0, 0, 25], "color": [195, 199, 204], "material": "Metal", "step": 5},
+      {"name": "ForkTine", "shape": "Cylinder", "size": [0.219, 0.035, 0.035], "pos": [-0.555, 0.64, -0.08], "rot": [0, -180, 65.772], "color": [195, 199, 204], "material": "Metal", "step": 5},
+      {"name": "ForkTine", "shape": "Cylinder", "size": [0.219, 0.035, 0.035], "pos": [-0.555, 0.64, 0], "rot": [0, -180, 65.772], "color": [195, 199, 204], "material": "Metal", "step": 5},
+      {"name": "ForkTine", "shape": "Cylinder", "size": [0.219, 0.035, 0.035], "pos": [-0.555, 0.64, 0.08], "rot": [0, -180, 65.772], "color": [195, 199, 204], "material": "Metal", "step": 5}
+    ]
+  },
+  "junk_stick": {
+    "title": "Палка",
+    "hitbox": [2.2, 0.4, 0.5],
+    "parts": [
+      {"name": "Stick", "shape": "Cylinder", "size": [2.166, 0.2, 0.2], "pos": [0, -0.105, 0], "rot": [0, -4.236, 0.794], "color": [156, 114, 70], "material": "Wood"},
+      {"name": "Twig", "shape": "Cylinder", "size": [0.439, 0.09, 0.09], "pos": [0.46, 0.02, 0.11], "rot": [0, -29.358, 33.172], "color": [132, 96, 59], "material": "Wood"},
+      {"name": "Leaf", "shape": "Oval", "size": [0.26, 0.05, 0.15], "pos": [0.7, 0.19, 0.22], "rot": [0, 30, 25], "color": [96, 164, 72], "material": "SmoothPlastic"},
+      {"name": "Tape", "shape": "Cylinder", "size": [0.18, 0.25, 0.25], "pos": [-0.4, -0.11, -0.03], "color": [188, 190, 194], "material": "Fabric"}
+    ]
+  },
+  "junk_can": {
+    "title": "Банка-мотор",
+    "hitbox": [0.7, 0.7, 0.7],
+    "parts": [
+      {"name": "Can", "shape": "Cylinder", "size": [0.56, 0.54, 0.54], "pos": [0, -0.07, 0], "rot": [0, 0, 90], "color": [195, 199, 204], "material": "Metal"},
+      {"name": "CanLabel", "shape": "Cylinder", "size": [0.3, 0.56, 0.56], "pos": [0, -0.08, 0], "rot": [0, 0, 90], "color": [196, 82, 62], "material": "SmoothPlastic"},
+      {"name": "CanRim", "shape": "Cylinder", "size": [0.05, 0.59, 0.59], "pos": [0, 0.2, 0], "rot": [0, 0, 90], "color": [150, 155, 162], "material": "Metal"},
+      {"name": "Shaft", "shape": "Cylinder", "size": [0.2, 0.1, 0.1], "pos": [0, 0.3, 0], "rot": [0, 0, 90], "color": [52, 54, 58], "material": "Metal"},
+      {"name": "Wire", "shape": "Cylinder", "size": [0.272, 0.06, 0.06], "pos": [0.24, 0.26, 0.15], "rot": [0, -22.62, 17.103], "color": [205, 45, 40], "material": "SmoothPlastic"}
+    ]
+  },
+  "junk_battery": {
+    "title": "Батарейка",
+    "hitbox": [1.0, 0.5, 0.8],
+    "parts": [
+      {"name": "Battery", "shape": "Cylinder", "size": [0.72, 0.46, 0.46], "pos": [-0.06, 0, 0], "color": [52, 84, 176], "material": "SmoothPlastic"},
+      {"name": "BatteryTop", "shape": "Cylinder", "size": [0.2, 0.47, 0.47], "pos": [0.3, 0, 0], "color": [206, 146, 62], "material": "SmoothPlastic"},
+      {"name": "Contact", "shape": "Cylinder", "size": [0.1, 0.18, 0.18], "pos": [0.44, 0, 0], "color": [195, 199, 204], "material": "Metal"},
+      {"name": "Tape", "shape": "Cylinder", "size": [0.12, 0.49, 0.49], "pos": [-0.16, 0, 0], "color": [188, 190, 194], "material": "Fabric"}
+    ]
+  },
+  "junk_prop": {
+    "title": "Пропеллер из линейки",
+    "hitbox": [1.3, 0.4, 0.6],
+    "parts": [
+      {"name": "Ruler", "shape": "Block", "size": [1.24, 0.06, 0.22], "pos": [0, -0.16, 0], "color": [244, 214, 92], "material": "SmoothPlastic"},
+      {"name": "Marks", "shape": "Block", "size": [1.1, 0.065, 0.05], "pos": [0, -0.158, 0.07], "color": [60, 50, 40], "material": "SmoothPlastic"},
+      {"name": "Hub", "shape": "Cylinder", "size": [0.16, 0.22, 0.22], "pos": [0, -0.06, 0], "rot": [0, 0, 90], "color": [52, 54, 58], "material": "Metal"},
+      {"name": "Pin", "shape": "Ball", "size": [0.15, 0.15, 0.15], "pos": [0, 0.04, 0], "color": [205, 45, 40], "material": "SmoothPlastic"}
+    ]
+  },
+  "bottle": {
+    "title": "Шахед из бутылок",
+    "hitbox": [3.4, 1.0, 3.0],
+    "beltParts": ["bottle_bottle", "bottle_wing", "bottle_cap", "bottle_motor"],
+    "parts": [
+      {"name": "Bottle", "shape": "Cylinder", "size": [1.9, 0.68, 0.68], "pos": [-0.22, 0, 0], "color": [132, 204, 232], "material": "SmoothPlastic", "step": 1},
+      {"name": "Shoulder", "shape": "Oval", "size": [1.1, 0.68, 0.68], "pos": [0.72, 0, 0], "color": [132, 204, 232], "material": "SmoothPlastic", "step": 1},
+      {"name": "BottleNeck", "shape": "Cylinder", "size": [0.42, 0.28, 0.28], "pos": [1.26, 0, 0], "color": [132, 204, 232], "material": "SmoothPlastic", "step": 1},
+      {"name": "Rib", "shape": "Cylinder", "size": [0.08, 0.71, 0.71], "pos": [-0.95, 0, 0], "color": [100, 176, 212], "material": "SmoothPlastic", "step": 1},
+      {"name": "Rib", "shape": "Cylinder", "size": [0.08, 0.71, 0.71], "pos": [-0.72, 0, 0], "color": [100, 176, 212], "material": "SmoothPlastic", "step": 1},
+      {"name": "WingRear", "shape": "Block", "size": [0.5, 0.12, 2.9], "pos": [-0.97, -0.06, 0], "color": [190, 150, 98], "material": "Cardboard", "step": 2},
+      {"name": "Wing", "shape": "Wedge", "size": [0.12, 1.47, 1.45], "pos": [0.015, -0.06, 0.725], "rot": [0, 180, 90], "color": [190, 150, 98], "material": "Cardboard", "step": 2},
+      {"name": "Wing", "shape": "Wedge", "size": [0.12, 1.47, 1.45], "pos": [0.015, -0.06, -0.725], "rot": [0, 0, -90], "color": [190, 150, 98], "material": "Cardboard", "step": 2},
+      {"name": "WingEdge", "shape": "Cylinder", "size": [2.108, 0.18, 0.18], "pos": [0.005, -0.06, 0.725], "rot": [0, -136.538, 0], "color": [150, 112, 68], "material": "Cardboard", "step": 2},
+      {"name": "WingEdge", "shape": "Cylinder", "size": [2.108, 0.18, 0.18], "pos": [0.005, -0.06, -0.725], "rot": [0, -43.462, 0], "color": [150, 112, 68], "material": "Cardboard", "step": 2},
+      {"name": "WingTape", "shape": "Block", "size": [0.2, 0.14, 1.1], "pos": [-0.55, -0.055, 0], "color": [228, 216, 170], "material": "SmoothPlastic", "step": 2},
+      {"name": "TapePatch", "shape": "Block", "size": [0.34, 0.14, 0.14], "pos": [-0.85, -0.055, 1], "rot": [0, 25, 0], "color": [228, 216, 170], "material": "SmoothPlastic", "step": 2},
+      {"name": "TapePatch", "shape": "Block", "size": [0.34, 0.14, 0.14], "pos": [-0.85, -0.055, -1], "rot": [-180, 25, -180], "color": [228, 216, 170], "material": "SmoothPlastic", "step": 2},
+      {"name": "Label", "shape": "Cylinder", "size": [0.62, 0.71, 0.71], "pos": [0.02, 0, 0], "color": [218, 52, 50], "material": "SmoothPlastic", "step": 3},
+      {"name": "LabelStripe", "shape": "Cylinder", "size": [0.16, 0.72, 0.72], "pos": [0.02, 0, 0], "color": [240, 238, 230], "material": "SmoothPlastic", "step": 3},
+      {"name": "LabelLemon", "shape": "Oval", "size": [0.34, 0.1, 0.34], "pos": [0.02, 0.33, 0], "color": [250, 214, 60], "material": "SmoothPlastic", "step": 3},
+      {"name": "BottleCap", "shape": "Cylinder", "size": [0.2, 0.4, 0.4], "pos": [1.5, 0, 0], "color": [36, 96, 206], "material": "SmoothPlastic", "step": 3},
+      {"name": "CapRing", "shape": "Cylinder", "size": [0.06, 0.36, 0.36], "pos": [1.36, 0, 0], "color": [36, 96, 206], "material": "SmoothPlastic", "step": 3},
+      {"name": "Fin", "shape": "Oval", "size": [0.62, 0.66, 0.13], "pos": [-0.97, 0.14, 1.45], "rot": [0, 0, -14], "color": [190, 150, 98], "material": "Cardboard", "step": 4},
+      {"name": "Fin", "shape": "Oval", "size": [0.62, 0.66, 0.13], "pos": [-0.97, 0.14, -1.45], "rot": [-180, 0, -166], "color": [190, 150, 98], "material": "Cardboard", "step": 4},
+      {"name": "Eye", "shape": "Oval", "size": [0.17, 0.391, 0.34], "pos": [0.98, 0.26, 0.19], "color": [240, 238, 230], "material": "SmoothPlastic", "step": 4},
+      {"name": "Pupil", "shape": "Oval", "size": [0.075, 0.187, 0.17], "pos": [1.038, 0.24, 0.163], "color": [28, 28, 30], "material": "SmoothPlastic", "step": 4},
+      {"name": "Eye", "shape": "Oval", "size": [0.17, 0.391, 0.34], "pos": [0.98, 0.26, -0.19], "color": [240, 238, 230], "material": "SmoothPlastic", "step": 4},
+      {"name": "Pupil", "shape": "Oval", "size": [0.075, 0.187, 0.17], "pos": [1.038, 0.24, -0.163], "color": [28, 28, 30], "material": "SmoothPlastic", "step": 4},
+      {"name": "Engine", "shape": "Cylinder", "size": [0.3, 0.5, 0.5], "pos": [-1.36, 0, 0], "color": [52, 54, 58], "material": "Metal", "step": 5},
+      {"name": "Prop", "shape": "Oval", "size": [0.08, 0.19, 1.2], "pos": [-1.61, 0, 0], "rot": [28, 0, 0], "color": [206, 166, 112], "material": "Wood", "step": 5},
+      {"name": "Hub", "shape": "Oval", "size": [0.3, 0.2, 0.2], "pos": [-1.62, 0, 0], "color": [205, 45, 40], "material": "SmoothPlastic", "step": 5},
+      {"name": "Straw", "shape": "Cylinder", "size": [0.437, 0.09, 0.09], "pos": [-0.56, 0.51, 0], "rot": [0, -180, 74.055], "color": [240, 238, 230], "material": "SmoothPlastic", "step": 5},
+      {"name": "StrawBend", "shape": "Cylinder", "size": [0.331, 0.09, 0.09], "pos": [-0.77, 0.77, 0], "rot": [0, -180, 25.017], "color": [205, 45, 40], "material": "SmoothPlastic", "step": 5}
+    ]
+  },
+  "bottle_bottle": {
+    "title": "Бутылка",
+    "hitbox": [2.0, 0.7, 0.7],
+    "parts": [
+      {"name": "Bottle", "shape": "Cylinder", "size": [1.05, 0.64, 0.64], "pos": [-0.42, 0, 0], "color": [132, 204, 232], "material": "SmoothPlastic"},
+      {"name": "Shoulder", "shape": "Oval", "size": [0.9, 0.64, 0.64], "pos": [0.12, 0, 0], "color": [132, 204, 232], "material": "SmoothPlastic"},
+      {"name": "BottleNeck", "shape": "Cylinder", "size": [0.36, 0.26, 0.26], "pos": [0.6, 0, 0], "color": [132, 204, 232], "material": "SmoothPlastic"},
+      {"name": "BottleCap", "shape": "Cylinder", "size": [0.18, 0.36, 0.36], "pos": [0.84, 0, 0], "color": [36, 96, 206], "material": "SmoothPlastic"},
+      {"name": "Label", "shape": "Cylinder", "size": [0.5, 0.67, 0.67], "pos": [-0.36, 0, 0], "color": [218, 52, 50], "material": "SmoothPlastic"},
+      {"name": "LabelStripe", "shape": "Cylinder", "size": [0.13, 0.68, 0.68], "pos": [-0.36, 0, 0], "color": [240, 238, 230], "material": "SmoothPlastic"}
+    ]
+  },
+  "bottle_wing": {
+    "title": "Картонное крыло",
+    "hitbox": [2.6, 0.4, 1.0],
+    "parts": [
+      {"name": "Wing", "shape": "Block", "size": [1.7, 0.12, 0.9], "pos": [-0.4, -0.13, 0], "color": [190, 150, 98], "material": "Cardboard"},
+      {"name": "WingTip", "shape": "Wedge", "size": [0.12, 0.9, 0.8], "pos": [0.85, -0.13, 0], "rot": [0, 90, 90], "color": [190, 150, 98], "material": "Cardboard"},
+      {"name": "Edge", "shape": "Block", "size": [1.7, 0.16, 0.08], "pos": [-0.4, -0.13, -0.42], "color": [150, 112, 68], "material": "Cardboard"},
+      {"name": "Tape1", "shape": "Block", "size": [0.26, 0.14, 0.94], "pos": [-0.85, -0.125, 0], "color": [228, 216, 170], "material": "SmoothPlastic"},
+      {"name": "Tape2", "shape": "Block", "size": [0.26, 0.14, 0.94], "pos": [0.1, -0.125, 0], "color": [228, 216, 170], "material": "SmoothPlastic"}
+    ]
+  },
+  "bottle_cap": {
+    "title": "Крышечки",
+    "hitbox": [1.0, 0.4, 1.0],
+    "parts": [
+      {"name": "Cap1", "shape": "Cylinder", "size": [0.16, 0.46, 0.46], "pos": [-0.24, -0.12, -0.2], "rot": [0, 0, 90], "color": [36, 96, 206], "material": "SmoothPlastic"},
+      {"name": "Cap2", "shape": "Cylinder", "size": [0.16, 0.46, 0.46], "pos": [0.25, -0.12, -0.12], "rot": [0, 0, 90], "color": [218, 52, 50], "material": "SmoothPlastic"},
+      {"name": "Cap3", "shape": "Cylinder", "size": [0.16, 0.46, 0.46], "pos": [0, -0.12, 0.27], "rot": [0, 0, 90], "color": [240, 238, 230], "material": "SmoothPlastic"},
+      {"name": "Cap4", "shape": "Cylinder", "size": [0.16, 0.46, 0.46], "pos": [0.02, 0.06, -0.04], "rot": [0, 0, 90], "color": [70, 170, 96], "material": "SmoothPlastic"},
+      {"name": "CapTop", "shape": "Cylinder", "size": [0.02, 0.32, 0.32], "pos": [0.02, 0.15, -0.04], "rot": [0, 0, 90], "color": [120, 206, 140], "material": "SmoothPlastic"}
+    ]
+  },
+  "bottle_motor": {
+    "title": "Моторчик",
+    "hitbox": [0.8, 0.7, 0.8],
+    "parts": [
+      {"name": "Base", "shape": "Block", "size": [0.7, 0.1, 0.6], "pos": [0, -0.3, 0], "color": [190, 150, 98], "material": "Cardboard"},
+      {"name": "Engine", "shape": "Cylinder", "size": [0.42, 0.48, 0.48], "pos": [0.12, -0.02, 0], "color": [52, 54, 58], "material": "Metal"},
+      {"name": "EngineBand", "shape": "Cylinder", "size": [0.1, 0.5, 0.5], "pos": [0.16, -0.02, 0], "color": [206, 146, 62], "material": "Metal"},
+      {"name": "Prop", "shape": "Oval", "size": [0.08, 0.17, 0.76], "pos": [-0.18, -0.02, 0], "rot": [28, 0, 0], "color": [206, 166, 112], "material": "Wood"},
+      {"name": "Hub", "shape": "Oval", "size": [0.24, 0.16, 0.16], "pos": [-0.18, -0.02, 0], "color": [205, 45, 40], "material": "SmoothPlastic"}
+    ]
+  },
+  "wood": {
+    "title": "Шахед на дровах",
+    "hitbox": [3.4, 1.0, 3.0],
+    "beltParts": ["wood_log", "wood_wing", "wood_stove", "wood_pipe"],
+    "parts": [
+      {"name": "LogBody", "shape": "Cylinder", "size": [2.5, 0.66, 0.66], "pos": [0.08, 0, 0], "color": [122, 82, 50], "material": "Wood", "step": 1},
+      {"name": "CutEnd", "shape": "Cylinder", "size": [0.05, 0.56, 0.56], "pos": [1.34, 0, 0], "color": [216, 174, 118], "material": "SmoothPlastic", "step": 1},
+      {"name": "GrowthRing", "shape": "Cylinder", "size": [0.06, 0.38, 0.38], "pos": [1.34, 0, 0], "color": [186, 142, 90], "material": "SmoothPlastic", "step": 1},
+      {"name": "GrowthCore", "shape": "Cylinder", "size": [0.07, 0.2, 0.2], "pos": [1.34, 0, 0], "color": [216, 174, 118], "material": "SmoothPlastic", "step": 1},
+      {"name": "WingRear", "shape": "Block", "size": [0.5, 0.12, 2.9], "pos": [-0.97, -0.06, 0], "color": [176, 128, 78], "material": "Wood", "step": 2},
+      {"name": "Wing", "shape": "Wedge", "size": [0.12, 1.47, 1.45], "pos": [0.015, -0.06, 0.725], "rot": [0, 180, 90], "color": [176, 128, 78], "material": "Wood", "step": 2},
+      {"name": "Wing", "shape": "Wedge", "size": [0.12, 1.47, 1.45], "pos": [0.015, -0.06, -0.725], "rot": [0, 0, -90], "color": [176, 128, 78], "material": "Wood", "step": 2},
+      {"name": "WingEdge", "shape": "Cylinder", "size": [2.108, 0.18, 0.18], "pos": [0.005, -0.06, 0.725], "rot": [0, -136.538, 0], "color": [122, 82, 50], "material": "Wood", "step": 2},
+      {"name": "WingEdge", "shape": "Cylinder", "size": [2.108, 0.18, 0.18], "pos": [0.005, -0.06, -0.725], "rot": [0, -43.462, 0], "color": [122, 82, 50], "material": "Wood", "step": 2},
+      {"name": "WingBatten", "shape": "Block", "size": [1.2, 0.05, 0.12], "pos": [-0.6, 0.02, 0.72], "color": [132, 96, 58], "material": "Wood", "step": 2},
+      {"name": "WingBatten", "shape": "Block", "size": [1.2, 0.05, 0.12], "pos": [-0.6, 0.02, -0.72], "rot": [-180, 0, -180], "color": [132, 96, 58], "material": "Wood", "step": 2},
+      {"name": "Stove", "shape": "Block", "size": [0.52, 0.36, 0.5], "pos": [0.42, 0.38, 0], "color": [52, 54, 58], "material": "Metal", "step": 3},
+      {"name": "StoveFire", "shape": "Block", "size": [0.04, 0.17, 0.26], "pos": [0.69, 0.38, 0], "color": [255, 140, 40], "material": "Neon", "step": 3},
+      {"name": "Log", "shape": "Cylinder", "size": [0.72, 0.21, 0.21], "pos": [-0.42, 0.38, 0.12], "color": [150, 104, 64], "material": "Wood", "step": 3},
+      {"name": "Log", "shape": "Cylinder", "size": [0.72, 0.21, 0.21], "pos": [-0.42, 0.38, -0.12], "color": [134, 92, 56], "material": "Wood", "step": 3},
+      {"name": "Log", "shape": "Cylinder", "size": [0.72, 0.21, 0.21], "pos": [-0.42, 0.56, 0], "color": [160, 112, 68], "material": "Wood", "step": 3},
+      {"name": "LogRope", "shape": "Cylinder", "size": [0.09, 0.5, 0.5], "pos": [-0.42, 0.4, 0], "color": [206, 186, 140], "material": "Fabric", "step": 3},
+      {"name": "Fin", "shape": "Oval", "size": [0.62, 0.66, 0.13], "pos": [-0.97, 0.14, 1.45], "rot": [0, 0, -14], "color": [176, 128, 78], "material": "Wood", "step": 4},
+      {"name": "Fin", "shape": "Oval", "size": [0.62, 0.66, 0.13], "pos": [-0.97, 0.14, -1.45], "rot": [-180, 0, -166], "color": [176, 128, 78], "material": "Wood", "step": 4},
+      {"name": "Chimney", "shape": "Cylinder", "size": [0.42, 0.2, 0.2], "pos": [0.4, 0.72, 0], "rot": [0, 0, 90], "color": [52, 54, 58], "material": "Metal", "step": 4},
+      {"name": "ChimneyCap", "shape": "Cylinder", "size": [0.07, 0.34, 0.34], "pos": [0.4, 0.96, 0], "rot": [0, 0, 90], "color": [150, 155, 162], "material": "Metal", "step": 4},
+      {"name": "Eye", "shape": "Oval", "size": [0.15, 0.345, 0.3], "pos": [1.2, 0.3, 0.17], "color": [240, 238, 230], "material": "SmoothPlastic", "step": 4},
+      {"name": "Pupil", "shape": "Oval", "size": [0.066, 0.165, 0.15], "pos": [1.251, 0.282, 0.146], "color": [28, 28, 30], "material": "SmoothPlastic", "step": 4},
+      {"name": "Eye", "shape": "Oval", "size": [0.15, 0.345, 0.3], "pos": [1.2, 0.3, -0.17], "color": [240, 238, 230], "material": "SmoothPlastic", "step": 4},
+      {"name": "Pupil", "shape": "Oval", "size": [0.066, 0.165, 0.15], "pos": [1.251, 0.282, -0.146], "color": [28, 28, 30], "material": "SmoothPlastic", "step": 4},
+      {"name": "Engine", "shape": "Cylinder", "size": [0.3, 0.5, 0.5], "pos": [-1.36, 0, 0], "color": [70, 60, 54], "material": "Metal", "step": 5},
+      {"name": "Prop", "shape": "Oval", "size": [0.08, 0.19, 1.2], "pos": [-1.61, 0, 0], "rot": [28, 0, 0], "color": [206, 166, 112], "material": "Wood", "step": 5},
+      {"name": "Hub", "shape": "Oval", "size": [0.3, 0.2, 0.2], "pos": [-1.62, 0, 0], "color": [122, 82, 50], "material": "SmoothPlastic", "step": 5},
+      {"name": "Twig", "shape": "Cylinder", "size": [0.428, 0.08, 0.08], "pos": [-0.985, 0.455, 0.15], "rot": [0, -124.992, 73.421], "color": [122, 82, 50], "material": "Wood", "step": 5},
+      {"name": "Leaf", "shape": "Oval", "size": [0.34, 0.07, 0.19], "pos": [-0.9, 0.7, 0.24], "rot": [0, 20, 25], "color": [96, 164, 72], "material": "SmoothPlastic", "step": 5}
+    ]
+  },
+  "wood_log": {
+    "title": "Полено",
+    "hitbox": [1.8, 0.7, 0.7],
+    "parts": [
+      {"name": "Log", "shape": "Cylinder", "size": [1.6, 0.64, 0.64], "pos": [0, 0, 0], "color": [122, 82, 50], "material": "Wood"},
+      {"name": "End", "shape": "Cylinder", "size": [1.64, 0.52, 0.52], "pos": [0, 0, 0], "color": [216, 174, 118], "material": "SmoothPlastic"},
+      {"name": "Ring", "shape": "Cylinder", "size": [1.66, 0.34, 0.34], "pos": [0, 0, 0], "color": [186, 142, 90], "material": "SmoothPlastic"},
+      {"name": "Core", "shape": "Cylinder", "size": [1.68, 0.17, 0.17], "pos": [0, 0, 0], "color": [216, 174, 118], "material": "SmoothPlastic"},
+      {"name": "Knot", "shape": "Cylinder", "size": [0.319, 0.2, 0.2], "pos": [0.26, 0.16, 0.285], "rot": [0, -66.038, 22.104], "color": [103, 69, 42], "material": "Wood"},
+      {"name": "Leaf", "shape": "Oval", "size": [0.26, 0.06, 0.16], "pos": [0.36, 0.28, 0.42], "rot": [0, 0, 30], "color": [96, 164, 72], "material": "SmoothPlastic"}
+    ]
+  },
+  "wood_wing": {
+    "title": "Дощатое крыло",
+    "hitbox": [2.8, 0.4, 1.2],
+    "parts": [
+      {"name": "PlankA", "shape": "Block", "size": [2.7, 0.12, 0.35], "pos": [0, -0.14, -0.38], "rot": [0, 1, 0], "color": [176, 128, 78], "material": "Wood"},
+      {"name": "PlankB", "shape": "Block", "size": [2.5, 0.12, 0.35], "pos": [0.06, -0.14, 0], "rot": [0, -1, 0], "color": [154, 112, 68], "material": "Wood"},
+      {"name": "PlankC", "shape": "Block", "size": [2.7, 0.12, 0.35], "pos": [-0.03, -0.14, 0.38], "color": [190, 138, 84], "material": "Wood"},
+      {"name": "BattenA", "shape": "Block", "size": [0.24, 0.1, 1.14], "pos": [-0.8, -0.04, 0], "color": [122, 82, 50], "material": "Wood"},
+      {"name": "BattenB", "shape": "Block", "size": [0.24, 0.1, 1.14], "pos": [0.8, -0.04, 0], "color": [122, 82, 50], "material": "Wood"},
+      {"name": "NailA", "shape": "Ball", "size": [0.12, 0.12, 0.12], "pos": [-0.8, 0.03, 0.36], "color": [195, 199, 204], "material": "Metal"},
+      {"name": "NailB", "shape": "Ball", "size": [0.12, 0.12, 0.12], "pos": [0.8, 0.03, -0.36], "color": [195, 199, 204], "material": "Metal"}
+    ]
+  },
+  "wood_stove": {
+    "title": "Печка-буржуйка",
+    "hitbox": [1.2, 1.2, 1.0],
+    "parts": [
+      {"name": "Legs", "shape": "Block", "size": [0.8, 0.12, 0.66], "pos": [0, -0.54, 0], "color": [40, 40, 44], "material": "Metal"},
+      {"name": "Belly", "shape": "Oval", "size": [1, 0.86, 0.94], "pos": [0, -0.12, 0], "color": [66, 68, 74], "material": "Metal"},
+      {"name": "Plate", "shape": "Cylinder", "size": [0.08, 0.72, 0.72], "pos": [0, 0.27, 0], "rot": [0, 0, 90], "color": [46, 48, 52], "material": "Metal"},
+      {"name": "Door", "shape": "Cylinder", "size": [0.08, 0.44, 0.44], "pos": [0.47, -0.12, 0], "color": [46, 48, 52], "material": "Metal"},
+      {"name": "Fire", "shape": "Oval", "size": [0.06, 0.2, 0.3], "pos": [0.52, -0.13, 0], "color": [255, 140, 40], "material": "Neon"},
+      {"name": "Chimney", "shape": "Cylinder", "size": [0.36, 0.22, 0.22], "pos": [-0.14, 0.42, 0], "rot": [0, 0, 90], "color": [66, 68, 74], "material": "Metal"}
+    ]
+  },
+  "wood_pipe": {
+    "title": "Труба",
+    "hitbox": [1.6, 0.6, 0.6],
+    "parts": [
+      {"name": "Pipe", "shape": "Cylinder", "size": [1.2, 0.32, 0.32], "pos": [-0.15, -0.13, 0], "color": [78, 80, 86], "material": "Metal"},
+      {"name": "Elbow", "shape": "Ball", "size": [0.38, 0.38, 0.38], "pos": [0.48, -0.1, 0], "color": [78, 80, 86], "material": "Metal"},
+      {"name": "Riser", "shape": "Cylinder", "size": [0.4, 0.32, 0.32], "pos": [0.48, 0.1, 0], "rot": [0, 0, 90], "color": [78, 80, 86], "material": "Metal"},
+      {"name": "Rust", "shape": "Cylinder", "size": [0.14, 0.36, 0.36], "pos": [-0.5, -0.12, 0], "color": [142, 78, 42], "material": "CorrodedMetal"},
+      {"name": "Lip", "shape": "Cylinder", "size": [0.07, 0.38, 0.38], "pos": [0.48, 0.28, 0], "rot": [0, 0, 90], "color": [150, 155, 162], "material": "Metal"},
+      {"name": "Soot", "shape": "Oval", "size": [0.05, 0.24, 0.24], "pos": [-0.75, -0.13, 0], "color": [28, 28, 30], "material": "SmoothPlastic"}
+    ]
+  },
+  "geran": {
+    "title": "«Герань»",
+    "hitbox": [3.2, 1.0, 3.0],
+    "beltParts": ["body", "wings", "chips"],
+    "parts": [
+      {"name": "Fuselage", "shape": "Oval", "size": [2.6, 0.72, 0.76], "pos": [0.05, 0, 0], "color": [166, 176, 170], "material": "SmoothPlastic", "step": 1},
+      {"name": "Stripe", "shape": "Cylinder", "size": [0.14, 0.72, 0.72], "pos": [0.52, 0, 0], "color": [242, 196, 36], "material": "SmoothPlastic", "step": 1},
+      {"name": "WingRear", "shape": "Block", "size": [0.5, 0.12, 2.8], "pos": [-0.87, -0.06, 0], "color": [212, 174, 118], "material": "Wood", "step": 2},
+      {"name": "Wing", "shape": "Wedge", "size": [0.12, 1.32, 1.4], "pos": [0.04, -0.06, 0.7], "rot": [0, 180, 90], "color": [212, 174, 118], "material": "Wood", "step": 2},
+      {"name": "Wing", "shape": "Wedge", "size": [0.12, 1.32, 1.4], "pos": [0.04, -0.06, -0.7], "rot": [0, 0, -90], "color": [212, 174, 118], "material": "Wood", "step": 2},
+      {"name": "WingEdge", "shape": "Cylinder", "size": [1.966, 0.18, 0.18], "pos": [0.03, -0.06, 0.7], "rot": [0, -134.588, 0], "color": [182, 142, 90], "material": "Wood", "step": 2},
+      {"name": "WingEdge", "shape": "Cylinder", "size": [1.966, 0.18, 0.18], "pos": [0.03, -0.06, -0.7], "rot": [0, -45.412, 0], "color": [182, 142, 90], "material": "Wood", "step": 2},
+      {"name": "Tape", "shape": "Block", "size": [0.72, 0.15, 0.2], "pos": [-0.75, -0.055, 0.75], "color": [46, 100, 214], "material": "Fabric", "step": 2},
+      {"name": "Tape", "shape": "Block", "size": [0.72, 0.15, 0.2], "pos": [-0.75, -0.055, -0.75], "rot": [-180, 0, -180], "color": [46, 100, 214], "material": "Fabric", "step": 2},
+      {"name": "Board", "shape": "Block", "size": [0.44, 0.06, 0.4], "pos": [-0.55, 0.32, 0], "rot": [0, 0, 6], "color": [46, 150, 74], "material": "SmoothPlastic", "step": 3},
+      {"name": "Chip", "shape": "Block", "size": [0.2, 0.08, 0.2], "pos": [-0.62, 0.36, 0.06], "color": [28, 28, 30], "material": "SmoothPlastic", "step": 3},
+      {"name": "WashKnob", "shape": "Cylinder", "size": [0.12, 0.17, 0.17], "pos": [-0.44, 0.38, -0.08], "rot": [0, 0, 90], "color": [240, 238, 230], "material": "SmoothPlastic", "step": 3},
+      {"name": "Fin", "shape": "Oval", "size": [0.56, 0.58, 0.13], "pos": [-0.88, 0.14, 1.4], "rot": [0, 0, -14], "color": [212, 174, 118], "material": "Wood", "step": 4},
+      {"name": "Fin", "shape": "Oval", "size": [0.56, 0.58, 0.13], "pos": [-0.88, 0.14, -1.4], "rot": [-180, 0, -166], "color": [212, 174, 118], "material": "Wood", "step": 4},
+      {"name": "Pot", "shape": "Cylinder", "size": [0.26, 0.36, 0.36], "pos": [0.1, 0.44, 0], "rot": [0, 0, 90], "color": [196, 106, 66], "material": "SmoothPlastic", "step": 4},
+      {"name": "PotRim", "shape": "Cylinder", "size": [0.09, 0.44, 0.44], "pos": [0.1, 0.58, 0], "rot": [0, 0, 90], "color": [219, 118, 73], "material": "SmoothPlastic", "step": 4},
+      {"name": "Leaf", "shape": "Oval", "size": [0.4, 0.09, 0.26], "pos": [0.3, 0.68, 0.1], "rot": [0, -25, 14], "color": [74, 146, 66], "material": "SmoothPlastic", "step": 4},
+      {"name": "Leaf", "shape": "Oval", "size": [0.4, 0.09, 0.26], "pos": [-0.08, 0.68, 0.13], "rot": [0, 215, 14], "color": [74, 146, 66], "material": "SmoothPlastic", "step": 4},
+      {"name": "Leaf", "shape": "Oval", "size": [0.4, 0.09, 0.26], "pos": [0.1, 0.68, -0.2], "rot": [0, 90, 14], "color": [74, 146, 66], "material": "SmoothPlastic", "step": 4},
+      {"name": "Flower", "shape": "Ball", "size": [0.19, 0.19, 0.19], "pos": [0.19, 0.84, 0.06], "color": [226, 52, 78], "material": "SmoothPlastic", "step": 4},
+      {"name": "Flower", "shape": "Ball", "size": [0.19, 0.19, 0.19], "pos": [0.01, 0.85, 0.06], "color": [240, 84, 108], "material": "SmoothPlastic", "step": 4},
+      {"name": "Flower", "shape": "Ball", "size": [0.19, 0.19, 0.19], "pos": [0.1, 0.86, -0.09], "color": [226, 52, 78], "material": "SmoothPlastic", "step": 4},
+      {"name": "Flower", "shape": "Ball", "size": [0.19, 0.19, 0.19], "pos": [0.1, 0.95, 0.01], "color": [250, 120, 140], "material": "SmoothPlastic", "step": 4},
+      {"name": "Engine", "shape": "Cylinder", "size": [0.3, 0.44, 0.44], "pos": [-1.16, 0, 0], "color": [52, 54, 58], "material": "Metal", "step": 5},
+      {"name": "Prop", "shape": "Oval", "size": [0.08, 0.19, 1.1], "pos": [-1.41, 0, 0], "rot": [28, 0, 0], "color": [206, 166, 112], "material": "Wood", "step": 5},
+      {"name": "Hub", "shape": "Oval", "size": [0.3, 0.2, 0.2], "pos": [-1.42, 0, 0], "color": [242, 196, 36], "material": "SmoothPlastic", "step": 5},
+      {"name": "Eye", "shape": "Oval", "size": [0.155, 0.356, 0.31], "pos": [0.98, 0.21, 0.17], "color": [240, 238, 230], "material": "SmoothPlastic", "step": 5},
+      {"name": "Pupil", "shape": "Oval", "size": [0.068, 0.171, 0.155], "pos": [1.033, 0.191, 0.146], "color": [28, 28, 30], "material": "SmoothPlastic", "step": 5},
+      {"name": "Eye", "shape": "Oval", "size": [0.155, 0.356, 0.31], "pos": [0.98, 0.21, -0.17], "color": [240, 238, 230], "material": "SmoothPlastic", "step": 5},
+      {"name": "Pupil", "shape": "Oval", "size": [0.068, 0.171, 0.155], "pos": [1.033, 0.191, -0.146], "color": [28, 28, 30], "material": "SmoothPlastic", "step": 5}
+    ]
+  },
+  "body": {
+    "title": "Корпус «Герань»",
+    "hitbox": [2.6, 1.0, 1.1],
+    "parts": [
+      {"name": "Fuselage", "shape": "Oval", "size": [2.5, 0.92, 0.96], "pos": [0, -0.02, 0], "color": [166, 176, 170], "material": "SmoothPlastic"},
+      {"name": "Stripe", "shape": "Cylinder", "size": [0.16, 0.94, 0.94], "pos": [0.32, -0.02, 0], "color": [242, 196, 36], "material": "SmoothPlastic"},
+      {"name": "TailRing", "shape": "Cylinder", "size": [0.12, 0.7, 0.7], "pos": [-0.8, -0.02, 0], "color": [52, 54, 58], "material": "Metal"},
+      {"name": "DorsalFin", "shape": "Oval", "size": [0.6, 0.5, 0.12], "pos": [-0.86, 0.36, 0], "rot": [0, 0, -25], "color": [141, 149, 144], "material": "SmoothPlastic"},
+      {"name": "Hatch", "shape": "Oval", "size": [0.6, 0.12, 0.46], "pos": [-0.2, 0.41, 0], "color": [52, 54, 58], "material": "Metal"}
+    ]
+  },
+  "wings": {
+    "title": "Фанерное крыло",
+    "hitbox": [3.0, 0.4, 1.4],
+    "parts": [
+      {"name": "Plank", "shape": "Block", "size": [2.8, 0.14, 1.05], "pos": [0, -0.07, 0.08], "color": [212, 174, 118], "material": "Wood"},
+      {"name": "LeadingEdge", "shape": "Cylinder", "size": [2.8, 0.24, 0.24], "pos": [0, -0.06, -0.5], "color": [182, 142, 90], "material": "Wood"},
+      {"name": "Aileron", "shape": "Block", "size": [0.9, 0.1, 0.24], "pos": [0.8, -0.08, 0.6], "rot": [-12, 0, 0], "color": [182, 142, 90], "material": "Wood"},
+      {"name": "Tape1", "shape": "Block", "size": [0.26, 0.18, 1.12], "pos": [-0.75, -0.06, 0.07], "color": [46, 100, 214], "material": "Fabric"},
+      {"name": "Tape2", "shape": "Block", "size": [0.26, 0.18, 1.12], "pos": [0.25, -0.06, 0.07], "color": [46, 100, 214], "material": "Fabric"},
+      {"name": "Nail", "shape": "Ball", "size": [0.13, 0.13, 0.13], "pos": [-1.2, 0.02, 0.2], "color": [195, 199, 204], "material": "Metal"}
+    ]
+  },
+  "chips": {
+    "title": "Чип от стиралки",
+    "hitbox": [1.3, 0.5, 1.3],
+    "parts": [
+      {"name": "Board", "shape": "Block", "size": [1.2, 0.1, 1.2], "pos": [0, -0.17, 0], "color": [46, 150, 74], "material": "SmoothPlastic"},
+      {"name": "Pins", "shape": "Block", "size": [0.62, 0.05, 0.5], "pos": [-0.2, -0.1, -0.18], "color": [232, 188, 70], "material": "Metal"},
+      {"name": "BigChip", "shape": "Block", "size": [0.5, 0.15, 0.56], "pos": [-0.2, -0.05, -0.18], "color": [28, 28, 30], "material": "SmoothPlastic"},
+      {"name": "Capacitor", "shape": "Cylinder", "size": [0.34, 0.24, 0.24], "pos": [0.36, 0.05, 0.26], "rot": [0, 0, 90], "color": [46, 80, 190], "material": "SmoothPlastic"},
+      {"name": "CapacitorTop", "shape": "Cylinder", "size": [0.03, 0.22, 0.22], "pos": [0.36, 0.23, 0.26], "rot": [0, 0, 90], "color": [195, 199, 204], "material": "Metal"},
+      {"name": "WashKnob", "shape": "Cylinder", "size": [0.16, 0.46, 0.46], "pos": [-0.26, -0.04, 0.34], "rot": [0, 0, 90], "color": [240, 238, 230], "material": "SmoothPlastic"},
+      {"name": "KnobMark", "shape": "Block", "size": [0.06, 0.03, 0.2], "pos": [-0.26, 0.05, 0.43], "color": [205, 45, 40], "material": "SmoothPlastic"},
+      {"name": "Lamp", "shape": "Ball", "size": [0.17, 0.17, 0.17], "pos": [0.38, -0.06, -0.32], "color": [110, 240, 130], "material": "Neon"}
+    ]
+  },
+  "cabrio": {
+    "title": "Шахед-кабриолет",
+    "hitbox": [3.4, 1.0, 3.0],
+    "beltParts": ["cabrio_seat", "cabrio_wheel", "cabrio_glass", "cabrio_wing"],
+    "parts": [
+      {"name": "Fuselage", "shape": "Oval", "size": [3, 0.76, 0.9], "pos": [0.05, 0, 0], "color": [206, 44, 50], "material": "SmoothPlastic", "step": 1},
+      {"name": "Hood", "shape": "Oval", "size": [1.2, 0.5, 0.82], "pos": [0.86, 0.12, 0], "color": [226, 48, 55], "material": "SmoothPlastic", "step": 1},
+      {"name": "ChromeStripe", "shape": "Cylinder", "size": [1.9, 0.07, 0.07], "pos": [0, 0.06, 0.4], "color": [195, 199, 204], "material": "Metal", "step": 1},
+      {"name": "ChromeStripe", "shape": "Cylinder", "size": [1.9, 0.07, 0.07], "pos": [0, 0.06, -0.4], "rot": [-180, 0, -180], "color": [195, 199, 204], "material": "Metal", "step": 1},
+      {"name": "WingRear", "shape": "Block", "size": [0.5, 0.12, 2.9], "pos": [-0.97, -0.06, 0], "color": [206, 44, 50], "material": "SmoothPlastic", "step": 2},
+      {"name": "Wing", "shape": "Wedge", "size": [0.12, 1.47, 1.45], "pos": [0.015, -0.06, 0.725], "rot": [0, 180, 90], "color": [206, 44, 50], "material": "SmoothPlastic", "step": 2},
+      {"name": "Wing", "shape": "Wedge", "size": [0.12, 1.47, 1.45], "pos": [0.015, -0.06, -0.725], "rot": [0, 0, -90], "color": [206, 44, 50], "material": "SmoothPlastic", "step": 2},
+      {"name": "WingEdge", "shape": "Cylinder", "size": [2.108, 0.18, 0.18], "pos": [0.005, -0.06, 0.725], "rot": [0, -136.538, 0], "color": [195, 199, 204], "material": "Metal", "step": 2},
+      {"name": "WingEdge", "shape": "Cylinder", "size": [2.108, 0.18, 0.18], "pos": [0.005, -0.06, -0.725], "rot": [0, -43.462, 0], "color": [195, 199, 204], "material": "Metal", "step": 2},
+      {"name": "Cockpit", "shape": "Oval", "size": [1.1, 0.2, 0.68], "pos": [-0.08, 0.33, 0], "color": [70, 40, 36], "material": "SmoothPlastic", "step": 3},
+      {"name": "Seat", "shape": "Oval", "size": [0.36, 0.2, 0.28], "pos": [-0.14, 0.42, 0.15], "color": [240, 220, 184], "material": "Fabric", "step": 3},
+      {"name": "Seat", "shape": "Oval", "size": [0.36, 0.2, 0.28], "pos": [-0.14, 0.42, -0.15], "rot": [-180, 0, -180], "color": [240, 220, 184], "material": "Fabric", "step": 3},
+      {"name": "SeatBack", "shape": "Oval", "size": [0.16, 0.44, 0.28], "pos": [-0.34, 0.54, 0.15], "rot": [0, 0, 12], "color": [240, 220, 184], "material": "Fabric", "step": 3},
+      {"name": "SeatBack", "shape": "Oval", "size": [0.16, 0.44, 0.28], "pos": [-0.34, 0.54, -0.15], "rot": [-180, 0, 168], "color": [240, 220, 184], "material": "Fabric", "step": 3},
+      {"name": "SteeringWheel", "shape": "Cylinder", "size": [0.05, 0.28, 0.28], "pos": [0.2, 0.52, 0.15], "color": [28, 28, 30], "material": "SmoothPlastic", "step": 3},
+      {"name": "Windshield", "shape": "Block", "size": [0.05, 0.3, 0.66], "pos": [0.42, 0.5, 0], "rot": [0, 0, 24], "color": [176, 226, 244], "material": "Glass", "step": 3},
+      {"name": "ScreenFrame", "shape": "Cylinder", "size": [0.7, 0.06, 0.06], "pos": [0.35, 0.65, 0], "rot": [0, -90, 0], "color": [195, 199, 204], "material": "Metal", "step": 3},
+      {"name": "Fin", "shape": "Oval", "size": [0.8, 0.62, 0.14], "pos": [-0.97, 0.14, 1.45], "rot": [0, 0, -14], "color": [206, 44, 50], "material": "SmoothPlastic", "step": 4},
+      {"name": "Fin", "shape": "Oval", "size": [0.8, 0.62, 0.14], "pos": [-0.97, 0.14, -1.45], "rot": [-180, 0, -166], "color": [206, 44, 50], "material": "SmoothPlastic", "step": 4},
+      {"name": "TailLamp", "shape": "Oval", "size": [0.14, 0.14, 0.17], "pos": [-1.32, 0.2, 1.45], "color": [255, 90, 60], "material": "Neon", "step": 4},
+      {"name": "TailLamp", "shape": "Oval", "size": [0.14, 0.14, 0.17], "pos": [-1.32, 0.2, -1.45], "rot": [-180, 0, -180], "color": [255, 90, 60], "material": "Neon", "step": 4},
+      {"name": "Engine", "shape": "Cylinder", "size": [0.3, 0.5, 0.5], "pos": [-1.36, 0, 0], "color": [195, 199, 204], "material": "Metal", "step": 5},
+      {"name": "Prop", "shape": "Oval", "size": [0.08, 0.19, 1.2], "pos": [-1.61, 0, 0], "rot": [28, 0, 0], "color": [206, 166, 112], "material": "Wood", "step": 5},
+      {"name": "Hub", "shape": "Oval", "size": [0.3, 0.2, 0.2], "pos": [-1.62, 0, 0], "color": [205, 45, 40], "material": "SmoothPlastic", "step": 5},
+      {"name": "Eye", "shape": "Oval", "size": [0.16, 0.368, 0.32], "pos": [1.24, 0.13, 0.25], "color": [240, 238, 230], "material": "SmoothPlastic", "step": 5},
+      {"name": "Pupil", "shape": "Oval", "size": [0.07, 0.176, 0.16], "pos": [1.294, 0.111, 0.215], "color": [28, 28, 30], "material": "SmoothPlastic", "step": 5},
+      {"name": "Eye", "shape": "Oval", "size": [0.16, 0.368, 0.32], "pos": [1.24, 0.13, -0.25], "color": [240, 238, 230], "material": "SmoothPlastic", "step": 5},
+      {"name": "Pupil", "shape": "Oval", "size": [0.07, 0.176, 0.16], "pos": [1.294, 0.111, -0.215], "color": [28, 28, 30], "material": "SmoothPlastic", "step": 5},
+      {"name": "Bumper", "shape": "Cylinder", "size": [0.52, 0.12, 0.12], "pos": [1.5, -0.12, 0], "rot": [0, -90, 0], "color": [195, 199, 204], "material": "Metal", "step": 5}
+    ]
+  },
+  "cabrio_seat": {
+    "title": "Сиденье",
+    "hitbox": [1.2, 1.2, 1.0],
+    "parts": [
+      {"name": "Frame", "shape": "Block", "size": [0.7, 0.1, 0.7], "pos": [0, -0.55, 0], "color": [195, 199, 204], "material": "Metal"},
+      {"name": "Cushion", "shape": "Oval", "size": [0.95, 0.4, 0.92], "pos": [0.06, -0.33, 0], "color": [240, 220, 184], "material": "Fabric"},
+      {"name": "Back", "shape": "Oval", "size": [0.34, 1, 0.88], "pos": [-0.34, 0.02, 0], "rot": [0, 0, 8], "color": [240, 220, 184], "material": "Fabric"},
+      {"name": "BackStripe", "shape": "Oval", "size": [0.36, 0.86, 0.3], "pos": [-0.33, 0.02, 0], "rot": [0, 0, 8], "color": [206, 44, 50], "material": "Fabric"},
+      {"name": "Headrest", "shape": "Oval", "size": [0.22, 0.26, 0.46], "pos": [-0.42, 0.47, 0], "color": [206, 44, 50], "material": "Fabric"}
+    ]
+  },
+  "cabrio_wheel": {
+    "title": "Руль",
+    "hitbox": [1.0, 0.4, 1.0],
+    "parts": [
+      {"name": "Rim", "shape": "Cylinder", "size": [0.14, 0.94, 0.94], "pos": [0, -0.13, 0], "rot": [0, 0, 90], "color": [28, 28, 30], "material": "SmoothPlastic"},
+      {"name": "RimInner", "shape": "Cylinder", "size": [0.15, 0.7, 0.7], "pos": [0, -0.13, 0], "rot": [0, 0, 90], "color": [70, 40, 36], "material": "SmoothPlastic"},
+      {"name": "SpokeA", "shape": "Block", "size": [0.8, 0.06, 0.1], "pos": [0, -0.06, 0], "color": [195, 199, 204], "material": "Metal"},
+      {"name": "SpokeB", "shape": "Block", "size": [0.42, 0.06, 0.1], "pos": [0, -0.06, 0.2], "rot": [0, 90, 0], "color": [195, 199, 204], "material": "Metal"},
+      {"name": "Hub", "shape": "Oval", "size": [0.3, 0.18, 0.3], "pos": [0, -0.05, 0], "color": [206, 44, 50], "material": "SmoothPlastic"}
+    ]
+  },
+  "cabrio_glass": {
+    "title": "Лобовое стекло",
+    "hitbox": [1.8, 0.4, 1.0],
+    "parts": [
+      {"name": "FrameFront", "shape": "Cylinder", "size": [1.6, 0.13, 0.13], "pos": [0, -0.13, 0.42], "color": [195, 199, 204], "material": "Metal"},
+      {"name": "FrameBack", "shape": "Cylinder", "size": [1.6, 0.13, 0.13], "pos": [0, -0.13, -0.42], "color": [195, 199, 204], "material": "Metal"},
+      {"name": "FrameLeft", "shape": "Cylinder", "size": [0.84, 0.13, 0.13], "pos": [-0.8, -0.13, 0], "rot": [0, 90, 0], "color": [195, 199, 204], "material": "Metal"},
+      {"name": "FrameRight", "shape": "Cylinder", "size": [0.84, 0.13, 0.13], "pos": [0.8, -0.13, 0], "rot": [0, 90, 0], "color": [195, 199, 204], "material": "Metal"},
+      {"name": "Glass", "shape": "Block", "size": [1.56, 0.05, 0.8], "pos": [0, -0.13, 0], "color": [176, 226, 244], "material": "Glass"},
+      {"name": "Glare", "shape": "Block", "size": [0.12, 0.055, 0.78], "pos": [0.25, -0.128, 0], "rot": [0, 28, 0], "color": [240, 238, 230], "material": "SmoothPlastic"},
+      {"name": "Mirror", "shape": "Oval", "size": [0.3, 0.14, 0.2], "pos": [0, -0.03, -0.42], "color": [206, 44, 50], "material": "SmoothPlastic"}
+    ]
+  },
+  "cabrio_wing": {
+    "title": "Красное крыло",
+    "hitbox": [2.8, 0.4, 1.2],
+    "parts": [
+      {"name": "Wing", "shape": "Block", "size": [1.8, 0.14, 1.04], "pos": [-0.42, -0.12, 0], "color": [206, 44, 50], "material": "SmoothPlastic"},
+      {"name": "WingTip", "shape": "Wedge", "size": [0.14, 1.04, 0.86], "pos": [0.91, -0.12, 0], "rot": [0, 90, 90], "color": [206, 44, 50], "material": "SmoothPlastic"},
+      {"name": "ChromeEdge", "shape": "Cylinder", "size": [1.8, 0.17, 0.17], "pos": [-0.42, -0.12, -0.52], "color": [195, 199, 204], "material": "Metal"},
+      {"name": "ChromeTip", "shape": "Cylinder", "size": [1, 0.16, 0.16], "pos": [-1.32, -0.12, 0], "rot": [0, 90, 0], "color": [195, 199, 204], "material": "Metal"},
+      {"name": "Stripe", "shape": "Block", "size": [1.8, 0.15, 0.14], "pos": [-0.42, -0.118, 0.18], "color": [240, 238, 230], "material": "SmoothPlastic"},
+      {"name": "Lamp", "shape": "Oval", "size": [0.2, 0.16, 0.26], "pos": [-1.2, -0.02, 0.3], "color": [255, 90, 60], "material": "Neon"}
+    ]
+  },
+  "geran2": {
+    "title": "«Герань-2»",
+    "hitbox": [2.6, 0.9, 2.5],
+    "beltParts": ["geran2_fuselage", "geran2_wing", "geran2_fin", "geran2_motor"],
+    "parts": [
+      {"name": "Fuselage", "shape": "Oval", "size": [2.35, 0.68, 0.72], "pos": [0.05, 0, 0], "color": [106, 120, 80], "material": "SmoothPlastic", "step": 1},
+      {"name": "Belly", "shape": "Oval", "size": [1.9, 0.5, 0.66], "pos": [0.05, -0.12, 0], "color": [134, 148, 102], "material": "SmoothPlastic", "step": 1},
+      {"name": "Band", "shape": "Cylinder", "size": [0.1, 0.69, 0.69], "pos": [0.35, 0, 0], "color": [84, 98, 64], "material": "SmoothPlastic", "step": 1},
+      {"name": "Hatch", "shape": "Oval", "size": [0.5, 0.14, 0.36], "pos": [-0.12, 0.31, 0], "color": [84, 98, 64], "material": "SmoothPlastic", "step": 1},
+      {"name": "WingRear", "shape": "Block", "size": [0.46, 0.12, 2.4], "pos": [-0.77, -0.05, 0], "color": [84, 98, 64], "material": "SmoothPlastic", "step": 2},
+      {"name": "Wing", "shape": "Wedge", "size": [0.12, 1.16, 1.2], "pos": [0.04, -0.06, 0.6], "rot": [0, 180, 90], "color": [84, 98, 64], "material": "SmoothPlastic", "step": 3},
+      {"name": "Wing", "shape": "Wedge", "size": [0.12, 1.16, 1.2], "pos": [0.04, -0.06, -0.6], "rot": [0, 0, -90], "color": [84, 98, 64], "material": "SmoothPlastic", "step": 3},
+      {"name": "WingEdge", "shape": "Cylinder", "size": [1.711, 0.18, 0.18], "pos": [0.03, -0.06, 0.6], "rot": [0, -135.474, 0], "color": [134, 148, 102], "material": "SmoothPlastic", "step": 3},
+      {"name": "WingEdge", "shape": "Cylinder", "size": [1.711, 0.18, 0.18], "pos": [0.03, -0.06, -0.6], "rot": [0, -44.526, 0], "color": [134, 148, 102], "material": "SmoothPlastic", "step": 3},
+      {"name": "WingSpot", "shape": "Oval", "size": [0.62, 0.05, 0.36], "pos": [-0.5, 0.02, 0.66], "rot": [0, 25, 0], "color": [134, 148, 102], "material": "SmoothPlastic", "step": 3},
+      {"name": "WingSpot", "shape": "Oval", "size": [0.62, 0.05, 0.36], "pos": [-0.5, 0.02, -0.66], "rot": [-180, 25, -180], "color": [134, 148, 102], "material": "SmoothPlastic", "step": 3},
+      {"name": "Fin", "shape": "Oval", "size": [0.56, 0.62, 0.13], "pos": [-0.8, 0.14, 1.2], "rot": [0, 0, -14], "color": [84, 98, 64], "material": "SmoothPlastic", "step": 4},
+      {"name": "Fin", "shape": "Oval", "size": [0.56, 0.62, 0.13], "pos": [-0.8, 0.14, -1.2], "rot": [-180, 0, -166], "color": [84, 98, 64], "material": "SmoothPlastic", "step": 4},
+      {"name": "FinStripe", "shape": "Block", "size": [0.44, 0.09, 0.15], "pos": [-0.83, 0.26, 1.2], "rot": [0, 0, -14], "color": [242, 196, 36], "material": "SmoothPlastic", "step": 4},
+      {"name": "FinStripe", "shape": "Block", "size": [0.44, 0.09, 0.15], "pos": [-0.83, 0.26, -1.2], "rot": [-180, 0, -166], "color": [242, 196, 36], "material": "SmoothPlastic", "step": 4},
+      {"name": "Antenna", "shape": "Cylinder", "size": [0.446, 0.045, 0.045], "pos": [-0.525, 0.51, 0.1], "rot": [0, -180, 70.346], "color": [28, 28, 30], "material": "Metal", "step": 4},
+      {"name": "AntennaTip", "shape": "Ball", "size": [0.12, 0.12, 0.12], "pos": [-0.61, 0.75, 0.1], "color": [205, 45, 40], "material": "SmoothPlastic", "step": 4},
+      {"name": "Engine", "shape": "Cylinder", "size": [0.3, 0.44, 0.44], "pos": [-1.08, 0, 0], "color": [52, 54, 58], "material": "Metal", "step": 5},
+      {"name": "Prop", "shape": "Oval", "size": [0.08, 0.19, 1.1], "pos": [-1.33, 0, 0], "rot": [28, 0, 0], "color": [60, 62, 66], "material": "SmoothPlastic", "step": 5},
+      {"name": "Hub", "shape": "Oval", "size": [0.3, 0.2, 0.2], "pos": [-1.34, 0, 0], "color": [242, 196, 36], "material": "SmoothPlastic", "step": 5},
+      {"name": "Eye", "shape": "Oval", "size": [0.15, 0.345, 0.3], "pos": [0.9, 0.17, 0.17], "color": [240, 238, 230], "material": "SmoothPlastic", "step": 5},
+      {"name": "Pupil", "shape": "Oval", "size": [0.066, 0.165, 0.15], "pos": [0.951, 0.152, 0.146], "color": [28, 28, 30], "material": "SmoothPlastic", "step": 5},
+      {"name": "Eye", "shape": "Oval", "size": [0.15, 0.345, 0.3], "pos": [0.9, 0.17, -0.17], "color": [240, 238, 230], "material": "SmoothPlastic", "step": 5},
+      {"name": "Pupil", "shape": "Oval", "size": [0.066, 0.165, 0.15], "pos": [0.951, 0.152, -0.146], "color": [28, 28, 30], "material": "SmoothPlastic", "step": 5},
+      {"name": "Brow", "shape": "Oval", "size": [0.18, 0.12, 0.3], "pos": [0.94, 0.32, 0.16], "rot": [-20, 0, 0], "color": [58, 68, 44], "material": "SmoothPlastic", "step": 5},
+      {"name": "Brow", "shape": "Oval", "size": [0.18, 0.12, 0.3], "pos": [0.94, 0.32, -0.16], "rot": [-160, 0, -180], "color": [58, 68, 44], "material": "SmoothPlastic", "step": 5},
+      {"name": "Pitot", "shape": "Cylinder", "size": [0.31, 0.07, 0.07], "pos": [1.305, -0.05, 0], "color": [195, 199, 204], "material": "Metal", "step": 5}
+    ]
+  },
+  "geran2_fuselage": {
+    "title": "Фюзеляж",
+    "hitbox": [2.6, 0.8, 0.8],
+    "parts": [
+      {"name": "Fuselage", "shape": "Oval", "size": [2.45, 0.7, 0.72], "pos": [0, -0.03, 0], "color": [106, 120, 80], "material": "SmoothPlastic"},
+      {"name": "Belly", "shape": "Oval", "size": [2, 0.5, 0.66], "pos": [0, -0.14, 0], "color": [134, 148, 102], "material": "SmoothPlastic"},
+      {"name": "Band", "shape": "Cylinder", "size": [0.12, 0.71, 0.71], "pos": [0.35, -0.03, 0], "color": [84, 98, 64], "material": "SmoothPlastic"},
+      {"name": "Band2", "shape": "Cylinder", "size": [0.12, 0.66, 0.66], "pos": [-0.55, -0.03, 0], "color": [242, 196, 36], "material": "SmoothPlastic"},
+      {"name": "Hatch", "shape": "Oval", "size": [0.5, 0.14, 0.38], "pos": [-0.12, 0.29, 0], "color": [84, 98, 64], "material": "SmoothPlastic"}
+    ]
+  },
+  "geran2_wing": {
+    "title": "Крыло",
+    "hitbox": [2.6, 0.4, 1.4],
+    "parts": [
+      {"name": "Panel", "shape": "Block", "size": [1.6, 0.12, 1.1], "pos": [-0.4, -0.13, 0.05], "color": [84, 98, 64], "material": "SmoothPlastic"},
+      {"name": "PanelTip", "shape": "Wedge", "size": [0.12, 1.1, 0.8], "pos": [0.8, -0.13, 0.05], "rot": [0, 90, 90], "color": [84, 98, 64], "material": "SmoothPlastic"},
+      {"name": "Edge", "shape": "Cylinder", "size": [1.6, 0.17, 0.17], "pos": [-0.4, -0.12, -0.52], "color": [134, 148, 102], "material": "SmoothPlastic"},
+      {"name": "Spot", "shape": "Oval", "size": [0.8, 0.05, 0.5], "pos": [-0.3, -0.07, 0.1], "rot": [0, 20, 0], "color": [134, 148, 102], "material": "SmoothPlastic"},
+      {"name": "Stripe", "shape": "Block", "size": [0.14, 0.13, 1.1], "pos": [-1.05, -0.128, 0.05], "color": [242, 196, 36], "material": "SmoothPlastic"},
+      {"name": "RivetA", "shape": "Ball", "size": [0.1, 0.1, 0.1], "pos": [-0.7, -0.06, -0.3], "color": [195, 199, 204], "material": "Metal"},
+      {"name": "RivetB", "shape": "Ball", "size": [0.1, 0.1, 0.1], "pos": [0.2, -0.06, -0.3], "color": [195, 199, 204], "material": "Metal"}
+    ]
+  },
+  "geran2_fin": {
+    "title": "Киль",
+    "hitbox": [1.2, 1.0, 0.5],
+    "parts": [
+      {"name": "Stand", "shape": "Block", "size": [1, 0.1, 0.5], "pos": [0, -0.45, 0], "color": [84, 98, 64], "material": "SmoothPlastic"},
+      {"name": "Fin", "shape": "Oval", "size": [0.98, 0.94, 0.16], "pos": [0, -0.02, 0], "rot": [0, 0, -14], "color": [106, 120, 80], "material": "SmoothPlastic"},
+      {"name": "Stripe", "shape": "Block", "size": [0.8, 0.13, 0.18], "pos": [0.02, 0.12, 0], "rot": [0, 0, -14], "color": [242, 196, 36], "material": "SmoothPlastic"},
+      {"name": "Bolt1", "shape": "Ball", "size": [0.12, 0.12, 0.12], "pos": [-0.4, -0.38, 0.16], "color": [195, 199, 204], "material": "Metal"},
+      {"name": "Bolt2", "shape": "Ball", "size": [0.12, 0.12, 0.12], "pos": [0.4, -0.38, 0.16], "color": [195, 199, 204], "material": "Metal"}
+    ]
+  },
+  "geran2_motor": {
+    "title": "Мотор",
+    "hitbox": [1.0, 0.8, 0.9],
+    "parts": [
+      {"name": "Plate", "shape": "Block", "size": [0.9, 0.08, 0.7], "pos": [0, -0.36, 0], "color": [84, 98, 64], "material": "SmoothPlastic"},
+      {"name": "Engine", "shape": "Cylinder", "size": [0.46, 0.5, 0.5], "pos": [0.08, -0.08, 0], "color": [52, 54, 58], "material": "Metal"},
+      {"name": "Fins", "shape": "Cylinder", "size": [0.08, 0.6, 0.6], "pos": [0, -0.08, 0], "color": [150, 155, 162], "material": "Metal"},
+      {"name": "Fins2", "shape": "Cylinder", "size": [0.08, 0.6, 0.6], "pos": [0.18, -0.08, 0], "color": [150, 155, 162], "material": "Metal"},
+      {"name": "Shaft", "shape": "Cylinder", "size": [0.2, 0.12, 0.12], "pos": [-0.26, -0.08, 0], "color": [195, 199, 204], "material": "Metal"},
+      {"name": "Prop", "shape": "Oval", "size": [0.08, 0.17, 0.86], "pos": [-0.36, -0.08, 0], "rot": [28, 0, 0], "color": [60, 62, 66], "material": "SmoothPlastic"},
+      {"name": "Hub", "shape": "Oval", "size": [0.24, 0.17, 0.17], "pos": [-0.37, -0.08, 0], "color": [242, 196, 36], "material": "SmoothPlastic"}
+    ]
+  },
+  "taxi": {
+    "title": "Шахед-таксист",
+    "hitbox": [3.4, 1.0, 3.0],
+    "beltParts": ["taxi_body", "taxi_checker", "taxi_sign"],
+    "parts": [
+      {"name": "Fuselage", "shape": "Oval", "size": [3, 0.8, 0.84], "pos": [0.05, 0, 0], "color": [250, 202, 36], "material": "SmoothPlastic", "step": 1},
+      {"name": "WingRear", "shape": "Block", "size": [0.5, 0.12, 2.9], "pos": [-0.97, -0.06, 0], "color": [250, 202, 36], "material": "SmoothPlastic", "step": 2},
+      {"name": "Wing", "shape": "Wedge", "size": [0.12, 1.47, 1.45], "pos": [0.015, -0.06, 0.725], "rot": [0, 180, 90], "color": [250, 202, 36], "material": "SmoothPlastic", "step": 2},
+      {"name": "Wing", "shape": "Wedge", "size": [0.12, 1.47, 1.45], "pos": [0.015, -0.06, -0.725], "rot": [0, 0, -90], "color": [250, 202, 36], "material": "SmoothPlastic", "step": 2},
+      {"name": "WingEdge", "shape": "Cylinder", "size": [2.108, 0.18, 0.18], "pos": [0.005, -0.06, 0.725], "rot": [0, -136.538, 0], "color": [28, 28, 30], "material": "SmoothPlastic", "step": 2},
+      {"name": "WingEdge", "shape": "Cylinder", "size": [2.108, 0.18, 0.18], "pos": [0.005, -0.06, -0.725], "rot": [0, -43.462, 0], "color": [28, 28, 30], "material": "SmoothPlastic", "step": 2},
+      {"name": "Check", "shape": "Cylinder", "size": [0.18, 0.779, 0.779], "pos": [-0.72, 0, 0], "color": [28, 28, 30], "material": "SmoothPlastic", "step": 3},
+      {"name": "Check", "shape": "Cylinder", "size": [0.18, 0.851, 0.851], "pos": [-0.36, 0, 0], "color": [28, 28, 30], "material": "SmoothPlastic", "step": 3},
+      {"name": "Check", "shape": "Cylinder", "size": [0.18, 0.87, 0.87], "pos": [0, 0, 0], "color": [28, 28, 30], "material": "SmoothPlastic", "step": 3},
+      {"name": "Check", "shape": "Cylinder", "size": [0.18, 0.861, 0.861], "pos": [0.36, 0, 0], "color": [28, 28, 30], "material": "SmoothPlastic", "step": 3},
+      {"name": "Check", "shape": "Cylinder", "size": [0.18, 0.805, 0.805], "pos": [0.72, 0, 0], "color": [28, 28, 30], "material": "SmoothPlastic", "step": 3},
+      {"name": "WingCheck", "shape": "Block", "size": [0.25, 0.14, 0.25], "pos": [-1.09, -0.06, 0.7], "color": [28, 28, 30], "material": "SmoothPlastic", "step": 3},
+      {"name": "WingCheck", "shape": "Block", "size": [0.25, 0.14, 0.25], "pos": [-1.09, -0.06, -0.7], "rot": [-180, 0, -180], "color": [28, 28, 30], "material": "SmoothPlastic", "step": 3},
+      {"name": "WingCheck", "shape": "Block", "size": [0.25, 0.14, 0.25], "pos": [-0.84, -0.06, 0.95], "color": [28, 28, 30], "material": "SmoothPlastic", "step": 3},
+      {"name": "WingCheck", "shape": "Block", "size": [0.25, 0.14, 0.25], "pos": [-0.84, -0.06, -0.95], "rot": [-180, 0, -180], "color": [28, 28, 30], "material": "SmoothPlastic", "step": 3},
+      {"name": "Fin", "shape": "Oval", "size": [0.62, 0.66, 0.13], "pos": [-0.97, 0.14, 1.45], "rot": [0, 0, -14], "color": [250, 202, 36], "material": "SmoothPlastic", "step": 4},
+      {"name": "Fin", "shape": "Oval", "size": [0.62, 0.66, 0.13], "pos": [-0.97, 0.14, -1.45], "rot": [-180, 0, -166], "color": [250, 202, 36], "material": "SmoothPlastic", "step": 4},
+      {"name": "SignBase", "shape": "Block", "size": [0.62, 0.08, 0.3], "pos": [-0.12, 0.41, 0], "color": [28, 28, 30], "material": "SmoothPlastic", "step": 4},
+      {"name": "RoofSign", "shape": "Block", "size": [0.54, 0.2, 0.24], "pos": [-0.12, 0.54, 0], "color": [255, 226, 110], "material": "Neon", "step": 4},
+      {"name": "SignTop", "shape": "Oval", "size": [0.5, 0.12, 0.22], "pos": [-0.12, 0.65, 0], "color": [28, 28, 30], "material": "SmoothPlastic", "step": 4},
+      {"name": "Engine", "shape": "Cylinder", "size": [0.3, 0.5, 0.5], "pos": [-1.36, 0, 0], "color": [52, 54, 58], "material": "Metal", "step": 5},
+      {"name": "Prop", "shape": "Oval", "size": [0.08, 0.19, 1.2], "pos": [-1.61, 0, 0], "rot": [28, 0, 0], "color": [206, 166, 112], "material": "Wood", "step": 5},
+      {"name": "Hub", "shape": "Oval", "size": [0.3, 0.2, 0.2], "pos": [-1.62, 0, 0], "color": [205, 45, 40], "material": "SmoothPlastic", "step": 5},
+      {"name": "Eye", "shape": "Oval", "size": [0.17, 0.391, 0.34], "pos": [1.12, 0.2, 0.2], "color": [240, 238, 230], "material": "SmoothPlastic", "step": 5},
+      {"name": "Pupil", "shape": "Oval", "size": [0.075, 0.187, 0.17], "pos": [1.178, 0.18, 0.172], "color": [28, 28, 30], "material": "SmoothPlastic", "step": 5},
+      {"name": "Eye", "shape": "Oval", "size": [0.17, 0.391, 0.34], "pos": [1.12, 0.2, -0.2], "color": [240, 238, 230], "material": "SmoothPlastic", "step": 5},
+      {"name": "Pupil", "shape": "Oval", "size": [0.075, 0.187, 0.17], "pos": [1.178, 0.18, -0.172], "color": [28, 28, 30], "material": "SmoothPlastic", "step": 5},
+      {"name": "CapCrown", "shape": "Oval", "size": [0.7, 0.26, 0.66], "pos": [0.84, 0.47, 0], "rot": [0, 0, -14], "color": [74, 78, 92], "material": "Fabric", "step": 5},
+      {"name": "CapVisor", "shape": "Oval", "size": [0.42, 0.07, 0.5], "pos": [1.2, 0.4, 0], "rot": [0, 0, -14], "color": [54, 58, 70], "material": "Fabric", "step": 5},
+      {"name": "Moustache", "shape": "Oval", "size": [0.12, 0.13, 0.5], "pos": [1.47, -0.09, 0], "color": [80, 52, 34], "material": "SmoothPlastic", "step": 5}
+    ]
+  },
+  "taxi_body": {
+    "title": "Жёлтый корпус",
+    "hitbox": [2.6, 0.9, 0.9],
+    "parts": [
+      {"name": "Fuselage", "shape": "Oval", "size": [2.5, 0.82, 0.84], "pos": [0, -0.03, 0], "color": [250, 202, 36], "material": "SmoothPlastic"},
+      {"name": "Check", "shape": "Cylinder", "size": [0.17, 0.77, 0.77], "pos": [-0.5, -0.03, 0], "color": [28, 28, 30], "material": "SmoothPlastic"},
+      {"name": "Check", "shape": "Cylinder", "size": [0.17, 0.83, 0.83], "pos": [-0.16, -0.03, 0], "color": [28, 28, 30], "material": "SmoothPlastic"},
+      {"name": "Check", "shape": "Cylinder", "size": [0.17, 0.83, 0.83], "pos": [0.18, -0.03, 0], "color": [28, 28, 30], "material": "SmoothPlastic"},
+      {"name": "Check", "shape": "Cylinder", "size": [0.17, 0.77, 0.77], "pos": [0.52, -0.03, 0], "color": [28, 28, 30], "material": "SmoothPlastic"},
+      {"name": "Lamp", "shape": "Oval", "size": [0.16, 0.24, 0.24], "pos": [1.14, -0.02, 0], "color": [255, 244, 190], "material": "Neon"},
+      {"name": "Engine", "shape": "Cylinder", "size": [0.18, 0.4, 0.4], "pos": [-1.12, -0.03, 0], "color": [52, 54, 58], "material": "Metal"}
+    ]
+  },
+  "taxi_checker": {
+    "title": "Шашечки",
+    "hitbox": [1.6, 0.4, 0.6],
+    "parts": [
+      {"name": "Base", "shape": "Block", "size": [1.5, 0.12, 0.5], "pos": [0, -0.14, 0], "color": [240, 238, 230], "material": "SmoothPlastic"},
+      {"name": "Check", "shape": "Block", "size": [0.25, 0.13, 0.25], "pos": [-0.625, -0.138, -0.125], "color": [28, 28, 30], "material": "SmoothPlastic"},
+      {"name": "Check", "shape": "Block", "size": [0.25, 0.13, 0.25], "pos": [-0.375, -0.138, 0.125], "color": [28, 28, 30], "material": "SmoothPlastic"},
+      {"name": "Check", "shape": "Block", "size": [0.25, 0.13, 0.25], "pos": [-0.125, -0.138, -0.125], "color": [28, 28, 30], "material": "SmoothPlastic"},
+      {"name": "Check", "shape": "Block", "size": [0.25, 0.13, 0.25], "pos": [0.125, -0.138, 0.125], "color": [28, 28, 30], "material": "SmoothPlastic"},
+      {"name": "Check", "shape": "Block", "size": [0.25, 0.13, 0.25], "pos": [0.375, -0.138, -0.125], "color": [28, 28, 30], "material": "SmoothPlastic"},
+      {"name": "Check", "shape": "Block", "size": [0.25, 0.13, 0.25], "pos": [0.625, -0.138, 0.125], "color": [28, 28, 30], "material": "SmoothPlastic"}
+    ]
+  },
+  "taxi_sign": {
+    "title": "Колпак «такси»",
+    "hitbox": [1.0, 0.6, 0.5],
+    "parts": [
+      {"name": "SignBase", "shape": "Block", "size": [0.94, 0.1, 0.46], "pos": [0, -0.25, 0], "color": [28, 28, 30], "material": "SmoothPlastic"},
+      {"name": "RoofSign", "shape": "Block", "size": [0.84, 0.32, 0.38], "pos": [0, -0.05, 0], "color": [255, 226, 110], "material": "Neon"},
+      {"name": "SignTop", "shape": "Oval", "size": [0.8, 0.2, 0.36], "pos": [0, 0.12, 0], "color": [28, 28, 30], "material": "SmoothPlastic"},
+      {"name": "CheckA", "shape": "Block", "size": [0.16, 0.16, 0.4], "pos": [-0.24, -0.02, 0], "color": [28, 28, 30], "material": "SmoothPlastic"},
+      {"name": "CheckB", "shape": "Block", "size": [0.16, 0.16, 0.4], "pos": [0.24, -0.02, 0], "color": [28, 28, 30], "material": "SmoothPlastic"},
+      {"name": "CheckC", "shape": "Block", "size": [0.16, 0.16, 0.4], "pos": [0, -0.13, 0], "color": [28, 28, 30], "material": "SmoothPlastic"}
+    ]
+  },
+  "jet": {
+    "title": "Реактивная бочка",
+    "hitbox": [2.4, 1.5, 1.5],
+    "beltParts": ["jet_barrel", "jet_nozzle", "jet_intake"],
+    "parts": [
+      {"name": "Casing", "shape": "Cylinder", "size": [1.4, 1.3, 1.3], "pos": [0, 0, 0], "color": [238, 128, 44], "material": "SmoothPlastic", "step": 1},
+      {"name": "Hoop", "shape": "Cylinder", "size": [0.12, 1.38, 1.38], "pos": [-0.36, 0, 0], "color": [171, 92, 31], "material": "Metal", "step": 1},
+      {"name": "Hoop", "shape": "Cylinder", "size": [0.12, 1.38, 1.38], "pos": [0.36, 0, 0], "color": [171, 92, 31], "material": "Metal", "step": 1},
+      {"name": "Tape", "shape": "Cylinder", "size": [0.22, 1.34, 1.34], "pos": [0, 0, 0], "color": [188, 190, 194], "material": "Fabric", "step": 2},
+      {"name": "Wing", "shape": "Wedge", "size": [0.14, 0.8, 0.5], "pos": [-0.25, -0.1, 0.86], "rot": [0, 180, 90], "color": [240, 238, 230], "material": "SmoothPlastic", "step": 2},
+      {"name": "Wing", "shape": "Wedge", "size": [0.14, 0.8, 0.5], "pos": [-0.25, -0.1, -0.86], "rot": [0, 0, -90], "color": [240, 238, 230], "material": "SmoothPlastic", "step": 2},
+      {"name": "IntakeRing", "shape": "Cylinder", "size": [0.26, 1.46, 1.46], "pos": [0.78, 0, 0], "color": [228, 228, 224], "material": "SmoothPlastic", "step": 3},
+      {"name": "IntakeHole", "shape": "Cylinder", "size": [0.05, 1.12, 1.12], "pos": [0.9, 0, 0], "color": [24, 24, 28], "material": "SmoothPlastic", "step": 3},
+      {"name": "Blade", "shape": "Oval", "size": [0.05, 1.04, 0.15], "pos": [0.92, 0, 0], "color": [150, 155, 162], "material": "Metal", "step": 3},
+      {"name": "Blade", "shape": "Oval", "size": [0.05, 1.04, 0.15], "pos": [0.92, 0, 0], "rot": [60, 0, 0], "color": [150, 155, 162], "material": "Metal", "step": 3},
+      {"name": "Blade", "shape": "Oval", "size": [0.05, 1.04, 0.15], "pos": [0.92, 0, 0], "rot": [120, 0, 0], "color": [150, 155, 162], "material": "Metal", "step": 3},
+      {"name": "Spinner", "shape": "Oval", "size": [0.44, 0.4, 0.4], "pos": [0.94, 0, 0], "color": [205, 45, 40], "material": "SmoothPlastic", "step": 3},
+      {"name": "Nozzle", "shape": "Cylinder", "size": [0.3, 1.04, 1.04], "pos": [-0.84, 0, 0], "color": [92, 94, 100], "material": "Metal", "step": 4},
+      {"name": "NozzleTip", "shape": "Cylinder", "size": [0.24, 0.84, 0.84], "pos": [-1.06, 0, 0], "color": [60, 62, 66], "material": "Metal", "step": 4},
+      {"name": "TopFin", "shape": "Wedge", "size": [0.12, 0.44, 0.66], "pos": [-0.38, 0.84, 0], "rot": [0, 90, 0], "color": [240, 238, 230], "material": "SmoothPlastic", "step": 4},
+      {"name": "FinStripe", "shape": "Block", "size": [0.3, 0.12, 0.14], "pos": [-0.55, 0.78, 0], "color": [205, 45, 40], "material": "SmoothPlastic", "step": 4},
+      {"name": "Flame", "shape": "Oval", "size": [0.9, 0.66, 0.66], "pos": [-1.32, 0, 0], "color": [80, 160, 255], "material": "Neon", "step": 5},
+      {"name": "FlameCore", "shape": "Oval", "size": [0.6, 0.4, 0.4], "pos": [-1.55, 0, 0], "color": [210, 240, 255], "material": "Neon", "step": 5},
+      {"name": "Eye", "shape": "Oval", "size": [0.21, 0.483, 0.42], "pos": [0.64, 0.8, 0.26], "color": [240, 238, 230], "material": "SmoothPlastic", "step": 5},
+      {"name": "Pupil", "shape": "Oval", "size": [0.092, 0.231, 0.21], "pos": [0.711, 0.775, 0.224], "color": [28, 28, 30], "material": "SmoothPlastic", "step": 5},
+      {"name": "Eye", "shape": "Oval", "size": [0.21, 0.483, 0.42], "pos": [0.64, 0.8, -0.26], "color": [240, 238, 230], "material": "SmoothPlastic", "step": 5},
+      {"name": "Pupil", "shape": "Oval", "size": [0.092, 0.231, 0.21], "pos": [0.711, 0.775, -0.224], "color": [28, 28, 30], "material": "SmoothPlastic", "step": 5}
+    ]
+  },
+  "jet_barrel": {
+    "title": "Бочка",
+    "hitbox": [1.6, 1.1, 1.1],
+    "parts": [
+      {"name": "Barrel", "shape": "Cylinder", "size": [1.4, 1, 1], "pos": [0, 0, 0], "color": [238, 128, 44], "material": "SmoothPlastic"},
+      {"name": "Hoop", "shape": "Cylinder", "size": [0.12, 1.07, 1.07], "pos": [-0.6, 0, 0], "color": [171, 92, 31], "material": "Metal"},
+      {"name": "Hoop", "shape": "Cylinder", "size": [0.12, 1.07, 1.07], "pos": [-0.2, 0, 0], "color": [171, 92, 31], "material": "Metal"},
+      {"name": "Hoop", "shape": "Cylinder", "size": [0.12, 1.07, 1.07], "pos": [0.2, 0, 0], "color": [171, 92, 31], "material": "Metal"},
+      {"name": "Hoop", "shape": "Cylinder", "size": [0.12, 1.07, 1.07], "pos": [0.6, 0, 0], "color": [171, 92, 31], "material": "Metal"},
+      {"name": "Lid", "shape": "Cylinder", "size": [1.43, 0.8, 0.8], "pos": [0, 0, 0], "color": [202, 108, 37], "material": "SmoothPlastic"},
+      {"name": "Label", "shape": "Block", "size": [0.32, 0.05, 0.4], "pos": [0, 0.49, 0], "color": [240, 238, 230], "material": "SmoothPlastic"}
+    ]
+  },
+  "jet_nozzle": {
+    "title": "Сопло",
+    "hitbox": [1.2, 0.9, 0.9],
+    "parts": [
+      {"name": "Flange", "shape": "Cylinder", "size": [0.15, 0.88, 0.88], "pos": [0.5, 0, 0], "color": [150, 155, 162], "material": "Metal"},
+      {"name": "Nozzle", "shape": "Cylinder", "size": [0.5, 0.76, 0.76], "pos": [0.2, 0, 0], "color": [92, 94, 100], "material": "Metal"},
+      {"name": "NozzleTip", "shape": "Cylinder", "size": [0.3, 0.62, 0.62], "pos": [-0.14, 0, 0], "color": [60, 62, 66], "material": "Metal"},
+      {"name": "Flame", "shape": "Oval", "size": [0.56, 0.46, 0.46], "pos": [-0.32, 0, 0], "color": [80, 160, 255], "material": "Neon"},
+      {"name": "Bolt1", "shape": "Ball", "size": [0.12, 0.12, 0.12], "pos": [0.5, 0.42, 0.1], "color": [195, 199, 204], "material": "Metal"},
+      {"name": "Bolt2", "shape": "Ball", "size": [0.12, 0.12, 0.12], "pos": [0.5, 0.3, -0.31], "color": [195, 199, 204], "material": "Metal"}
+    ]
+  },
+  "jet_intake": {
+    "title": "Воздухозаборник",
+    "hitbox": [0.8, 1.0, 1.0],
+    "parts": [
+      {"name": "IntakeRing", "shape": "Cylinder", "size": [0.34, 0.95, 0.95], "pos": [-0.1, 0, 0], "color": [228, 228, 224], "material": "SmoothPlastic"},
+      {"name": "IntakeHole", "shape": "Cylinder", "size": [0.04, 0.74, 0.74], "pos": [0.07, 0, 0], "color": [24, 24, 28], "material": "SmoothPlastic"},
+      {"name": "Blade", "shape": "Oval", "size": [0.05, 0.7, 0.13], "pos": [0.09, 0, 0], "color": [150, 155, 162], "material": "Metal"},
+      {"name": "Blade", "shape": "Oval", "size": [0.05, 0.7, 0.13], "pos": [0.09, 0, 0], "rot": [60, 0, 0], "color": [150, 155, 162], "material": "Metal"},
+      {"name": "Blade", "shape": "Oval", "size": [0.05, 0.7, 0.13], "pos": [0.09, 0, 0], "rot": [120, 0, 0], "color": [150, 155, 162], "material": "Metal"},
+      {"name": "Spinner", "shape": "Oval", "size": [0.44, 0.32, 0.32], "pos": [0.14, 0, 0], "color": [205, 45, 40], "material": "SmoothPlastic"}
+    ]
+  },
+  "gold": {
+    "title": "Золотой шахед «Премиум»",
+    "hitbox": [3.4, 1.0, 3.0],
+    "beltParts": ["gold_wing", "gold_foil", "gold_bow"],
+    "parts": [
+      {"name": "Fuselage", "shape": "Oval", "size": [3, 0.78, 0.82], "pos": [0.05, 0, 0], "color": [255, 204, 58], "material": "Foil", "step": 1},
+      {"name": "Trim", "shape": "Cylinder", "size": [0.1, 0.78, 0.78], "pos": [-0.3, 0, 0], "color": [240, 238, 230], "material": "SmoothPlastic", "step": 1},
+      {"name": "WingRear", "shape": "Block", "size": [0.5, 0.12, 2.9], "pos": [-0.97, -0.06, 0], "color": [255, 204, 58], "material": "Foil", "step": 2},
+      {"name": "Wing", "shape": "Wedge", "size": [0.12, 1.47, 1.45], "pos": [0.015, -0.06, 0.725], "rot": [0, 180, 90], "color": [255, 204, 58], "material": "Foil", "step": 2},
+      {"name": "Wing", "shape": "Wedge", "size": [0.12, 1.47, 1.45], "pos": [0.015, -0.06, -0.725], "rot": [0, 0, -90], "color": [255, 204, 58], "material": "Foil", "step": 2},
+      {"name": "WingEdge", "shape": "Cylinder", "size": [2.108, 0.18, 0.18], "pos": [0.005, -0.06, 0.725], "rot": [0, -136.538, 0], "color": [232, 168, 34], "material": "Foil", "step": 2},
+      {"name": "WingEdge", "shape": "Cylinder", "size": [2.108, 0.18, 0.18], "pos": [0.005, -0.06, -0.725], "rot": [0, -43.462, 0], "color": [232, 168, 34], "material": "Foil", "step": 2},
+      {"name": "Fin", "shape": "Oval", "size": [0.62, 0.66, 0.13], "pos": [-0.97, 0.14, 1.45], "rot": [0, 0, -14], "color": [232, 168, 34], "material": "Foil", "step": 3},
+      {"name": "Fin", "shape": "Oval", "size": [0.62, 0.66, 0.13], "pos": [-0.97, 0.14, -1.45], "rot": [-180, 0, -166], "color": [232, 168, 34], "material": "Foil", "step": 3},
+      {"name": "WingGem", "shape": "Ball", "size": [0.2, 0.2, 0.2], "pos": [-0.98, 0.02, 0.78], "color": [90, 210, 255], "material": "Neon", "step": 3},
+      {"name": "WingGem", "shape": "Ball", "size": [0.2, 0.2, 0.2], "pos": [-0.98, 0.02, -0.78], "rot": [-180, 0, -180], "color": [90, 210, 255], "material": "Neon", "step": 3},
+      {"name": "Engine", "shape": "Cylinder", "size": [0.3, 0.5, 0.5], "pos": [-1.36, 0, 0], "color": [232, 168, 34], "material": "Metal", "step": 4},
+      {"name": "Prop", "shape": "Oval", "size": [0.08, 0.19, 1.2], "pos": [-1.61, 0, 0], "rot": [28, 0, 0], "color": [240, 238, 230], "material": "SmoothPlastic", "step": 4},
+      {"name": "Hub", "shape": "Oval", "size": [0.3, 0.2, 0.2], "pos": [-1.62, 0, 0], "color": [255, 204, 58], "material": "SmoothPlastic", "step": 4},
+      {"name": "Ribbon", "shape": "Cylinder", "size": [0.2, 0.81, 0.81], "pos": [0.22, 0, 0], "color": [212, 32, 48], "material": "Fabric", "step": 5},
+      {"name": "BowLoop", "shape": "Oval", "size": [0.3, 0.26, 0.46], "pos": [0.22, 0.5, 0.24], "rot": [-24, 0, 0], "color": [212, 32, 48], "material": "Fabric", "step": 5},
+      {"name": "BowLoop", "shape": "Oval", "size": [0.3, 0.26, 0.46], "pos": [0.22, 0.5, -0.24], "rot": [-156, 0, -180], "color": [212, 32, 48], "material": "Fabric", "step": 5},
+      {"name": "BowKnot", "shape": "Ball", "size": [0.24, 0.24, 0.24], "pos": [0.22, 0.46, 0], "color": [254, 38, 57], "material": "Fabric", "step": 5},
+      {"name": "CrownBand", "shape": "Cylinder", "size": [0.14, 0.5, 0.5], "pos": [0.8, 0.44, 0], "rot": [0, 0, 74], "color": [232, 168, 34], "material": "Foil", "step": 5},
+      {"name": "CrownPoint", "shape": "Cylinder", "size": [0.218, 0.12, 0.12], "pos": [1.058, 0.506, 0], "rot": [0, 0, 58.055], "color": [255, 204, 58], "material": "Foil", "step": 5},
+      {"name": "CrownPoint", "shape": "Cylinder", "size": [0.218, 0.12, 0.12], "pos": [0.906, 0.55, 0.219], "rot": [-40.309, -66.094, 31.196], "color": [255, 204, 58], "material": "Foil", "step": 5},
+      {"name": "CrownPoint", "shape": "Cylinder", "size": [0.218, 0.12, 0.12], "pos": [0.658, 0.621, 0.135], "rot": [-168.676, -34.403, -86.429], "color": [255, 204, 58], "material": "Foil", "step": 5},
+      {"name": "CrownPoint", "shape": "Cylinder", "size": [0.218, 0.12, 0.12], "pos": [0.658, 0.621, -0.135], "rot": [168.676, 34.403, -86.429], "color": [255, 204, 58], "material": "Foil", "step": 5},
+      {"name": "CrownPoint", "shape": "Cylinder", "size": [0.218, 0.12, 0.12], "pos": [0.906, 0.55, -0.219], "rot": [40.309, 66.094, 31.196], "color": [255, 204, 58], "material": "Foil", "step": 5},
+      {"name": "CrownGem", "shape": "Ball", "size": [0.15, 0.15, 0.15], "pos": [0.836, 0.565, 0], "rot": [0, 0, -16], "color": [212, 32, 48], "material": "Neon", "step": 5},
+      {"name": "Lens", "shape": "Oval", "size": [0.14, 0.24, 0.34], "pos": [1.29, 0.14, 0.19], "color": [28, 28, 30], "material": "Glass", "step": 5},
+      {"name": "Lens", "shape": "Oval", "size": [0.14, 0.24, 0.34], "pos": [1.29, 0.14, -0.19], "rot": [-180, 0, -180], "color": [28, 28, 30], "material": "Glass", "step": 5},
+      {"name": "GlassesArm", "shape": "Cylinder", "size": [0.422, 0.05, 0.05], "pos": [1.06, 0.19, 0.345], "rot": [0, -175.914, 2.719], "color": [28, 28, 30], "material": "SmoothPlastic", "step": 5},
+      {"name": "GlassesArm", "shape": "Cylinder", "size": [0.422, 0.05, 0.05], "pos": [1.06, 0.19, -0.345], "rot": [0, -4.086, -2.719], "color": [28, 28, 30], "material": "SmoothPlastic", "step": 5},
+      {"name": "GlassesBridge", "shape": "Cylinder", "size": [0.2, 0.06, 0.06], "pos": [1.36, 0.19, 0], "rot": [0, -90, 0], "color": [28, 28, 30], "material": "SmoothPlastic", "step": 5}
+    ]
+  },
+  "gold_wing": {
+    "title": "Золотое крыло",
+    "hitbox": [2.8, 0.4, 1.2],
+    "parts": [
+      {"name": "Wing", "shape": "Block", "size": [1.8, 0.14, 1.04], "pos": [-0.42, -0.12, 0], "color": [255, 204, 58], "material": "Foil"},
+      {"name": "WingTip", "shape": "Wedge", "size": [0.14, 1.04, 0.86], "pos": [0.91, -0.12, 0], "rot": [0, 90, 90], "color": [255, 204, 58], "material": "Foil"},
+      {"name": "Edge", "shape": "Cylinder", "size": [1.8, 0.18, 0.18], "pos": [-0.42, -0.12, -0.52], "color": [232, 168, 34], "material": "Foil"},
+      {"name": "Stripe", "shape": "Block", "size": [0.12, 0.15, 1.04], "pos": [-0.9, -0.118, 0], "color": [240, 238, 230], "material": "SmoothPlastic"},
+      {"name": "GemA", "shape": "Ball", "size": [0.2, 0.2, 0.2], "pos": [-0.45, -0.04, 0.05], "color": [90, 210, 255], "material": "Neon"},
+      {"name": "GemB", "shape": "Ball", "size": [0.2, 0.2, 0.2], "pos": [0.15, -0.04, 0.05], "color": [212, 32, 48], "material": "Neon"}
+    ]
+  },
+  "gold_foil": {
+    "title": "Рулон фольги",
+    "hitbox": [1.4, 0.5, 0.5],
+    "parts": [
+      {"name": "Roll", "shape": "Cylinder", "size": [1, 0.48, 0.48], "pos": [-0.1, 0, 0], "color": [255, 204, 58], "material": "Foil"},
+      {"name": "Core", "shape": "Cylinder", "size": [1.2, 0.22, 0.22], "pos": [-0.1, 0, 0], "color": [190, 150, 98], "material": "Cardboard"},
+      {"name": "Tail", "shape": "Block", "size": [0.7, 0.04, 0.34], "pos": [0.1, -0.22, 0.2], "rot": [8, 0, 0], "color": [232, 168, 34], "material": "Foil"},
+      {"name": "Sticker", "shape": "Cylinder", "size": [0.24, 0.49, 0.49], "pos": [-0.1, 0, 0], "color": [240, 238, 230], "material": "SmoothPlastic"}
+    ]
+  },
+  "gold_bow": {
+    "title": "Бант",
+    "hitbox": [1.0, 0.5, 0.8],
+    "parts": [
+      {"name": "Loop", "shape": "Oval", "size": [0.46, 0.34, 0.46], "pos": [0, 0.02, 0.2], "rot": [-18, 0, 0], "color": [212, 32, 48], "material": "Fabric"},
+      {"name": "Loop", "shape": "Oval", "size": [0.46, 0.34, 0.46], "pos": [0, 0.02, -0.2], "rot": [-162, 0, -180], "color": [212, 32, 48], "material": "Fabric"},
+      {"name": "Knot", "shape": "Ball", "size": [0.26, 0.26, 0.26], "pos": [0, 0.04, 0], "color": [255, 204, 58], "material": "Foil"},
+      {"name": "Tail", "shape": "Block", "size": [0.5, 0.05, 0.16], "pos": [0.24, -0.2, 0.11], "rot": [0, -28, 0], "color": [180, 27, 40], "material": "Fabric"},
+      {"name": "Tail", "shape": "Block", "size": [0.5, 0.05, 0.16], "pos": [0.24, -0.2, -0.11], "rot": [-180, -28, -180], "color": [180, 27, 40], "material": "Fabric"}
+    ]
+  },
+  "oreshnik": {
+    "title": "«Орешник»",
+    "hitbox": [3.8, 1.3, 1.3],
+    "beltParts": ["oreshnik_pipe", "oreshnik_nose", "oreshnik_fin", "oreshnik_unit"],
+    "parts": [
+      {"name": "Body", "shape": "Cylinder", "size": [2.2, 1, 1], "pos": [-0.28, 0, 0], "color": [238, 238, 232], "material": "SmoothPlastic", "step": 1},
+      {"name": "Band", "shape": "Cylinder", "size": [0.16, 1.04, 1.04], "pos": [0.62, 0, 0], "color": [206, 58, 50], "material": "SmoothPlastic", "step": 1},
+      {"name": "Band", "shape": "Cylinder", "size": [0.16, 1.04, 1.04], "pos": [-0.9, 0, 0], "color": [206, 58, 50], "material": "SmoothPlastic", "step": 1},
+      {"name": "Seam", "shape": "Cylinder", "size": [0.06, 1.02, 1.02], "pos": [-0.1, 0, 0], "color": [150, 152, 156], "material": "Metal", "step": 1},
+      {"name": "Nozzle", "shape": "Cylinder", "size": [0.26, 0.8, 0.8], "pos": [-1.46, 0, 0], "color": [52, 54, 58], "material": "Metal", "step": 2},
+      {"name": "NozzleLip", "shape": "Cylinder", "size": [0.14, 0.96, 0.96], "pos": [-1.62, 0, 0], "color": [92, 94, 100], "material": "Metal", "step": 2},
+      {"name": "NozzleGlow", "shape": "Oval", "size": [0.12, 0.6, 0.6], "pos": [-1.68, 0, 0], "color": [255, 150, 60], "material": "Neon", "step": 2},
+      {"name": "FinPart", "shape": "Wedge", "size": [0.1, 0.56, 0.86], "pos": [-1.12, 0.523, 0.523], "rot": [45, 90, 0], "color": [206, 58, 50], "material": "SmoothPlastic", "step": 3},
+      {"name": "FinPart", "shape": "Wedge", "size": [0.1, 0.56, 0.86], "pos": [-1.12, -0.523, 0.523], "rot": [135, 90, 0], "color": [206, 58, 50], "material": "SmoothPlastic", "step": 3},
+      {"name": "FinPart", "shape": "Wedge", "size": [0.1, 0.56, 0.86], "pos": [-1.12, -0.523, -0.523], "rot": [-135, 90, 0], "color": [206, 58, 50], "material": "SmoothPlastic", "step": 3},
+      {"name": "FinPart", "shape": "Wedge", "size": [0.1, 0.56, 0.86], "pos": [-1.12, 0.523, -0.523], "rot": [-45, 90, 0], "color": [206, 58, 50], "material": "SmoothPlastic", "step": 3},
+      {"name": "Nut", "shape": "Oval", "size": [1.35, 1.12, 1.12], "pos": [1.22, 0, 0], "color": [166, 98, 48], "material": "SmoothPlastic", "step": 4},
+      {"name": "NutTip", "shape": "Oval", "size": [0.34, 0.3, 0.3], "pos": [1.86, 0, 0], "color": [214, 172, 116], "material": "SmoothPlastic", "step": 4},
+      {"name": "Husk", "shape": "Oval", "size": [0.5, 0.12, 0.34], "pos": [1.02, 0.5, 0], "color": [74, 146, 66], "material": "SmoothPlastic", "step": 4},
+      {"name": "Husk", "shape": "Oval", "size": [0.5, 0.12, 0.34], "pos": [1.02, 0.155, 0.476], "rot": [72, 0, 0], "color": [74, 146, 66], "material": "SmoothPlastic", "step": 4},
+      {"name": "Husk", "shape": "Oval", "size": [0.5, 0.12, 0.34], "pos": [1.02, -0.405, 0.294], "rot": [144, 0, 0], "color": [74, 146, 66], "material": "SmoothPlastic", "step": 4},
+      {"name": "Husk", "shape": "Oval", "size": [0.5, 0.12, 0.34], "pos": [1.02, -0.405, -0.294], "rot": [216, 0, 0], "color": [74, 146, 66], "material": "SmoothPlastic", "step": 4},
+      {"name": "Husk", "shape": "Oval", "size": [0.5, 0.12, 0.34], "pos": [1.02, 0.155, -0.476], "rot": [288, 0, 0], "color": [74, 146, 66], "material": "SmoothPlastic", "step": 4},
+      {"name": "Eye", "shape": "Oval", "size": [0.2, 0.46, 0.4], "pos": [1.6, 0.3, 0.24], "color": [240, 238, 230], "material": "SmoothPlastic", "step": 4},
+      {"name": "Pupil", "shape": "Oval", "size": [0.088, 0.22, 0.2], "pos": [1.668, 0.276, 0.206], "color": [28, 28, 30], "material": "SmoothPlastic", "step": 4},
+      {"name": "Eye", "shape": "Oval", "size": [0.2, 0.46, 0.4], "pos": [1.6, 0.3, -0.24], "color": [240, 238, 230], "material": "SmoothPlastic", "step": 4},
+      {"name": "Pupil", "shape": "Oval", "size": [0.088, 0.22, 0.2], "pos": [1.668, 0.276, -0.206], "color": [28, 28, 30], "material": "SmoothPlastic", "step": 4},
+      {"name": "Unit", "shape": "Block", "size": [0.56, 0.2, 0.44], "pos": [0.12, 0.55, 0], "color": [52, 54, 58], "material": "Metal", "step": 5},
+      {"name": "UnitBoard", "shape": "Block", "size": [0.42, 0.05, 0.32], "pos": [0.12, 0.66, 0], "color": [46, 150, 74], "material": "SmoothPlastic", "step": 5},
+      {"name": "UnitLamp", "shape": "Ball", "size": [0.16, 0.16, 0.16], "pos": [0.26, 0.72, 0.08], "color": [90, 240, 130], "material": "Neon", "step": 5},
+      {"name": "UnitAntenna", "shape": "Cylinder", "size": [0.316, 0.04, 0.04], "pos": [-0.11, 0.8, -0.1], "rot": [0, -180, 71.565], "color": [28, 28, 30], "material": "Metal", "step": 5}
+    ]
+  },
+  "oreshnik_pipe": {
+    "title": "Труба",
+    "hitbox": [2.6, 0.9, 0.9],
+    "parts": [
+      {"name": "Pipe", "shape": "Cylinder", "size": [2.4, 0.82, 0.82], "pos": [0, 0, 0], "color": [238, 238, 232], "material": "SmoothPlastic"},
+      {"name": "Hole", "shape": "Cylinder", "size": [2.43, 0.66, 0.66], "pos": [0, 0, 0], "color": [60, 62, 66], "material": "SmoothPlastic"},
+      {"name": "Band", "shape": "Cylinder", "size": [0.16, 0.86, 0.86], "pos": [0.5, 0, 0], "color": [206, 58, 50], "material": "SmoothPlastic"},
+      {"name": "SeamA", "shape": "Cylinder", "size": [0.12, 0.88, 0.88], "pos": [1.15, 0, 0], "color": [150, 155, 162], "material": "Metal"},
+      {"name": "SeamB", "shape": "Cylinder", "size": [0.12, 0.88, 0.88], "pos": [-1.15, 0, 0], "color": [150, 155, 162], "material": "Metal"},
+      {"name": "SeamC", "shape": "Cylinder", "size": [0.05, 0.84, 0.84], "pos": [-0.3, 0, 0], "color": [150, 155, 162], "material": "Metal"}
+    ]
+  },
+  "oreshnik_nose": {
+    "title": "Нос-орех",
+    "hitbox": [1.4, 0.9, 0.9],
+    "parts": [
+      {"name": "Nut", "shape": "Oval", "size": [1.15, 0.88, 0.88], "pos": [0.02, 0, 0], "color": [166, 98, 48], "material": "SmoothPlastic"},
+      {"name": "NutTip", "shape": "Oval", "size": [0.28, 0.24, 0.24], "pos": [0.57, 0, 0], "color": [214, 172, 116], "material": "SmoothPlastic"},
+      {"name": "NutBase", "shape": "Oval", "size": [0.3, 0.66, 0.66], "pos": [-0.46, 0, 0], "color": [214, 172, 116], "material": "SmoothPlastic"},
+      {"name": "HuskA", "shape": "Oval", "size": [0.46, 0.1, 0.34], "pos": [-0.36, 0.36, 0], "rot": [0, 0, -14], "color": [74, 146, 66], "material": "SmoothPlastic"},
+      {"name": "HuskB", "shape": "Oval", "size": [0.46, 0.1, 0.34], "pos": [-0.36, 0.08, 0.38], "rot": [80, 0, 0], "color": [74, 146, 66], "material": "SmoothPlastic"},
+      {"name": "HuskB", "shape": "Oval", "size": [0.46, 0.1, 0.34], "pos": [-0.36, 0.08, -0.38], "rot": [100, 0, -180], "color": [74, 146, 66], "material": "SmoothPlastic"}
+    ]
+  },
+  "oreshnik_fin": {
+    "title": "Стабилизатор",
+    "hitbox": [1.2, 0.8, 0.4],
+    "parts": [
+      {"name": "Mount", "shape": "Block", "size": [0.96, 0.1, 0.4], "pos": [0, -0.35, 0], "color": [150, 155, 162], "material": "Metal"},
+      {"name": "Fin", "shape": "Wedge", "size": [0.12, 0.66, 0.9], "pos": [0, 0.03, 0], "rot": [0, -90, 0], "color": [206, 58, 50], "material": "SmoothPlastic"},
+      {"name": "Stripe", "shape": "Block", "size": [0.28, 0.12, 0.14], "pos": [-0.31, 0.1, 0], "color": [240, 238, 230], "material": "SmoothPlastic"},
+      {"name": "Bolt1", "shape": "Ball", "size": [0.12, 0.12, 0.12], "pos": [-0.38, -0.28, 0.13], "color": [195, 199, 204], "material": "Metal"},
+      {"name": "Bolt2", "shape": "Ball", "size": [0.12, 0.12, 0.12], "pos": [0.38, -0.28, 0.13], "color": [195, 199, 204], "material": "Metal"}
+    ]
+  },
+  "oreshnik_unit": {
+    "title": "Блок электроники",
+    "hitbox": [1.0, 0.7, 0.8],
+    "parts": [
+      {"name": "Case", "shape": "Block", "size": [0.9, 0.44, 0.7], "pos": [0, -0.13, 0], "color": [52, 54, 58], "material": "Metal"},
+      {"name": "Trim", "shape": "Block", "size": [0.94, 0.08, 0.74], "pos": [0, -0.13, 0], "color": [206, 58, 50], "material": "SmoothPlastic"},
+      {"name": "Board", "shape": "Block", "size": [0.74, 0.06, 0.54], "pos": [0, 0.11, 0], "color": [46, 150, 74], "material": "SmoothPlastic"},
+      {"name": "Chip", "shape": "Block", "size": [0.28, 0.1, 0.22], "pos": [0.1, 0.17, 0.08], "color": [28, 28, 30], "material": "SmoothPlastic"},
+      {"name": "Lamp", "shape": "Ball", "size": [0.18, 0.18, 0.18], "pos": [-0.24, 0.19, -0.14], "color": [90, 240, 130], "material": "Neon"},
+      {"name": "Coil", "shape": "Cylinder", "size": [0.2, 0.18, 0.18], "pos": [0.24, 0.2, -0.15], "rot": [0, 0, 90], "color": [214, 140, 70], "material": "Metal"}
+    ]
+  }
+}

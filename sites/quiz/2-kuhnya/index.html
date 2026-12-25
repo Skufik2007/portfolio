@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Фасад: подбор кухни за шесть ответов</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#dde8c3;--card:#fbfdf5;--ink:#2b1430;--mute:#6d5b70;--line:#c9d5ae;--lime:#b4d22b;--rose:#a3214f}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font:400 16px/1.5 Geologica,sans-serif;color:var(--ink);background:var(--bg);min-height:100vh}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1220px;margin:0 auto;padding:0 28px}
+header{display:flex;justify-content:space-between;align-items:center;padding:24px 0 20px}
+.logo{font-weight:700;font-size:22px;letter-spacing:-.03em}
+header p{font-size:15px;color:var(--mute)}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:24px;align-items:stretch;padding-bottom:40px}
+.ask{background:var(--card);border-radius:20px;padding:34px 36px 30px;display:flex;flex-direction:column;min-height:640px}
+/* Progress: a row of cabinet doors that get their colour one by one. */
+.doors{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-bottom:30px}
+.doors i{height:26px;border-radius:4px;border:1.5px solid var(--ink);position:relative;transition:background .3s}
+.doors i:after{content:"";position:absolute;right:7px;top:7px;width:2px;height:9px;background:var(--ink)}
+.doors i.on{background:var(--lime)}
+.doors i.now{background:repeating-linear-gradient(135deg,var(--lime) 0 5px,transparent 5px 10px)}
+h1{font-weight:500;font-size:clamp(28px,3.1vw,40px);line-height:1.12;letter-spacing:-.035em;margin-bottom:10px;text-wrap:balance}
+.hint{color:var(--mute);margin-bottom:24px}
+.body{flex:1}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{position:relative;cursor:pointer;display:block}
+.card input{position:absolute;inset:0;opacity:0}
+.card>span{display:flex;flex-direction:column;gap:3px;height:100%;border-radius:14px;padding:16px;background:#eef4de;border:2px solid transparent;transition:border-color .15s,transform .15s}
+.card:hover>span{border-color:var(--line)}
+.card input:checked+span{border-color:var(--ink);background:#fff}
+.card input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
+.card b{font-weight:600;font-size:17px}
+.card small{color:var(--mute);font-size:14px;line-height:1.4}
+.card svg{display:block;width:100%;height:92px;margin-bottom:8px}
+.tick{position:absolute!important;right:12px;top:12px;width:24px!important;height:24px!important;border-radius:50%!important;padding:0!important;background:var(--ink)!important;border:0!important;opacity:0;pointer-events:none}
+.tick:after{content:"";position:absolute;left:9px;top:5px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.card input:checked~.tick{opacity:1}
+.tones{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.tones label{cursor:pointer;text-align:center;font-size:13.5px;color:var(--mute);width:74px}
+.tones input{position:absolute;opacity:0}
+.tones i{display:block;height:54px;border-radius:10px;margin-bottom:5px;box-shadow:inset 0 0 0 1px rgba(43,20,48,.18)}
+.tones input:checked+i{box-shadow:0 0 0 3px var(--card),0 0 0 5.5px var(--ink)}
+.tones input:focus-visible+i{outline:3px solid var(--ink);outline-offset:7px}
+.size{margin-bottom:26px}
+.size div{display:flex;justify-content:space-between;align-items:baseline}
+.size output{font-weight:600;font-size:28px;letter-spacing:-.03em}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:34px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--ink) var(--p,50%),#dfe8c9 var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-10px;border-radius:8px;background:var(--lime);border:2px solid var(--ink)}
+input[type=range]::-moz-range-track{height:10px;border-radius:5px;background:#dfe8c9}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:8px;background:var(--lime);border:2px solid var(--ink)}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:26px}
+.btn{border:0;border-radius:12px;background:var(--ink);color:#fff;font-weight:500;font-size:17px;padding:16px 30px;cursor:pointer}
+.btn:hover{background:#47254e}.btn:disabled{opacity:.6}
+.back{background:none;border:0;padding:14px 4px;color:var(--mute);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.view{background:#f6f8ef;border-radius:20px;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.view>svg{display:block;width:100%;flex:1;min-height:0;overflow:visible}
+.plan{position:absolute;right:26px;top:22px;text-align:right;font-size:14px;color:var(--mute);z-index:1}
+.plan svg{display:block;margin:0 0 6px auto}
+.wall{position:absolute;left:28px;top:22px;font-size:14px;color:var(--mute);z-index:1;max-width:20ch;line-height:1.35}
+.wall b{display:block;font-weight:600;font-size:20px;letter-spacing:-.03em;color:var(--ink)}
+.price{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:22px 30px 26px;background:var(--ink);color:#fff}
+.price span{color:#d3c3d6;font-size:15px;max-width:22ch;line-height:1.35}
+.price b{font-weight:500;font-size:clamp(24px,2.7vw,36px);letter-spacing:-.035em;line-height:1.05;text-align:right;white-space:nowrap}
+.spec{display:grid;grid-template-columns:auto 1fr;gap:7px 20px;margin-bottom:22px;font-size:15.5px}
+.spec dt{color:var(--mute)}
+.spec dd{font-weight:500}
+.lead{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lead label{font-size:14px;color:var(--mute)}
+.lead input:not([type=checkbox]):not([type=radio]){display:block;width:100%;height:54px;border-radius:12px;border:2px solid var(--line);background:#fff;padding:0 16px;margin-top:4px;font-size:17px;color:var(--ink)}
+.lead .full{grid-column:1/-1}
+.gifts{display:flex;flex-wrap:wrap;gap:8px;border:0}
+.gifts legend{font-size:14px;color:var(--mute);margin-bottom:6px}
+.gifts label{cursor:pointer}
+.gifts input{position:absolute;opacity:0}
+.gifts span{display:block;border:2px solid var(--line);border-radius:30px;padding:8px 16px;color:var(--ink);font-size:15px}
+.gifts input:checked+span{background:var(--lime);border-color:var(--ink)}
+.gifts input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
+.agree{display:flex;gap:10px;align-items:flex-start}
+.agree input{width:18px;height:18px;accent-color:var(--ink);margin-top:1px}
+.bad input{border-color:var(--rose)!important}
+[data-error],[data-fail]{display:block;color:var(--rose);font-size:13.5px}
+.ok{border-radius:14px;background:var(--lime);padding:22px;font-size:17px}
+.ok b{display:block;font-size:24px;font-weight:600;letter-spacing:-.03em;margin-bottom:4px}
+@media(max-width:960px){main{grid-template-columns:1fr}.view{order:-1;position:sticky;top:8px;z-index:3}.view>svg{height:auto}.ask{min-height:0}}
+@media(max-width:640px){
+ .wrap{padding:0 12px}header{padding:14px 6px}header p{display:none}main{gap:10px}
+ .ask{padding:20px 18px;border-radius:16px}.view{border-radius:16px;box-shadow:0 12px 24px rgba(43,20,48,.18)}
+ .doors{margin-bottom:20px}.doors i{height:20px}.doors i:after{top:4px}
+ .cards{gap:8px}.card>.tick{right:-5px;top:-7px}.card>span:not(.tick){padding:12px}.card svg{height:64px}.card b{font-size:16px}
+ .plan,.wall{top:12px;font-size:12px}.wall{left:16px}.wall b{font-size:16px}.plan{right:16px}
+ .price{padding:12px 18px}.price span{font-size:13px}.lead{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header><div class="logo">Фасад, кухни на заказ</div><p>Эскиз справа меняется после каждого ответа</p></header>
+ <main>
+  <section class="ask">
+   <div class="doors" id="doors" role="progressbar" aria-valuemin="1" aria-valuemax="6" aria-label="Шаг опроса"></div>
+   <h1 id="q" tabindex="-1" style="outline:0"></h1>
+   <p class="hint" id="hint"></p>
+   <div class="body" id="body"></div>
+   <div class="nav" id="nav"><button class="back" id="back" type="button">Назад</button><button class="btn" id="next" type="button">Дальше</button></div>
+  </section>
+  <aside class="view"><div class="wall"><b id="wName"></b>Главная стена</div><div class="plan" id="plan"></div><svg id="view" viewBox="0 0 640 470" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Эскиз кухни"></svg>
+   <div class="price"><span>Ориентир с доставкой и сборкой</span><b id="price" aria-live="polite"></b></div></aside>
+ </main>
+</div>
+<script src="../common/lead.js"></script>
+<script>
+const S = { shape: 'line', a: 3.6, b: 2.1, c: 2.1, mat: 'enamel', tone: 'sage', top: 'ldsp', tech: new Set(['hob', 'oven', 'hood']), when: 'month', gift: 'light' };
+const SHAPES = { line: ['Прямая', 'Вдоль одной стены'], corner: ['Угловая', 'Две стены, рабочий угол'], u: ['П-образная', 'Три стены, много хранения'], island: ['С островом', 'Стена и отдельный стол'] };
+const MATS = { enamel: ['Матовая эмаль', 'Ровный цвет, не бликует', 48000], plastic: ['Пластик', 'Стойкий к царапинам и пару', 36000], veneer: ['Шпон дуба', 'Живой рисунок дерева', 56000], solid: ['Массив ясеня', 'Рамка и филёнка', 64000] };
+const TONES = { white: ['Белый', '#f3f4ee'], sage: ['Шалфей', '#94a784'], blue: ['Синий', '#31507a'], wine: ['Вишня', '#7c2740'], graph: ['Графит', '#41474c'], oak: ['Дуб', '#c79f70'], nut: ['Орех', '#7d5539'], ash: ['Ясень', '#dcc9a6'] };
+const TOPS = { ldsp: ['ЛДСП под бетон', 'Практично и недорого', 4500, '#b3b1ab'], acryl: ['Акриловый камень', 'Без швов, мойка в тон', 19000, '#ece9e2'], quartz: ['Кварц', 'Твёрдый, не боится ножа', 26000, '#35343a'] };
+const TECH = { fridge: ['Холодильник', 'Встроенный', 78000], hob: ['Варочная панель', 'Индукционная', 27000], oven: ['Духовой шкаф', 'Под столешницей', 38000], dish: ['Посудомойка', '60 см', 42000], hood: ['Вытяжка', 'Над плитой', 16000], micro: ['Микроволновка', 'В верхнем ряду', 29000] };
+const WHEN = { now: ['Как можно скорее', 'Замер на этой неделе'], month: ['Через месяц', 'Заканчиваем ремонт'], later: ['Через 2-3 месяца', 'Успеем продумать детали'], look: ['Пока смотрю', 'Нужна смета для сравнения'] };
+const GIFTS = { light: 'Подсветка столешницы', tray: 'Лотки для приборов', dry: 'Сушка для посуды' };
+const wood = () => S.mat === 'veneer' || S.mat === 'solid';
+const tones = () => wood() ? ['oak', 'nut', 'ash'] : ['white', 'sage', 'blue', 'wine', 'graph'];
+const $ = id => document.getElementById(id);
+const m = v => v.toFixed(1).replace('.', ',') + ' м';
+
+const icon = k => {
+  const c = 'fill="#b4d22b" stroke="#2b1430" stroke-width="2"', w = '<path d="M18 86V8h124v78" fill="none" stroke="#2b1430" stroke-width="3"/>';
+  return `<svg viewBox="0 0 160 92" aria-hidden="true">${w}${{
+    line: `<rect x="22" y="12" width="116" height="20" ${c}/>`,
+    corner: `<path d="M22 12h116v20H42v50H22z" ${c}/>`,
+    u: `<path d="M22 12h116v70h-20V32H42v50H22z" ${c}/>`,
+    island: `<rect x="22" y="12" width="116" height="20" ${c}/><rect x="48" y="54" width="64" height="22" ${c}/>` }[k]}</svg>`;
+};
+const card = (name, k, t, type = 'radio', on, pic = '') => `<label class="card"><input type="${type}" name="${name}" value="${k}"${on ? ' checked' : ''}><span>${pic}<b>${t[0]}</b><small>${t[1]}</small></span><span class="tick"></span></label>`;
+const slider = (k, label, min, max) => `<div class="size"><div><label for="${k}">${label}</label><output id="o-${k}">${m(S[k])}</output></div><input type="range" id="${k}" data-size="${k}" min="${min}" max="${max}" step="0.1" value="${S[k]}" style="--p:${(S[k] - min) / (max - min) * 100}%"></div>`;
+
+const STEPS = [
+  ['Какой формы будет кухня', 'Посмотрите на план своей комнаты сверху.', () => `<div class="cards">${Object.keys(SHAPES).map(k => card('shape', k, SHAPES[k], 'radio', S.shape === k, icon(k))).join('')}</div>`],
+  ['Сколько места у стены', 'Хватит примерных размеров, мастер потом всё перемерит.', () => slider('a', 'Главная стена', 1.8, 6) + (S.shape === 'line' ? '' : slider('b', S.shape === 'island' ? 'Длина острова' : 'Вторая стена', 1.2, 4)) + (S.shape === 'u' ? slider('c', 'Третья стена', 1.2, 4) : '')],
+  ['Какие фасады вам ближе', 'Материал решает, сколько прослужит кухня, а цвет видно на эскизе.', () => `<div class="cards">${Object.keys(MATS).map(k => card('mat', k, MATS[k], 'radio', S.mat === k)).join('')}</div><div class="tones">${tones().map(k => `<label><input type="radio" name="tone" value="${k}"${S.tone === k ? ' checked' : ''}><i style="background:${TONES[k][1]}"></i>${TONES[k][0]}</label>`).join('')}</div>`],
+  ['Какую взять столешницу', 'На ней готовят каждый день, поэтому здесь лучше не экономить.', () => `<div class="cards">${Object.keys(TOPS).map(k => card('top', k, TOPS[k], 'radio', S.top === k, `<svg viewBox="0 0 160 60" preserveAspectRatio="none" style="height:46px" aria-hidden="true"><rect width="160" height="60" rx="6" fill="${TOPS[k][3]}"/></svg>`)).join('')}</div>`],
+  ['Какая техника нужна', 'Отметьте всё, что встраиваем. Можно не выбирать ничего.', () => `<div class="cards">${Object.keys(TECH).map(k => card('tech', k, TECH[k], 'checkbox', S.tech.has(k))).join('')}</div>`],
+  ['Когда хотите кухню', 'От этого зависит, как скоро приедет замерщик.', () => `<div class="cards">${Object.keys(WHEN).map(k => card('when', k, WHEN[k], 'radio', S.when === k)).join('')}</div>`],
+];
+
+function cost() {
+  const L = S.a + (S.shape === 'line' ? 0 : S.b) + (S.shape === 'u' ? S.c : 0);
+  const t = L * (MATS[S.mat][2] + TOPS[S.top][2]) + [...S.tech].reduce((a, k) => a + TECH[k][2], 0) + 24000;
+  return [Math.round(t * .94 / 1000) * 1000, Math.round(t * 1.08 / 1000) * 1000];
+}
+
+const shade = (hex, k) => '#' + [1, 3, 5].map(i => Math.max(0, Math.min(255, Math.round(parseInt(hex.slice(i, i + 2), 16) * k))).toString(16).padStart(2, '0')).join('');
+function sketch() {
+  const px = Math.min(570 / S.a, 146), W = S.a * px, x0 = (640 - W) / 2, F = 412, Y = h => F - h * px;
+  const tone = TONES[S.tone][1], edge = shade(tone, S.tone === 'white' || S.tone === 'ash' ? .72 : .66), top = TOPS[S.top][3];
+  const n = Math.max(3, Math.round(S.a / .6)), w = W / n, has = k => S.tech.has(k);
+  const type = Array(n).fill('door');
+  let i = 0;
+  if (has('fridge') && n > 3) type[i++] = 'fridge';
+  type[i++] = 'sink';
+  if (has('dish') && i < n - 1) type[i++] = 'dish';
+  const hob = Math.max(i, n - 2);
+  type[hob] = 'hob';
+  if (hob + 1 < n) type[hob + 1] = 'drawers';
+  const ink = '#2b1430', fill = wood() ? 'url(#grain)' : tone;
+  const front = (x, y, ww, h, o = {}) => {
+    let g = `<rect x="${x + 1}" y="${y + 1}" width="${ww - 2}" height="${h - 2}" fill="${fill}" stroke="${edge}" stroke-width="1.5"/>`;
+    if (S.mat === 'solid' && h > 24 && ww > 24) g += `<rect x="${x + 9}" y="${y + 9}" width="${ww - 18}" height="${h - 18}" fill="none" stroke="${edge}" stroke-width="1.5"/>`;
+    if (o.h) g += `<rect x="${x + ww / 2 - 11}" y="${y + 7}" width="22" height="3" rx="1.5" fill="${ink}"/>`;
+    if (o.v) g += `<rect x="${o.v > 0 ? x + ww - 9 : x + 6}" y="${o.low ? y + h - 32 : y + 9}" width="3" height="22" rx="1.5" fill="${ink}"/>`;
+    return g;
+  };
+  let g = `<defs><pattern id="grain" width="46" height="90" patternUnits="userSpaceOnUse"><rect width="46" height="90" fill="${tone}"/><path d="M5 0c5 30-4 55 2 90M15 0c-4 34 6 50 0 90M24 0c3 26-2 60 3 90M33 0c-5 28 5 62-1 90M41 0c3 40-3 52 1 90" fill="none" stroke="${edge}" stroke-opacity=".38"/></pattern>
+  <pattern id="tiles" width="34" height="17" patternUnits="userSpaceOnUse"><path d="M0 .5h34M.5 0v17" stroke="#d2dac0" fill="none"/></pattern></defs>
+  <rect x="-300" y="${F}" width="1240" height="400" fill="#e4ead4"/><path d="M-300 ${F}h1240" stroke="${ink}" stroke-width="2"/>
+  <rect x="${x0}" y="${Y(1.5)}" width="${W}" height="${.6 * px}" fill="#fdfef9"/><rect x="${x0}" y="${Y(1.5)}" width="${W}" height="${.6 * px}" fill="url(#tiles)"/>`;
+  type.forEach((t, k) => {
+    const x = x0 + k * w, lo = Y(.86), lh = .76 * px, up = Y(2.2), uh = .7 * px;
+    if (t === 'fridge') {
+      g += front(x, Y(2.2), w, 1.42 * px, { v: 1, low: 1 }) + front(x, Y(.78), w, .68 * px, { v: 1 });
+      return;
+    }
+    // lower row
+    if (t === 'hob' && has('oven')) g += front(x, lo, w, lh) + `<rect x="${x + 5}" y="${lo + 6}" width="${w - 10}" height="${.56 * px}" rx="3" fill="#1d1b20"/><rect x="${x + 11}" y="${lo + .2 * px}" width="${w - 22}" height="${.29 * px}" rx="2" fill="#3a3740"/><rect x="${x + 11}" y="${lo + .145 * px}" width="${w - 22}" height="3" rx="1.5" fill="#cfcad3"/><circle cx="${x + 15}" cy="${lo + 13}" r="2.4" fill="#cfcad3"/><circle cx="${x + w - 15}" cy="${lo + 13}" r="2.4" fill="#cfcad3"/>`;
+    else if (t === 'drawers' || t === 'hob') g += [.2, .28, .28].reduce((a, h) => { a.s += front(x, a.y, w, h * px, { h: 1 }); a.y += h * px; return a; }, { s: '', y: lo }).s;
+    else if (t === 'dish') g += front(x, lo, w, lh, { h: 1 });
+    else g += front(x, lo, w, lh, { v: k % 2 ? -1 : 1 });
+    // upper row
+    if (t === 'hob' && has('hood')) g += `<path d="M${x + w * .34} ${up}h${w * .32}v${uh * .62}h-${w * .32}z" fill="#d7dade" stroke="#8b9096"/><path d="M${x + w * .34} ${up + uh * .62}h${w * .32}L${x + w - 2} ${up + uh * .9}v6H${x + 2}v-6z" fill="#c5c9ce" stroke="#8b9096"/>`;
+    else if (has('micro') && k === hob - 1) g += front(x, up, w, uh * .45, { h: 1 }) + `<rect x="${x + 1}" y="${up + uh * .45}" width="${w - 2}" height="${uh * .55 - 1}" fill="#1d1b20"/><rect x="${x + 6}" y="${up + uh * .45 + 6}" width="${w * .62}" height="${uh * .55 - 13}" rx="2" fill="#3a3740"/><circle cx="${x + w - 10}" cy="${up + uh * .72}" r="4" fill="#cfcad3"/>`;
+    else g += front(x, up, w, uh, { v: k % 2 ? -1 : 1, low: 1 });
+  });
+  const f0 = type[0] === 'fridge' ? w : 0, hx = x0 + hob * w, sx = x0 + type.indexOf('sink') * w + w / 2, ct = Y(.9);
+  g += `<rect x="${x0 + f0 - (f0 ? 0 : 4)}" y="${ct}" width="${W - f0 + (f0 ? 4 : 8)}" height="${.045 * px + 1}" fill="${top}" stroke="${shade(top, .72)}"/>
+  <path d="M${sx} ${ct}v-${.3 * px}q0-10 10-10h8q8 0 8 9v7" fill="none" stroke="#8b9096" stroke-width="4" stroke-linecap="round"/>
+  ${has('hob') ? `<rect x="${hx + 5}" y="${ct - 4}" width="${w - 10}" height="4" rx="1" fill="#1d1b20"/><path d="M${hx + w * .28} ${ct - 5}v-${.13 * px}h${w * .44}v${.13 * px}z" fill="#a3214f"/><path d="M${hx + w * .22} ${ct - 5 - .13 * px}h${w * .56}" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>` : ''}
+  <rect x="${x0 + f0 + 4}" y="${Y(.1)}" width="${W - f0 - 8}" height="${.1 * px}" fill="${ink}" opacity=".82"/>
+  <g stroke="${ink}" stroke-width="1.3"><path d="M${x0} 442h${W}M${x0} 434v16M${x0 + W} 434v16"/></g>
+  <rect x="${320 - 34}" y="430" width="68" height="24" fill="#e4ead4"/><text x="320" y="448" text-anchor="middle" font-family="Geologica" font-weight="600" font-size="17" fill="${ink}">${m(S.a)}</text>`;
+  // floor plan inset
+  const u = 17, pw = S.a * u, pb = S.b * u, pc = S.c * u, d = 10, px0 = 1, py = 1;
+  let p = `M${px0} ${py}h${pw}v${d}h-${pw}z`;
+  if (S.shape === 'corner' || S.shape === 'u') p += `M${px0} ${py}h${d}v${pb}h-${d}z`;
+  if (S.shape === 'u') p += `M${px0 + pw - d} ${py}h${d}v${pc}h-${d}z`;
+  if (S.shape === 'island') p += `M${px0 + (pw - pb) / 2} ${py + 30}h${pb}v${d + 4}h-${pb}z`;
+  const pH = Math.max(d, S.shape === 'corner' ? pb : S.shape === 'u' ? Math.max(pb, pc) : S.shape === 'island' ? 30 + d + 4 : d) + 2;
+  $('plan').innerHTML = `<svg width="${pw + 2}" height="${pH}" aria-hidden="true"><path d="${p}" fill="${tone}" stroke="${ink}" stroke-width="1.6" stroke-linejoin="round"/></svg>План сверху`;
+  $('wName').textContent = SHAPES[S.shape][0];
+  $('view').innerHTML = g;
+  const [lo, hi] = cost(), t = n => (n / 1000).toLocaleString('ru-RU').replace(/\u00a0/g, '\u202f');
+  $('price').textContent = `${t(lo)}–${t(hi)} тыс. ₽`;
+}
+
+let step = 0;
+function show(focus) {
+  $('doors').innerHTML = STEPS.map((_, i) => `<i class="${i < step ? 'on' : i === step ? 'now' : ''}"></i>`).join('');
+  $('doors').setAttribute('aria-valuenow', Math.min(step + 1, 6));
+  if (step < STEPS.length) {
+    const [q, h, f] = STEPS[step];
+    $('q').textContent = q; $('hint').textContent = h; $('body').innerHTML = f();
+    $('nav').hidden = false; $('nav').style.display = '';
+    $('back').style.visibility = step ? 'visible' : 'hidden';
+    $('next').textContent = step === STEPS.length - 1 ? 'Показать итог' : 'Дальше';
+  } else result();
+  if (focus) {
+    $('q').focus({ preventScroll: true });
+    if (innerWidth <= 960) scrollTo(0, 0); // on a phone the sketch sticks to the top and would cover the question
+  }
+  sketch();
+}
+function result() {
+  $('q').textContent = 'Ваша кухня готова на бумаге';
+  $('hint').textContent = 'Пришлём чертёж и точную смету по материалам, а подарок впишем в договор.';
+  $('nav').style.display = 'none';
+  const size = m(S.a) + (S.shape === 'line' ? '' : ' × ' + m(S.b)) + (S.shape === 'u' ? ' × ' + m(S.c) : '');
+  $('body').innerHTML = `<dl class="spec"><dt>Форма</dt><dd>${SHAPES[S.shape][0]}, ${size}</dd><dt>Фасады</dt><dd>${MATS[S.mat][0]}, ${TONES[S.tone][0].toLowerCase()}</dd><dt>Столешница</dt><dd>${TOPS[S.top][0]}</dd><dt>Техника</dt><dd>${[...S.tech].map(k => TECH[k][0].toLowerCase()).join(', ') || 'без встройки'}</dd><dt>Срок</dt><dd>${WHEN[S.when][0]}</dd></dl>
+  <form class="lead" id="lead"><fieldset class="gifts full"><legend>Подарок на выбор</legend>${Object.keys(GIFTS).map(k => `<label><input type="radio" name="gift" value="${k}"${S.gift === k ? ' checked' : ''}><span>${GIFTS[k]}</span></label>`).join('')}</fieldset>
+  <div data-field><label>Имя<input name="name" autocomplete="name"></label><span data-error></span></div>
+  <div data-field><label>Телефон<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__"></label><span data-error></span></div>
+  <div data-field class="full"><label class="agree"><input type="checkbox" name="agree" checked><span>Согласен на обработку персональных данных</span></label><span data-error></span></div>
+  <div class="full nav" style="margin-top:6px"><button class="back" type="button" id="again">Изменить ответы</button><button class="btn" type="submit">Получить чертёж</button></div><span data-fail class="full"></span></form>`;
+  $('again').onclick = () => { step = 0; show(1); };
+  $('lead').addEventListener('change', e => { if (e.target.name === 'gift') S.gift = e.target.value; });
+  Lead.bind($('lead'), () => ({ ...S, tech: [...S.tech], price: cost() }), lead => {
+    $('lead').outerHTML = `<div class="ok" role="status"><b>Чертёж уже готовим, ${lead.name.replace(/[<>&]/g, '')}</b>Позвоним на ${lead.phone} и согласуем замер. Подарок: ${GIFTS[S.gift].toLowerCase()}.</div>`;
+  });
+}
+$('body').addEventListener('change', e => {
+  const t = e.target;
+  if (t.name === 'tech') t.checked ? S.tech.add(t.value) : S.tech.delete(t.value);
+  else if (t.name in S && t.type === 'radio') S[t.name] = t.value;
+  if (t.name === 'mat') { if (!tones().includes(S.tone)) S.tone = tones()[0]; $('body').innerHTML = STEPS[step][2](); $('body').querySelector(`[name=mat][value=${S.mat}]`).focus(); }
+  sketch();
+});
+$('body').addEventListener('input', e => {
+  const k = e.target.dataset.size;
+  if (!k) return;
+  S[k] = +e.target.value; $('o-' + k).textContent = m(S[k]);
+  e.target.style.setProperty('--p', (S[k] - e.target.min) / (e.target.max - e.target.min) * 100 + '%');
+  sketch();
+});
+$('next').onclick = () => { step++; show(1); };
+$('back').onclick = () => { step--; show(1); };
+show();
+</script>
+</body>
+</html>

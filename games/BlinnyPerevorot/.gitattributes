@@ -1,0 +1,20 @@
+# Unity YAML — text, merge as text
+*.unity text eol=lf
+*.prefab text eol=lf
+*.asset text eol=lf
+*.meta text eol=lf
+*.mat text eol=lf
+*.cs text diff=csharp
+*.svg text
+
+# Binary assets via Git LFS
+*.png binary
+*.jpg binary
+*.psd binary
+*.wav binary
+*.ogg binary
+*.mp3 binary
+*.ttf binary
+*.otf binary
+*.fbx binary
+*.exr binary

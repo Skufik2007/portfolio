@@ -1,0 +1,104 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88e69722d1b11c9438a34886a14f2042, type: 3}
+  m_Name: AtmosphereConfig
+  m_EditorClassIdentifier: SnowTD.Runtime::SnowTD.World.AtmosphereConfig
+  dawn:
+    bloomThreshold: 0.95
+    bloomIntensity: 0.35
+    bloomScatter: 0.75
+    bloomTint: {r: 1, g: 1, b: 1, a: 1}
+    vignetteColor: {r: 0.1, g: 0.12, b: 0.24, a: 1}
+    vignetteIntensity: 0.26
+    exposure: 0
+    contrast: 9
+    saturation: 12
+    shadowTint: {r: 0.42, g: 0.47, b: 0.62, a: 1}
+    highlightTint: {r: 0.58, g: 0.52, b: 0.44, a: 1}
+    sunColor: {r: 1, g: 0.72, b: 0.38, a: 1}
+    sunIntensity: 0.78
+    sunOffset: {x: -13, y: 9}
+  day:
+    bloomThreshold: 1.2
+    bloomIntensity: 0.3
+    bloomScatter: 0.7
+    bloomTint: {r: 1, g: 0.9, b: 0.78, a: 1}
+    vignetteColor: {r: 0.1, g: 0.13, b: 0.22, a: 1}
+    vignetteIntensity: 0.14
+    exposure: 0
+    contrast: 4
+    saturation: 5
+    shadowTint: {r: 0.47, g: 0.49, b: 0.54, a: 1}
+    highlightTint: {r: 0.52, g: 0.505, b: 0.48, a: 1}
+    sunColor: {r: 0, g: 0, b: 0, a: 0}
+    sunIntensity: 0
+    sunOffset: {x: 0, y: 0}
+  dusk:
+    bloomThreshold: 1
+    bloomIntensity: 0.45
+    bloomScatter: 0.75
+    bloomTint: {r: 1, g: 0.82, b: 0.62, a: 1}
+    vignetteColor: {r: 0.12, g: 0.08, b: 0.16, a: 1}
+    vignetteIntensity: 0.26
+    exposure: 0.1
+    contrast: 8
+    saturation: 8
+    shadowTint: {r: 0.46, g: 0.45, b: 0.6, a: 1}
+    highlightTint: {r: 0.58, g: 0.51, b: 0.44, a: 1}
+    sunColor: {r: 1, g: 0.5, b: 0.24, a: 1}
+    sunIntensity: 0.55
+    sunOffset: {x: 13, y: 7}
+  night:
+    bloomThreshold: 1
+    bloomIntensity: 0.65
+    bloomScatter: 0.72
+    bloomTint: {r: 1, g: 0.76, b: 0.52, a: 1}
+    vignetteColor: {r: 0.03, g: 0.05, b: 0.12, a: 1}
+    vignetteIntensity: 0.24
+    exposure: 0.42
+    contrast: 6
+    saturation: 4
+    shadowTint: {r: 0.44, g: 0.48, b: 0.6, a: 1}
+    highlightTint: {r: 0.56, g: 0.51, b: 0.45, a: 1}
+    sunColor: {r: 0, g: 0, b: 0, a: 0}
+    sunIntensity: 0
+    sunOffset: {x: 0, y: 0}
+  stormDay:
+    bloomThreshold: 1.1
+    bloomIntensity: 0.4
+    bloomScatter: 0.8
+    bloomTint: {r: 1, g: 0.88, b: 0.76, a: 1}
+    vignetteColor: {r: 0.4, g: 0.47, b: 0.6, a: 1}
+    vignetteIntensity: 0.3
+    exposure: -0.08
+    contrast: -3
+    saturation: -12
+    shadowTint: {r: 0.47, g: 0.5, b: 0.56, a: 1}
+    highlightTint: {r: 0.5, g: 0.5, b: 0.52, a: 1}
+    sunColor: {r: 0, g: 0, b: 0, a: 0}
+    sunIntensity: 0
+    sunOffset: {x: 0, y: 0}
+  stormNight:
+    bloomThreshold: 1
+    bloomIntensity: 0.75
+    bloomScatter: 0.78
+    bloomTint: {r: 1, g: 0.76, b: 0.52, a: 1}
+    vignetteColor: {r: 0.04, g: 0.06, b: 0.14, a: 1}
+    vignetteIntensity: 0.28
+    exposure: 0.42
+    contrast: 7
+    saturation: 2
+    shadowTint: {r: 0.44, g: 0.48, b: 0.6, a: 1}
+    highlightTint: {r: 0.56, g: 0.51, b: 0.45, a: 1}
+    sunColor: {r: 0, g: 0, b: 0, a: 0}
+    sunIntensity: 0
+    sunOffset: {x: 0, y: 0}

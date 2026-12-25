@@ -1,0 +1,186 @@
+<h2 class="sr-only">Эффекты 34 синергий: как сейчас и как станет</h2>
+<style>
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+.sy-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}
+.sy-b{font-size:13px;padding:4px 10px}
+.sy-b[aria-pressed="true"]{background:var(--bg-accent);color:var(--text-accent);border-color:var(--border-accent)}
+.sy-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:5px;margin:0 0 8px}
+.sy-grid button{font-size:12px;padding:4px 6px;text-align:left;display:flex;gap:6px;align-items:center}
+.sy-dot{width:9px;height:9px;border-radius:50%;flex:none}
+.sy-c{font-size:13px;color:var(--text-secondary);display:flex;gap:6px;align-items:center}
+</style>
+<div class="sy-row"><button class="sy-b" data-mode="new" aria-pressed="true">Стало</button><button class="sy-b" data-mode="old" aria-pressed="false">Было</button><span style="flex:1"></span><label class="sy-c"><input type="checkbox" id="sy-auto" checked>Подряд</label><label class="sy-c"><input type="checkbox" id="sy-slow">Замедление</label></div>
+<canvas id="sycv" style="width:100%;aspect-ratio:680/300;display:block;border-radius:12px;margin:4px 0 10px"></canvas>
+<div class="sy-grid" id="sy-grid"></div>
+<div class="sy-row" style="justify-content:flex-end"><button class="sy-b" id="sy-go">Внедрить эффекты синергий ↗</button></div>
+<script>
+(() => {
+const W = 680, H = 300, TAU = Math.PI * 2, R = Math.random;
+const rr = (a, b) => a + R() * (b - a);
+const cv = document.getElementById('sycv'), g = cv.getContext('2d');
+const dpr = Math.min(2, window.devicePixelRatio || 1);
+cv.width = W * dpr; cv.height = H * dpr;
+const rgba = (h, a) => 'rgba(' + parseInt(h.slice(1, 3), 16) + ',' + parseInt(h.slice(3, 5), 16) + ',' + parseInt(h.slice(5, 7), 16) + ',' + a + ')';
+const SPR = {};
+function spr(c) { if (SPR[c]) return SPR[c]; const s = document.createElement('canvas'); s.width = s.height = 64; const x = s.getContext('2d'), gr = x.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, rgba(c, 1)); gr.addColorStop(0.4, rgba(c, 0.6)); gr.addColorStop(1, rgba(c, 0)); x.fillStyle = gr; x.fillRect(0, 0, 64, 64); return (SPR[c] = s); }
+function blob(c, x, y, r, a) { if (a <= 0.003 || r <= 0.3) return; g.globalAlpha = Math.min(1, a); g.drawImage(spr(c), x - r, y - r, r * 2, r * 2); }
+const C = [
+['superconduct','electro','cryo','Сверхпроводимость','#bff4ff'],['electrolyte','electro','acid','Электролит','#c6ff5a'],['splash','acid','blast','Брызги','#d8f04a'],['brittle','cryo','knock','Хрупкость','#d9d0ff'],['bowling','knock','blast','Кегли','#ff9ad5'],['steam','acid','cryo','Пар','#e8f3ea'],['thermoshock','fire','cryo','Термошок','#ffb0d0'],['napalm','fire','acid','Напалм','#ffa040'],['chainReaction','ricochet','electro','Цепная реакция','#9ff0ff'],['billiard','ricochet','knock','Бильярд','#c0b0ff'],['apHe','pierce','blast','Бронебойно-фугасный','#ffc890'],['shrapnel','cluster','ricochet','Шрапнель','#d8f0a0'],['supersonic','kinetic','pierce','Сверхзвук','#ffd0e0'],['ramShell','kinetic','knock','Таранный снаряд','#ff9ac8'],['frostShield','shield','cryo','Ледяной щит','#a8e4ff'],['impulse','shield','knock','Импульс','#b9a2ff'],['fieldRepair','shield','repair','Полевой ремонт','#8ee6c8'],['highVoltage','tesla','electro','Высокое напряжение','#9fdcff'],['conductor','tesla','acid','Проводник','#b6f25f'],['shockRam','ram','tesla','Шоковый таран','#8fd3ff'],['blastRam','ram','blast','Взрывной таран','#ffb36b'],['quietRepair','stealth','repair','Тихий ремонт','#c9b8ff'],['recycling','acid','repair','Переработка','#8ee6a1'],['counterZap','aps','tesla','Ответный разряд','#7fd0ff'],['apsWave','aps','knock','Волна КАЗ','#c7a8ff'],['repulsor','deflector','knock','Отражатель','#b8c8ff'],['empArc','emp','electro','Грозовой импульс','#8fd3ff'],['empTesla','emp','tesla','Перегрузка','#a9c8ff'],['lastStand','emergency','shield','Последний рубеж','#ffe08a'],['capShield','capacitor','shield','Накопитель','#d8b0ff'],['capArc','capacitor','electro','Разрядник','#c8a8ff'],['oilFire','oil','fire','Горящий след','#ff9a4a'],['oilIce','oil','cryo','Гололёд','#cfe8ff'],['oilSlide','oil','knock','Скольжение','#d0c0a0']
+];
+let mode = 'new', auto = true, slow = false, idx = 0, autoT = 0.4, time = 0;
+let P = [], D = [];
+const T = { x: 470, y: 150 }, PL = { x: 110, y: 160 };
+const TM = ['electro','cryo','acid','blast','knock','fire','ricochet','pierce','cluster','kinetic'];
+const TCOL = { electro: '#8fd3ff', cryo: '#cfefff', acid: '#9be15d', blast: '#ff9a4a', knock: '#c39bff', fire: '#ff6a2a', ricochet: '#7fe0d0', pierce: '#e8e8f0', cluster: '#ffd84a', kinetic: '#ff6f9a' };
+let B = [];
+const add = (p) => { if (!p.max) p.max = p.life; P.push(p); if (P.length > 1200) P.shift(); return p; };
+const bg = document.createElement('canvas'); bg.width = cv.width; bg.height = cv.height;
+(() => { const x = bg.getContext('2d'); x.scale(dpr, dpr); x.fillStyle = '#2b2f25'; x.fillRect(0, 0, W, H); for (let i = 0; i < 120; i++) { x.fillStyle = R() < 0.6 ? 'rgba(0,0,0,0.07)' : 'rgba(255,255,240,0.03)'; x.beginPath(); x.arc(R() * W, R() * H, rr(8, 40), 0, TAU); x.fill(); } for (let i = 0; i < 600; i++) { x.fillStyle = R() < 0.5 ? 'rgba(0,0,0,0.28)' : 'rgba(255,255,230,0.07)'; x.fillRect(R() * W, R() * H, rr(1, 2.4), rr(1, 2.4)); } x.fillStyle = '#4a4f55'; x.fillRect(600, 40, 26, 220); x.fillStyle = 'rgba(255,255,255,0.08)'; x.fillRect(600, 40, 4, 220); })();
+const radial = (n, f) => { for (let i = 0; i < n; i++) { const q = (i / n) * TAU + rr(-0.2, 0.2); f(Math.cos(q), Math.sin(q), q); } };
+const EL = {
+  electro(x, y) { for (let i = 0; i < 4; i++) { const q = rr(0, TAU), d = rr(40, 75); add({ k: 'arc', x, y, x2: x + Math.cos(q) * d, y2: y + Math.sin(q) * d, c: '#9fe4ff', life: rr(0.22, 0.34) }); } radial(10, (c, s) => add({ k: 'spk', x, y, vx: c * rr(150, 320), vy: s * rr(150, 320), life: rr(0.2, 0.35), c: '#cdf3ff' })); add({ k: 'glow', x, y, s: 40, c: '#7fd0ff', a: 0.7, life: 0.15 }); },
+  cryo(x, y) { radial(10, (c, s, q) => add({ k: 'shard', x, y, vx: c * rr(60, 130), vy: s * rr(60, 130), ang: q, s: rr(6, 11), life: rr(0.6, 0.9), c: '#dff6ff' })); add({ k: 'ring', x, y, s: 52, w: 7, c: '#bfeaff', life: 0.45 }); for (let i = 0; i < 12; i++) add({ k: 'dot', x: x + rr(-30, 30), y: y + rr(-30, 30), vx: rr(-12, 12), vy: rr(-20, 5), s: rr(1, 2), c: '#ffffff', life: rr(0.8, 1.4) }); },
+  acid(x, y) { radial(12, (c, s) => add({ k: 'drop', x, y, vx: c * rr(60, 150), vy: s * rr(60, 150), z: 2, vz: rr(60, 130), s: rr(2, 3.5), c: '#9be15d', life: 1.2 })); for (let i = 0; i < 6; i++) add({ k: 'bub', x: x + rr(-22, 22), y: y + rr(-22, 22), s: rr(3, 7), c: '#b6f25f', life: rr(0.4, 0.8), delay: rr(0, 0.3) }); D.push({ x, y, r: 26, c: '#6fae3a', age: 0 }); },
+  blast(x, y) { add({ k: 'glow', x, y, s: 50, c: '#ffffff', a: 0.9, life: 0.07 }); for (let i = 0; i < 6; i++) { const q = rr(0, TAU), v = rr(20, 80); add({ k: 'fb', x, y, vx: Math.cos(q) * v, vy: Math.sin(q) * v, s: rr(10, 15), gs: 30, life: rr(0.4, 0.6) }); } add({ k: 'ring', x, y, s: 60, w: 5, c: '#ffd09a', life: 0.3 }); },
+  knock(x, y) { add({ k: 'ring', x, y, s: 70, w: 9, c: '#c39bff', life: 0.35 }); add({ k: 'ring', x, y, s: 48, w: 5, c: '#e6d6ff', life: 0.25, delay: 0.06 }); radial(10, (c, s) => add({ k: 'line', x: x + c * 26, y: y + s * 26, vx: c * 260, vy: s * 260, life: 0.22, c: '#d8c4ff' })); },
+  fire(x, y) { for (let i = 0; i < 12; i++) add({ k: 'flm', x: x + rr(-18, 18), y: y + rr(-10, 10), vx: rr(-20, 20), vy: rr(-80, -30), s: rr(4, 7), gs: 26, life: rr(0.4, 0.7) }); for (let i = 0; i < 6; i++) add({ k: 'dot', x, y, vx: rr(-60, 60), vy: rr(-90, -20), s: rr(1, 1.8), c: '#ffb35c', life: rr(0.6, 1), glow: 1 }); },
+  ricochet(x, y) { for (let j = 0; j < 3; j++) { const pts = [[x, y]]; let q = rr(0, TAU), px = x, py = y; for (let i = 0; i < 3; i++) { const d = rr(30, 55); px += Math.cos(q) * d; py += Math.sin(q) * d; pts.push([px, py]); q += rr(1.6, 2.6) * (R() < 0.5 ? -1 : 1); } add({ k: 'poly', pts, c: '#7fe0d0', life: 0.45 }); } },
+  pierce(x, y) { const q = Math.PI + 0.25; add({ k: 'spear', x: x - Math.cos(q) * 120, y: y - Math.sin(q) * 120, x2: x + Math.cos(q) * 120, y2: y + Math.sin(q) * 120, c: '#ffffff', life: 0.3 }); for (let i = -1; i <= 1; i++) add({ k: 'ring', x: x + Math.cos(q) * i * 30, y: y + Math.sin(q) * i * 30, s: 14, w: 2, c: '#e8e8f0', life: 0.25, delay: 0.04 * (i + 1) }); },
+  cluster(x, y) { radial(14, (c, s) => add({ k: 'spk', x, y, vx: c * rr(180, 360), vy: s * rr(180, 360), life: rr(0.25, 0.45), c: '#ffd84a', w: 2.4 })); },
+  kinetic(x, y) { const q = Math.PI + 0.25; for (let i = 0; i < 9; i++) { const o = rr(-1, 1) * 18; add({ k: 'line', x: x - Math.cos(q) * rr(20, 60) - Math.sin(q) * o, y: y - Math.sin(q) * rr(20, 60) + Math.cos(q) * o, vx: Math.cos(q) * 420, vy: Math.sin(q) * 420, life: 0.18, c: '#ff8fb8' }); } add({ k: 'cone', x, y, ang: q + Math.PI, s: 60, c: '#ffc0d8', life: 0.3 }); },
+  shield(x, y) { add({ k: 'hex', x, y, s: 46, c: '#a8d8ff', life: 0.6 }); },
+  repair(x, y) { for (let i = 0; i < 7; i++) add({ k: 'plus', x: x + rr(-26, 26), y: y + rr(-14, 14), vx: 0, vy: rr(-45, -25), s: rr(4, 6), c: '#8ee6a1', life: rr(0.8, 1.2), delay: rr(0, 0.3) }); add({ k: 'glow', x, y, s: 50, c: '#6ee6a1', a: 0.35, life: 0.6 }); },
+  tesla(x, y) { for (let i = 0; i < 6; i++) { const a1 = (i / 6) * TAU, a2 = a1 + TAU / 6; add({ k: 'arc', x: x + Math.cos(a1) * 34, y: y + Math.sin(a1) * 34, x2: x + Math.cos(a2) * 34, y2: y + Math.sin(a2) * 34, c: '#bfe6ff', life: 0.35 }); } add({ k: 'glow', x, y, s: 30, c: '#8fd3ff', a: 0.8, life: 0.3 }); },
+  ram(x, y) { for (let i = 0; i < 8; i++) { const q = Math.PI + rr(-0.8, 0.8), v = rr(60, 150); add({ k: 'smoke', x: x - 22, y, vx: Math.cos(q) * v, vy: Math.sin(q) * v, s: 6, gs: 30, c: '#8a7a5a', a: 0.4, life: rr(0.7, 1.1) }); } add({ k: 'ring', x: x - 24, y, s: 40, w: 6, c: '#ffe0b0', life: 0.25 }); },
+  stealth(x, y) { for (let i = 0; i < 14; i++) add({ k: 'twinkle', x: x + rr(-34, 34), y: y + rr(-24, 24), s: rr(2, 4), c: '#c9b8ff', life: rr(0.5, 1), delay: rr(0, 0.3), ph: rr(0, 9) }); },
+  aps(x, y) { const sx = x - 60, sy = y - 40; add({ k: 'spear', x: sx - 40, y: sy - 20, x2: sx, y2: sy, c: '#7fd0ff', life: 0.2 }); add({ k: 'glow', x: sx, y: sy, s: 30, c: '#bfefff', a: 0.9, life: 0.12 }); radial(8, (c, s) => add({ k: 'spk', x: sx, y: sy, vx: c * 220, vy: s * 220, life: 0.25, c: '#bfefff' })); },
+  deflector(x, y) { add({ k: 'arcseg', x, y, s: 40, ang: Math.PI, c: '#b8c8ff', life: 0.45 }); add({ k: 'spear', x: x - 40, y: y + 10, x2: x - 110, y2: y + 50, c: '#dfe6ff', life: 0.3 }); },
+  emp(x, y) { add({ k: 'ring', x, y, s: 110, w: 4, c: '#8fd3ff', life: 0.6 }); for (let i = 0; i < 10; i++) add({ k: 'glitch', x: x + rr(-60, 60), y: y + rr(-40, 40), s: rr(6, 18), c: '#8fd3ff', life: rr(0.2, 0.4), delay: rr(0, 0.3) }); },
+  emergency(x, y) { add({ k: 'ring', x, y, s: 56, w: 6, c: '#ffe08a', life: 0.5 }); for (let i = 0; i < 10; i++) add({ k: 'twinkle', x: x + rr(-30, 30), y: y + rr(-20, 20), vy: -30, s: rr(2, 3.5), c: '#ffe08a', life: rr(0.6, 1), ph: rr(0, 9) }); },
+  capacitor(x, y) { for (let i = 0; i < 4; i++) add({ k: 'orb', x, y, ang: (i / 4) * TAU, s: 30, c: '#d8b0ff', life: 0.55 }); add({ k: 'glow', x, y, s: 46, c: '#c8a8ff', a: 0.8, life: 0.2, delay: 0.5 }); },
+  oil(x, y) { radial(10, (c, s) => add({ k: 'drop', x, y, vx: c * rr(50, 120), vy: s * rr(50, 120), z: 2, vz: rr(40, 100), s: rr(2.5, 4), c: '#1c1a16', life: 1.2 })); D.push({ x, y, r: 30, c: '#15130f', age: 0, oil: 1 }); }
+};
+function playNew(i) { const [, a, b, name, col] = C[i]; const x = T.x, y = T.y; EL[a](x, y); setTimeout(() => EL[b](x + rr(-6, 6), y + rr(-6, 6)), 90); add({ k: 'ring', x, y, s: 64, w: 3, c: col, life: 0.4, delay: 0.12 }); P = P.filter((q) => q.k !== 'label'); add({ k: 'label', x, y: y - 58, text: name, c: col, life: 1.4 }); }
+function playOld(i) { const [, , , name, col] = C[i]; const x = T.x, y = T.y; add({ k: 'oring', x, y, s: 40, c: col, life: 0.3 }); for (let j = 0; j < 8; j++) { const q = rr(0, TAU), v = rr(60, 260); add({ k: 'osp', x, y, vx: Math.cos(q) * v, vy: Math.sin(q) * v, c: col, life: rr(0.15, 0.35), max: 0.35 }); } add({ k: 'otext', x, y: y - 30, text: name.toUpperCase(), c: col, life: 1 }); }
+function play(i) {
+  idx = i; document.querySelectorAll('#sy-grid button').forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
+  const els = [C[i][1], C[i][2]].filter((e) => TM.includes(e));
+  if (!els.length) { const x = T.x, y = T.y; T.x = PL.x; T.y = PL.y; if (mode === 'new') playNew(i); else playOld(i); T.x = x; T.y = y; return; }
+  const a = Math.atan2(T.y - PL.y, T.x - PL.x);
+  B.push({ i, els, x: PL.x + Math.cos(a) * 40, y: PL.y + Math.sin(a) * 40, vx: Math.cos(a) * 520, vy: Math.sin(a) * 520, tt: 0, rt: 0 });
+  if (mode === 'new') { add({ k: 'glow', x: PL.x + Math.cos(a) * 40, y: PL.y + Math.sin(a) * 40, s: 30, c: TCOL[els[0]], a: 0.9, life: 0.1 }); for (let j = 0; j < 5; j++) { const q = a + rr(-0.3, 0.3), v = rr(200, 380); add({ k: 'spk', x: PL.x + Math.cos(a) * 40, y: PL.y + Math.sin(a) * 40, vx: Math.cos(q) * v, vy: Math.sin(q) * v, life: 0.15, c: TCOL[els[0]] }); } }
+}
+function trail(b, dt) {
+  const x = b.x, y = b.y, a = Math.atan2(b.vy, b.vx);
+  b.tt -= dt; if (b.tt > 0) return; b.tt = 0.016;
+  for (const e of b.els) {
+    if (e === 'electro') { if (R() < 0.5) add({ k: 'arc', x, y, x2: x + rr(-18, 18), y2: y + rr(-18, 18), c: '#bfeaff', life: 0.1 }); add({ k: 'spk', x, y, vx: rr(-80, 80), vy: rr(-80, 80), life: 0.15, c: '#cdf3ff' }); }
+    else if (e === 'cryo') { add({ k: 'dot', x: x + rr(-3, 3), y: y + rr(-3, 3), vx: rr(-15, 15), vy: rr(-15, 15), s: rr(1, 2), c: '#ffffff', life: rr(0.4, 0.7) }); if (R() < 0.3) add({ k: 'shard', x, y, vx: rr(-30, 30), vy: rr(-30, 30), ang: rr(0, TAU), s: rr(3, 5), life: 0.4, c: '#dff6ff' }); add({ k: 'smoke', x, y, vx: 0, vy: 0, s: 5, gs: 12, c: '#cfefff', a: 0.25, life: 0.5 }); }
+    else if (e === 'acid') { if (R() < 0.35) add({ k: 'drop', x, y, vx: b.vx * 0.1 + rr(-20, 20), vy: b.vy * 0.1 + rr(-20, 20), z: 4, vz: rr(0, 40), s: rr(1.5, 2.5), c: '#9be15d', life: 0.8 }); add({ k: 'smoke', x, y, vx: 0, vy: 0, s: 4, gs: 10, c: '#9be15d', a: 0.2, life: 0.4 }); }
+    else if (e === 'fire') { add({ k: 'flm', x: x - Math.cos(a) * 6, y: y - Math.sin(a) * 6, vx: rr(-20, 20), vy: rr(-30, 0), s: rr(4, 6), gs: 20, life: rr(0.25, 0.4) }); }
+    else if (e === 'blast') { add({ k: 'smoke', x, y, vx: 0, vy: 0, s: 3, gs: 16, c: '#8a8780', a: 0.3, life: 0.6 }); }
+    else if (e === 'knock') { b.rt -= 0.016; if (b.rt <= 0) { b.rt = 0.08; add({ k: 'ring', x, y, s: 14, w: 2, c: '#c39bff', life: 0.25 }); } }
+    else if (e === 'ricochet') { add({ k: 'dot', x, y, vx: 0, vy: 0, s: 2.5, c: '#7fe0d0', life: 0.25, glow: 1 }); }
+    else if (e === 'pierce') { add({ k: 'line', x, y, vx: b.vx * 0.06, vy: b.vy * 0.06, life: 0.2, c: '#ffffff' }); }
+    else if (e === 'cluster') { if (R() < 0.6) add({ k: 'spk', x, y, vx: rr(-120, 120), vy: rr(-120, 120), life: 0.18, c: '#ffd84a' }); }
+    else if (e === 'kinetic') { add({ k: 'line', x: x - Math.sin(a) * rr(-6, 6), y: y + Math.cos(a) * rr(-6, 6), vx: b.vx * 0.08, vy: b.vy * 0.08, life: 0.15, c: '#ff8fb8' }); }
+  }
+}
+function jag(x1, y1, x2, y2, amp) { const n = 7, dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L; g.beginPath(); g.moveTo(x1, y1); for (let i = 1; i < n; i++) { const t = i / n, o = (R() - 0.5) * amp; g.lineTo(x1 + dx * t + nx * o, y1 + dy * t + ny * o); } g.lineTo(x2, y2); g.stroke(); }
+function step(dt) {
+  time += dt;
+  const keep = [];
+  for (const p of P) {
+    if (p.delay > 0) { p.delay -= dt; keep.push(p); continue; }
+    p.life -= dt; if (p.life <= 0) continue;
+    if (p.vx !== undefined) { const d = Math.exp(-(p.k === 'line' || p.k === 'spk' ? 4 : 2.2) * dt); p.vx *= d; p.vy = (p.vy || 0) * d; p.x += p.vx * dt; p.y += p.vy * dt; }
+    if (p.gs) p.s += p.gs * dt;
+    if (p.z !== undefined) { p.vz -= 520 * dt; p.z += p.vz * dt; if (p.z <= 0) { p.z = 0; p.vz = 0; p.vx *= 0.2; p.vy *= 0.2; if (!p.splat) { p.splat = 1; D.push({ x: p.x, y: p.y, r: p.s * 1.6, c: p.c, age: 0 }); } } }
+    keep.push(p);
+  }
+  P = keep;
+  for (const b of B) {
+    b.x += b.vx * dt; b.y += b.vy * dt;
+    if (mode === 'new') trail(b, dt);
+    if (Math.hypot(T.x - b.x, T.y - b.y) < 24) { b.done = 1; if (mode === 'new') playNew(b.i); else playOld(b.i); }
+  }
+  B = B.filter((b) => !b.done);
+  for (const d of D) d.age += dt;
+  D = D.filter((d) => d.age < 2.4);
+  if (auto) { autoT -= dt; if (autoT <= 0) { autoT = 2; play((idx + 1) % C.length); } }
+}
+function draw() {
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+  g.drawImage(bg, 0, 0, W, H);
+  for (const d of D) { const f = Math.max(0, 1 - d.age / 2.4); g.globalAlpha = (d.oil ? 0.7 : 0.45) * f; g.fillStyle = d.c; g.beginPath(); g.ellipse(d.x, d.y, d.r, d.r * 0.8, 0.3, 0, TAU); g.fill(); if (d.oil) { g.globalAlpha = 0.25 * f; g.strokeStyle = '#8a7aff'; g.lineWidth = 2; g.beginPath(); g.ellipse(d.x - 4, d.y - 3, d.r * 0.6, d.r * 0.35, 0.3, 0, TAU); g.stroke(); } }
+  g.globalAlpha = 1;
+  g.save(); g.translate(T.x, T.y); g.fillStyle = 'rgba(0,0,0,0.3)'; g.fillRect(-21, -12, 50, 34); g.fillStyle = '#1c1e19'; g.fillRect(-26, -19, 52, 9); g.fillRect(-26, 10, 52, 9); g.fillStyle = '#6b5f55'; g.beginPath(); g.roundRect(-23, -12, 46, 24, 4); g.fill(); g.strokeStyle = '#2a221d'; g.lineWidth = 1.5; g.stroke(); g.rotate(Math.PI); g.fillStyle = '#2a221d'; g.fillRect(6, -3, 30, 6); g.fillStyle = '#7a6c60'; g.beginPath(); g.arc(0, 0, 11, 0, TAU); g.fill(); g.stroke(); g.restore();
+  g.save(); g.translate(PL.x, PL.y); g.fillStyle = 'rgba(0,0,0,0.3)'; g.fillRect(-21, -12, 50, 34); g.fillStyle = '#1c1e19'; g.fillRect(-26, -19, 52, 9); g.fillRect(-26, 10, 52, 9); g.fillStyle = '#56653a'; g.beginPath(); g.roundRect(-23, -12, 46, 24, 4); g.fill(); g.strokeStyle = '#25301a'; g.lineWidth = 1.5; g.stroke(); g.rotate(Math.atan2(T.y - PL.y, T.x - PL.x)); g.fillStyle = '#25301a'; g.fillRect(6, -3, 30, 6); g.fillStyle = '#66773f'; g.beginPath(); g.arc(0, 0, 11, 0, TAU); g.fill(); g.stroke(); g.restore();
+  for (const p of P) {
+    if (p.delay > 0) continue;
+    const k = p.life / p.max, u = 1 - k;
+    if (p.k === 'smoke') blob(p.c, p.x, p.y, p.s, p.a * k);
+    else if (p.k === 'drop') { g.globalAlpha = Math.min(1, k * 2); g.fillStyle = 'rgba(0,0,0,0.3)'; g.beginPath(); g.arc(p.x, p.y + 2, p.s * 0.8, 0, TAU); g.fill(); g.fillStyle = p.c; g.beginPath(); g.arc(p.x, p.y - p.z, p.s, 0, TAU); g.fill(); }
+    else if (p.k === 'shard') { g.save(); g.translate(p.x, p.y); g.rotate(p.ang); g.globalAlpha = Math.min(1, k * 1.5); g.fillStyle = p.c; g.beginPath(); g.moveTo(p.s, 0); g.lineTo(0, -p.s * 0.3); g.lineTo(-p.s * 0.6, 0); g.lineTo(0, p.s * 0.3); g.closePath(); g.fill(); g.strokeStyle = '#7fc8ee'; g.lineWidth = 0.8; g.stroke(); g.restore(); }
+    else if (p.k === 'otext' || p.k === 'label') {
+      g.save(); g.textAlign = 'center';
+      if (p.k === 'otext') { g.globalAlpha = k; g.font = '700 11px system-ui, sans-serif'; g.fillStyle = 'rgba(0,0,0,0.6)'; g.fillText(p.text, p.x + 1, p.y + 1 - u * 20); g.fillStyle = p.c; g.fillText(p.text, p.x, p.y - u * 20); }
+      else { const pop = u < 0.12 ? 0.7 + u / 0.12 * 0.45 : u < 0.2 ? 1.15 - (u - 0.12) / 0.08 * 0.15 : 1; g.globalAlpha = Math.min(1, k * 2.5); g.translate(p.x, p.y - u * 10); g.scale(pop, pop); g.font = '600 15px system-ui, sans-serif'; const tw = g.measureText(p.text).width + 18; g.fillStyle = 'rgba(10,12,8,0.7)'; g.beginPath(); g.roundRect(-tw / 2, -14, tw, 22, 8); g.fill(); g.strokeStyle = p.c; g.lineWidth = 1.5; g.stroke(); g.fillStyle = p.c; g.fillText(p.text, 0, 2); }
+      g.restore();
+    }
+  }
+  g.globalCompositeOperation = 'lighter';
+  for (const p of P) {
+    if (p.delay > 0) continue;
+    const k = p.life / p.max, u = 1 - k;
+    g.globalAlpha = 1; g.lineCap = 'round';
+    switch (p.k) {
+      case 'glow': blob(p.c, p.x, p.y, p.s * (0.6 + 0.4 * k), p.a * k); break;
+      case 'arc': g.strokeStyle = p.c; g.globalAlpha = k; g.lineWidth = 2.2; jag(p.x, p.y, p.x2, p.y2, 16); g.lineWidth = 6; g.globalAlpha = k * 0.25; jag(p.x, p.y, p.x2, p.y2, 10); break;
+      case 'spk': { const sp = Math.hypot(p.vx, p.vy) || 1, l = Math.min(18, sp * 0.04); g.strokeStyle = p.c; g.globalAlpha = Math.min(1, k * 1.6); g.lineWidth = p.w || 1.6; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x - p.vx / sp * l, p.y - p.vy / sp * l); g.stroke(); break; }
+      case 'ring': { const r = p.s * (1 - Math.pow(1 - u, 3)); g.strokeStyle = rgba(p.c, (1 - u) * 0.9); g.lineWidth = p.w * (1 - u) + 1; g.beginPath(); g.arc(p.x, p.y, r, 0, TAU); g.stroke(); break; }
+      case 'line': g.strokeStyle = p.c; g.globalAlpha = k; g.lineWidth = 2; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x - p.vx * 0.05, p.y - p.vy * 0.05); g.stroke(); break;
+      case 'fb': blob(u < 0.5 ? '#ffd25e' : '#ff7424', p.x, p.y, p.s, k * 0.9); break;
+      case 'flm': blob(u < 0.3 ? '#ffe08a' : u < 0.6 ? '#ff9a30' : '#d8441a', p.x, p.y, p.s, k * 0.85); break;
+      case 'dot': if (p.glow) blob(p.c, p.x, p.y, p.s * 3, k); else { g.fillStyle = p.c; g.globalAlpha = k; g.beginPath(); g.arc(p.x, p.y, p.s, 0, TAU); g.fill(); } break;
+      case 'bub': { const r = p.s * (0.5 + u); g.strokeStyle = p.c; g.globalAlpha = k; g.lineWidth = 1.5; g.beginPath(); g.arc(p.x, p.y, r, 0, TAU); g.stroke(); break; }
+      case 'poly': { g.strokeStyle = p.c; g.lineWidth = 2; g.globalAlpha = k; g.beginPath(); const n = Math.max(2, Math.ceil(p.pts.length * Math.min(1, u * 4))); p.pts.slice(0, n).forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke(); blob(p.c, p.pts[n - 1][0], p.pts[n - 1][1], 8, k); break; }
+      case 'spear': g.strokeStyle = p.c; for (const [w, a] of [[8, 0.25], [2.5, 1]]) { g.globalAlpha = a * k; g.lineWidth = w * k; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x2, p.y2); g.stroke(); } break;
+      case 'cone': { g.save(); g.translate(p.x, p.y); g.rotate(p.ang); g.globalAlpha = k * 0.7; g.strokeStyle = p.c; g.lineWidth = 3; for (const s of [0.6, 1]) { g.beginPath(); g.ellipse(-p.s * s * u, 0, p.s * 0.25 * s, p.s * 0.7 * s, 0, 0, TAU); g.stroke(); } g.restore(); break; }
+      case 'hex': { g.save(); g.translate(p.x, p.y); g.strokeStyle = p.c; g.lineWidth = 2; for (let ring = 0; ring < 2; ring++) for (let i = 0; i < 6; i++) { const q = i / 6 * TAU, cx = Math.cos(q) * p.s * 0.7, cy = Math.sin(q) * p.s * 0.7, a = k * (0.5 + 0.5 * Math.sin(time * 20 + i + ring * 3)); g.globalAlpha = a; g.beginPath(); for (let j = 0; j <= 6; j++) { const b = j / 6 * TAU + Math.PI / 6; g.lineTo(cx + Math.cos(b) * 10, cy + Math.sin(b) * 10); } g.stroke(); } g.globalAlpha = k * 0.4; blob(p.c, 0, 0, p.s, k * 0.4); g.restore(); break; }
+      case 'plus': g.fillStyle = p.c; g.globalAlpha = k; g.fillRect(p.x - p.s, p.y - p.s * 0.3, p.s * 2, p.s * 0.6); g.fillRect(p.x - p.s * 0.3, p.y - p.s, p.s * 0.6, p.s * 2); break;
+      case 'twinkle': { const f = 0.5 + 0.5 * Math.sin(time * 18 + p.ph); if (p.vy) p.y += p.vy * 0.016; g.strokeStyle = p.c; g.globalAlpha = k * f; g.lineWidth = 1.2; g.beginPath(); g.moveTo(p.x - p.s * 2, p.y); g.lineTo(p.x + p.s * 2, p.y); g.moveTo(p.x, p.y - p.s * 2); g.lineTo(p.x, p.y + p.s * 2); g.stroke(); blob(p.c, p.x, p.y, p.s * 2, k * f); break; }
+      case 'arcseg': g.strokeStyle = p.c; g.globalAlpha = k; g.lineWidth = 4; g.beginPath(); g.arc(p.x, p.y, p.s, p.ang - 0.9, p.ang + 0.9); g.stroke(); g.lineWidth = 10; g.globalAlpha = k * 0.25; g.stroke(); break;
+      case 'glitch': g.fillStyle = p.c; g.globalAlpha = k * (R() < 0.5 ? 0.9 : 0.3); g.fillRect(p.x, p.y, p.s, 2); break;
+      case 'orb': { const r = p.s * (1 - u * 0.8), q = p.ang + time * 9; blob(p.c, p.x + Math.cos(q) * r, p.y + Math.sin(q) * r, 7, 0.9); break; }
+      case 'osp': { g.strokeStyle = rgba(p.c, k); g.lineWidth = 2; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x - p.vx * 0.02, p.y - p.vy * 0.02); g.stroke(); break; }
+      case 'oring': g.strokeStyle = rgba(p.c, k * 0.7); g.lineWidth = 2.5; g.beginPath(); g.arc(p.x, p.y, 6 + (p.s - 6) * u, 0, TAU); g.stroke(); break;
+    }
+  }
+  for (const b of B) {
+    const sp = Math.hypot(b.vx, b.vy), ux = b.vx / sp, uy = b.vy / sp, c1 = TCOL[b.els[0]], c2 = TCOL[b.els[b.els.length - 1]];
+    if (mode === 'old') { g.globalCompositeOperation = 'source-over'; g.strokeStyle = c1; g.globalAlpha = 0.35; g.lineWidth = 4; g.beginPath(); g.moveTo(b.x - ux * 12, b.y - uy * 12); g.lineTo(b.x, b.y); g.stroke(); g.globalAlpha = 1; g.lineWidth = 2; g.stroke(); g.fillStyle = '#fffbe8'; g.beginPath(); g.arc(b.x, b.y, 2, 0, TAU); g.fill(); g.globalCompositeOperation = 'lighter'; continue; }
+    blob(c2, b.x - ux * 6, b.y - uy * 6, 16, 0.6); blob(c1, b.x, b.y, 11, 0.9);
+    const gr = g.createLinearGradient(b.x - ux * 46, b.y - uy * 46, b.x, b.y); gr.addColorStop(0, rgba(c2, 0)); gr.addColorStop(1, rgba(c1, 0.95));
+    g.globalAlpha = 1; g.strokeStyle = gr; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); g.moveTo(b.x - ux * 46, b.y - uy * 46); g.lineTo(b.x, b.y); g.stroke();
+    g.fillStyle = '#ffffff'; g.beginPath(); g.arc(b.x, b.y, 2.6, 0, TAU); g.fill();
+  }
+  g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.lineCap = 'butt';
+  g.font = '500 12px system-ui, sans-serif'; g.textAlign = 'left';
+  const lab = mode === 'new' ? 'стало' : 'было (как сейчас в игре)', tw = g.measureText(lab).width + 16;
+  g.fillStyle = 'rgba(0,0,0,0.45)'; g.beginPath(); g.roundRect(W - tw - 10, 8, tw, 20, 6); g.fill();
+  g.fillStyle = mode === 'new' ? '#bfe59a' : '#e3d6b0'; g.fillText(lab, W - tw - 2, 22);
+  g.fillStyle = 'rgba(255,255,240,0.55)'; g.fillText((idx + 1) + ' / ' + C.length + ': ' + C[idx][3], 12, 22);
+}
+let last = performance.now();
+function frame(now) { let dt = Math.min(0.05, (now - last) / 1000); last = now; if (slow) dt *= 0.25; step(dt); draw(); requestAnimationFrame(frame); }
+requestAnimationFrame(frame);
+const grid = document.getElementById('sy-grid');
+C.forEach((c, i) => { const b = document.createElement('button'); b.setAttribute('aria-pressed', 'false'); b.innerHTML = '<span class="sy-dot" style="background:' + c[4] + '"></span>'; b.appendChild(document.createTextNode(c[3])); b.addEventListener('click', () => { autoT = 2.5; play(i); }); grid.appendChild(b); });
+document.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => { mode = b.dataset.mode; document.querySelectorAll('[data-mode]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); P = []; D = []; B = []; play(idx); }));
+document.getElementById('sy-auto').addEventListener('change', (e) => { auto = e.target.checked; });
+document.getElementById('sy-slow').addEventListener('change', (e) => { slow = e.target.checked; });
+document.getElementById('sy-go').addEventListener('click', () => { if (typeof sendPrompt === 'function') sendPrompt('Внедряй эффекты синергий'); });
+play(0);
+})();
+</script>

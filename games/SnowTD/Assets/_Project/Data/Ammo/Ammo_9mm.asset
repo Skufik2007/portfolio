@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba347129cf8b94b4297cc5b53de24508, type: 3}
+  m_Name: Ammo_9mm
+  m_EditorClassIdentifier: SnowTD.Runtime::SnowTD.Combat.AmmoType
+  displayName: "9\xD718 \u043E\u0431\u044B\u0447\u043D."
+  caliber: 0
+  damage: 26
+  penetration: 1.5
+  damageRetainedPerPenetration: 0.5
+  fleshMultiplier: 1
+  bluntFraction: 0.12
+  incendiary: 0
+  igniteSeconds: 3
+  tracerColor: {r: 1, g: 0.83, b: 0.48, a: 1}

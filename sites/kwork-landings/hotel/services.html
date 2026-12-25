@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Услуги и контакты | Сосновый берег</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.spa3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.sp{background:#fff}
+.sp .im{height:380px;overflow:hidden}
+.sp .tx{padding:30px}
+.sp h3{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:32px;line-height:1.1}
+.sp p{color:var(--mute);font-size:15px;margin:10px 0 20px}
+.sp .pr{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:16px;font-size:14px;color:var(--mute)}
+.sp .pr b{color:var(--pine);font-size:18px}
+.price{background:var(--pine);color:#fff}
+.price>.wrap{display:grid;grid-template-columns:1fr 1.4fr;gap:80px}
+.price h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:56px;line-height:1.05;margin:14px 0 20px}
+.price .k{color:#e6c49a}
+.price p{opacity:.8}
+.price .im{height:300px;overflow:hidden;margin-top:36px}
+.pl>div{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.16)}
+.pl>div:first-child{padding-top:0}
+.pl b{font-weight:600;font-size:17px}
+.pl small{display:block;opacity:.6;font-size:13px}
+.pl em{font-style:normal;font-family:"Cormorant Garamond",serif;font-size:28px;color:#e6c49a;white-space:nowrap}
+.pl h4{font-size:12px;letter-spacing:3px;text-transform:uppercase;opacity:.6;font-weight:600;margin:34px 0 4px}
+.pl h4:first-child{margin-top:0}
+.ct{display:grid;grid-template-columns:1fr 1.3fr;gap:26px}
+.ct .info{background:#fff;padding:44px}
+.ct .info h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:44px;line-height:1.05;margin:12px 0 24px}
+.ct .row{padding:16px 0;border-bottom:1px solid var(--line)}
+.ct .row small{display:block;color:var(--mute);font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.ct .row b{font-weight:600;font-size:17px}
+.map{position:relative;overflow:hidden;background:#e3e6d9;min-height:560px}
+.map .lk{position:absolute;background:#bcd3d6;border-radius:48% 52% 40% 60%/55% 45% 55% 45%}
+.map .fr{position:absolute;background:#cbdab8;border-radius:40%}
+.map .rd{position:absolute;background:#fff;box-shadow:0 0 0 2px #d4d7cb;transform-origin:left center}
+.map .pin{position:absolute;left:47%;top:44%;transform:translate(-50%,-100%);background:var(--pine);color:#fff;padding:12px 18px;font-weight:600;font-size:14px;box-shadow:0 12px 30px rgba(31,58,46,.35);white-space:nowrap}
+.map .pin:after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-top-color:var(--pine);border-bottom:0}
+.map .lb{position:absolute;font-size:13px;color:#5f7a7d;font-style:italic;font-family:"Cormorant Garamond",serif;font-size:20px}
+.way{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:26px}
+.way>div{background:var(--bg2);padding:30px}
+.way b{display:block;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:26px;margin-bottom:6px}
+.way p{color:var(--mute);font-size:15px}
+</style>
+<link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+<header class="solid"><div class="wrap">
+  <a class="logo" href="index.html"><svg viewBox="0 0 34 34"><path d="M17 3l9 13h-5l7 10H6l7-10H8z"/><path d="M17 26v6"/></svg><span><b>Сосновый берег</b><small>загородный отель</small></span></a>
+  <nav><a href="index.html">Отель</a><a href="rooms.html">Номера и цены</a><a class="on" href="services.html">Услуги</a><a href="#contacts">Контакты</a></nav>
+  <a class="btn btn-a" href="#">Забронировать</a>
+</div></header>
+
+<div class="phead" style="background-image:url('https://images.unsplash.com/photo-1788515917792-790e6b1d9af5?w=2000&q=80&auto=format&fit=crop')"><div class="wrap">
+  <div class="k">Услуги отеля</div>
+  <h1>Баня, СПА и отдых</h1>
+  <p>Всё для перезагрузки: парение на дровах, горячий чан у озера, массаж и прогулки по лесу.</p>
+</div></div>
+
+<section><div class="wrap">
+  <div class="sh"><div><div class="k">Банный комплекс</div><h2>Тепло <i>у самой воды</i></h2></div><p>Бронируйте баню заранее: в выходные свободные часы разбирают за неделю.</p></div>
+  <div class="spa3">
+    <div class="sp"><div class="im"><img src="https://images.unsplash.com/photo-1788515917792-790e6b1d9af5?w=700&q=80&auto=format&fit=crop" alt=""></div><div class="tx"><h3>Сауна-бочка на берегу</h3><p>Кедровая сауна на 4 человек с выходом прямо к пирсу и озеру.</p><div class="pr"><span>до 4 гостей · 2 часа</span><b>4 500 ₽</b></div></div></div>
+    <div class="sp"><div class="im"><img src="https://images.unsplash.com/photo-1786800005702-5d65229a3e5c?w=700&q=80&auto=format&fit=crop" alt=""></div><div class="tx"><h3>Русская баня на дровах</h3><p>Парная, комната отдыха с самоваром, веники берёзовые и дубовые.</p><div class="pr"><span>до 8 гостей · 3 часа</span><b>7 900 ₽</b></div></div></div>
+    <div class="sp"><div class="im"><img src="https://images.unsplash.com/photo-1778331246390-2b91f56864e4?w=700&q=80&auto=format&fit=crop" alt=""></div><div class="tx"><h3>Горячий чан</h3><p>Купель с травяным отваром под открытым небом, особенно хороша зимой.</p><div class="pr"><span>до 6 гостей · 2 часа</span><b>5 500 ₽</b></div></div></div>
+  </div>
+</div></section>
+
+<section class="price"><div class="wrap">
+  <div>
+    <div class="k">Прайс</div>
+    <h2>Отдых и развлечения</h2>
+    <p>Многое уже входит в проживание. Остальное можно добавить при бронировании или на ресепшене.</p>
+    <div class="im"><img src="https://images.unsplash.com/photo-1565357938981-b9201b389eaa?w=800&q=80&auto=format&fit=crop" alt=""></div>
+  </div>
+  <div class="pl">
+    <h4>Входит в проживание</h4>
+    <div><span><b>Сапы, лодки и велосипеды</b><small>прокат с 9:00 до 21:00</small></span><em>бесплатно</em></div>
+    <div><span><b>Лыжи, коньки и снегоступы</b><small>зимний сезон</small></span><em>бесплатно</em></div>
+    <h4>Дополнительно</h4>
+    <div><span><b>Классический массаж</b><small>60 минут, в банном комплексе</small></span><em>3 500 ₽</em></div>
+    <div><span><b>Рыбалка с гидом</b><small>снасти и лодка, 4 часа</small></span><em>4 000 ₽</em></div>
+    <div><span><b>Ужин на пирсе</b><small>сет из 4 блюд на двоих</small></span><em>6 900 ₽</em></div>
+    <div><span><b>Трансфер из города</b><small>минивэн до 6 человек</small></span><em>5 000 ₽</em></div>
+    <div><span><b>Проживание с собакой</b><small>в домиках, за сутки</small></span><em>1 000 ₽</em></div>
+  </div>
+</div></section>
+
+<section id="contacts"><div class="wrap">
+  <div class="sh"><div><div class="k">Контакты</div><h2>Как <i>добраться</i></h2></div><p>90 км от города по трассе, последние 4 км по асфальтированной лесной дороге.</p></div>
+  <div class="ct">
+    <div class="info">
+      <div class="k">Сосновый берег</div>
+      <h2>Ждём вас в гости</h2>
+      <div class="row"><small>Адрес</small><b>д. Сосновка, ул. Озёрная, 1</b></div>
+      <div class="row"><small>Бронирование</small><b>+7 (999) 000-00-00</b></div>
+      <div class="row"><small>Ресепшен</small><b>круглосуточно</b></div>
+      <div class="row"><small>Координаты</small><b>57.2841, 39.4417</b></div>
+      <a class="btn btn-p" style="margin-top:28px;width:100%" href="#">Забронировать номер</a>
+    </div>
+    <div class="map">
+      <div class="fr" style="left:-6%;top:-10%;width:40%;height:50%"></div>
+      <div class="fr" style="left:62%;top:58%;width:46%;height:56%"></div>
+      <div class="fr" style="left:8%;top:66%;width:28%;height:40%"></div>
+      <div class="lk" style="left:52%;top:6%;width:44%;height:46%"></div>
+      <div class="rd" style="left:0;top:78%;width:100%;height:16px"></div>
+      <div class="rd" style="left:30%;top:78%;width:270px;height:10px;transform:rotate(-52deg)"></div>
+      <div class="lb" style="left:66%;top:24%">оз. Светлое</div>
+      <div class="lb" style="left:6%;top:88%;font-size:15px;font-style:normal;font-family:Manrope">Трасса Р-132 → город, 90 км</div>
+      <div class="pin">Сосновый берег</div>
+    </div>
+  </div>
+  <div class="way">
+    <div><b>На машине</b><p>1 ч 20 мин по трассе. Бесплатная охраняемая парковка и зарядка для электромобилей.</p></div>
+    <div><b>На электричке</b><p>До станции Сосновка, оттуда встретим на машине отеля по предварительной записи.</p></div>
+    <div><b>Трансфером</b><p>Заберём из любой точки города на комфортном минивэне. Стоимость 5 000 ₽.</p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div><div class="logo"><svg viewBox="0 0 34 34"><path d="M17 3l9 13h-5l7 10H6l7-10H8z"/><path d="M17 26v6"/></svg><span><b>Сосновый берег</b><small>загородный отель</small></span></div><p style="margin-top:18px">Отдых у лесного озера<br>в 90 км от города</p></div>
+  <div><h4>Отель</h4><p>Номера и домики<br>Баня и СПА<br>Ресторан</p></div>
+  <div><h4>Гостям</h4><p>Бронирование<br>Правила проживания<br>Подарочные сертификаты</p></div>
+  <div><h4>Контакты</h4><p>д. Сосновка, ул. Озёрная, 1<br>+7 (999) 000-00-00<br>Ресепшен 24/7</p></div>
+  <div class="cp"><span>© 2026 Загородный отель «Сосновый берег»</span><span>Политика конфиденциальности</span></div>
+</div></footer>
+<script src="mobile.js"></script>
+</body>
+</html>

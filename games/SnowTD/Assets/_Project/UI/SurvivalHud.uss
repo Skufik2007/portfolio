@@ -1,0 +1,14 @@
+.survival { left: 20px; top: 124px; width: 340px; }
+.fill-temp { background-color: rgb(232, 150, 70); }
+.fill-temp.cold { background-color: rgb(110, 170, 230); }
+.fill-temp.frost { background-color: rgb(170, 220, 255); }
+.fill-hunger { background-color: rgb(190, 160, 90); }
+.fill-infection { background-color: rgb(120, 190, 70); }
+.statuses { flex-direction: row; flex-wrap: wrap; margin-top: 4px; }
+.status {
+    font-size: 14px; color: rgb(255, 235, 228); margin: 2px 6px 2px 0; padding: 1px 8px;
+    border-radius: 3px; background-color: rgb(120, 45, 38);
+}
+.status-cold { background-color: rgb(52, 92, 140); }
+.status-good { background-color: rgb(52, 110, 70); }
+.kit { font-size: 13px; color: rgb(185, 199, 209); margin-top: 4px; white-space: normal; }

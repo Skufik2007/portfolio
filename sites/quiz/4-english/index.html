@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лесенка: тест уровня английского</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Wix+Madefor+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@property --lvl{syntax:"<color>";inherits:true;initial-value:#ffd84a}
+:root{--ink:#17161c;--card:#fff;--bad:#c5213f;--ok:#0b7a43}
+*{margin:0;padding:0;box-sizing:border-box}
+/* The whole page takes the colour of the current level. */
+body{--lvl:#ffd84a;font:400 17px/1.5 "Wix Madefor Text",sans-serif;color:var(--ink);background:var(--lvl);min-height:100vh;display:flex;flex-direction:column;transition:--lvl .7s ease;overflow-x:hidden}
+body[data-l="1"]{--lvl:#93dc6c}body[data-l="2"]{--lvl:#5fcbea}body[data-l="3"]{--lvl:#8ea2ff}body[data-l="4"]{--lvl:#ff8bb8}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 28px}
+header{display:flex;justify-content:space-between;align-items:center;height:84px}
+.logo{font:400 21px/1 "Dela Gothic One";display:flex;gap:12px;align-items:flex-end}
+.logo i{display:flex;align-items:flex-end;gap:3px}
+.logo i b{width:7px;background:var(--ink)}
+.logo i b:nth-child(1){height:8px}.logo i b:nth-child(2){height:15px}.logo i b:nth-child(3){height:22px}
+main{flex:1;display:grid;grid-template-columns:330px minmax(0,1fr);gap:40px;align-items:center;padding-bottom:20px}
+.big{font:400 186px/.8 "Dela Gothic One";letter-spacing:.005em;margin-left:-6px}
+.side p{margin-top:26px;font-weight:600;font-size:18px;max-width:18ch}
+.rungs{display:flex;gap:6px;margin-top:22px;list-style:none;align-items:flex-end}
+.rungs li{flex:1;border:3px solid var(--ink);font-weight:700;font-size:15px;padding:4px 0 0 7px}
+.rungs li:nth-child(1){height:38px}.rungs li:nth-child(2){height:52px}.rungs li:nth-child(3){height:66px}.rungs li:nth-child(4){height:80px}.rungs li:nth-child(5){height:94px}
+.rungs li.on{background:var(--ink);color:var(--lvl)}
+.card{background:var(--card);border-radius:4px;padding:38px 42px 34px;min-height:480px;display:flex;flex-direction:column;box-shadow:12px 12px 0 var(--ink)}
+.meta{display:flex;justify-content:space-between;font-weight:600;font-size:15px;margin-bottom:18px}
+h1{font:400 clamp(32px,4.4vw,54px)/1.08 "Dela Gothic One";letter-spacing:-.02em;margin-bottom:18px;text-wrap:balance}
+h2{font-weight:600;font-size:clamp(23px,2.7vw,33px);line-height:1.25;letter-spacing:-.02em;margin-bottom:26px;text-wrap:balance}
+h2 u{text-decoration:none;display:inline-block;min-width:92px;border-bottom:4px solid var(--ink);height:.9em;vertical-align:baseline}
+.ans{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ans.long{grid-template-columns:1fr}
+.ans button{display:flex;align-items:center;gap:14px;text-align:left;background:#fff;border:3px solid var(--ink);border-radius:4px;padding:15px 18px;font-weight:500;font-size:19px;cursor:pointer;min-height:64px;line-height:1.25}
+.ans button kbd{font:600 14px "Wix Madefor Text";width:26px;height:26px;display:grid;place-items:center;border-radius:3px;background:var(--ink);color:#fff;flex:none}
+.ans button:not(:disabled):hover{background:var(--lvl)}
+.ans button:disabled{cursor:default;opacity:.45}
+.ans button.right{background:#d5f5e1;border-color:var(--ok);opacity:1}
+.ans button.wrong{background:#fde3e7;border-color:var(--bad);opacity:1}
+.after{margin-top:auto;padding-top:22px;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:84px}
+.after p b{display:block}
+.btn{border:0;border-radius:4px;background:var(--ink);color:#fff;font-weight:600;font-size:18px;padding:17px 30px;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#3a3842}.btn:disabled{opacity:.6}
+.lead-in{font-size:20px;max-width:44ch;margin-bottom:30px}
+.path{border-top:3px solid var(--ink)}
+.path svg{display:block;width:100%;height:128px}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.res h3{font-weight:700;font-size:19px;margin-bottom:8px}
+.skill{margin-bottom:12px}
+.skill div{display:flex;justify-content:space-between;font-weight:500}
+.skill i{display:block;height:14px;border:3px solid var(--ink);margin-top:4px;background:linear-gradient(90deg,var(--ink) var(--p),transparent var(--p))}
+form{display:grid;gap:12px}
+form label{font-size:15px;font-weight:500}
+form input:not([type=checkbox]){display:block;width:100%;height:52px;border:3px solid var(--ink);border-radius:4px;padding:0 14px;font-size:18px;margin-top:3px;background:#fff}
+.agree{display:flex;gap:10px;font-size:14px;font-weight:400}
+.agree input{width:19px;height:19px;accent-color:var(--ink);flex:none;margin-top:1px}
+.bad input{border-color:var(--bad)!important}
+[data-error],[data-fail]{display:block;color:var(--bad);font-size:14px;font-weight:500}
+.done{border:3px solid var(--ink);background:var(--lvl);padding:20px;border-radius:4px}
+.done b{display:block;font-size:21px;margin-bottom:4px}
+.again{background:none;border:0;text-decoration:underline;text-underline-offset:4px;cursor:pointer;font-weight:500;padding:8px 0;margin-top:14px}
+@media(max-width:900px){main{grid-template-columns:1fr;gap:18px;align-items:start}.side{display:flex;align-items:flex-end;gap:18px}.side p{display:none}.big{font-size:92px;margin-left:-4px}.rungs{flex:1;margin:0;max-width:260px;margin-left:auto}.res{grid-template-columns:1fr}}
+@media(max-width:640px){
+ .wrap{padding:0 14px}header{height:62px}header span{display:none}body{font-size:16px}
+ .card{padding:22px 18px;box-shadow:6px 6px 0 var(--ink);min-height:0;margin-right:6px}.ans{grid-template-columns:1fr;gap:8px}.ans button{min-height:56px;padding:11px 14px;font-size:17px}
+ .rungs li{border-width:2px;font-size:12px;padding-left:4px}.rungs li:nth-child(n){height:calc(24px + var(--i)*10px)}
+ .after{flex-direction:column;align-items:stretch;gap:12px;min-height:0}.path{margin-top:14px}.path svg{height:90px}
+}
+@media(prefers-reduced-motion:reduce){body{transition:none}}
+</style>
+</head>
+<body data-l="0">
+<div class="wrap"><header><div class="logo"><i><b></b><b></b><b></b></i>Лесенка</div><span>Английский для взрослых</span></header></div>
+<div class="wrap" style="flex:1;display:flex">
+<main style="width:100%">
+ <div class="side"><div class="big" id="big" aria-live="polite">A1</div><p id="about"></p><ul class="rungs" id="rungs"></ul></div>
+ <section class="card" id="card"></section>
+</main></div>
+<div class="path" aria-hidden="true"><svg id="path" viewBox="0 0 1200 128" preserveAspectRatio="none"></svg></div>
+<script src="../common/lead.js"></script>
+<script>
+const L = ['A1', 'A2', 'B1', 'B2', 'C1'], TOTAL = 10;
+const ABOUT = ['Первые слова и простые фразы', 'Быт, покупки, рассказ о себе', 'Поездки и разговор без паники', 'Работа, споры, кино без субтитров', 'Тонкости, шутки и деловые письма'];
+const PLAN = [['С нуля до первых разговоров', 4], ['Уверенная база', 5], ['Говорим свободнее', 6], ['Английский для работы', 7], ['Разговорный клуб с носителем', 0]];
+// [level, skill, text ("_" is the gap), options (first is correct), short explanation]
+const BANK = [
+  [0, 'g', 'I _ from Russia.', ['am', 'is', 'are', 'be'], 'После I всегда am.'],
+  [0, 'g', 'She _ coffee every morning.', ['drinks', 'drink', 'drinking', 'is drink'], 'Привычка, he/she/it: глагол с -s.'],
+  [0, 'g', 'There _ two cats in the garden.', ['are', 'is', 'be', 'has'], 'Котов двое, значит there are.'],
+  [0, 'v', 'The opposite of “cheap” is _.', ['expensive', 'small', 'easy', 'free'], 'Cheap: дешёвый, expensive: дорогой.'],
+  [0, 'r', '– How old are you?', ['I’m 25.', 'I have 25.', 'I’ve 25 years.', 'My age 25.'], 'О возрасте говорят с to be.'],
+  [0, 'g', 'We live _ London.', ['in', 'on', 'at', 'to'], 'С городами и странами: in.'],
+  [1, 'g', 'Yesterday we _ to the cinema.', ['went', 'go', 'gone', 'have gone'], 'Yesterday требует Past Simple.'],
+  [1, 'g', 'This bag is _ than that one.', ['cheaper', 'more cheap', 'cheapest', 'the cheaper'], 'Короткое прилагательное получает -er.'],
+  [1, 'g', 'I haven’t finished _.', ['yet', 'already', 'still', 'ever'], 'В отрицании «ещё» в конце: yet.'],
+  [1, 'v', 'Could you _ me a favour?', ['do', 'make', 'give', 'take'], 'Устойчиво: do someone a favour.'],
+  [1, 'r', '– Would you like some tea?', ['Yes, please.', 'Yes, I like.', 'Yes, I would it.', 'No, I don’t like.'], 'На предложение отвечают Yes, please.'],
+  [1, 'g', 'You _ smoke here. It’s a hospital.', ['mustn’t', 'don’t have to', 'needn’t', 'couldn’t'], 'Mustn’t: нельзя. Don’t have to: не обязательно.'],
+  [2, 'g', 'If it rains tomorrow, we _ at home.', ['will stay', 'would stay', 'stayed', 'had stayed'], 'Реальное условие: If + Present, will.'],
+  [2, 'g', 'I’ve lived here _ 2015.', ['since', 'for', 'from', 'during'], 'Since: с момента, for: сколько времени.'],
+  [2, 'g', 'The letter _ yesterday.', ['was sent', 'sent', 'has sent', 'is sent'], 'Письмо отправили: пассив в прошлом.'],
+  [2, 'g', 'She’s looking forward to _ you.', ['meeting', 'meet', 'met', 'have met'], 'После look forward to идёт -ing.'],
+  [2, 'v', 'I ran out of milk, so I went to the shop. “Ran out” means:', ['I had no milk left', 'I spilled the milk', 'I ran with the milk', 'I sold the milk'], 'Run out of: закончиться.'],
+  [2, 'g', 'He used to _ football at school.', ['play', 'playing', 'played', 'plays'], 'Used to + начальная форма.'],
+  [3, 'g', 'If I _ about the traffic, I would have left earlier.', ['had known', 'knew', 'have known', 'would know'], 'Сожаление о прошлом: Third Conditional.'],
+  [3, 'g', 'She denied _ the window.', ['breaking', 'to break', 'break', 'broke'], 'После deny нужен -ing.'],
+  [3, 'g', 'Hardly _ sat down when the phone rang.', ['had I', 'I had', 'did I', 'have I'], 'Hardly в начале меняет порядок слов.'],
+  [3, 'g', 'You’d better _ a doctor.', ['see', 'to see', 'seeing', 'saw'], 'Had better + глагол без to.'],
+  [3, 'v', 'The meeting has been put off. It means:', ['It will happen later', 'It is cancelled for good', 'It moved to another room', 'It has just started'], 'Put off: отложить.'],
+  [3, 'g', 'By next June I _ here for ten years.', ['will have worked', 'will work', 'have worked', 'am working'], 'Итог к моменту в будущем: Future Perfect.'],
+  [4, 'g', '_ it not been for your help, I would have failed.', ['Had', 'If', 'Should', 'Were'], 'Инверсия вместо If it had not been.'],
+  [4, 'v', 'The report was riddled _ errors.', ['with', 'by', 'from', 'of'], 'Riddled with: кишит ошибками.'],
+  [4, 'v', 'He never admits he’s wrong. He’s rather _.', ['obstinate', 'lenient', 'candid', 'meek'], 'Obstinate: упрямый.'],
+  [4, 'g', 'I’d rather you _ anyone about this.', ['didn’t tell', 'don’t tell', 'won’t tell', 'not tell'], 'I’d rather you + прошедшее время.'],
+  [4, 'r', '“She took it with a pinch of salt” means:', ['She didn’t fully believe it', 'She was offended', 'She accepted it gladly', 'She made a joke of it'], 'Отнеслась скептически.'],
+  [4, 'g', 'Not until the lights went out _ how late it was.', ['did we realise', 'we realised', 'we did realise', 'had we realise'], 'Not until в начале: инверсия.'],
+].map((q, id) => ({ id, l: q[0], s: q[1], t: q[2], a: q[3], why: q[4] }));
+const SKILL = { g: 'Грамматика', v: 'Слова', r: 'Живая речь' };
+const $ = id => document.getElementById(id), clamp = v => Math.max(0, Math.min(4, Math.floor(v)));
+let T;
+
+function setLevel(l) {
+  document.body.dataset.l = l; $('big').textContent = L[l]; $('about').textContent = ABOUT[l];
+  $('rungs').innerHTML = L.map((n, i) => `<li class="${i <= l ? 'on' : ''}" style="--i:${i}">${n}</li>`).join('');
+}
+function drawPath() {
+  const X = i => 60 + i * (1080 / TOTAL), Y = l => 108 - l * 22;
+  let d = '', g = [0, 1, 2, 3, 4].map(l => `<path d="M0 ${Y(l)}H1200" stroke="#17161c" stroke-opacity=".16" vector-effect="non-scaling-stroke"/>`).join('');
+  T.log.forEach((q, i) => { d += (i ? `V${Y(q.l)}` : `M${X(0)} ${Y(q.l)}`) + `H${X(i + 1)}`; });
+  g += `<path d="${d}" fill="none" stroke="#17161c" stroke-width="5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
+  T.log.forEach((q, i) => { if (q.ok !== undefined) g += `<ellipse cx="${X(i + .5)}" cy="${Y(q.l)}" rx="9" ry="9" fill="${q.ok ? '#17161c' : '#fff'}" stroke="#17161c" stroke-width="4"/>`; });
+  $('path').innerHTML = g;
+}
+function intro() {
+  T = { theta: 1.5, log: [], used: new Set() };
+  setLevel(1); drawPath();
+  $('card').innerHTML = `<h1>Какой у вас английский на самом деле?</h1><p class="lead-in">Десять вопросов, около трёх минут. Ответите верно, следующий будет сложнее. Ошибётесь, станет проще. Так тест быстро находит вашу ступеньку.</p><div class="after"><p>Регистрация не нужна</p><button class="btn" id="go">Начать тест</button></div>`;
+  $('go').onclick = ask;
+}
+function ask() {
+  if (T.log.length === TOTAL) return finish();
+  const want = clamp(T.theta);
+  const pool = BANK.filter(q => !T.used.has(q.id)).sort((a, b) => Math.abs(a.l - want) - Math.abs(b.l - want) || Math.random() - .5);
+  const q = pool[0], opts = [...q.a].sort(() => Math.random() - .5), n = T.log.length + 1;
+  T.used.add(q.id); T.log.push({ l: q.l, s: q.s });
+  setLevel(q.l); drawPath();
+  $('card').innerHTML = `<div class="meta"><span>Вопрос ${n} из ${TOTAL}</span><span>${SKILL[q.s]}</span></div><h2 id="qt" tabindex="-1" style="outline:0">${q.t.replace('_', '<u aria-label="пропуск"></u>')}</h2>
+  <div class="ans${opts.some(o => o.length > 17) ? ' long' : ''}" id="ans">${opts.map((o, i) => `<button type="button" data-ok="${+(o === q.a[0])}"><kbd>${i + 1}</kbd>${o}</button>`).join('')}</div><div class="after" id="after" aria-live="polite"></div>`;
+  $('qt').focus({ preventScroll: true });
+  $('ans').onclick = e => { const b = e.target.closest('button'); if (b && !b.disabled) answer(b, q); };
+}
+function answer(b, q) {
+  const ok = b.dataset.ok === '1', cur = T.log.at(-1), step = Math.max(.35, 1.1 - T.log.length * .1);
+  cur.ok = ok;
+  T.theta = Math.max(0, Math.min(4.99, T.theta + (ok ? step : -step)));
+  document.querySelectorAll('#ans button').forEach(x => { x.disabled = true; if (x.dataset.ok === '1') x.classList.add('right'); });
+  if (!ok) b.classList.add('wrong');
+  drawPath();
+  $('after').innerHTML = `<p><b>${ok ? 'Верно' : 'Не совсем'}</b>${q.why}</p><button class="btn" id="next">${T.log.length === TOTAL ? 'Узнать уровень' : 'Дальше'}</button>`;
+  $('next').onclick = ask; $('next').focus({ preventScroll: true });
+}
+function finish() {
+  // The level counts only if more than half of its questions were answered correctly.
+  let l = clamp(T.theta);
+  for (; l > 0; l--) { const a = T.log.filter(q => q.l === l); if (a.length && a.filter(q => q.ok).length / a.length > .5) break; }
+  const [course, months] = PLAN[l], right = T.log.filter(q => q.ok).length;
+  setLevel(l);
+  const skills = Object.keys(SKILL).map(k => { const a = T.log.filter(q => q.s === k); return a.length ? [SKILL[k], a.filter(q => q.ok).length, a.length] : null; }).filter(Boolean);
+  $('card').innerHTML = `<div class="meta"><span>Готово</span><span>Верных ответов: ${right} из ${TOTAL}</span></div><h1>Ваш уровень ${L[l]}</h1>
+  <div class="res"><div><h3>Что получилось</h3>${skills.map(([n, a, b]) => `<div class="skill"><div><span>${n}</span><span>${a} из ${b}</span></div><i style="--p:${a / b * 100}%"></i></div>`).join('')}
+  <h3 style="margin-top:20px">Курс «${course}»</h3><p>${months ? `До ${L[l + 1]} примерно ${months} ${plural(months, 'месяц', 'месяца', 'месяцев')}, если заниматься два раза в неделю.` : 'Поддерживаем форму: живые темы, споры и редкие слова раз в неделю.'}</p><button class="again" id="again">Пройти ещё раз</button></div>
+  <div id="side"><h3>Бесплатный пробный урок</h3><form id="lead"><div data-field><label>Имя<input name="name" autocomplete="name"></label><span data-error></span></div><div data-field><label>Телефон<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__"></label><span data-error></span></div><div data-field><label class="agree"><input type="checkbox" name="agree" checked><span>Согласен на обработку персональных данных</span></label><span data-error></span></div><button class="btn" type="submit">Записаться на урок</button><span data-fail></span></form></div></div>`;
+  $('again').onclick = intro;
+  Lead.bind($('lead'), () => ({ level: L[l], right, total: TOTAL, course }), lead => { $('side').innerHTML = `<div class="done" role="status"><b>Вы записаны</b>Преподаватель уровня ${L[l]} позвонит на ${lead.phone} и предложит время.</div>`; });
+}
+document.addEventListener('keydown', e => { if (/^[1-4]$/.test(e.key) && e.target.tagName !== 'INPUT') document.querySelectorAll('#ans button:not(:disabled)')[e.key - 1]?.click(); });
+intro();
+</script>
+</body>
+</html>

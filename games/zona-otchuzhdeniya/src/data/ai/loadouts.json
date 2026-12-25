@@ -1,0 +1,2056 @@
+{
+  "comment": "Генераторы снаряжения ИИ. Каждый слот — список вариантов с весами w; *Chance — шанс наличия. ammo — варианты патронов для оружия (все магазины заряжаются одним выбранным). loot — таблица лута для карманов/рюкзака.",
+  "loadouts": {
+    "dummy_none": {
+      "fixed": {}
+    },
+    "dummy_class2": {
+      "fixed": {
+        "armor": "ar_soft2"
+      }
+    },
+    "dummy_class3": {
+      "fixed": {
+        "armor": "ar_strazh3",
+        "helmet": "hm_kiver3"
+      }
+    },
+    "dummy_class4": {
+      "fixed": {
+        "armor": "ar_korund4",
+        "helmet": "hm_sfera4"
+      }
+    },
+    "dummy_class5": {
+      "fixed": {
+        "armor": "ar_granit5",
+        "helmet": "hm_zabralo5"
+      }
+    },
+    "dummy_class6": {
+      "fixed": {
+        "armor": "ar_bastion6",
+        "helmet": "hm_zabralo5"
+      }
+    },
+    "wild": {
+      "primaryChance": 0.85,
+      "primary": [
+        {
+          "id": "w_pd12",
+          "w": 4,
+          "ammo": [
+            "a_12_buck",
+            "a_12_shot",
+            "a_12_slug"
+          ]
+        },
+        {
+          "id": "w_ak545",
+          "w": 3,
+          "ammo": [
+            "a_545_sp",
+            "a_545_ps",
+            "a_545_t"
+          ]
+        },
+        {
+          "id": "w_ko366",
+          "w": 2,
+          "ammo": [
+            "a_366_fmj",
+            "a_366_ep"
+          ]
+        },
+        {
+          "id": "w_vb54",
+          "w": 2,
+          "ammo": [
+            "a_54r_sp",
+            "a_54r_lps"
+          ]
+        },
+        {
+          "id": "w_pp9",
+          "w": 2,
+          "ammo": [
+            "a_9_ep",
+            "a_9_pso"
+          ]
+        },
+        {
+          "id": "w_ak762",
+          "w": 1,
+          "ammo": [
+            "a_762_hp",
+            "a_762_ps"
+          ]
+        }
+      ],
+      "holsterChance": 0.35,
+      "holster": [
+        {
+          "id": "w_pl14",
+          "w": 3,
+          "ammo": [
+            "a_9_ep",
+            "a_9_pso"
+          ]
+        },
+        {
+          "id": "w_p17",
+          "w": 1,
+          "ammo": [
+            "a_9_pso"
+          ]
+        }
+      ],
+      "melee": [
+        {
+          "id": "ml_knife",
+          "w": 3
+        },
+        {
+          "id": "ml_hatchet",
+          "w": 2
+        }
+      ],
+      "armorChance": 0.3,
+      "armor": [
+        {
+          "id": "ar_soft2",
+          "w": 4
+        },
+        {
+          "id": "ar_strazh3",
+          "w": 2
+        },
+        {
+          "id": "ar_modul4",
+          "w": 1
+        }
+      ],
+      "helmetChance": 0.25,
+      "helmet": [
+        {
+          "id": "hm_ssh68",
+          "w": 4
+        },
+        {
+          "id": "hm_kiver3",
+          "w": 1
+        }
+      ],
+      "rigChance": 0.75,
+      "rig": [
+        {
+          "id": "rig_chest",
+          "w": 4
+        },
+        {
+          "id": "rig_lisa",
+          "w": 2
+        },
+        {
+          "id": "arig_razved3",
+          "w": 1
+        }
+      ],
+      "backpackChance": 0.45,
+      "backpack": [
+        {
+          "id": "bp_torba",
+          "w": 4
+        },
+        {
+          "id": "bp_school",
+          "w": 3
+        },
+        {
+          "id": "bp_tourist",
+          "w": 1
+        }
+      ],
+      "headphonesChance": 0.05,
+      "headphones": [
+        {
+          "id": "hp_sluh",
+          "w": 1
+        }
+      ],
+      "spareMags": [
+        1,
+        2
+      ],
+      "spareAmmo": [
+        0,
+        20
+      ],
+      "meds": [
+        {
+          "id": "med_bandage",
+          "w": 4
+        },
+        {
+          "id": "med_ai3",
+          "w": 3
+        },
+        {
+          "id": "med_analgin",
+          "w": 2
+        },
+        {
+          "id": "med_tourniquet",
+          "w": 1
+        }
+      ],
+      "medsCount": [
+        0,
+        2
+      ],
+      "grenades": [
+        {
+          "id": "gr_rgn",
+          "w": 3
+        },
+        {
+          "id": "gr_f1",
+          "w": 1
+        }
+      ],
+      "grenadeChance": 0.15,
+      "loot": "ai_wild_pockets",
+      "lootCount": [
+        1,
+        4
+      ],
+      "durability": [
+        0.35,
+        0.8
+      ],
+      "money": [
+        0,
+        9000
+      ]
+    },
+    "raider": {
+      "primaryChance": 1,
+      "primary": [
+        {
+          "id": "w_ak545",
+          "w": 3,
+          "ammo": [
+            "a_545_ps",
+            "a_545_pp",
+            "a_545_t"
+          ],
+          "mods": {
+            "muzzle": [
+              "mz_comp_545",
+              "mz_supp_545"
+            ],
+            "scope": [
+              "sc_dot",
+              "sc_holo",
+              "sc_po4"
+            ],
+            "tactical": [
+              "tac_light",
+              "tac_laser"
+            ],
+            "grip": [
+              "gr_vert",
+              "gr_tac"
+            ],
+            "stock": [
+              "st_ak_tac"
+            ],
+            "handguard": [
+              "hg_ak_rail",
+              "hg_ak_tac"
+            ]
+          }
+        },
+        {
+          "id": "w_ak762",
+          "w": 3,
+          "ammo": [
+            "a_762_ps",
+            "a_762_bp",
+            "a_762_t"
+          ],
+          "mods": {
+            "muzzle": [
+              "mz_comp_762",
+              "mz_supp_762"
+            ],
+            "scope": [
+              "sc_dot",
+              "sc_holo"
+            ],
+            "tactical": [
+              "tac_light",
+              "tac_combo"
+            ],
+            "grip": [
+              "gr_angle"
+            ],
+            "stock": [
+              "st_ak_fold",
+              "st_ak_tac"
+            ]
+          }
+        },
+        {
+          "id": "w_sv556",
+          "w": 2,
+          "ammo": [
+            "a_556_fmj",
+            "a_556_ss",
+            "a_556_t"
+          ],
+          "mods": {
+            "muzzle": [
+              "mz_comp_556",
+              "mz_supp_556"
+            ],
+            "scope": [
+              "sc_holo",
+              "sc_po4"
+            ],
+            "tactical": [
+              "tac_combo",
+              "tac_laser"
+            ],
+            "grip": [
+              "gr_vert",
+              "gr_tac"
+            ],
+            "handguard": [
+              "hg_556_mlok"
+            ]
+          }
+        },
+        {
+          "id": "w_pp9",
+          "w": 1,
+          "ammo": [
+            "a_9_pso",
+            "a_9_ap"
+          ],
+          "mods": {
+            "muzzle": [
+              "mz_supp_9"
+            ],
+            "scope": [
+              "sc_dot"
+            ]
+          }
+        }
+      ],
+      "modChance": 0.55,
+      "holsterChance": 0.6,
+      "holster": [
+        {
+          "id": "w_p17",
+          "w": 2,
+          "ammo": [
+            "a_9_pso",
+            "a_9_ap"
+          ]
+        },
+        {
+          "id": "w_pl14",
+          "w": 1,
+          "ammo": [
+            "a_9_pso"
+          ]
+        }
+      ],
+      "melee": [
+        {
+          "id": "ml_bayonet",
+          "w": 2
+        },
+        {
+          "id": "ml_knife",
+          "w": 1
+        }
+      ],
+      "armorChance": 0.95,
+      "armor": [
+        {
+          "id": "ar_strazh3",
+          "w": 2
+        },
+        {
+          "id": "ar_korund4",
+          "w": 3
+        },
+        {
+          "id": "ar_modul4",
+          "w": 2
+        },
+        {
+          "id": "ar_granit5",
+          "w": 1
+        }
+      ],
+      "helmetChance": 0.85,
+      "helmet": [
+        {
+          "id": "hm_kiver3",
+          "w": 3
+        },
+        {
+          "id": "hm_sfera4",
+          "w": 2
+        }
+      ],
+      "rigChance": 1,
+      "rig": [
+        {
+          "id": "rig_beta",
+          "w": 3
+        },
+        {
+          "id": "rig_lisa",
+          "w": 2
+        },
+        {
+          "id": "rig_alpha",
+          "w": 1
+        }
+      ],
+      "backpackChance": 0.6,
+      "backpack": [
+        {
+          "id": "bp_tourist",
+          "w": 2
+        },
+        {
+          "id": "bp_assault",
+          "w": 2
+        }
+      ],
+      "headphonesChance": 0.5,
+      "headphones": [
+        {
+          "id": "hp_sluh",
+          "w": 3
+        },
+        {
+          "id": "hp_sluh_pro",
+          "w": 1
+        }
+      ],
+      "spareMags": [
+        2,
+        4
+      ],
+      "spareAmmo": [
+        20,
+        60
+      ],
+      "meds": [
+        {
+          "id": "med_salva",
+          "w": 3
+        },
+        {
+          "id": "med_bandage",
+          "w": 2
+        },
+        {
+          "id": "med_tourniquet",
+          "w": 2
+        },
+        {
+          "id": "med_splint",
+          "w": 1
+        },
+        {
+          "id": "med_morphine",
+          "w": 1
+        }
+      ],
+      "medsCount": [
+        1,
+        3
+      ],
+      "grenades": [
+        {
+          "id": "gr_f1",
+          "w": 2
+        },
+        {
+          "id": "gr_rgn",
+          "w": 2
+        },
+        {
+          "id": "gr_flash",
+          "w": 1
+        },
+        {
+          "id": "gr_smoke",
+          "w": 1
+        }
+      ],
+      "grenadeChance": 0.7,
+      "loot": "ai_raider_pockets",
+      "lootCount": [
+        1,
+        3
+      ],
+      "durability": [
+        0.65,
+        0.95
+      ],
+      "money": [
+        2000,
+        30000
+      ]
+    },
+    "guard": {
+      "primaryChance": 1,
+      "primary": [
+        {
+          "id": "w_ak762",
+          "w": 2,
+          "ammo": [
+            "a_762_ps",
+            "a_762_bp"
+          ],
+          "mods": {
+            "muzzle": [
+              "mz_comp_762"
+            ],
+            "scope": [
+              "sc_holo"
+            ],
+            "tactical": [
+              "tac_combo"
+            ],
+            "stock": [
+              "st_ak_tac"
+            ]
+          }
+        },
+        {
+          "id": "w_sv556",
+          "w": 1,
+          "ammo": [
+            "a_556_ss"
+          ],
+          "mods": {
+            "muzzle": [
+              "mz_comp_556"
+            ],
+            "scope": [
+              "sc_holo",
+              "sc_po4"
+            ],
+            "tactical": [
+              "tac_combo"
+            ]
+          }
+        },
+        {
+          "id": "w_pd12",
+          "w": 1,
+          "ammo": [
+            "a_12_flech",
+            "a_12_ap"
+          ],
+          "mods": {
+            "tactical": [
+              "tac_light"
+            ]
+          }
+        }
+      ],
+      "modChance": 0.8,
+      "holsterChance": 0.8,
+      "holster": [
+        {
+          "id": "w_p17",
+          "w": 1,
+          "ammo": [
+            "a_9_ap"
+          ]
+        }
+      ],
+      "melee": [
+        {
+          "id": "ml_bayonet",
+          "w": 1
+        }
+      ],
+      "armorChance": 1,
+      "armor": [
+        {
+          "id": "ar_granit5",
+          "w": 2
+        },
+        {
+          "id": "ar_korund4",
+          "w": 2
+        }
+      ],
+      "helmetChance": 1,
+      "helmet": [
+        {
+          "id": "hm_sfera4",
+          "w": 2
+        },
+        {
+          "id": "hm_kiver3",
+          "w": 1
+        }
+      ],
+      "rigChance": 1,
+      "rig": [
+        {
+          "id": "rig_alpha",
+          "w": 1
+        },
+        {
+          "id": "rig_beta",
+          "w": 1
+        }
+      ],
+      "backpackChance": 0.3,
+      "backpack": [
+        {
+          "id": "bp_assault",
+          "w": 1
+        }
+      ],
+      "headphonesChance": 0.8,
+      "headphones": [
+        {
+          "id": "hp_sluh",
+          "w": 1
+        }
+      ],
+      "spareMags": [
+        3,
+        4
+      ],
+      "spareAmmo": [
+        20,
+        40
+      ],
+      "meds": [
+        {
+          "id": "med_salva",
+          "w": 2
+        },
+        {
+          "id": "med_tourniquet",
+          "w": 1
+        },
+        {
+          "id": "med_splint",
+          "w": 1
+        }
+      ],
+      "medsCount": [
+        2,
+        3
+      ],
+      "grenades": [
+        {
+          "id": "gr_f1",
+          "w": 2
+        },
+        {
+          "id": "gr_flash",
+          "w": 1
+        }
+      ],
+      "grenadeChance": 0.8,
+      "loot": "ai_raider_pockets",
+      "lootCount": [
+        1,
+        2
+      ],
+      "durability": [
+        0.7,
+        0.95
+      ],
+      "money": [
+        5000,
+        20000
+      ]
+    },
+    "boss_brigadir": {
+      "fixed": {
+        "armor": "ar_bastion6",
+        "helmet": "hm_zabralo5",
+        "rig": "rig_alpha",
+        "headphones": "hp_sluh_pro",
+        "backpack": "bp_assault"
+      },
+      "primaryChance": 1,
+      "primary": [
+        {
+          "id": "w_sv556",
+          "w": 1,
+          "ammo": [
+            "a_556_ap",
+            "a_556_ss"
+          ],
+          "mods": {
+            "muzzle": [
+              "mz_supp_556"
+            ],
+            "scope": [
+              "sc_po4"
+            ],
+            "tactical": [
+              "tac_combo"
+            ],
+            "grip": [
+              "gr_tac"
+            ],
+            "handguard": [
+              "hg_556_mlok"
+            ],
+            "stock": [
+              "st_556_prs"
+            ]
+          }
+        }
+      ],
+      "modChance": 1,
+      "holsterChance": 1,
+      "holster": [
+        {
+          "id": "w_p17",
+          "w": 1,
+          "ammo": [
+            "a_9_ap"
+          ]
+        }
+      ],
+      "melee": [
+        {
+          "id": "ml_bayonet",
+          "w": 1
+        }
+      ],
+      "spareMags": [
+        4,
+        4
+      ],
+      "spareAmmo": [
+        30,
+        60
+      ],
+      "meds": [
+        {
+          "id": "med_medved",
+          "w": 1
+        },
+        {
+          "id": "stim_krov",
+          "w": 1
+        }
+      ],
+      "medsCount": [
+        2,
+        3
+      ],
+      "grenades": [
+        {
+          "id": "gr_f1",
+          "w": 1
+        }
+      ],
+      "grenadeChance": 1,
+      "loot": "boss_brigadir",
+      "lootCount": [
+        2,
+        3
+      ],
+      "durability": [
+        0.9,
+        1
+      ],
+      "money": [
+        30000,
+        80000
+      ]
+    },
+    "pmc": {
+      "primaryChance": 1,
+      "primary": [
+        {
+          "id": "w_sv556",
+          "w": 2,
+          "ammo": [
+            "a_556_fmj",
+            "a_556_ss"
+          ],
+          "mods": {
+            "muzzle": [
+              "mz_comp_556",
+              "mz_supp_556"
+            ],
+            "scope": [
+              "sc_holo",
+              "sc_po4"
+            ],
+            "tactical": [
+              "tac_combo",
+              "tac_laser"
+            ],
+            "grip": [
+              "gr_vert",
+              "gr_tac"
+            ],
+            "handguard": [
+              "hg_556_mlok"
+            ]
+          }
+        },
+        {
+          "id": "w_ak545",
+          "w": 2,
+          "ammo": [
+            "a_545_ps",
+            "a_545_pp"
+          ],
+          "mods": {
+            "muzzle": [
+              "mz_comp_545",
+              "mz_supp_545"
+            ],
+            "scope": [
+              "sc_dot",
+              "sc_holo"
+            ],
+            "tactical": [
+              "tac_light",
+              "tac_laser"
+            ],
+            "stock": [
+              "st_ak_tac"
+            ]
+          }
+        },
+        {
+          "id": "w_ak762",
+          "w": 2,
+          "ammo": [
+            "a_762_ps",
+            "a_762_bp"
+          ],
+          "mods": {
+            "muzzle": [
+              "mz_comp_762"
+            ],
+            "scope": [
+              "sc_holo"
+            ],
+            "tactical": [
+              "tac_combo"
+            ]
+          }
+        },
+        {
+          "id": "w_vb54",
+          "w": 1,
+          "ammo": [
+            "a_54r_lps"
+          ],
+          "mods": {
+            "scope": [
+              "sc_po4",
+              "sc_8x"
+            ]
+          }
+        },
+        {
+          "id": "w_pd12",
+          "w": 1,
+          "ammo": [
+            "a_12_slug",
+            "a_12_flech"
+          ],
+          "mods": {
+            "tactical": [
+              "tac_light"
+            ]
+          }
+        }
+      ],
+      "modChance": 0.6,
+      "holsterChance": 0.5,
+      "holster": [
+        {
+          "id": "w_p17",
+          "w": 1,
+          "ammo": [
+            "a_9_pso"
+          ]
+        },
+        {
+          "id": "w_pl14",
+          "w": 1,
+          "ammo": [
+            "a_9_pso"
+          ]
+        }
+      ],
+      "melee": [
+        {
+          "id": "ml_knife",
+          "w": 1
+        },
+        {
+          "id": "ml_bayonet",
+          "w": 1
+        }
+      ],
+      "armorChance": 0.9,
+      "armor": [
+        {
+          "id": "ar_strazh3",
+          "w": 2
+        },
+        {
+          "id": "ar_korund4",
+          "w": 3
+        },
+        {
+          "id": "ar_modul4",
+          "w": 2
+        },
+        {
+          "id": "ar_granit5",
+          "w": 1
+        }
+      ],
+      "helmetChance": 0.8,
+      "helmet": [
+        {
+          "id": "hm_kiver3",
+          "w": 3
+        },
+        {
+          "id": "hm_sfera4",
+          "w": 2
+        },
+        {
+          "id": "hm_ssh68",
+          "w": 1
+        }
+      ],
+      "rigChance": 1,
+      "rig": [
+        {
+          "id": "rig_lisa",
+          "w": 2
+        },
+        {
+          "id": "rig_beta",
+          "w": 2
+        },
+        {
+          "id": "rig_alpha",
+          "w": 1
+        }
+      ],
+      "backpackChance": 0.9,
+      "backpack": [
+        {
+          "id": "bp_tourist",
+          "w": 3
+        },
+        {
+          "id": "bp_assault",
+          "w": 2
+        },
+        {
+          "id": "bp_school",
+          "w": 1
+        }
+      ],
+      "headphonesChance": 0.6,
+      "headphones": [
+        {
+          "id": "hp_sluh",
+          "w": 2
+        },
+        {
+          "id": "hp_sluh_pro",
+          "w": 1
+        }
+      ],
+      "spareMags": [
+        2,
+        4
+      ],
+      "spareAmmo": [
+        20,
+        60
+      ],
+      "meds": [
+        {
+          "id": "med_salva",
+          "w": 3
+        },
+        {
+          "id": "med_bandage",
+          "w": 3
+        },
+        {
+          "id": "med_tourniquet",
+          "w": 2
+        },
+        {
+          "id": "med_splint",
+          "w": 1
+        },
+        {
+          "id": "med_analgin",
+          "w": 1
+        }
+      ],
+      "medsCount": [
+        2,
+        4
+      ],
+      "grenades": [
+        {
+          "id": "gr_f1",
+          "w": 2
+        },
+        {
+          "id": "gr_rgn",
+          "w": 2
+        },
+        {
+          "id": "gr_flash",
+          "w": 1
+        }
+      ],
+      "grenadeChance": 0.6,
+      "loot": "ai_raider_pockets",
+      "lootCount": [
+        2,
+        5
+      ],
+      "durability": [
+        0.6,
+        0.95
+      ],
+      "money": [
+        5000,
+        40000
+      ]
+    },
+    "boss_director": {
+      "fixed": {
+        "armor": "ar_bastion6",
+        "helmet": "hm_zabralo5",
+        "rig": "rig_alpha",
+        "headphones": "hp_sluh_pro",
+        "backpack": "bp_assault"
+      },
+      "primaryChance": 0,
+      "holsterChance": 1,
+      "holster": [
+        {
+          "id": "w_p17",
+          "w": 1,
+          "ammo": [
+            "a_9_ap"
+          ],
+          "mods": {
+            "tactical": [
+              "tac_laser"
+            ]
+          }
+        }
+      ],
+      "modChance": 1,
+      "melee": [
+        {
+          "id": "ml_bayonet",
+          "w": 1
+        }
+      ],
+      "spareMags": [
+        4,
+        5
+      ],
+      "spareAmmo": [
+        30,
+        50
+      ],
+      "meds": [
+        {
+          "id": "med_medved",
+          "w": 2
+        },
+        {
+          "id": "stim_krov",
+          "w": 1
+        },
+        {
+          "id": "med_tourniquet",
+          "w": 1
+        }
+      ],
+      "medsCount": [
+        3,
+        4
+      ],
+      "loot": "boss_director_extra",
+      "lootCount": [
+        1,
+        2
+      ],
+      "durability": [
+        0.9,
+        1
+      ],
+      "money": [
+        40000,
+        90000
+      ]
+    },
+    "boss_director_guard_a": {
+      "modChance": 0.9,
+      "holsterChance": 0.8,
+      "holster": [
+        {
+          "id": "w_p17",
+          "w": 1,
+          "ammo": [
+            "a_9_ap"
+          ]
+        }
+      ],
+      "melee": [
+        {
+          "id": "ml_bayonet",
+          "w": 1
+        }
+      ],
+      "armorChance": 1,
+      "helmetChance": 1,
+      "rigChance": 1,
+      "rig": [
+        {
+          "id": "rig_alpha",
+          "w": 1
+        },
+        {
+          "id": "rig_beta",
+          "w": 1
+        }
+      ],
+      "backpackChance": 0.4,
+      "backpack": [
+        {
+          "id": "bp_assault",
+          "w": 1
+        }
+      ],
+      "headphonesChance": 1,
+      "headphones": [
+        {
+          "id": "hp_sluh",
+          "w": 2
+        },
+        {
+          "id": "hp_sluh_pro",
+          "w": 1
+        }
+      ],
+      "spareMags": [
+        3,
+        4
+      ],
+      "spareAmmo": [
+        20,
+        40
+      ],
+      "meds": [
+        {
+          "id": "med_salva",
+          "w": 2
+        },
+        {
+          "id": "med_tourniquet",
+          "w": 1
+        },
+        {
+          "id": "med_splint",
+          "w": 1
+        }
+      ],
+      "medsCount": [
+        2,
+        3
+      ],
+      "grenades": [
+        {
+          "id": "gr_f1",
+          "w": 2
+        },
+        {
+          "id": "gr_flash",
+          "w": 1
+        }
+      ],
+      "grenadeChance": 1,
+      "loot": "ai_raider_pockets",
+      "lootCount": [
+        1,
+        2
+      ],
+      "durability": [
+        0.8,
+        1
+      ],
+      "money": [
+        10000,
+        30000
+      ],
+      "primaryChance": 1,
+      "primary": [
+        {
+          "id": "w_ak762",
+          "w": 2,
+          "ammo": [
+            "a_762_bp"
+          ],
+          "mods": {
+            "muzzle": [
+              "mz_comp_762"
+            ],
+            "scope": [
+              "sc_holo"
+            ],
+            "tactical": [
+              "tac_combo"
+            ],
+            "stock": [
+              "st_ak_tac"
+            ]
+          }
+        }
+      ],
+      "armor": [
+        {
+          "id": "ar_granit5",
+          "w": 1
+        }
+      ],
+      "helmet": [
+        {
+          "id": "hm_sfera4",
+          "w": 1
+        }
+      ]
+    },
+    "boss_director_guard_b": {
+      "modChance": 0.9,
+      "holsterChance": 0.8,
+      "holster": [
+        {
+          "id": "w_p17",
+          "w": 1,
+          "ammo": [
+            "a_9_ap"
+          ]
+        }
+      ],
+      "melee": [
+        {
+          "id": "ml_bayonet",
+          "w": 1
+        }
+      ],
+      "armorChance": 1,
+      "helmetChance": 1,
+      "rigChance": 1,
+      "rig": [
+        {
+          "id": "rig_alpha",
+          "w": 1
+        },
+        {
+          "id": "rig_beta",
+          "w": 1
+        }
+      ],
+      "backpackChance": 0.4,
+      "backpack": [
+        {
+          "id": "bp_assault",
+          "w": 1
+        }
+      ],
+      "headphonesChance": 1,
+      "headphones": [
+        {
+          "id": "hp_sluh",
+          "w": 2
+        },
+        {
+          "id": "hp_sluh_pro",
+          "w": 1
+        }
+      ],
+      "spareMags": [
+        3,
+        4
+      ],
+      "spareAmmo": [
+        20,
+        40
+      ],
+      "meds": [
+        {
+          "id": "med_salva",
+          "w": 2
+        },
+        {
+          "id": "med_tourniquet",
+          "w": 1
+        },
+        {
+          "id": "med_splint",
+          "w": 1
+        }
+      ],
+      "medsCount": [
+        2,
+        3
+      ],
+      "grenades": [
+        {
+          "id": "gr_f1",
+          "w": 2
+        },
+        {
+          "id": "gr_flash",
+          "w": 1
+        }
+      ],
+      "grenadeChance": 1,
+      "loot": "ai_raider_pockets",
+      "lootCount": [
+        1,
+        2
+      ],
+      "durability": [
+        0.8,
+        1
+      ],
+      "money": [
+        10000,
+        30000
+      ],
+      "primaryChance": 1,
+      "primary": [
+        {
+          "id": "w_sv556",
+          "w": 1,
+          "ammo": [
+            "a_556_ss"
+          ],
+          "mods": {
+            "muzzle": [
+              "mz_comp_556"
+            ],
+            "scope": [
+              "sc_holo",
+              "sc_po4"
+            ],
+            "tactical": [
+              "tac_combo"
+            ]
+          }
+        }
+      ],
+      "armor": [
+        {
+          "id": "ar_granit5",
+          "w": 1
+        },
+        {
+          "id": "ar_korund4",
+          "w": 1
+        }
+      ],
+      "helmet": [
+        {
+          "id": "hm_sfera4",
+          "w": 1
+        }
+      ]
+    },
+    "boss_director_guard_c": {
+      "modChance": 0.9,
+      "holsterChance": 0.8,
+      "holster": [
+        {
+          "id": "w_p17",
+          "w": 1,
+          "ammo": [
+            "a_9_ap"
+          ]
+        }
+      ],
+      "melee": [
+        {
+          "id": "ml_bayonet",
+          "w": 1
+        }
+      ],
+      "armorChance": 1,
+      "helmetChance": 1,
+      "rigChance": 1,
+      "rig": [
+        {
+          "id": "rig_alpha",
+          "w": 1
+        },
+        {
+          "id": "rig_beta",
+          "w": 1
+        }
+      ],
+      "backpackChance": 0.4,
+      "backpack": [
+        {
+          "id": "bp_assault",
+          "w": 1
+        }
+      ],
+      "headphonesChance": 1,
+      "headphones": [
+        {
+          "id": "hp_sluh",
+          "w": 2
+        },
+        {
+          "id": "hp_sluh_pro",
+          "w": 1
+        }
+      ],
+      "spareMags": [
+        3,
+        4
+      ],
+      "spareAmmo": [
+        20,
+        40
+      ],
+      "meds": [
+        {
+          "id": "med_salva",
+          "w": 2
+        },
+        {
+          "id": "med_tourniquet",
+          "w": 1
+        },
+        {
+          "id": "med_splint",
+          "w": 1
+        }
+      ],
+      "medsCount": [
+        2,
+        3
+      ],
+      "grenades": [
+        {
+          "id": "gr_f1",
+          "w": 2
+        },
+        {
+          "id": "gr_flash",
+          "w": 1
+        }
+      ],
+      "grenadeChance": 1,
+      "loot": "ai_raider_pockets",
+      "lootCount": [
+        1,
+        2
+      ],
+      "durability": [
+        0.8,
+        1
+      ],
+      "money": [
+        10000,
+        30000
+      ],
+      "primaryChance": 1,
+      "primary": [
+        {
+          "id": "w_pd12",
+          "w": 1,
+          "ammo": [
+            "a_12_flech"
+          ],
+          "mods": {
+            "tactical": [
+              "tac_light"
+            ]
+          }
+        }
+      ],
+      "armor": [
+        {
+          "id": "ar_korund4",
+          "w": 1
+        }
+      ],
+      "helmet": [
+        {
+          "id": "hm_kiver3",
+          "w": 1
+        },
+        {
+          "id": "hm_sfera4",
+          "w": 1
+        }
+      ]
+    },
+    "boss_ben": {
+      "fixed": {
+        "armor": "ar_granit5",
+        "helmet": "hm_zabralo5",
+        "rig": "rig_alpha",
+        "headphones": "hp_sluh_pro",
+        "backpack": "bp_torba"
+      },
+      "primaryChance": 1,
+      "primary": [
+        {
+          "id": "w_mp5",
+          "w": 1,
+          "ammo": [
+            "a_9_ap"
+          ],
+          "mods": {
+            "muzzle": [
+              "mz_supp_9"
+            ],
+            "scope": [
+              "sc_dot"
+            ],
+            "tactical": [
+              "tac_ir"
+            ],
+            "grip": [
+              "gr_tac"
+            ],
+            "stock": [
+              "st_mp5_a2"
+            ]
+          },
+          "mag": "mag_mp5_50",
+          "spareMagIds": [
+            "mag_mp5_50",
+            "mag_mp5_30",
+            "mag_mp5_30",
+            "mag_mp5_30"
+          ]
+        }
+      ],
+      "modChance": 1,
+      "holsterChance": 0,
+      "melee": [
+        {
+          "id": "ml_knife",
+          "w": 1
+        }
+      ],
+      "spareAmmo": [
+        30,
+        50
+      ],
+      "items": [
+        {
+          "id": "med_salva"
+        },
+        {
+          "id": "med_surgery"
+        },
+        {
+          "id": "stim_krov"
+        },
+        {
+          "id": "med_morphine"
+        },
+        {
+          "id": "med_tourniquet"
+        },
+        {
+          "id": "med_bandage"
+        },
+        {
+          "id": "gr_flash"
+        }
+      ],
+      "grenades": [
+        {
+          "id": "gr_f1",
+          "w": 2
+        },
+        {
+          "id": "gr_flash",
+          "w": 1
+        },
+        {
+          "id": "gr_rgn",
+          "w": 1
+        }
+      ],
+      "grenadeChance": 1,
+      "grenadesCount": [
+        1,
+        2
+      ],
+      "durability": [
+        0.9,
+        1
+      ],
+      "money": [
+        40000,
+        110000
+      ]
+    },
+    "ben_squad_g36_a": {
+      "headphonesChance": 1,
+      "headphones": [
+        {
+          "id": "hp_sluh",
+          "w": 1
+        }
+      ],
+      "modChance": 1,
+      "holsterChance": 0,
+      "melee": [
+        {
+          "id": "ml_knife",
+          "w": 1
+        }
+      ],
+      "meds": [
+        {
+          "id": "med_ai3",
+          "w": 1
+        },
+        {
+          "id": "med_bandage",
+          "w": 1
+        },
+        {
+          "id": "med_tourniquet",
+          "w": 1
+        },
+        {
+          "id": "med_salva",
+          "w": 1
+        }
+      ],
+      "medsCount": [
+        2,
+        3
+      ],
+      "grenadeChance": 1,
+      "durability": [
+        0.75,
+        1
+      ],
+      "money": [
+        8000,
+        30000
+      ],
+      "loot": "ai_raider_pockets",
+      "lootCount": [
+        0,
+        1
+      ],
+      "fixed": {
+        "armor": "ar_korund4",
+        "helmet": "hm_sfera4",
+        "rig": "rig_beta",
+        "face": "nvg_sova"
+      },
+      "primaryChance": 1,
+      "primary": [
+        {
+          "id": "w_g36",
+          "w": 1,
+          "ammo": [
+            "a_556_ss",
+            "a_556_fmj"
+          ],
+          "mods": {
+            "muzzle": [
+              "mz_comp_556"
+            ],
+            "scope": [
+              "sc_holo"
+            ],
+            "tactical": [
+              "tac_ir"
+            ],
+            "grip": [
+              "gr_vert"
+            ],
+            "stock": [
+              "st_g36_fold"
+            ]
+          },
+          "mag": "mag_g36_30",
+          "spareMagIds": [
+            "mag_g36_30",
+            "mag_g36_30",
+            "mag_g36_30"
+          ]
+        }
+      ],
+      "grenades": [
+        {
+          "id": "gr_f1",
+          "w": 1
+        },
+        {
+          "id": "gr_rgn",
+          "w": 1
+        },
+        {
+          "id": "gr_flash",
+          "w": 1.2
+        }
+      ],
+      "grenadesCount": [
+        2,
+        3
+      ],
+      "spareAmmo": [
+        30,
+        60
+      ]
+    },
+    "ben_squad_g36_b": {
+      "headphonesChance": 1,
+      "headphones": [
+        {
+          "id": "hp_sluh",
+          "w": 1
+        }
+      ],
+      "modChance": 1,
+      "holsterChance": 0,
+      "melee": [
+        {
+          "id": "ml_knife",
+          "w": 1
+        }
+      ],
+      "meds": [
+        {
+          "id": "med_ai3",
+          "w": 1
+        },
+        {
+          "id": "med_bandage",
+          "w": 1
+        },
+        {
+          "id": "med_tourniquet",
+          "w": 1
+        },
+        {
+          "id": "med_salva",
+          "w": 1
+        }
+      ],
+      "medsCount": [
+        2,
+        3
+      ],
+      "grenadeChance": 1,
+      "durability": [
+        0.75,
+        1
+      ],
+      "money": [
+        8000,
+        30000
+      ],
+      "loot": "ai_raider_pockets",
+      "lootCount": [
+        0,
+        1
+      ],
+      "fixed": {
+        "armor": "ar_korund4",
+        "helmet": "hm_sfera4",
+        "rig": "rig_beta",
+        "face": "nvg_sova"
+      },
+      "primaryChance": 1,
+      "primary": [
+        {
+          "id": "w_g36",
+          "w": 1,
+          "ammo": [
+            "a_556_fmj",
+            "a_556_ss"
+          ],
+          "mods": {
+            "muzzle": [
+              "mz_fh_556"
+            ],
+            "scope": [
+              "sc_dot"
+            ],
+            "tactical": [
+              "tac_ir"
+            ],
+            "grip": [
+              "gr_angle"
+            ],
+            "stock": [
+              "st_g36_fold"
+            ]
+          },
+          "mag": "mag_g36_100",
+          "spareMagIds": [
+            "mag_g36_100",
+            "mag_g36_30",
+            "mag_g36_30"
+          ]
+        }
+      ],
+      "grenades": [
+        {
+          "id": "gr_smoke",
+          "w": 1.2
+        },
+        {
+          "id": "gr_rgn",
+          "w": 1
+        },
+        {
+          "id": "gr_f1",
+          "w": 0.6
+        }
+      ],
+      "grenadesCount": [
+        2,
+        3
+      ],
+      "spareAmmo": [
+        30,
+        60
+      ]
+    },
+    "ben_squad_aa12": {
+      "headphonesChance": 1,
+      "headphones": [
+        {
+          "id": "hp_sluh",
+          "w": 1
+        }
+      ],
+      "modChance": 0.4,
+      "holsterChance": 0,
+      "melee": [
+        {
+          "id": "ml_knife",
+          "w": 1
+        }
+      ],
+      "meds": [
+        {
+          "id": "med_ai3",
+          "w": 1
+        },
+        {
+          "id": "med_bandage",
+          "w": 1
+        },
+        {
+          "id": "med_tourniquet",
+          "w": 1
+        },
+        {
+          "id": "med_salva",
+          "w": 1
+        }
+      ],
+      "medsCount": [
+        2,
+        3
+      ],
+      "grenadeChance": 1,
+      "durability": [
+        0.75,
+        1
+      ],
+      "money": [
+        8000,
+        30000
+      ],
+      "loot": "ai_raider_pockets",
+      "lootCount": [
+        0,
+        1
+      ],
+      "fixed": {
+        "rig": "arig_shturm4",
+        "helmet": "hm_sfera4",
+        "face": "nvg_sova"
+      },
+      "primaryChance": 1,
+      "primary": [
+        {
+          "id": "w_aa12",
+          "w": 1,
+          "ammo": [
+            "a_12_buck",
+            "a_12_shot"
+          ],
+          "mods": {
+            "tactical": [
+              "tac_light"
+            ]
+          },
+          "mag": "mag_aa12_20",
+          "spareMagIds": [
+            "mag_aa12_8",
+            "mag_aa12_8",
+            "mag_aa12_8"
+          ]
+        }
+      ],
+      "spareAmmo": [
+        10,
+        20
+      ],
+      "grenades": [
+        {
+          "id": "gr_flash",
+          "w": 1
+        }
+      ],
+      "grenadesCount": [
+        2,
+        2
+      ]
+    },
+    "ben_squad_pzf3": {
+      "headphonesChance": 1,
+      "headphones": [
+        {
+          "id": "hp_sluh",
+          "w": 1
+        }
+      ],
+      "modChance": 1,
+      "holsterChance": 1,
+      "melee": [
+        {
+          "id": "ml_knife",
+          "w": 1
+        }
+      ],
+      "meds": [
+        {
+          "id": "med_ai3",
+          "w": 1
+        },
+        {
+          "id": "med_bandage",
+          "w": 1
+        },
+        {
+          "id": "med_tourniquet",
+          "w": 1
+        },
+        {
+          "id": "med_salva",
+          "w": 1
+        }
+      ],
+      "medsCount": [
+        2,
+        3
+      ],
+      "grenadeChance": 1,
+      "durability": [
+        0.75,
+        1
+      ],
+      "money": [
+        8000,
+        30000
+      ],
+      "loot": "ai_raider_pockets",
+      "lootCount": [
+        0,
+        1
+      ],
+      "fixed": {
+        "armor": "ar_korund4",
+        "helmet": "hm_sfera4",
+        "rig": "rig_lisa",
+        "face": "nvg_sova",
+        "backpack": "bp_assault"
+      },
+      "primaryChance": 0,
+      "holster": [
+        {
+          "id": "w_c96",
+          "w": 1,
+          "ammo": [
+            "a_9_pso"
+          ]
+        }
+      ],
+      "spareAmmo": [
+        30,
+        50
+      ],
+      "secondaryChance": 1,
+      "secondary": [
+        {
+          "id": "w_pzf3",
+          "w": 1
+        }
+      ],
+      "grenades": [
+        {
+          "id": "gr_f1",
+          "w": 1
+        },
+        {
+          "id": "gr_smoke",
+          "w": 1
+        }
+      ],
+      "grenadesCount": [
+        1,
+        2
+      ]
+    }
+  }
+}

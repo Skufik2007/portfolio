@@ -1,0 +1,584 @@
+{
+  "comment": "Профили поведения ИИ. reaction — время реакции [мин, макс] сек (растёт с дистанцией), accuracy — множитель меткости (1 = как у игрока с прицелом), warmupShots — число «пристрелочных» выстрелов с повышенным разбросом, courage — склонность держать бой, fleeHp — доля HP, при которой отступает, useCover — шанс уходить в укрытие, flank — шанс обходить, suppress — шанс подавляющего огня, grenadeChance — шанс бросить гранату за цикл боя. nightCountMult — множитель численности фракции в ночном рейде.",
+  "profiles": {
+    "dummy": {
+      "static": true,
+      "hostileTo": [],
+      "visionRange": 0,
+      "fovDeg": 0,
+      "reaction": [
+        9,
+        9
+      ],
+      "accuracy": 0,
+      "warmupShots": 0,
+      "courage": 1,
+      "fleeHp": 0,
+      "useCover": 0,
+      "flank": 0,
+      "suppress": 0,
+      "grenadeChance": 0,
+      "heal": 0,
+      "loot": 0,
+      "hearingMult": 0,
+      "patrol": false,
+      "names": [
+        "Мишень"
+      ],
+      "group": [
+        1,
+        1
+      ],
+      "voice": {},
+      "nightCountMult": 1
+    },
+    "wild": {
+      "static": false,
+      "hostileTo": [
+        "player",
+        "raider",
+        "pmc"
+      ],
+      "visionRange": 24,
+      "fovDeg": 115,
+      "reaction": [
+        0.6,
+        1.3
+      ],
+      "accuracy": 0.5,
+      "warmupShots": 3,
+      "courage": 0.35,
+      "fleeHp": 0.4,
+      "useCover": 0.35,
+      "flank": 0.05,
+      "suppress": 0.2,
+      "grenadeChance": 0.04,
+      "heal": 0.35,
+      "loot": 0.6,
+      "hearingMult": 0.9,
+      "patrol": true,
+      "group": [
+        1,
+        3
+      ],
+      "damageMultCasual": 0.6,
+      "names": [
+        "Жека",
+        "Толян",
+        "Сиплый",
+        "Горбатый",
+        "Чиж",
+        "Лысый",
+        "Кислый",
+        "Борода",
+        "Хромой",
+        "Шуруп",
+        "Валет",
+        "Гвоздь",
+        "Сёма",
+        "Косой",
+        "Рыжий",
+        "Малой",
+        "Дед",
+        "Тихоня"
+      ],
+      "voice": {
+        "idle": [
+          "Скукота…",
+          "Курить охота.",
+          "Где этот хабар…",
+          "Тихо сегодня."
+        ],
+        "suspicious": [
+          "Эй, кто тут?",
+          "Слышал?",
+          "Показалось…",
+          "Кто шумит?"
+        ],
+        "alert": [
+          "Вон он!",
+          "Там кто-то есть!",
+          "Слышь, стоять!"
+        ],
+        "hurt": [
+          "Ааа, зацепило!",
+          "Сука!",
+          "Меня ранили!"
+        ],
+        "flee": [
+          "Валим отсюда!",
+          "Не стреляй!",
+          "Отходим!"
+        ],
+        "grenade": [
+          "Граната!"
+        ],
+        "reload": [
+          "Щас, перезаряжусь…"
+        ]
+      },
+      "nightCountMult": 0.6
+    },
+    "raider": {
+      "static": false,
+      "hostileTo": [
+        "player",
+        "wild",
+        "pmc"
+      ],
+      "visionRange": 30,
+      "fovDeg": 120,
+      "reaction": [
+        0.3,
+        0.8
+      ],
+      "accuracy": 0.8,
+      "warmupShots": 2,
+      "courage": 0.8,
+      "fleeHp": 0.25,
+      "useCover": 0.85,
+      "flank": 0.5,
+      "suppress": 0.55,
+      "grenadeChance": 0.2,
+      "heal": 0.85,
+      "loot": 0.3,
+      "hearingMult": 1.1,
+      "patrol": true,
+      "group": [
+        2,
+        3
+      ],
+      "damageMultCasual": 0.6,
+      "names": [
+        "«Вепрь»",
+        "«Гром»",
+        "«Сыч»",
+        "«Кобальт»",
+        "«Молот»",
+        "«Шторм»",
+        "«Клык»",
+        "«Ворон»",
+        "«Тайга»",
+        "«Кедр»",
+        "«Штык»",
+        "«Зверь»"
+      ],
+      "voice": {
+        "idle": [
+          "Сектор чист.",
+          "Держим периметр."
+        ],
+        "suspicious": [
+          "Проверяю.",
+          "Движение."
+        ],
+        "alert": [
+          "Контакт!",
+          "Противник!",
+          "Цель на двенадцать!"
+        ],
+        "hurt": [
+          "Трёхсотый!",
+          "Попал, сука!"
+        ],
+        "flee": [
+          "Отхожу!",
+          "Прикройте!"
+        ],
+        "grenade": [
+          "Граната!",
+          "Осколочная!"
+        ],
+        "reload": [
+          "Перезаряжаюсь!",
+          "Меняю магазин!"
+        ],
+        "flank": [
+          "Захожу с фланга.",
+          "Обхожу."
+        ]
+      },
+      "nightCountMult": 1.3
+    },
+    "boss": {
+      "static": false,
+      "hostileTo": [
+        "player",
+        "wild",
+        "pmc",
+        "raider"
+      ],
+      "visionRange": 32,
+      "fovDeg": 130,
+      "reaction": [
+        0.25,
+        0.6
+      ],
+      "accuracy": 0.9,
+      "warmupShots": 1,
+      "courage": 1,
+      "fleeHp": 0,
+      "useCover": 0.95,
+      "flank": 0,
+      "suppress": 0.7,
+      "grenadeChance": 0.3,
+      "heal": 1,
+      "loot": 0,
+      "hearingMult": 1.2,
+      "patrol": false,
+      "holdPosition": true,
+      "group": [
+        1,
+        1
+      ],
+      "guards": 3,
+      "guardProfile": "guard",
+      "damageMultCasual": 0.6,
+      "names": [
+        "Бригадир"
+      ],
+      "voice": {
+        "idle": [
+          "Работаем, работаем."
+        ],
+        "suspicious": [
+          "Проверить!"
+        ],
+        "alert": [
+          "Обойти его! Живо!",
+          "Держать позицию!"
+        ],
+        "hurt": [
+          "Ах ты ж…"
+        ],
+        "grenade": [
+          "Лови гостинец!"
+        ]
+      },
+      "nightCountMult": 1
+    },
+    "guard": {
+      "static": false,
+      "hostileTo": [
+        "player",
+        "wild",
+        "pmc",
+        "raider"
+      ],
+      "visionRange": 28,
+      "fovDeg": 120,
+      "reaction": [
+        0.35,
+        0.8
+      ],
+      "accuracy": 0.75,
+      "warmupShots": 2,
+      "courage": 0.9,
+      "fleeHp": 0.15,
+      "useCover": 0.8,
+      "flank": 0.7,
+      "suppress": 0.5,
+      "grenadeChance": 0.15,
+      "heal": 0.8,
+      "loot": 0,
+      "hearingMult": 1.1,
+      "patrol": true,
+      "group": [
+        1,
+        1
+      ],
+      "damageMultCasual": 0.6,
+      "names": [
+        "Охранник"
+      ],
+      "voice": {
+        "alert": [
+          "Есть контакт!",
+          "Вижу его!"
+        ],
+        "hurt": [
+          "Задело!"
+        ],
+        "flank": [
+          "Обхожу!"
+        ],
+        "reload": [
+          "Перезарядка!"
+        ]
+      },
+      "nightCountMult": 1
+    },
+    "pmc": {
+      "static": false,
+      "hostileTo": [
+        "player",
+        "wild",
+        "raider",
+        "boss",
+        "guard",
+        "pmc"
+      ],
+      "visionRange": 30,
+      "fovDeg": 120,
+      "reaction": [
+        0.3,
+        0.75
+      ],
+      "accuracy": 0.8,
+      "warmupShots": 2,
+      "courage": 0.75,
+      "fleeHp": 0.3,
+      "useCover": 0.8,
+      "flank": 0.45,
+      "suppress": 0.45,
+      "grenadeChance": 0.2,
+      "heal": 0.9,
+      "loot": 0.8,
+      "hearingMult": 1.15,
+      "patrol": true,
+      "group": [
+        1,
+        2
+      ],
+      "damageMultCasual": 0.6,
+      "roamer": true,
+      "leaveAtFraction": [
+        0.55,
+        0.85
+      ],
+      "names": [
+        "Наёмник «Лис»",
+        "Наёмник «Кардан»",
+        "Наёмник «Вега»",
+        "Наёмник «Шмель»",
+        "Наёмник «Грач»",
+        "Наёмник «Дизель»",
+        "Наёмник «Пума»",
+        "Наёмник «Сапсан»",
+        "Наёмник «Бур»",
+        "Наёмник «Кречет»"
+      ],
+      "voice": {
+        "alert": [
+          "Контакт!",
+          "Вижу цель."
+        ],
+        "hurt": [
+          "Задело…"
+        ],
+        "reload": [
+          "Перезарядка."
+        ],
+        "flank": [
+          "Обхожу."
+        ],
+        "grenade": [
+          "Граната!"
+        ]
+      },
+      "nightCountMult": 1
+    },
+    "director": {
+      "static": false,
+      "hostileTo": [
+        "player",
+        "wild",
+        "pmc",
+        "raider"
+      ],
+      "visionRange": 32,
+      "fovDeg": 130,
+      "reaction": [
+        0.3,
+        0.7
+      ],
+      "accuracy": 0.85,
+      "warmupShots": 1,
+      "courage": 1,
+      "fleeHp": 0,
+      "useCover": 0,
+      "flank": 0,
+      "suppress": 0.5,
+      "grenadeChance": 0,
+      "heal": 1,
+      "loot": 0,
+      "hearingMult": 1.2,
+      "patrol": true,
+      "group": [
+        1,
+        1
+      ],
+      "damageMultCasual": 0.6,
+      "nightCountMult": 1,
+      "names": [
+        "Директор"
+      ],
+      "voice": {}
+    },
+    "director_guard": {
+      "static": false,
+      "hostileTo": [
+        "player",
+        "wild",
+        "pmc",
+        "raider"
+      ],
+      "visionRange": 28,
+      "fovDeg": 120,
+      "reaction": [
+        0.3,
+        0.7
+      ],
+      "accuracy": 0.85,
+      "warmupShots": 2,
+      "courage": 1,
+      "fleeHp": 0,
+      "useCover": 0.8,
+      "flank": 0.6,
+      "suppress": 0.6,
+      "grenadeChance": 0.25,
+      "heal": 0.9,
+      "loot": 0,
+      "hearingMult": 1.1,
+      "patrol": true,
+      "group": [
+        1,
+        1
+      ],
+      "damageMultCasual": 0.6,
+      "names": [
+        "Охранник Директора"
+      ],
+      "voice": {},
+      "nightCountMult": 1
+    },
+    "ben": {
+      "static": false,
+      "hostileTo": [
+        "player",
+        "pmc"
+      ],
+      "visionRange": 30,
+      "fovDeg": 125,
+      "reaction": [
+        0.3,
+        0.65
+      ],
+      "accuracy": 0.95,
+      "warmupShots": 2,
+      "courage": 1,
+      "fleeHp": 0,
+      "useCover": 0.9,
+      "flank": 0,
+      "suppress": 0.35,
+      "grenadeChance": 0,
+      "heal": 1,
+      "loot": 0,
+      "hearingMult": 1.35,
+      "patrol": true,
+      "group": [
+        1,
+        1
+      ],
+      "damageMultCasual": 0.6,
+      "nightCountMult": 1,
+      "names": [
+        "Бен"
+      ],
+      "voice": {}
+    },
+    "ben_squad": {
+      "static": false,
+      "hostileTo": [
+        "player",
+        "pmc"
+      ],
+      "visionRange": 28,
+      "fovDeg": 120,
+      "reaction": [
+        0.35,
+        0.75
+      ],
+      "accuracy": 0.85,
+      "warmupShots": 2,
+      "courage": 1,
+      "fleeHp": 0,
+      "useCover": 0.85,
+      "flank": 0.4,
+      "suppress": 0.7,
+      "grenadeChance": 0,
+      "heal": 0.9,
+      "loot": 0,
+      "hearingMult": 1.2,
+      "patrol": true,
+      "group": [
+        1,
+        1
+      ],
+      "damageMultCasual": 0.6,
+      "nightCountMult": 1,
+      "names": [
+        "Штурмовик Бена"
+      ],
+      "voice": {}
+    }
+  },
+  "perception": {
+    "tickInterval": 0.12,
+    "hearingTickInterval": 0.05,
+    "forgetAfter": 25,
+    "searchTime": 30,
+    "suspiciousTime": 18,
+    "reactionDistanceMult": 0.012,
+    "lostSightToSearch": 6
+  },
+  "combat": {
+    "preferredRangeMeters": {
+      "pistol": 10,
+      "smg": 14,
+      "assault": 22,
+      "carbine": 22,
+      "shotgun": 8,
+      "sniper": 35,
+      "melee": 1.2
+    },
+    "burst": {
+      "single": [
+        1,
+        2
+      ],
+      "burst": [
+        1,
+        1
+      ],
+      "auto": [
+        2,
+        6
+      ]
+    },
+    "burstPause": [
+      0.25,
+      0.7
+    ],
+    "aimJitterDeg": 1.2,
+    "movingTargetMult": 1.6,
+    "selfMovingMult": 1.5,
+    "woundedMult": 1.4,
+    "distanceSpreadPerMeter": 0.02,
+    "coverSearchRadius": 9,
+    "coverRepositionTime": [
+      4,
+      9
+    ],
+    "healThreshold": 0.6,
+    "friendlyFireRadius": 0.6,
+    "maxEngageMeters": 60
+  },
+  "pathfinding": {
+    "maxExpansionsPerFrame": 6000,
+    "maxNodesPerSearch": 12000,
+    "repathInterval": 1.2,
+    "doorCost": 2.5,
+    "bushCost": 1.8
+  }
+}

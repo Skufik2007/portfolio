@@ -1,0 +1,48 @@
+{
+  "comment": "Источники звуков (CC0) → звуки игры. seg — фрагменты записи по времени ranges [[начало, конец], …] в секундах. src — путь внутри art/sounds, shots — какие выстрелы нарезать из длинной записи (по порядку, эхо не считается), dur — длина нарезки, с. gain — поправка громкости после нормализации, lowpass — постоянный фильтр (Гц). Сборка: node tools/sounds/build-sounds.mjs",
+  "sounds": {
+    "shot_pistol":  { "gain": 1.0, "cut": { "src": "oga_gunshot-sounds/sounds/cz.wav", "shots": [0, 1, 2, 3], "dur": 0.7 } },
+    "shot_rifle":   { "gain": 1.0, "cut": { "src": "oga_gunshot-sounds/sounds/sks.wav", "shots": [0, 1, 2, 3], "dur": 0.8 } },
+    "shot_heavy":   { "gain": 1.0, "seg": { "src": "oga_gunshot-sounds/sounds/mosin.wav", "ranges": [[0.41, 1.4], [3.54, 4.53], [5.96, 6.95], [8.82, 9.81]], "fadeOut": 0.35 } },
+    "shot_shotgun": { "gain": 1.0, "cut": { "src": "oga_gunshot-sounds/sounds/shotty.wav", "shots": [0], "dur": 0.68 } },
+    "shot_far":     { "gain": 0.9, "lowpass": 900, "cut": { "src": "oga_gunshot-sounds/sounds/sks.wav", "shots": [4, 5, 6], "dur": 0.9 } },
+
+    "step_grass":    { "gain": 0.8, "files": ["kenney_impact-sounds/Audio/footstep_grass_000.ogg", "kenney_impact-sounds/Audio/footstep_grass_001.ogg", "kenney_impact-sounds/Audio/footstep_grass_002.ogg", "kenney_impact-sounds/Audio/footstep_grass_003.ogg", "kenney_impact-sounds/Audio/footstep_grass_004.ogg"] },
+    "step_dirt":     { "gain": 0.8, "same": "step_grass" },
+    "step_gravel":   { "gain": 0.8, "files": ["kenney_impact-sounds/Audio/footstep_snow_000.ogg", "kenney_impact-sounds/Audio/footstep_snow_001.ogg", "kenney_impact-sounds/Audio/footstep_snow_002.ogg", "kenney_impact-sounds/Audio/footstep_snow_003.ogg", "kenney_impact-sounds/Audio/footstep_snow_004.ogg"] },
+    "step_sand":     { "gain": 0.6, "same": "step_gravel" },
+    "step_concrete": { "gain": 0.8, "files": ["kenney_impact-sounds/Audio/footstep_concrete_000.ogg", "kenney_impact-sounds/Audio/footstep_concrete_001.ogg", "kenney_impact-sounds/Audio/footstep_concrete_002.ogg", "kenney_impact-sounds/Audio/footstep_concrete_003.ogg", "kenney_impact-sounds/Audio/footstep_concrete_004.ogg"] },
+    "step_asphalt":  { "gain": 0.75, "same": "step_concrete" },
+    "step_tile":     { "gain": 0.85, "same": "step_concrete" },
+    "step_wood":     { "gain": 0.8, "files": ["kenney_impact-sounds/Audio/footstep_wood_000.ogg", "kenney_impact-sounds/Audio/footstep_wood_001.ogg", "kenney_impact-sounds/Audio/footstep_wood_002.ogg", "kenney_impact-sounds/Audio/footstep_wood_003.ogg", "kenney_impact-sounds/Audio/footstep_wood_004.ogg"] },
+    "step_linoleum": { "gain": 0.8, "files": ["kenney_impact-sounds/Audio/footstep_carpet_000.ogg", "kenney_impact-sounds/Audio/footstep_carpet_001.ogg", "kenney_impact-sounds/Audio/footstep_carpet_002.ogg", "kenney_impact-sounds/Audio/footstep_carpet_003.ogg", "kenney_impact-sounds/Audio/footstep_carpet_004.ogg"] },
+    "step_metal":    { "gain": 0.55, "files": ["kenney_impact-sounds/Audio/impactPlate_light_000.ogg", "kenney_impact-sounds/Audio/impactPlate_light_001.ogg", "kenney_impact-sounds/Audio/impactPlate_light_002.ogg", "kenney_impact-sounds/Audio/impactPlate_light_003.ogg", "kenney_impact-sounds/Audio/impactPlate_light_004.ogg"] },
+
+    "impact_concrete": { "gain": 0.8, "files": ["kenney_impact-sounds/Audio/impactMining_000.ogg", "kenney_impact-sounds/Audio/impactMining_001.ogg", "kenney_impact-sounds/Audio/impactMining_002.ogg", "kenney_impact-sounds/Audio/impactMining_003.ogg", "kenney_impact-sounds/Audio/impactMining_004.ogg"] },
+    "impact_metal":    { "gain": 0.8, "files": ["kenney_impact-sounds/Audio/impactMetal_light_000.ogg", "kenney_impact-sounds/Audio/impactMetal_light_001.ogg", "kenney_impact-sounds/Audio/impactMetal_light_002.ogg", "kenney_impact-sounds/Audio/impactMetal_light_003.ogg", "kenney_impact-sounds/Audio/impactMetal_light_004.ogg"] },
+    "impact_wood":     { "gain": 0.8, "files": ["kenney_impact-sounds/Audio/impactWood_light_000.ogg", "kenney_impact-sounds/Audio/impactWood_light_001.ogg", "kenney_impact-sounds/Audio/impactWood_light_002.ogg", "kenney_impact-sounds/Audio/impactWood_light_003.ogg", "kenney_impact-sounds/Audio/impactWood_light_004.ogg"] },
+    "impact_glass":    { "gain": 0.8, "files": ["kenney_impact-sounds/Audio/impactGlass_light_000.ogg", "kenney_impact-sounds/Audio/impactGlass_light_001.ogg", "kenney_impact-sounds/Audio/impactGlass_light_002.ogg", "kenney_impact-sounds/Audio/impactGlass_light_003.ogg", "kenney_impact-sounds/Audio/impactGlass_light_004.ogg"] },
+    "impact_dirt":     { "gain": 0.8, "files": ["kenney_impact-sounds/Audio/impactSoft_medium_000.ogg", "kenney_impact-sounds/Audio/impactSoft_medium_001.ogg", "kenney_impact-sounds/Audio/impactSoft_medium_002.ogg", "kenney_impact-sounds/Audio/impactSoft_medium_003.ogg", "kenney_impact-sounds/Audio/impactSoft_medium_004.ogg"] },
+    "impact_flesh":    { "gain": 0.9, "files": ["kenney_impact-sounds/Audio/impactPunch_medium_000.ogg", "kenney_impact-sounds/Audio/impactPunch_medium_001.ogg", "kenney_impact-sounds/Audio/impactPunch_medium_002.ogg", "kenney_impact-sounds/Audio/impactPunch_medium_003.ogg", "kenney_impact-sounds/Audio/impactPunch_medium_004.ogg"] },
+    "hit_me":          { "gain": 1.0, "files": ["kenney_impact-sounds/Audio/impactPunch_heavy_000.ogg", "kenney_impact-sounds/Audio/impactPunch_heavy_001.ogg", "kenney_impact-sounds/Audio/impactPunch_heavy_002.ogg", "kenney_impact-sounds/Audio/impactPunch_heavy_003.ogg", "kenney_impact-sounds/Audio/impactPunch_heavy_004.ogg"] },
+    "grenade_bounce":  { "gain": 0.8, "files": ["kenney_impact-sounds/Audio/impactTin_medium_000.ogg", "kenney_impact-sounds/Audio/impactTin_medium_001.ogg", "kenney_impact-sounds/Audio/impactTin_medium_002.ogg", "kenney_impact-sounds/Audio/impactTin_medium_003.ogg", "kenney_impact-sounds/Audio/impactTin_medium_004.ogg"] },
+    "mag_drop":        { "gain": 0.7, "files": ["kenney_impact-sounds/Audio/impactPlate_medium_000.ogg", "kenney_impact-sounds/Audio/impactPlate_medium_001.ogg", "kenney_impact-sounds/Audio/impactPlate_medium_002.ogg"] },
+
+    "mag_out":     { "gain": 0.8, "seg": { "src": "cc0/assaultriflereload1.wav", "ranges": [[0.22, 0.7]] } },
+    "mag_in":      { "gain": 0.9, "seg": { "src": "cc0/assaultriflereload1.wav", "ranges": [[0.98, 1.56]] } },
+    "bolt":        { "gain": 0.95, "seg": { "src": "cc0/equipment_clicks3.wav", "ranges": [[0.82, 1.75], [2.74, 3.5], [3.68, 4.5]] } },
+    "pump":        { "gain": 0.95, "files": ["cc0/shotguncock.wav", "cc0/shotgunsounds/ShotgunSounds/Rack.mp3"] },
+    "round_in":    { "gain": 0.8, "seg": { "src": "cc0/equipment_clicks3.wav", "ranges": [[2.16, 2.4], [5.68, 5.82], [9.58, 9.74]] } },
+    "dryfire":     { "gain": 0.7, "files": ["kenney_rpg-audio/Audio/metalClick.ogg"] },
+    "door":        { "gain": 0.9, "files": ["kenney_rpg-audio/Audio/doorOpen_1.ogg", "kenney_rpg-audio/Audio/doorOpen_2.ogg", "kenney_rpg-audio/Audio/doorClose_1.ogg", "kenney_rpg-audio/Audio/doorClose_2.ogg", "kenney_rpg-audio/Audio/doorClose_4.ogg"] },
+    "door_unlock": { "gain": 0.9, "files": ["cc0_100sfx/key_open_01.ogg", "cc0_100sfx/key_open_02.ogg"] },
+    "search":      { "gain": 0.8, "files": ["kenney_rpg-audio/Audio/cloth1.ogg", "kenney_rpg-audio/Audio/cloth2.ogg", "kenney_rpg-audio/Audio/cloth3.ogg", "kenney_rpg-audio/Audio/cloth4.ogg"] },
+    "meds":        { "gain": 0.8, "files": ["kenney_rpg-audio/Audio/clothBelt.ogg", "kenney_rpg-audio/Audio/clothBelt2.ogg"] },
+    "pickup":      { "gain": 0.8, "files": ["kenney_rpg-audio/Audio/handleSmallLeather.ogg", "kenney_rpg-audio/Audio/handleSmallLeather2.ogg"] },
+    "melee":       { "gain": 0.9, "files": ["kenney_rpg-audio/Audio/knifeSlice.ogg", "kenney_rpg-audio/Audio/knifeSlice2.ogg"] },
+    "switch":      { "gain": 0.8, "files": ["cc0_100sfx/switch_01.ogg", "cc0_100sfx/switch_02.ogg"] },
+
+    "explosion":   { "gain": 1.0, "files": ["kenney_sci-fi-sounds/Audio/lowFrequency_explosion_000.ogg", "kenney_sci-fi-sounds/Audio/lowFrequency_explosion_001.ogg", "cc0_100sfx/explosion.ogg"] },
+    "flashbang":   { "gain": 1.0, "files": ["kenney_sci-fi-sounds/Audio/explosionCrunch_000.ogg", "kenney_sci-fi-sounds/Audio/explosionCrunch_002.ogg", "kenney_sci-fi-sounds/Audio/explosionCrunch_004.ogg"] }
+  }
+}

@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 845cd65bab736704bb2479a14562c78d, type: 3}
+  m_Name: Weapon_Revolver_Poloz
+  m_EditorClassIdentifier: SnowTD.Runtime::SnowTD.Combat.WeaponDefinition
+  displayName: "\u0420\u0435\u0432\u043E\u043B\u044C\u0432\u0435\u0440 \xAB\u041F\u043E\u043B\u043E\u0437\xBB"
+  icon: {fileID: 0}
+  heldSprite: {fileID: 21300000, guid: 686ec1edebcfeaf4ca34888fbb510a82, type: 3}
+  stats:
+    caliber: 1
+    fireModes: 1
+    burstCount: 3
+    roundsPerMinute: 160
+    magazineSize: 6
+    pelletsPerShot: 1
+    tacticalReloadSeconds: 1.8
+    fastReloadSeconds: 1.2
+    singleRoundReload: 1
+    perRoundSeconds: 0.45
+    baseSpread: 1.6
+    moveSpreadAdd: 3
+    sprintSpreadAdd: 9
+    aimSpreadMultiplier: 0.45
+    crouchSpreadMultiplier: 0.75
+    bloomPerShot: 3
+    bloomMax: 8
+    bloomRecoveryPerSecond: 10
+    pelletSpread: 0
+    recoilKick: 3.5
+    recoilRecoveryPerSecond: 12
+    cameraShake: 0.16
+    muzzleVelocity: 65
+    range: 28
+    damageMultiplier: 1
+    noiseRadius: 26
+  motion:
+    kickBack: 0.07
+    kickDegrees: 14
+    flashSize: 0.95
+    flashLength: 1.1
+    flashWidth: 1.1
+    casing: 0
+    casingDelay: 0
+    reloadDrop: 2
+    shot: 3
+    reload: 7
+    muzzle: {x: 0.2135, y: 0.03585636}
+    ejectPort: {x: 0.05425, y: 0.063}

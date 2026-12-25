@@ -1,0 +1,87 @@
+<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet"><style>*{margin:0;padding:0;box-sizing:border-box}
+body{width:1500px;height:1000px;overflow:hidden;font-family:Manrope,sans-serif}
+.slide{position:relative;width:1500px;height:1000px;overflow:hidden;color:#e9edf3;
+ background:radial-gradient(900px 600px at 85% 10%,color-mix(in srgb,var(--a) 35%,transparent),transparent 70%),radial-gradient(700px 500px at 0% 100%,color-mix(in srgb,var(--a) 18%,transparent),transparent 70%),#10131a}
+.slide:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:26px 26px}
+.head{position:absolute;left:60px;top:58px;width:640px}
+.tag{display:inline-block;background:var(--a);color:#fff;font-weight:700;font-size:15px;padding:8px 16px;border-radius:30px}
+h1{font-size:54px;line-height:1.05;font-weight:800;letter-spacing:-1.5px;margin:22px 0 16px}
+.head p{font-size:18px;line-height:1.5;color:#aab3c2}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);border-radius:10px;padding:7px 13px;font-size:14px;font-weight:600}
+.win{position:absolute;background:#1b1f29;border:1px solid #2c3240;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.bar{height:38px;background:#232835;display:flex;align-items:center;gap:7px;padding:0 14px;border-bottom:1px solid #2c3240}
+.bar i{width:12px;height:12px;border-radius:50%;background:#ff5f57}
+.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
+.bar span{margin-left:12px;font-size:13px;color:#8d96a8;font-weight:600}
+.x1{right:50px;top:60px;width:720px;height:520px;background:#fff}
+.c1{left:50px;top:500px;width:800px;height:450px;z-index:2}
+.x1 .bar,.wide .bar{background:#1e6e43;border-color:#1e6e43}
+.x1 .bar span,.wide .bar span{color:#e5f3ea}
+.code{display:flex;font-family:"JetBrains Mono",monospace;font-size:14.5px;line-height:1.62;padding:16px 0}
+.code pre{white-space:pre;color:#d6dbe5}
+.code .ln{color:#4c5468;text-align:right;padding:0 18px 0 16px;user-select:none}
+.kw{color:#c792ea;font-style:normal}.st{color:#c3e88d;font-style:normal}.cm{color:#6a7590}.nu{color:#f78c6c;font-style:normal}.fn{color:#82aaff;font-style:normal}
+.xl{background:#fff;color:#1d2430;font-size:13.5px;height:calc(100% - 38px);position:relative;overflow:hidden}
+.xl table{border-collapse:collapse;table-layout:fixed}
+.xl td,.xl th{border:1px solid #dde1e6;padding:6px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:30px}
+.xl .cl td,.xl .cl th{background:#f2f4f6;color:#6b7380;font-weight:600;text-align:center;font-size:12px;height:24px}
+.xl .rn{width:40px;background:#f2f4f6;color:#6b7380;text-align:center;font-size:12px}
+.xl tr.h td:not(.rn){color:#fff;font-weight:700}
+.xl tr:nth-child(odd):not(.h):not(.cl) td:not(.rn){background:#f8fafc}
+.xf{position:absolute;left:0;right:0;bottom:0;height:34px;background:#f2f4f6;border-top:1px solid #dde1e6;display:flex;justify-content:space-between;align-items:center;padding:0 14px;font-size:12.5px;color:#6b7380}
+.tabs{display:flex;gap:4px}
+.tabs span{padding:6px 14px}
+.tabs span.on{background:#fff;color:#1e6e43;font-weight:700;border-bottom:2px solid #1e6e43}
+.full .lbl{position:absolute;left:60px;top:44px;font-size:24px;font-weight:700;max-width:1380px}
+.full .lbl:before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--a);margin-right:14px;vertical-align:2px}
+.full>.win{left:60px;right:60px;top:110px;bottom:50px}
+.two{position:absolute;left:60px;right:60px;top:110px;bottom:50px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.two>.win{position:relative}
+.term{font-family:"JetBrains Mono",monospace;font-size:14.5px;line-height:1.7;color:#cfd6e2;padding:18px 20px;white-space:pre;background:#0e1117;height:calc(100% - 38px)}
+.term .pr{color:#5fb3ff;font-weight:600}.term .ok{color:#7ee787;font-weight:600}
+.json{font-family:"JetBrains Mono",monospace;font-size:13.5px;line-height:1.6;color:#c3e88d;padding:18px 20px;white-space:pre-wrap;word-break:break-all}
+.chart{display:block;width:100%;height:calc(100% - 38px);object-fit:contain;background:#fff}
+</style></head><body><div class="slide" style="--a:#14a3a1">
+<div class="head"><div class="tag">Справочники → Excel, CSV, JSON</div><h1>Парсер справочника<br>в три формата</h1><p>Собирает справочные данные, чистит числа, считает новые показатели и сохраняет в Excel, CSV и JSON сразу</p><div class="chips"><span>очистка данных</span><span>расчётные поля</span><span>Excel + диаграмма</span><span>250 записей за 2,4 сек</span></div></div>
+<div class="stage"><div class="win c1"><div class="bar"><i></i><i></i><i></i><span>countries_parser.py</span></div><div class="code"><pre class="ln">30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50</pre><pre><i class="kw">def</i> <i class="fn">to_num</i>(text):
+    text = text.<i class="fn">strip</i>().<i class="fn">replace</i>(<i class="st">&quot;,&quot;</i>, <i class="st">&quot;&quot;</i>)
+    <i class="kw">try</i>:
+        <i class="kw">return</i> <i class="kw">float</i>(text)
+    <i class="kw">except</i> ValueError:
+        <i class="kw">return</i> <i class="nu">0.0</i>
+
+
+<i class="kw">def</i> <i class="fn">parse</i>():
+    r = requests.<i class="fn">get</i>(URL, headers={<i class="st">&quot;User-Agent&quot;</i>: <i class="st">&quot;Mozilla/5.0 CountriesParser/1.0&quot;</i>}, timeout=<i class="nu">30</i>)
+    r.<i class="fn">raise_for_status</i>()
+    doc = html.<i class="fn">fromstring</i>(r.text)
+    rows = []
+    <i class="kw">for</i> c <i class="kw">in</i> doc.<i class="fn">xpath</i>(<i class="st">&quot;//div[contains(@class, &#x27;country&#x27;) and .//h3]&quot;</i>):
+        get = <i class="kw">lambda</i> x: c.<i class="fn">xpath</i>(<i class="st">f&quot;string(.//*[contains(@class, &#x27;{x}&#x27;)])&quot;</i>).<i class="fn">strip</i>()  <i class="cm"># noqa: E731</i>
+        name = <i class="st">&quot; &quot;</i>.<i class="fn">join</i>(c.<i class="fn">xpath</i>(<i class="st">&quot;string(.//h3)&quot;</i>).<i class="fn">split</i>())
+        pop = <i class="kw">int</i>(<i class="fn">to_num</i>(<i class="fn">get</i>(<i class="st">&quot;country-population&quot;</i>)))
+        area = <i class="fn">to_num</i>(<i class="fn">get</i>(<i class="st">&quot;country-area&quot;</i>))
+        density = <i class="kw">round</i>(pop / area, <i class="nu">2</i> <i class="kw">if</i> pop &lt; <i class="nu">10</i> * area <i class="kw">else</i> <i class="nu">1</i>) <i class="kw">if</i> area <i class="kw">else</i> <i class="nu">0</i>
+        rows.<i class="fn">append</i>([name, <i class="fn">get</i>(<i class="st">&quot;country-capital&quot;</i>) <i class="kw">or</i> <i class="st">&quot;-&quot;</i>, pop, area, density])
+    <i class="kw">return</i> <i class="kw">sorted</i>(rows, key=<i class="kw">lambda</i> r: r[<i class="nu">0</i>])</pre></div></div><div class="win x1"><div class="bar"><i></i><i></i><i></i><span>countries.xlsx — Excel</span></div><div class="xl"><table><tr class="cl"><td class="rn"></td><th style="width:190px">A</th><th style="width:140px">B</th><th style="width:120px">C</th><th style="width:120px">D</th><th style="width:100px">E</th></tr><tr class="h"><td class='rn'>1</td><td style=background:#0E7C7B>Страна</td><td style=background:#0E7C7B>Столица</td><td style=background:#0E7C7B>Население</td><td style=background:#0E7C7B>Площадь, км²</td><td style=background:#0E7C7B>Плотность, чел/км²</td></tr><tr><td class='rn'>2</td><td>Afghanistan</td><td>Kabul</td><td>29 121 286</td><td>647 500</td><td>45</td></tr><tr><td class='rn'>3</td><td>Bangladesh</td><td>Dhaka</td><td>156 118 464</td><td>144 000</td><td>1084.2</td></tr><tr><td class='rn'>4</td><td>Bulgaria</td><td>Sofia</td><td>7 148 785</td><td>110 910</td><td>64.5</td></tr><tr><td class='rn'>5</td><td>Costa Rica</td><td>San José</td><td>4 516 220</td><td>51 100</td><td>88.4</td></tr><tr><td class='rn'>6</td><td>Estonia</td><td>Tallinn</td><td>1 291 170</td><td>45 226</td><td>28.5</td></tr><tr><td class='rn'>7</td><td>Greenland</td><td>Nuuk</td><td>56 375</td><td>2 166 086</td><td>0.03</td></tr><tr><td class='rn'>8</td><td>Iran</td><td>Tehran</td><td>76 923 300</td><td>1 648 000</td><td>46.7</td></tr><tr><td class='rn'>9</td><td>Laos</td><td>Vientiane</td><td>6 368 162</td><td>236 800</td><td>26.9</td></tr><tr><td class='rn'>10</td><td>Marshall Islands</td><td>Majuro</td><td>65 859</td><td>181</td><td>363.3</td></tr><tr><td class='rn'>11</td><td>Nepal</td><td>Kathmandu</td><td>28 951 852</td><td>140 800</td><td>205.6</td></tr><tr><td class='rn'>12</td><td>Papua New Guinea</td><td>Port Moresby</td><td>6 064 515</td><td>462 840</td><td>13.1</td></tr><tr><td class='rn'>13</td><td>Saint Lucia</td><td>Castries</td><td>160 922</td><td>616</td><td>261.2</td></tr><tr><td class='rn'>14</td><td>South Africa</td><td>Pretoria</td><td>49 000 000</td><td>1 219 912</td><td>40.2</td></tr><tr><td class='rn'>15</td><td>Thailand</td><td>Bangkok</td><td>67 089 500</td><td>514 000</td><td>130.5</td></tr></table><div class="xf"><div class="tabs"><span class="on">Страны</span><span class="">Топ-15 по населению</span><span class="">Сводка</span></div><span>250 строк</span></div></div></div></div></div></body></html>

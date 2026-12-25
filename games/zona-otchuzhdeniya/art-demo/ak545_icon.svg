@@ -1,0 +1,242 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 256" width="640" height="256">
+  <!-- АК-545 «Сокол» — иконка инвентаря, вид сбоку. Свет сверху-слева. 640×256 = 5×2 клетки (×128). -->
+  <defs>
+    <!-- Металл (фосфатированная сталь) -->
+    <linearGradient id="mt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5d625e"/>
+      <stop offset="0.18" stop-color="#3d413e"/>
+      <stop offset="0.6" stop-color="#272a28"/>
+      <stop offset="1" stop-color="#151716"/>
+    </linearGradient>
+    <linearGradient id="mtRound" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a2d2b"/>
+      <stop offset="0.22" stop-color="#7a807b"/>
+      <stop offset="0.4" stop-color="#3f4340"/>
+      <stop offset="0.85" stop-color="#1a1c1b"/>
+      <stop offset="1" stop-color="#0e0f0e"/>
+    </linearGradient>
+    <linearGradient id="mtDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3c403d"/>
+      <stop offset="1" stop-color="#111211"/>
+    </linearGradient>
+    <!-- Дерево (ламинат АК-74: тёплый красно-коричневый) -->
+    <linearGradient id="wd" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c47a42"/>
+      <stop offset="0.25" stop-color="#9c5627"/>
+      <stop offset="0.75" stop-color="#7a3f1c"/>
+      <stop offset="1" stop-color="#4f2810"/>
+    </linearGradient>
+    <linearGradient id="wdStock" x1="0" y1="0" x2="0.15" y2="1">
+      <stop offset="0" stop-color="#c47a42"/>
+      <stop offset="0.2" stop-color="#a05a2a"/>
+      <stop offset="0.7" stop-color="#7a3f1c"/>
+      <stop offset="1" stop-color="#4a250f"/>
+    </linearGradient>
+    <!-- Бакелит магазина и рукояти (сливовый) -->
+    <linearGradient id="bk" x1="0" y1="0" x2="1" y2="0.2">
+      <stop offset="0" stop-color="#6e3a2e"/>
+      <stop offset="0.45" stop-color="#53291f"/>
+      <stop offset="1" stop-color="#2f1611"/>
+    </linearGradient>
+    <linearGradient id="bkGrip" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6a382c"/>
+      <stop offset="0.5" stop-color="#4a2419"/>
+      <stop offset="1" stop-color="#2a130e"/>
+    </linearGradient>
+    <linearGradient id="hl" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <!-- Волокна дерева: растянутый по горизонтали шум, умножается на заливку -->
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.006 0.22" numOctaves="3" seed="7" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.18  0 0 0 0 0.08  0 0 0 0 0.03  0 0 0 3.6 -1.45" result="g"/>
+      <feComposite in="g" in2="SourceGraphic" operator="in" result="gi"/>
+      <feBlend in="gi" in2="SourceGraphic" mode="multiply"/>
+    </filter>
+    <!-- Лёгкая зернистость фосфатного покрытия -->
+    <filter id="park" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.045 0" result="g"/>
+      <feComposite in="g" in2="SourceGraphic" operator="in" result="gi"/>
+      <feBlend in="gi" in2="SourceGraphic" mode="screen"/>
+    </filter>
+    <filter id="shadow" x="-5%" y="-10%" width="110%" height="125%">
+      <feDropShadow dx="1.5" dy="3" stdDeviation="2.2" flood-color="#000" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#shadow)" stroke-linejoin="round">
+
+    <!-- ================= МАГАЗИН (за коробкой) ================= -->
+    <g>
+      <path d="M279,118 L319,118 Q334,178 395,236 L362,252 Q300,192 279,118 Z" fill="url(#bk)" stroke="#120806" stroke-width="1.6"/>
+      <!-- центральное ребро по изгибу -->
+      <path d="M299,124 Q314,184 377,243" fill="none" stroke="#8a4c3c" stroke-width="2" stroke-opacity="0.55"/>
+      <path d="M301,124 Q316,184 379,242" fill="none" stroke="#1c0b08" stroke-width="1.2" stroke-opacity="0.6"/>
+      <!-- поперечные рёбра жёсткости внизу -->
+      <path d="M338,200 L361,188" stroke="#8a4c3c" stroke-width="2.2" stroke-opacity="0.55"/>
+      <path d="M347,212 L371,199" stroke="#8a4c3c" stroke-width="2.2" stroke-opacity="0.55"/>
+      <path d="M339,202 L362,190 M348,214 L372,201" stroke="#1c0b08" stroke-width="1" stroke-opacity="0.6"/>
+      <!-- верхняя металлическая губа и задний зуб -->
+      <path d="M279,118 L319,118 L321,128 L282,128 Z" fill="url(#mtDark)" stroke="#0b0b0b" stroke-width="1"/>
+      <path d="M279,124 L273,124 L273,132 L283,132 Z" fill="#2a2c2b" stroke="#0b0b0b" stroke-width="1"/>
+      <!-- затыльник (крышка) -->
+      <path d="M358,246 L391,230 L396,237 L363,254 Z" fill="#3a1d16" stroke="#120806" stroke-width="1.2"/><path d="M359,247 L391,231" stroke="#a0604c" stroke-opacity="0.5" stroke-width="1"/>
+      <!-- блик по переднему краю -->
+      <path d="M314,128 Q328,182 386,236" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="2.4"/>
+    </g>
+
+    <!-- ================= ПРИКЛАД ================= -->
+    <g>
+      <path d="M176,86 L24,96 Q16,97 16,105 L16,168 Q16,176 24,176 L176,121 Z" fill="url(#wdStock)" filter="url(#grain)"/>
+      <path d="M176,86 L24,96 Q16,97 16,105 L16,168 Q16,176 24,176 L176,121 Z" fill="none" stroke="#1e0e05" stroke-width="1.6"/>
+      <!-- облегчающая выемка сбоку -->
+      <path d="M48,116 L150,104 Q158,104 158,110 L157,112 Q156,117 148,118 L50,136 Q42,137 42,130 L42,124 Q42,117 48,116 Z" fill="#5a2d12" fill-opacity="0.75"/>
+      <path d="M50,135 L148,117" stroke="#d48a52" stroke-opacity="0.5" stroke-width="1.4"/>
+      <path d="M48,117 L150,105" stroke="#2a1306" stroke-opacity="0.7" stroke-width="1.4"/>
+      <!-- блик по гребню -->
+      <path d="M170,88 L28,98" stroke="#ffd2a0" stroke-opacity="0.35" stroke-width="2"/>
+      <!-- затыльник -->
+      <path d="M10,94 Q10,92 13,92 L19,92 L19,180 L13,180 Q10,180 10,177 Z" fill="url(#mtDark)" stroke="#0b0b0b" stroke-width="1.2"/>
+      <circle cx="14.5" cy="104" r="1.6" fill="#777"/>
+      <circle cx="14.5" cy="168" r="1.6" fill="#777"/>
+      <!-- хвостовик коробки с винтом -->
+      <path d="M164,88 L178,87 L178,120 L164,125 Z" fill="url(#mt)" stroke="#0b0b0b" stroke-width="1"/>
+      <circle cx="170" cy="105" r="2.2" fill="#8a8f8b" stroke="#111" stroke-width="0.8"/>
+    </g>
+
+    <!-- ================= ПИСТОЛЕТНАЯ РУКОЯТЬ ================= -->
+    <g>
+      <path d="M226,119 L253,119 Q257,125 251,140 L236,198 Q234,206 225,206 L207,204 Q200,202 202,195 L219,140 Q221,128 226,119 Z" fill="url(#bkGrip)" stroke="#120806" stroke-width="1.6"/>
+      <path d="M222,146 L208,196 M229,146 L215,199 M236,146 L222,200 M243,146 L229,200" stroke="#1a0905" stroke-opacity="0.55" stroke-width="1.6"/>
+      <path d="M223,146 L209,196 M230,146 L216,199 M237,146 L223,200 M244,146 L230,200" stroke="#9a5a48" stroke-opacity="0.35" stroke-width="0.8" transform="translate(1.2,0)"/>
+      <path d="M223,125 L208,190" stroke="#fff" stroke-opacity="0.15" stroke-width="2"/>
+    </g>
+
+    <!-- ================= СПУСКОВАЯ СКОБА И КРЮЧОК ================= -->
+    <path d="M253,121 L254,136 Q256,144 266,144 L278,143 Q284,142 284,134 L284,121" fill="none" stroke="#0b0b0b" stroke-width="5"/>
+    <path d="M253,121 L254,136 Q256,144 266,144 L278,143 Q284,142 284,134 L284,121" fill="none" stroke="#3b3f3c" stroke-width="2.6"/>
+    <path d="M266,121 Q269,130 264,137" fill="none" stroke="#2a2c2b" stroke-width="3.2" stroke-linecap="round"/>
+
+    <!-- ================= СТВОЛ (за цевьём) ================= -->
+    <rect x="360" y="91" width="212" height="10" fill="url(#mtRound)" stroke="#0b0b0b" stroke-width="1.2"/>
+    <!-- шомпол -->
+    <rect x="486" y="103" width="72" height="3.4" rx="1.2" fill="url(#mtRound)" stroke="#0b0b0b" stroke-width="0.8"/>
+
+    <!-- ================= ГАЗОВАЯ ТРУБКА + ВЕРХНЕЕ ЦЕВЬЁ ================= -->
+    <g>
+      <rect x="470" y="80" width="32" height="12" fill="url(#mtRound)" stroke="#0b0b0b" stroke-width="1.2"/>
+      <circle cx="481" cy="86" r="1.6" fill="#0b0b0b"/><circle cx="490" cy="86" r="1.6" fill="#0b0b0b"/>
+      <path d="M378,82 Q380,77 386,77 L470,77 Q476,77 477,82 L477,92 L378,92 Z" fill="url(#wd)" filter="url(#grain)"/>
+      <path d="M378,82 Q380,77 386,77 L470,77 Q476,77 477,82 L477,92 L378,92 Z" fill="none" stroke="#1e0e05" stroke-width="1.4"/>
+      <path d="M384,79.5 L470,79.5" stroke="#ffd2a0" stroke-opacity="0.4" stroke-width="1.6"/>
+    </g>
+
+    <!-- ================= НИЖНЕЕ ЦЕВЬЁ ================= -->
+    <g>
+      <path d="M374,93 L484,93 L484,117 Q448,126 410,125 Q388,124 374,121 Z" fill="url(#wd)" filter="url(#grain)"/>
+      <path d="M374,93 L484,93 L484,117 Q448,126 410,125 Q388,124 374,121 Z" fill="none" stroke="#1e0e05" stroke-width="1.5"/>
+      <!-- продольная выемка под пальцы -->
+      <path d="M392,106 L470,106 Q474,106 474,109 Q474,112 470,112 L392,112 Q388,112 388,109 Q388,106 392,106 Z" fill="#5a2d12" fill-opacity="0.7"/>
+      <path d="M392,112 L470,112" stroke="#e09a62" stroke-opacity="0.45" stroke-width="1.2"/>
+      <path d="M380,96 L480,96" stroke="#ffd2a0" stroke-opacity="0.35" stroke-width="1.6"/>
+      <!-- задний и передний хомуты -->
+      <rect x="366" y="90" width="11" height="33" rx="1.5" fill="url(#mt)" stroke="#0b0b0b" stroke-width="1.2"/>
+      <path d="M369,95 L369,118" stroke="#fff" stroke-opacity="0.15" stroke-width="1.2"/>
+      <rect x="482" y="91" width="9" height="28" rx="1.5" fill="url(#mt)" stroke="#0b0b0b" stroke-width="1.2"/>
+    </g>
+
+    <!-- ================= СТВОЛЬНАЯ КОРОБКА ================= -->
+    <g>
+      <path d="M176,84 L356,84 L356,121 L176,121 Z" fill="url(#mt)" filter="url(#park)"/>
+      <path d="M176,84 L356,84 L356,121 L176,121 Z" fill="none" stroke="#0b0b0b" stroke-width="1.6"/>
+      <!-- нижний отбортованный край -->
+      <path d="M178,116 L354,116" stroke="#0b0b0b" stroke-opacity="0.55" stroke-width="1"/>
+      <path d="M178,117.5 L354,117.5" stroke="#fff" stroke-opacity="0.08" stroke-width="1"/>
+      <!-- окно выброса -->
+      <path d="M250,86 L312,86 L312,96 L250,96 Z" fill="#0d0e0d"/>
+      <path d="M250,96 L312,96" stroke="#fff" stroke-opacity="0.12" stroke-width="1"/>
+      <!-- затворная рама в окне -->
+      <rect x="252" y="86" width="58" height="5" fill="#3a3e3b"/>
+      <!-- заклёпки -->
+      <g fill="#6f7470" stroke="#0b0b0b" stroke-width="0.8">
+        <circle cx="186" cy="110" r="2.1"/>
+        <circle cx="262" cy="110" r="2.1"/>
+        <circle cx="300" cy="110" r="2.1"/>
+        <circle cx="336" cy="104" r="2.1"/>
+        <circle cx="346" cy="112" r="2.1"/>
+        <circle cx="336" cy="114" r="2.1"/>
+      </g>
+      <!-- переводчик огня: длинный штампованный рычаг -->
+      <path d="M196,88 L298,91 Q302,91 302,94 L302,96 L200,95 Q194,95 194,92 Q194,88 196,88 Z" fill="url(#mtRound)" stroke="#0b0b0b" stroke-width="1"/>
+      <path d="M290,96 L302,96 L304,108 Q304,110 302,110 L294,110 Z" fill="#2c2f2d" stroke="#0b0b0b" stroke-width="1"/>
+      <!-- рукоять затворной рамы -->
+      <path d="M312,87 L330,87 L330,93 L312,93 Z" fill="#2c2f2d" stroke="#0b0b0b" stroke-width="1"/>
+      <ellipse cx="333" cy="90" rx="6.5" ry="6" fill="url(#mtRound)" stroke="#0b0b0b" stroke-width="1.2"/>
+      <ellipse cx="331.5" cy="88" rx="2.2" ry="1.4" fill="#fff" fill-opacity="0.35"/>
+      <!-- защёлка магазина -->
+      <path d="M268,121 L274,121 L274,134 Q274,136 272,136 L270,136 Q268,136 268,134 Z" fill="#2c2f2d" stroke="#0b0b0b" stroke-width="1"/>
+    </g>
+
+    <!-- ================= КРЫШКА СТВОЛЬНОЙ КОРОБКИ ================= -->
+    <g>
+      <path d="M180,85 L180,77 Q181,71 188,71 L338,71 L346,85 Z" fill="url(#mtRound)" filter="url(#park)"/>
+      <path d="M180,85 L180,77 Q181,71 188,71 L338,71 L346,85 Z" fill="none" stroke="#0b0b0b" stroke-width="1.5"/>
+      <!-- поперечные рёбра жёсткости -->
+      <g stroke-width="1.6">
+        <path d="M196,72 L196,84 M206,72 L206,84 M216,72 L216,84 M226,72 L226,84" stroke="#0e0f0e" stroke-opacity="0.65"/>
+        <path d="M198,72 L198,84 M208,72 L208,84 M218,72 L218,84 M228,72 L228,84" stroke="#9aa09b" stroke-opacity="0.35"/>
+      </g>
+      <!-- кнопка-фиксатор сзади -->
+      <rect x="174" y="74" width="7" height="8" rx="2" fill="#3a3d3b" stroke="#0b0b0b" stroke-width="1"/>
+      <path d="M190,73.5 L336,73.5" stroke="#fff" stroke-opacity="0.32" stroke-width="1.4"/>
+    </g>
+
+    <!-- ================= КОЛОДКА ПРИЦЕЛА + ЦЕЛИК ================= -->
+    <g>
+      <path d="M340,71 L372,71 Q378,71 378,77 L378,92 L356,92 L356,84 L346,84 Z" fill="url(#mt)" stroke="#0b0b0b" stroke-width="1.4"/>
+      <!-- планка целика -->
+      <path d="M342,70 L372,66 L374,69 L344,72 Z" fill="#2f3230" stroke="#0b0b0b" stroke-width="1"/>
+      <rect x="356" y="63" width="6" height="6" fill="#262827" stroke="#0b0b0b" stroke-width="0.8"/>
+      <!-- шкала -->
+      <path d="M350,70 l0,-1.5 M354,69.5 l0,-1.5 M358,69 l0,-1.5 M366,68 l0,-1.5" stroke="#c8c8b8" stroke-opacity="0.5" stroke-width="0.6"/>
+      <path d="M344,74 L376,74" stroke="#fff" stroke-opacity="0.18" stroke-width="1.2"/>
+    </g>
+
+    <!-- ================= ГАЗОВАЯ КАМЕРА ================= -->
+    <g>
+      <path d="M500,78 L512,78 Q520,78 520,86 L520,108 L496,108 L496,98 L490,92 Q492,86 500,78 Z" fill="url(#mt)" filter="url(#park)"/>
+      <path d="M500,78 L512,78 Q520,78 520,86 L520,108 L496,108 L496,98 L490,92 Q492,86 500,78 Z" fill="none" stroke="#0b0b0b" stroke-width="1.4"/>
+      <path d="M501,80.5 L514,80.5" stroke="#fff" stroke-opacity="0.3" stroke-width="1.4"/>
+      <rect x="496" y="101" width="24" height="7" fill="#1b1d1c" stroke="#0b0b0b" stroke-width="0.8"/>
+    </g>
+
+    <!-- ================= ОСНОВАНИЕ МУШКИ ================= -->
+    <g>
+      <path d="M540,108 L568,108 L568,92 L565,68 L560,68 L558,84 L550,84 L548,68 L543,68 L540,92 Z" fill="url(#mt)" stroke="#0b0b0b" stroke-width="1.3"/>
+      <!-- мушка -->
+      <rect x="552.5" y="73" width="3" height="12" fill="#222423" stroke="#0b0b0b" stroke-width="0.6"/>
+      <path d="M544,70 L541.5,92 M561,70 L563,84" stroke="#fff" stroke-opacity="0.22" stroke-width="1.1"/>
+      <!-- упор штыка -->
+      <path d="M542,108 L566,108 L564,114 L544,114 Z" fill="#232524" stroke="#0b0b0b" stroke-width="1"/>
+    </g>
+
+    <!-- ================= ДУЛЬНЫЙ ТОРМОЗ-КОМПЕНСАТОР ================= -->
+    <g>
+      <path d="M568,88 L626,88 Q630,88 630,92 L630,101 Q630,105 626,105 L568,105 Z" fill="url(#mtRound)" filter="url(#park)"/>
+      <path d="M568,88 L626,88 Q630,88 630,92 L630,101 Q630,105 626,105 L568,105 Z" fill="none" stroke="#0b0b0b" stroke-width="1.4"/>
+      <!-- большая расширительная камера -->
+      <path d="M584,91 L606,91 Q608,91 608,93 L608,100 Q608,102 606,102 L584,102 Q582,102 582,100 L582,93 Q582,91 584,91 Z" fill="#090a09"/>
+      <path d="M584,102 L606,102" stroke="#fff" stroke-opacity="0.15" stroke-width="0.8"/>
+      <!-- задние щели -->
+      <rect x="572" y="91" width="3" height="11" rx="1" fill="#090a09"/>
+      <rect x="577" y="91" width="3" height="11" rx="1" fill="#090a09"/>
+      <!-- передний срез -->
+      <path d="M614,88 L620,88 L616,96 L612,96 Z" fill="#090a09"/>
+      <path d="M628,89.5 L628,103.5" stroke="#fff" stroke-opacity="0.2" stroke-width="1"/>
+      <!-- стопорная защёлка -->
+      <rect x="562" y="100" width="7" height="4" fill="#2a2c2b" stroke="#0b0b0b" stroke-width="0.6"/>
+    </g>
+  </g>
+</svg>

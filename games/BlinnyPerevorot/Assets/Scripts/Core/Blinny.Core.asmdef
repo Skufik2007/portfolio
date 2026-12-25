@@ -1,0 +1,5 @@
+{
+    "name": "Blinny.Core",
+    "rootNamespace": "Blinny.Core",
+    "noEngineReferences": true
+}

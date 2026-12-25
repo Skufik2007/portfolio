@@ -1,0 +1,6 @@
+{
+    "name": "Blinny.Editor",
+    "rootNamespace": "Blinny.EditorTools",
+    "references": ["Blinny.Game"],
+    "includePlatforms": ["Editor"]
+}

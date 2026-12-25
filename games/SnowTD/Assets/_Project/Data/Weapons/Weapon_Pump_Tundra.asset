@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 845cd65bab736704bb2479a14562c78d, type: 3}
+  m_Name: Weapon_Pump_Tundra
+  m_EditorClassIdentifier: SnowTD.Runtime::SnowTD.Combat.WeaponDefinition
+  displayName: "\u041F\u043E\u043C\u043F\u043E\u0432\u044B\u0439 \u0434\u0440\u043E\u0431\u043E\u0432\u0438\u043A
+    \xAB\u0422\u0443\u043D\u0434\u0440\u0430\xBB"
+  icon: {fileID: 0}
+  heldSprite: {fileID: 21300000, guid: 7df6c02591a4975408b50c80443be57b, type: 3}
+  stats:
+    caliber: 2
+    fireModes: 1
+    burstCount: 3
+    roundsPerMinute: 70
+    magazineSize: 6
+    pelletsPerShot: 8
+    tacticalReloadSeconds: 1.8
+    fastReloadSeconds: 1.2
+    singleRoundReload: 1
+    perRoundSeconds: 0.5
+    baseSpread: 1.5
+    moveSpreadAdd: 2
+    sprintSpreadAdd: 9
+    aimSpreadMultiplier: 0.45
+    crouchSpreadMultiplier: 0.75
+    bloomPerShot: 2
+    bloomMax: 8
+    bloomRecoveryPerSecond: 10
+    pelletSpread: 7
+    recoilKick: 5
+    recoilRecoveryPerSecond: 12
+    cameraShake: 0.22
+    muzzleVelocity: 45
+    range: 13
+    damageMultiplier: 1
+    noiseRadius: 30
+  motion:
+    kickBack: 0.09
+    kickDegrees: 15
+    flashSize: 1.3
+    flashLength: 0.95
+    flashWidth: 1.6
+    casing: 2
+    casingDelay: 0.28
+    reloadDrop: 0
+    shot: 6
+    reload: 9
+    muzzle: {x: 0.63, y: 0.044207305}
+    ejectPort: {x: 0.1625, y: 0.07}

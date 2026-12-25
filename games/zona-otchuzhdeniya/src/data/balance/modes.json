@@ -1,0 +1,31 @@
+{
+  "comment": "Режимы игры. casual — «Обычный» (основной, id сохранён для старых сохранений), hardcore — «Хардкор» (с бонусами; будущие рейтинги — только здесь, ranked). aiDamageMult — урон ИИ по игроку; aiCountMult — численность ИИ; raidMinutes — длительность рейда (null — по карте); missShots — сколько первых выстрелов каждого врага по игроку гарантированно уходят мимо [мин, макс]; headSurvive — попадание в голову при целой голове не убивает (остаётся 1 HP и контузия contusionSec); aiLeanHeadWeight — вес головы, когда ИИ попадает в выглядывающего игрока (у игрока по ИИ — lean.head из combat.json); xpMult / moneyMult — множители опыта (рейд и задания) и денег (продажа торговцам и денежные награды заданий).",
+  "modes": {
+    "casual": {
+      "name": "Обычный",
+      "aiDamageMult": 0.6,
+      "aiCountMult": 0.75,
+      "raidMinutes": 60,
+      "missShots": [2, 3],
+      "headSurvive": true,
+      "contusionSec": 5,
+      "aiLeanHeadWeight": 15,
+      "xpMult": 1,
+      "moneyMult": 1,
+      "ranked": false
+    },
+    "hardcore": {
+      "name": "Хардкор",
+      "aiDamageMult": 1,
+      "aiCountMult": 1,
+      "raidMinutes": null,
+      "missShots": [1, 1],
+      "headSurvive": false,
+      "contusionSec": 0,
+      "aiLeanHeadWeight": 25,
+      "xpMult": 1.5,
+      "moneyMult": 1.3,
+      "ranked": true
+    }
+  }
+}

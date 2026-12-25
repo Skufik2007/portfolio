@@ -1,0 +1,40 @@
+{
+  "comment": "Навыки растут от использования. perLevel — прибавка эффекта за уровень (доля, 0.01 = +1%), на элитном уровне (51) добавляется elite. Усталость навыка: после freshPoints очков за fatigueWindow секунд каждое следующее даёт fatigueMult от предыдущего.",
+  "maxLevel": 51,
+  "pointsBase": 12,
+  "pointsGrowth": 0.06,
+  "fatigue": { "freshPoints": 6, "fatigueMult": 0.6, "minMult": 0.05, "recoverPerSec": 0.05 },
+  "skills": {
+    "endurance":  { "name": "Выносливость", "perLevel": { "staminaRegen": 0.012, "staminaDrain": -0.006 }, "elite": { "staminaRegen": 0.2 } },
+    "strength":   { "name": "Сила", "perLevel": { "carryKg": 0.35, "throwRange": 0.006, "meleeDamage": 0.01 }, "elite": { "carryKg": 5 } },
+    "vitality":   { "name": "Здоровье", "perLevel": { "bleedChance": -0.006, "fractureChance": -0.006 }, "elite": { "bleedChance": -0.1 } },
+    "metabolism": { "name": "Метаболизм", "perLevel": { "survivalDrain": -0.008, "foodEffect": 0.006 }, "elite": { "survivalDrain": -0.1 } },
+    "stealth":    { "name": "Скрытность", "perLevel": { "stepNoise": -0.006 }, "elite": { "stepNoise": -0.1 } },
+    "search":     { "name": "Поиск", "perLevel": { "searchSpeed": 0.014 }, "elite": { "searchSpeed": 0.2 } },
+    "perception": { "name": "Внимательность", "perLevel": { "examineSpeed": 0.015, "lootLuck": 0.004, "hearing": 0.004 }, "elite": { "lootLuck": 0.05 } },
+    "mags":       { "name": "Перезарядка", "perLevel": { "magLoadSpeed": 0.012, "reloadSpeed": 0.004 }, "elite": { "magLoadSpeed": 0.25 } },
+    "recoil":     { "name": "Контроль отдачи", "perLevel": { "recoil": -0.005 }, "elite": { "recoil": -0.05 } },
+    "surgery":    { "name": "Хирургия", "perLevel": { "surgerySpeed": 0.012 }, "elite": { "surgerySpeed": 0.2 } },
+    "firstAid":   { "name": "Лечение", "perLevel": { "healSpeed": 0.012 }, "elite": { "healSpeed": 0.2 } },
+    "pistol":     { "name": "Пистолеты", "perLevel": { "recoil_pistol": -0.004, "reload_pistol": 0.006 }, "elite": {} },
+    "assault":    { "name": "Штурмовые винтовки", "perLevel": { "recoil_assault": -0.004, "reload_assault": 0.006, "recoil_smg": -0.003, "recoil_carbine": -0.003 }, "elite": {} },
+    "shotgun":    { "name": "Дробовики", "perLevel": { "recoil_shotgun": -0.004, "reload_shotgun": 0.008 }, "elite": {} },
+    "sniper":     { "name": "Снайперские винтовки", "perLevel": { "recoil_sniper": -0.004, "reload_sniper": 0.008 }, "elite": {} }
+  },
+  "gains": {
+    "sprintMeter": { "skill": "endurance", "points": 0.02 },
+    "overweightSecond": { "skill": "strength", "points": 0.02 },
+    "throw": { "skill": "strength", "points": 0.5 },
+    "damageTaken": { "skill": "vitality", "points": 0.05 },
+    "eat": { "skill": "metabolism", "points": 0.8 },
+    "crouchMeter": { "skill": "stealth", "points": 0.05 },
+    "searchItem": { "skill": "search", "points": 0.4 },
+    "examine": { "skill": "perception", "points": 1.2 },
+    "magLoadRound": { "skill": "mags", "points": 0.05 },
+    "reload": { "skill": "mags", "points": 0.3 },
+    "shot": { "skill": "recoil", "points": 0.03 },
+    "heal": { "skill": "firstAid", "points": 0.6 },
+    "surgery": { "skill": "surgery", "points": 2 },
+    "kill": { "skill": null, "points": 1.5 }
+  }
+}

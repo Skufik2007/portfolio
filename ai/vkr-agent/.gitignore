@@ -1,0 +1,5 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+prototype/data/web_admin.db

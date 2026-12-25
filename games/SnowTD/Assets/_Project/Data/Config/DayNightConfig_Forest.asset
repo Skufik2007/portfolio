@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb8add877ba8c8543a85964e725695da, type: 3}
+  m_Name: DayNightConfig_Forest
+  m_EditorClassIdentifier: SnowTD.Runtime::SnowTD.World.DayNightConfig
+  morningSeconds: 10
+  daySeconds: 360
+  eveningSeconds: 60
+  nightSeconds: 300
+  daysPerLocation: 0
+  dayColor: {r: 1, g: 1, b: 1, a: 1}
+  dayIntensity: 1
+  duskColor: {r: 1, g: 0.72, b: 0.55, a: 1}
+  duskIntensity: 0.55
+  nightColor: {r: 0.5, g: 0.62, b: 0.9, a: 1}
+  nightIntensity: 0.12
+  dawnColor: {r: 0.9, g: 0.9, b: 1, a: 1}
+  dawnIntensity: 0.68
+  dawnLinger: 0.18
+  lightBlendSeconds: 20
+  zombieNightSpeed: 1.15
+  zombieNightHearing: 1.3
+  zombieDarkSight: 0.55
+  litThreshold: 0.35
+  turretDarkRange: 0.5

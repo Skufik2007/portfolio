@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Варианты корпусов Mk1</title>
+<style>
+  body { margin: 0; background: #171a16; color: #cfd6c4; font: 13px "Segoe UI", sans-serif; }
+  h1 { font-size: 17px; margin: 18px 24px 4px; color: #fff; }
+  .sub { margin: 0 24px 14px; color: #8b9380; }
+  .row { display: flex; gap: 14px; margin: 0 24px 20px; }
+  .card {
+    background: #20241c; border: 1px solid #333a2c; border-radius: 10px;
+    overflow: hidden; width: 400px;
+  }
+  .card h2 { margin: 10px 14px 0; font-size: 15px; color: #fff; }
+  .card p { margin: 4px 14px 12px; color: #9aa28e; min-height: 32px; }
+  .card .err { color: #ff7766; font: 11px monospace; margin: 0 14px 8px; white-space: pre-wrap; }
+  canvas { display: block; background: #2a2f24; }
+</style>
+</head>
+<body>
+<h1>Новые корпуса Mk1 — однобашенные варианты (стиль Mk.II)</h1>
+<p class="sub">Выбери по одному варианту на класс — скажи названия, и я внесу модели в игру.</p>
+<div id="grid"></div>
+<script>
+"use strict";
+const TAU = Math.PI * 2;
+const FREEZE = location.search.indexOf("freeze") >= 0;
+
+// палитры классов — как в render.ts
+const PAL = {
+  light:  { b: "#b3973f", t: "#a08634", o: "#574818", tr: "#1d1a10" },
+  medium: { b: "#8f5140", t: "#7f4637", o: "#3f2019", tr: "#1c1210" },
+  heavy:  { b: "#5a6470", t: "#4e5762", o: "#232a31", tr: "#12161a" },
+};
+const RR = { light: 22, medium: 25, heavy: 29 };
+
+let X, C = PAL.medium, ROT = 0, hw = 25, hh = 18;
+const SC = {};
+function sh(c, k){
+  k = Math.round(k * 20) / 20;
+  const key = c + k, hit = SC[key];
+  if (hit) return hit;
+  const n = parseInt(c.slice(1), 16);
+  const v = [n >> 16, (n >> 8) & 255, n & 255].map(x => Math.round(k > 0 ? x + (255 - x) * k : x * (1 + k)));
+  return (SC[key] = "rgb(" + v.join(",") + ")");
+}
+function rr(x, y, w, h, q){
+  q = Math.min(q, w / 2, h / 2);
+  X.beginPath(); X.moveTo(x + q, y);
+  X.arcTo(x + w, y, x + w, y + h, q); X.arcTo(x + w, y + h, x, y + h, q);
+  X.arcTo(x, y + h, x, y, q); X.arcTo(x, y, x + w, y, q);
+  X.closePath();
+}
+function pg(a){
+  X.beginPath(); X.moveTo(a[0], a[1]);
+  for (let i = 2; i < a.length; i += 2) X.lineTo(a[i], a[i + 1]);
+  X.closePath();
+}
+function ci(x, y, q){ X.beginPath(); X.arc(x, y, q, 0, TAU); }
+function fs(f, s, w){
+  if (f){ X.fillStyle = f; X.fill(); }
+  if (s){ X.strokeStyle = s; X.lineWidth = w || 0.8; X.stroke(); }
+}
+function cen(a){
+  let x = 0, y = 0; const n = a.length / 2;
+  for (let i = 0; i < n; i++){ x += a[i * 2]; y += a[i * 2 + 1]; }
+  return [x / n, y / n];
+}
+function nr(a, k){
+  const n = a.length / 2, j = (k + 1) % n;
+  const ex = a[j * 2] - a[k * 2], ey = a[j * 2 + 1] - a[k * 2 + 1];
+  const l = Math.hypot(ex, ey) || 1, c = cen(a);
+  let nx = ey / l, ny = -ex / l;
+  if (nx * ((a[j * 2] + a[k * 2]) / 2 - c[0]) + ny * ((a[j * 2 + 1] + a[k * 2 + 1]) / 2 - c[1]) < 0){ nx = -nx; ny = -ny; }
+  return [nx, ny];
+}
+function ins(a, d){
+  const n = a.length / 2, o = [];
+  for (let k = 0; k < n; k++){
+    const p = nr(a, (k - 1 + n) % n), q = nr(a, k);
+    const f = d / (1 + p[0] * q[0] + p[1] * q[1]);
+    o.push(a[k * 2] - (p[0] + q[0]) * f, a[k * 2 + 1] - (p[1] + q[1]) * f);
+  }
+  return o;
+}
+function lit(x, y){
+  const c = Math.cos(ROT), s = Math.sin(ROT), LX = -0.55, LY = -0.83;
+  return (x * c - y * s) * LX + (x * s + y * c) * LY;
+}
+function box(o, d, c, lw){
+  lw = lw || 0.8;
+  const i = ins(o, d), n = o.length / 2;
+  for (let k = 0; k < n; k++){
+    const j = (k + 1) % n, q = nr(o, k);
+    pg([o[k * 2], o[k * 2 + 1], o[j * 2], o[j * 2 + 1], i[j * 2], i[j * 2 + 1], i[k * 2], i[k * 2 + 1]]);
+    X.fillStyle = sh(c, lit(q[0], q[1]) * 0.34 - 0.06);
+    X.fill();
+  }
+  pg(i); fs(c, "rgba(0,0,0,.28)", 0.3);
+  pg(o); fs(0, C.o, lw);
+  return i;
+}
+function rbox(x, y, w, h, d, c){ return box([x, y, x + w, y, x + w, y + h, x, y + h], d, c, 0.5); }
+function dome(x, y, q, c){
+  ci(x, y, q); fs(sh(c, -0.22), C.o, 0.7);
+  const a = Math.cos(-ROT), b = Math.sin(-ROT), LX = -0.55, LY = -0.83;
+  const lx = LX * a - LY * b, ly = LX * b + LY * a;
+  ci(x + lx * q * 0.14, y + ly * q * 0.14, q * 0.8); fs(c);
+  ci(x + lx * q * 0.42, y + ly * q * 0.42, q * 0.22); fs(sh(c, 0.2));
+}
+function bolt(x, y){
+  ci(x, y, 0.42); fs("#2a3420");
+  ci(x - 0.12, y - 0.12, 0.17); fs("rgba(255,255,255,.35)");
+}
+function seam(x0, y0, x1, y1){
+  X.lineWidth = 0.3; X.strokeStyle = "rgba(0,0,0,.35)";
+  X.beginPath(); X.moveTo(x0, y0); X.lineTo(x1, y1); X.stroke();
+  X.strokeStyle = "rgba(255,255,255,.12)";
+  X.beginPath(); X.moveTo(x0 + 0.35, y0 + 0.35); X.lineTo(x1 + 0.35, y1 + 0.35); X.stroke();
+}
+function grill(x, y, w, h, n){
+  rr(x, y, w, h, 0.5); fs("#1c2117", C.o, 0.4);
+  X.strokeStyle = sh(C.b, 0.12); X.lineWidth = 0.35;
+  X.beginPath();
+  for (let i = 1; i < n; i++){
+    if (w >= h){ const v = x + (w * i) / n; X.moveTo(v, y + 0.4); X.lineTo(v, y + h - 0.4); }
+    else { const v = y + (h * i) / n; X.moveTo(x + 0.4, v); X.lineTo(x + w - 0.4, v); }
+  }
+  X.stroke();
+}
+function hatch(x, y, q, c){
+  ci(x, y, q); fs(sh(c, 0.06), C.o, 0.5);
+  ci(x, y, q * 0.7); fs(0, "rgba(0,0,0,.3)", 0.3);
+  rr(x - q - 0.5, y - 0.7, 1.2, 1.4, 0.3); fs("#3a4530");
+  X.strokeStyle = "#2a3420"; X.lineWidth = 0.45;
+  X.beginPath(); X.moveTo(x + q * 0.25, y - q * 0.35); X.lineTo(x + q * 0.25, y + q * 0.35); X.stroke();
+}
+function cup(x, y, q, c){
+  ci(x, y, q); fs(sh(c, -0.15), C.o, 0.5);
+  for (let i = 0; i < 7; i++){
+    const a = (i / 7) * TAU;
+    X.save();
+    X.translate(x + Math.cos(a) * q * 0.8, y + Math.sin(a) * q * 0.8);
+    X.rotate(a);
+    X.fillStyle = "#1b2a30"; X.fillRect(-0.35, -0.6, 0.7, 1.2);
+    X.fillStyle = "rgba(150,210,230,.7)"; X.fillRect(0.05, -0.45, 0.25, 0.9);
+    X.restore();
+  }
+  dome(x, y, q * 0.6, c);
+}
+function gun(x, y, L, w, br){
+  X.save();
+  X.translate(x, y);
+  const bc = sh(C.t, -0.18);
+  rr(0, -w * 0.8, L * 0.16, w * 1.6, w * 0.3); fs(sh(bc, -0.1), C.o, 0.4);
+  rr(0, -w / 2, L, w, w * 0.2); fs(bc, C.o, 0.4);
+  const q = lit(0, -1) > 0 ? -1 : 1;
+  X.strokeStyle = "rgba(255,255,255,.2)"; X.lineWidth = w * 0.18;
+  X.beginPath(); X.moveTo(L * 0.17, q * w * 0.22); X.lineTo(L * 0.95, q * w * 0.22); X.stroke();
+  rr(L * 0.5, -w * 0.68, L * 0.13, w * 1.36, w * 0.3); fs(sh(bc, 0.05), C.o, 0.35);
+  if (br){
+    rr(L - w * 1.1, -w * 0.85, w * 1.5, w * 1.7, 0.3); fs("#262d1f", C.o, 0.35);
+    X.fillStyle = "#0d0f0b";
+    X.fillRect(L - w * 0.75, -w * 0.85, w * 0.22, w * 1.7);
+    X.fillRect(L - w * 0.15, -w * 0.85, w * 0.22, w * 1.7);
+  }
+  X.restore();
+}
+function fan(x, y, q, a){
+  ci(x, y, q); fs("#2b2f27", C.o, 0.6);
+  X.strokeStyle = "#c9a227"; X.lineWidth = q * 0.13;
+  for (let i = 0; i < 8; i += 2){
+    X.beginPath(); X.arc(x, y, q * 0.86, (i / 8) * TAU, ((i + 1) / 8) * TAU); X.stroke();
+  }
+  ci(x, y, q * 0.72); fs("#101210");
+  X.save(); X.translate(x, y); X.rotate(a);
+  X.fillStyle = "rgba(175,185,160,.5)";
+  for (let i = 0; i < 6; i++){
+    X.rotate(TAU / 6);
+    pg([0, -q * 0.08, q * 0.7, -q * 0.22, q * 0.7, q * 0.06]); X.fill();
+  }
+  X.restore();
+  X.strokeStyle = "#4a5040"; X.lineWidth = 0.35;
+  X.beginPath();
+  X.moveTo(x - q * 0.72, y); X.lineTo(x + q * 0.72, y);
+  X.moveTo(x, y - q * 0.72); X.lineTo(x, y + q * 0.72);
+  X.stroke();
+  ci(x, y, q * 0.45); fs(0, "#4a5040", 0.3);
+  ci(x, y, q * 0.18); fs("#6d7464", C.o, 0.3);
+  for (let i = 0; i < 4; i++){
+    const b = (i / 4) * TAU + 0.4;
+    bolt(x + Math.cos(b) * q * 0.98, y + Math.sin(b) * q * 0.98);
+  }
+}
+function skirt(o, d, t){
+  const dd = d * (1 + Math.sin(t * 9) * 0.07);
+  const s = ins(o, -dd), n = o.length / 2;
+  pg(s); fs("#23271f", C.o, 0.6);
+  X.strokeStyle = "#0e100c"; X.lineWidth = 0.35;
+  X.beginPath();
+  for (let k = 0; k < n; k++){
+    const j = (k + 1) % n, q = nr(o, k);
+    const ex = o[j * 2] - o[k * 2], ey = o[j * 2 + 1] - o[k * 2 + 1];
+    const L = Math.hypot(ex, ey);
+    for (let u = 1.2; u < L; u += 2.2){
+      const px = o[k * 2] + (ex * u) / L, py = o[k * 2 + 1] + (ey * u) / L;
+      X.moveTo(px, py); X.lineTo(px + q[0] * dd * 0.95, py + q[1] * dd * 0.95);
+    }
+  }
+  X.stroke();
+}
+function trk(x0, x1, y, w, ph){
+  rr(x0, y - w / 2, x1 - x0, w, w * 0.35); fs(C.tr, C.o, 0.5);
+  X.save(); X.clip();
+  const p = w * 0.36, o = ((ph % p) + p) % p;
+  for (let x = x0 - p + o; x < x1; x += p){
+    X.fillStyle = "#2d3127"; X.fillRect(x, y - w / 2 + 0.35, p * 0.62, w - 0.7);
+    X.fillStyle = "#454a3e"; X.fillRect(x, y - w / 2 + 0.35, p * 0.14, w - 0.7);
+    X.fillStyle = "#5b6052"; X.fillRect(x + p * 0.2, y - 0.45, p * 0.25, 0.9);
+  }
+  X.restore();
+}
+function wheels(xs, r, ph){
+  for (const s of [-1, 1]) for (const f of xs){
+    const x = f * hw, y = s * (hh - r * 0.4);
+    ci(x, y, r); fs("#1d1a10", C.o, 0.5);
+    X.save(); X.translate(x, y); X.rotate(ph);
+    X.strokeStyle = "#454a3e"; X.lineWidth = 0.5;
+    X.beginPath(); X.moveTo(-r * 0.6, 0); X.lineTo(r * 0.6, 0);
+    X.moveTo(0, -r * 0.6); X.lineTo(0, r * 0.6); X.stroke();
+    X.restore();
+    ci(x, y, r * 0.35); fs("#3a3a34", C.o, 0.3);
+  }
+}
+function exh(x, y){
+  rr(x - 2, y - 1.4, 4, 2.8, 0.6); fs("#2b2a26", C.o, 0.4);
+  ci(x - 0.8, y, 0.8); fs("#0b0b0a");
+}
+function lamp(x, y){
+  rr(x - 1, y - 1.3, 2, 2.6, 0.5); fs("#2b3322", C.o, 0.3);
+  ci(x + 0.3, y, 0.8); fs("#fff0b8");
+}
+function ant(x, y, L, t){
+  ci(x, y, 0.7); fs("#2a2f24", C.o, 0.25);
+  const sw = Math.sin(t * 2.3 + x) * 2.2;
+  X.strokeStyle = "#15180f"; X.lineWidth = 0.35;
+  X.beginPath(); X.moveTo(x, y);
+  X.quadraticCurveTo(x - L * 0.5, y + sw * 0.3, x - L, y + sw); X.stroke();
+}
+function camo(i){
+  X.save(); pg(i); X.clip();
+  const blobs = [
+    [-0.5, -0.4, 0.35, 0.2, 0.4, 0],
+    [0.15, 0.35, 0.3, 0.17, -0.3, 0],
+    [0.6, -0.5, 0.25, 0.15, 0.6, 1],
+    [-0.2, 0.62, 0.3, 0.16, 0.2, 1],
+    [-0.78, 0.3, 0.2, 0.25, 0, 0],
+    [0.3, -0.1, 0.15, 0.1, 0.9, 1],
+  ];
+  for (const b of blobs){
+    X.beginPath();
+    X.ellipse(b[0] * hw, b[1] * hh, b[2] * hw, b[3] * hh, b[4], 0, TAU);
+    X.fillStyle = b[5] ? "rgba(150,140,90,.28)" : "rgba(32,46,20,.4)";
+    X.fill();
+  }
+  X.restore();
+}
+function cable(x0, x1, y){
+  X.lineCap = "round";
+  X.beginPath(); X.moveTo(x0, y);
+  for (let x = x0; x <= x1; x += 1) X.lineTo(x, y + Math.sin(x * 0.6) * 0.35);
+  X.strokeStyle = "#2c2820"; X.lineWidth = 0.9; X.stroke();
+  X.setLineDash([0.5, 0.5]); X.strokeStyle = "#6a5f4c"; X.lineWidth = 0.3; X.stroke();
+  X.setLineDash([]); X.lineCap = "butt";
+}
+function tool(x, y, L){
+  rr(x, y - 0.45, L, 0.9, 0.4); fs("#7a5a36", C.o, 0.2);
+  rr(x + L, y - 1.1, 2.6, 2.2, 0.4); fs("#6f746a", C.o, 0.25);
+}
+function links(x, y, n){
+  for (let k = 0; k < n; k++){
+    rr(x, y + k * 2.9, 2.3, 2.6, 0.4); fs("#2d3127", C.o, 0.25);
+    X.fillStyle = "#4a4f42"; X.fillRect(x + 0.3, y + k * 2.9 + 1.1, 1.7, 0.4);
+  }
+}
+function barbette(x, q, bolts){
+  ci(x, 0, q); fs(sh(C.b, -0.18), C.o, 0.5);
+  if (bolts) for (let k = 0; k < 10; k++)
+    bolt(x + Math.cos((k / 10) * TAU) * (q - 0.8), Math.sin((k / 10) * TAU) * (q - 0.8));
+}
+
+// ---------- БАШНИ ----------
+// лёгкая Mk1: литая «кашка» — почти полусфера, короткий толстый ствол
+function tLight(aim, t){
+  X.save(); X.rotate(aim); X.scale(1.28, 1.28);
+  gun(3, 0, 12, 1.9, false);
+  dome(0, 0, 5.2, C.t);
+  rbox(2.2, -2.2, 3, 4.4, 0.8, sh(C.t, -0.08));
+  ci(-1.6, -2.4, 0.9); fs(sh(C.t, -0.2), C.o, 0.3);
+  X.restore();
+}
+// средняя Mk1: варёная коробка со скосами лба, простая маска, люк сбоку
+function tMed(aim, t){
+  X.save(); X.rotate(aim); X.scale(1.22, 1.22);
+  gun(5.4, 0, 17, 2.1, false);
+  box([-7.5, -5, -4.5, -6.4, 3, -6.4, 7, -3.4, 7, 3.4, 3, 6.4, -4.5, 6.4, -7.5, 5], 1.3, C.t, 0.7);
+  rbox(5.6, -2.8, 2.8, 5.6, 0.5, sh(C.t, -0.1));
+  seam(-4.5, -6.4, -4.5, 6.4);
+  seam(-7.5, 0, -4.5, 0);
+  hatch(-2.6, -3.2, 1.7, C.t);
+  for (const p of [[4, -4.6], [4, 4.6], [-6, -4.4], [-6, 4.4]]) bolt(p[0], p[1]);
+  X.fillStyle = "rgba(235,232,215,.85)"; X.fillRect(-5.4, -5.8, 0.9, 1.4);
+  X.restore();
+}
+// тяжёлая Mk1: огромный призматический кожух, толстый ствол с тормозом
+function tHeavy(aim, t){
+  X.save(); X.rotate(aim); X.scale(1.15, 1.15);
+  gun(7, 0, 19, 3, true);
+  box([-10.5, -6.6, 3, -7.6, 9, -5, 9, 5, 3, 7.6, -10.5, 6.6, -12, 3.8, -12, -3.8], 1.6, C.t, 0.8);
+  rbox(6.8, -4, 3.4, 8, 0.8, sh(C.t, -0.08));
+  X.fillStyle = "#151a10";
+  X.fillRect(-8, -6.2, 2.4, 1); X.fillRect(-8, 5.2, 2.4, 1);
+  X.fillStyle = "rgba(150,210,230,.55)";
+  X.fillRect(-7.4, -6, 1, 0.6); X.fillRect(-7.4, 5.4, 1, 0.6);
+  seam(3, -7.6, 3, 7.6);
+  hatch(-4.6, 3.4, 2, C.t);
+  for (const p of [[0, -5.6], [0, 5.6], [-9.4, -5], [-9.4, 5], [5, -4.4], [5, 4.4]]) bolt(p[0], p[1]);
+  ant(-10.5, -4.4, 8, t);
+  X.restore();
+}
+
+// ---------- КОРПУСА ----------
+function light1(t, ph){ // «Стриж»
+  const o = [-hw, -hh * 0.55, -hw * 0.55, -hh * 0.95, hw * 0.45, -hh * 0.7, hw + 3, -hh * 0.2, hw + 3, hh * 0.2, hw * 0.45, hh * 0.7, -hw * 0.55, hh * 0.95, -hw, hh * 0.55];
+  skirt(o, 3, t);
+  const i = box(o, 2.2, C.b);
+  for (const y of [-1, 1]) fan(-hw * 0.55, y * (hh * 0.55), 4.8, t * 24 * y);
+  grill(-hw * 0.82, -4, 4, 8, 6);
+  seam(hw * 0.15, -hh * 0.5, hw * 0.15, hh * 0.5);
+  lamp(hw + 1.8, -2); lamp(hw + 1.8, 2);
+  exh(-hw + 0.5, -hh * 0.4); exh(-hw + 0.5, hh * 0.4);
+  barbette(-2, 7.4, true);
+  X.translate(-2, 0); tLight(Math.sin(t * 0.5) * 0.4, t);
+}
+function light2(t, ph){ // «Шмель»
+  const o = [-hw * 0.9, -hh * 0.9, hw * 0.6, -hh * 0.9, hw * 0.95, -hh * 0.5, hw * 0.95, hh * 0.5, hw * 0.6, hh * 0.9, -hw * 0.9, hh * 0.9];
+  for (const y of [-1, 1]) for (const px of [hw * 0.45, -hw * 0.55]){
+    const y0 = Math.min(y * hh * 0.62, y * (hh + 2.2));
+    rbox(px - 1.4, y0, 2.8, hh * 0.42 + 2.2, 0.5, sh(C.b, -0.08));
+    fan(px, y * (hh + 2.2), 5, t * 26 * (px > 0 ? 1 : -1));
+  }
+  skirt(o, 2.6, t);
+  const i = box(o, 2, C.b);
+  grill(-hw * 0.7, -5, 4.4, 10, 7);
+  seam(-hw * 0.25, -hh * 0.6, -hw * 0.25, hh * 0.6);
+  lamp(hw * 0.9, -3); lamp(hw * 0.9, 3);
+  ant(-hw * 0.6, -hh * 0.35, 10, t);
+  exh(-hw * 0.75, 0);
+  barbette(0, 8, true);
+  X.translate(0, 0); tLight(Math.sin(t * 0.5 + 2) * 0.4, t);
+}
+function light3(t, ph){ // «Гепард»
+  wheels([-0.62, -0.2, 0.2, 0.62], 4.4, ph);
+  const o = [-hw, -hh * 0.7, hw * 0.42, -hh * 0.7, hw + 3, -hh * 0.24, hw + 3, hh * 0.24, hw * 0.42, hh * 0.7, -hw, hh * 0.7];
+  const i = box(o, 2, C.b);
+  grill(-hw + 2.5, -4.4, 4, 8.8, 6);
+  rbox(-hw * 0.55, -hh * 0.45, hw * 0.4, hh * 0.32, 0.5, sh(C.b, -0.06));
+  rbox(-hw * 0.55, hh * 0.14, hw * 0.4, hh * 0.32, 0.5, sh(C.b, -0.06));
+  seam(hw * 0.1, -hh * 0.5, hw * 0.1, hh * 0.5);
+  lamp(hw + 2, -2.4); lamp(hw + 2, 2.4);
+  barbette(1, 7, true);
+  X.translate(1, 0);
+  X.save(); X.translate(-2, 0);
+  X.strokeStyle = C.o; X.lineWidth = 0.4;
+  X.beginPath(); X.arc(0, -4.6, 3, Math.PI, 0); X.stroke();
+  X.restore();
+  tLight(Math.sin(t * 0.5 + 4) * 0.45, t);
+}
+function med1(t, ph){ // «Кентавр»
+  for (const y of [-1, 1]) trk(-hw - 1, hw + 1, y * (hh - 3.2), 6.6, ph);
+  const o = [-hw + 1, -hh + 5.6, hw - 6, -hh + 5.6, hw + 1.5, -hh + 10, hw + 1.5, hh - 10, hw - 6, hh - 5.6, -hw + 1, hh - 5.6];
+  box(o, 2.6, C.b);
+  seam(hw - 6, -hh + 8, hw - 6, hh - 8);
+  const n = 5, sw = (2 * hw - 8) / n;
+  for (const y of [-1, 1]){
+    for (let k = 0; k < n; k++){
+      const x0 = -hw + 3 + k * sw;
+      rbox(x0, y < 0 ? -hh - 0.3 : hh - 6.1, sw - 0.4, 6.4, 0.7, sh(C.b, -0.03));
+      bolt(x0 + 1, y * (hh - 3)); bolt(x0 + sw - 1.4, y * (hh - 3));
+    }
+    lamp(hw - 1.2, y * (hh - 8.6));
+    exh(-hw + 1.4, y * (hh - 9.6));
+  }
+  links(hw - 3.4, -5.7, 4);
+  grill(-hw + 3.2, -7, 6.5, 14, 7);
+  tool(-hw + 12, hh - 7.6, 10);
+  ant(-hw + 2.5, -hh + 8, 10, t);
+  barbette(-1, 8.6, false);
+  X.translate(-1, 0); tMed(Math.sin(t * 0.5) * 0.4, t);
+}
+function med2(t, ph){ // «Еж»
+  for (const y of [-1, 1]) trk(-hw - 1, hw + 1, y * (hh - 3.2), 6.6, ph);
+  const o = [-hw + 1, -hh + 5.6, hw - 6, -hh + 5.6, hw + 1.5, -hh + 10, hw + 1.5, hh - 10, hw - 6, hh - 5.6, -hw + 1, hh - 5.6];
+  box(o, 2.6, C.b);
+  // сплошная ДЗ: мостовые и бортовые ЭНа
+  const nx = 6, swx = (2 * hw - 7) / nx;
+  for (let k = 0; k < nx; k++){
+    const x0 = -hw + 3 + k * swx;
+    rbox(x0, -hh + 6.1, swx - 0.5, 4.4, 0.5, sh(C.b, 0.06));
+    rbox(x0, hh - 10.5, swx - 0.5, 4.4, 0.5, sh(C.b, 0.06));
+  }
+  const ny = 4, swy = (2 * hh - 22) / ny;
+  for (let k = 0; k < ny; k++){
+    const y0 = -hh + 11.5 + k * swy;
+    rbox(-hw + 1.5, y0, 4.6, swy - 0.5, 0.5, sh(C.b, 0.04));
+    rbox(hw - 6.1, y0, 4.6, swy - 0.5, 0.5, sh(C.b, 0.04));
+  }
+  rbox(hw - 5.5, -hh + 7, 3, 2 * hh - 14, 0.6, sh(C.b, -0.02));
+  for (const y of [-1, 1]) lamp(hw - 0.6, y * (hh - 9.5));
+  ant(-hw + 2.5, hh - 9, 9, t);
+  barbette(-1, 8.6, false);
+  X.translate(-1, 0); tMed(Math.sin(t * 0.5 + 2) * 0.4, t);
+}
+function med3(t, ph){ // «Инженер»
+  for (const y of [-1, 1]) trk(-hw - 1, hw + 1, y * (hh - 3.2), 6.6, ph);
+  const o = [-hw + 1, -hh + 5.6, hw - 6, -hh + 5.6, hw + 1.5, -hh + 10, hw + 1.5, hh - 10, hw - 6, hh - 5.6, -hw + 1, hh - 5.6];
+  box(o, 2.6, C.b);
+  seam(hw - 6, -hh + 8, hw - 6, hh - 8);
+  // отвал
+  X.save();
+  X.translate(hw - 5, 0); X.rotate(0.32);
+  rbox(0, -hh + 4, 2.6, 2 * hh - 8, 0.5, sh(C.b, -0.1));
+  X.strokeStyle = C.o; X.lineWidth = 0.3;
+  for (let k = 1; k < 4; k++){
+    X.beginPath(); X.moveTo(0.4, -hh + 4 + (2 * hh - 8) * k / 4); X.lineTo(2.2, -hh + 4 + (2 * hh - 8) * k / 4); X.stroke();
+  }
+  X.restore();
+  // лебёдка с тросом
+  ci(-hw * 0.45, 0, 3.4); fs("#2b2f27", C.o, 0.5);
+  ci(-hw * 0.45, 0, 1.8); fs("#15180f", C.o, 0.3);
+  cable(-hw * 0.45 + 3, hw - 8, 0.8);
+  rbox(-hw + 3, -hh + 6.5, 5, 4.5, 0.6, sh(C.b, 0.02));
+  rbox(-hw + 3.6, hh - 11, 4.4, 4.8, 0.6, sh(C.b, 0.02));
+  grill(-hw + 10, -3, 6, 6, 5);
+  tool(-hw + 12, hh - 7.6, 10);
+  for (const y of [-1, 1]) exh(-hw + 1.4, y * (hh - 9.6));
+  barbette(-2, 8.6, false);
+  X.translate(-2, 0); tMed(Math.sin(t * 0.5 + 4) * 0.4, t);
+}
+function heavy1(t, ph){ // «Черепаха»
+  for (const y of [-1, 1])
+    for (const d of [hh - 2.8, hh - 8.4]){
+      trk(-hw - 1, -1, y * d, 5.4, ph);
+      trk(1, hw + 1, y * d, 5.4, ph);
+    }
+  const o = [-hw + 1, -hh + 9.4, hw - 7, -hh + 9.4, hw + 2, -hh + 14, hw + 2, hh - 14, hw - 7, hh - 9.4, -hw + 1, hh - 9.4];
+  const i = box(o, 3, C.b, 0.9);
+  // полные бронескаты
+  const n = 6, sw = (2 * hw - 6) / n;
+  for (const y of [-1, 1]){
+    for (let k = 0; k < n; k++){
+      const x0 = -hw + 2 + k * sw;
+      rbox(x0, y < 0 ? -hh - 0.3 : hh - 5.6, sw - 0.4, 5.9, 0.7, sh(C.b, -0.03));
+      bolt(x0 + 1, y * (hh - 2.7)); bolt(x0 + sw - 1.4, y * (hh - 2.7));
+    }
+    lamp(hw - 0.5, y * (hh - 11.6));
+    exh(-hw + 1.6, y * (hh - 12.4));
+  }
+  grill(-hw + 3, -6, 6, 12, 7);
+  links(hw - 5, -6.2, 5);
+  barbette(-2, 10, false);
+  X.translate(-2, 0); tHeavy(Math.sin(t * 0.5) * 0.35, t);
+}
+function heavy2(t, ph){ // «Бастион»
+  for (const y of [-1, 1]) trk(-hw - 1, hw + 1, y * (hh - 3.6), 7, ph);
+  const o = [-hw + 1, -hh + 5.6, hw - 6, -hh + 5.6, hw + 1.5, -hh + 10, hw + 1.5, hh - 10, hw - 6, hh - 5.6, -hw + 1, hh - 5.6];
+  box(o, 2.6, C.b);
+  // лобовая надстройка
+  box([hw - 10, -hh + 3.4, hw + 1.5, -hh + 6.4, hw + 1.5, hh - 6.4, hw - 10, hh - 3.4], 1.6, sh(C.b, 0.02), 0.7);
+  for (const y of [-1, 1]){
+    ci(hw - 6, y * (hh - 5.2), 0.9); fs("#262d1f", C.o, 0.25);
+    lamp(hw + 0.6, y * (hh - 6.4));
+  }
+  seam(hw - 10, -hh + 5, hw - 10, hh - 5);
+  // кормовой кран
+  X.strokeStyle = "#3a3f36"; X.lineWidth = 1.1;
+  X.beginPath(); X.moveTo(-hw + 3, 0); X.lineTo(-hw + 3, -hh + 1); X.lineTo(-hw + 9, -hh + 1); X.stroke();
+  X.lineWidth = 0.35; X.beginPath(); X.moveTo(-hw + 9, -hh + 1); X.lineTo(-hw + 9, -hh + 5); X.stroke();
+  rr(-hw + 8.2, -hh + 5, 1.6, 2, 0.3); fs("#6f746a", C.o, 0.3);
+  ci(-hw + 3, 0, 1.2); fs("#3a3f36", C.o, 0.3);
+  // брёвна самопомощи
+  for (const y of [-1, 1]){
+    rr(-hw * 0.4, y * hh - (y > 0 ? 1.2 : 2.6) - 1.4, hw * 0.85, 1.4, 0.6);
+    fs("#6b5a3a", C.o, 0.3);
+    rr(-hw * 0.4, y * hh - (y > 0 ? 1.2 : 2.6), hw * 0.85, 1.4, 0.6);
+    fs("#7a5a36", C.o, 0.3);
+  }
+  grill(-hw + 4, -6, 6, 12, 7);
+  links(-hw + 2.2, -5.5, 4);
+  barbette(-3, 10, false);
+  X.translate(-3, 0); tHeavy(Math.sin(t * 0.5 + 2) * 0.35, t);
+}
+function heavy3(t, ph){ // «Голиаф»
+  for (const y of [-1, 1]) trk(-hw - 1, hw + 1, y * (hh - 3.6), 7, ph);
+  const o = [-hw + 1, -hh + 6.4, hw - 7, -hh + 6.4, hw + 2, -hh + 11, hw + 2, hh - 11, hw - 7, hh - 6.4, -hw + 1, hh - 6.4];
+  const i = box(o, 3, C.b, 0.9);
+  // дистанционная броня на болтах
+  const n = 5, sw = (2 * hw - 10) / n;
+  for (const y of [-1, 1]){
+    for (let k = 0; k < n; k++){
+      const x0 = -hw + 4 + k * sw;
+      rbox(x0, y < 0 ? -hh + 0.4 : hh - 6, sw - 0.8, 5.6, 0.6, sh(C.b, 0.05));
+      bolt(x0 + 1, y * (hh - 2.6)); bolt(x0 + sw - 1.6, y * (hh - 2.6));
+      X.strokeStyle = "#2a2f24"; X.lineWidth = 0.5;
+      X.beginPath(); X.moveTo(x0 + sw / 2, y * (hh - 0.2)); X.lineTo(x0 + sw / 2, y * (hh + 1.6)); X.stroke();
+    }
+  }
+  seam(0, -hh + 7, 0, hh - 7);
+  grill(-hw + 3, -5, 5.5, 10, 6);
+  for (const y of [-1, 1]) lamp(hw + 0.4, y * (hh - 8));
+  ant(-hw + 3, -hh + 8, 11, t);
+  ant(-hw + 3, hh - 8, 11, t + 2);
+  barbette(-2, 10, false);
+  X.translate(-2, 0); tHeavy(Math.sin(t * 0.5 + 4) * 0.35, t);
+}
+
+// ---------- галерея ----------
+const GROUPS = [
+  { cls: "Лёгкий корпус", kind: "light", tanks: [
+    { name: "Стриж",  desc: "Платформа на воздушной подушке: юбка, два вентилятора, стреловидный нос.", fn: light1 },
+    { name: "Шмель",  desc: "Четыре подъёмных вентилятора на пилонах, мощная антенна-загребушка.", fn: light2 },
+    { name: "Гепард", desc: "Колёсная база 8x8, скошенный нос, радарная тарелка — разведка.", fn: light3 },
+  ]},
+  { cls: "Средний корпус", kind: "medium", tanks: [
+    { name: "Кентавр", desc: "Бортовые экраны на заклёпках, ящики ЗИП и запасные траки.", fn: med1 },
+    { name: "Еж",      desc: "Сплошная динамическая защита: мостовые и бортовые ЭНа.", fn: med2 },
+    { name: "Инженер", desc: "Отвал, лебёдка и ящик инструментов — работает на прорыв.", fn: med3 },
+  ]},
+  { cls: "Тяжёлый корпус", kind: "heavy", tanks: [
+    { name: "Черепаха", desc: "Сдвоенные гусеницы и полные бронескаты по бортам.", fn: heavy1 },
+    { name: "Бастион",  desc: "Лобовая надстройка, кормовой кран и брёвна самопомощи.", fn: heavy2 },
+    { name: "Голиаф",   desc: "Гладкие борта с дистанционной бронёй на болтах, две антенны.", fn: heavy3 },
+  ]},
+];
+
+const grid = document.getElementById("grid");
+const painters = [];
+const S = 3.1;
+for (const grp of GROUPS){
+  const h = document.createElement("h1");
+  h.textContent = grp.cls; h.style.margin = "6px 24px 2px";
+  grid.appendChild(h);
+  const row = document.createElement("div"); row.className = "row";
+  grid.appendChild(row);
+  for (const tk of grp.tanks){
+    const card = document.createElement("div"); card.className = "card";
+    const h2 = document.createElement("h2"); h2.textContent = "«" + tk.name + "»";
+    card.appendChild(h2);
+    const cv = document.createElement("canvas"); cv.width = 400; cv.height = 270;
+    card.appendChild(cv);
+    const p = document.createElement("p"); p.textContent = tk.desc;
+    card.appendChild(p);
+    row.appendChild(card);
+    const g = cv.getContext("2d");
+    painters.push({ cv, g, c: PAL[grp.kind], kind: grp.kind, fn: tk.fn, card, errEl: null, t: Math.random() * 10 });
+  }
+}
+
+function paintOne(p, dt){
+  const g = p.g;
+  p.t += dt;
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.fillStyle = "#2a2f24"; g.fillRect(0, 0, 400, 270);
+  g.strokeStyle = "rgba(255,255,255,.05)"; g.lineWidth = 1;
+  g.beginPath();
+  for (let x = 20; x < 400; x += 40){ g.moveTo(x, 0); g.lineTo(x, 270); }
+  for (let y = 15; y < 270; y += 40){ g.moveTo(0, y); g.lineTo(400, y); }
+  g.stroke();
+  g.fillStyle = "rgba(0,0,0,.3)";
+  g.beginPath(); g.ellipse(200, 180, 92, 24, 0, 0, TAU); g.fill();
+  g.save();
+  g.translate(200, 140); g.scale(S, S);
+  X = g; C = p.c; ROT = 0.5;
+  hw = RR[p.kind] * 1.15; hh = RR[p.kind] * 0.82;
+  try {
+    p.fn(p.t, p.t * 14);
+    if (p.errEl){ p.errEl.remove(); p.errEl = null; }
+  } catch (e){
+    if (!p.errEl){
+      p.errEl = document.createElement("div"); p.errEl.className = "err";
+      p.card.appendChild(p.errEl);
+    }
+    p.errEl.textContent = String(e && e.message || e);
+  }
+  g.restore();
+}
+
+let last = performance.now();
+function frame(now){
+  const dt = Math.min(0.05, (now - last) / 1000);
+  last = now;
+  for (const p of painters) paintOne(p, dt);
+  if (!FREEZE) requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

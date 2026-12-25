@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="48%" r="70%">
+      <stop offset="0" stop-color="#2f4426"/>
+      <stop offset="0.55" stop-color="#16200f"/>
+      <stop offset="1" stop-color="#070a05"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#7dff8a" stop-opacity="0.42"/>
+      <stop offset="0.45" stop-color="#4cff6a" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#4cff6a" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="hazard" width="56" height="56" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="56" height="56" fill="#f2c230"/>
+      <rect width="26" height="56" fill="#141414"/>
+    </pattern>
+    <linearGradient id="helm" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4a4f54"/>
+      <stop offset="1" stop-color="#141618"/>
+    </linearGradient>
+    <linearGradient id="torso" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3b3f43"/>
+      <stop offset="1" stop-color="#121315"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3a3d40"/>
+      <stop offset="1" stop-color="#1b1d1f"/>
+    </linearGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="10" dy="14" stdDeviation="10" flood-color="#000" flood-opacity="0.65"/></filter>
+    <radialGradient id="vig" cx="50%" cy="50%" r="72%">
+      <stop offset="0.6" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.7"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#bg)"/>
+
+  <!-- сигнальная «полоса» по диагонали -->
+  <g transform="rotate(40 256 256)">
+    <rect x="-80" y="196" width="672" height="120" fill="url(#hazard)" opacity="0.92"/>
+    <rect x="-80" y="190" width="672" height="8" fill="#0c0c0c" opacity="0.8"/>
+    <rect x="-80" y="314" width="672" height="8" fill="#0c0c0c" opacity="0.8"/>
+  </g>
+
+  <!-- зелёный дым выхода -->
+  <circle cx="256" cy="262" r="230" fill="url(#glow)"/>
+  <g filter="url(#soft)" fill="#5dff76" opacity="0.35">
+    <circle cx="150" cy="380" r="48"/>
+    <circle cx="118" cy="320" r="36"/>
+    <circle cx="190" cy="430" r="40"/>
+    <circle cx="370" cy="400" r="30"/>
+  </g>
+
+  <!-- наёмник, вид сверху; вперёд = вверх, повёрнут к правому верхнему углу -->
+  <g transform="translate(248 278) rotate(40) scale(1.08)" filter="url(#shadow)" stroke="#050607" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <!-- рюкзак -->
+    <rect x="-50" y="18" width="100" height="74" rx="16" fill="#222427"/>
+    <rect x="-36" y="30" width="72" height="44" rx="8" fill="#2f3236" stroke-width="5"/>
+    <!-- корпус и плечи -->
+    <ellipse cx="0" cy="6" rx="86" ry="48" fill="url(#torso)"/>
+    <!-- левая рука к цевью -->
+    <path d="M -58 -16 L 30 -104" fill="none" stroke="#050607" stroke-width="32"/>
+    <path d="M -58 -16 L 30 -104" fill="none" stroke="#2a2d31" stroke-width="19"/>
+    <!-- автомат -->
+    <rect x="30" y="-6" width="24" height="56" rx="6" fill="url(#wood)"/>
+    <rect x="28" y="-86" width="28" height="84" rx="5" fill="#2c2e2a"/>
+    <rect x="34" y="-80" width="16" height="30" rx="3" fill="#43463f" stroke-width="4"/>
+    <rect x="30" y="-138" width="24" height="56" rx="6" fill="url(#wood)"/>
+    <rect x="36" y="-196" width="12" height="62" rx="3" fill="#2c2e2a"/>
+    <rect x="31" y="-214" width="22" height="22" rx="4" fill="#1d1f1b"/>
+    <!-- правая рука к рукояти -->
+    <path d="M 66 -4 L 44 -40" fill="none" stroke="#050607" stroke-width="32"/>
+    <path d="M 66 -4 L 44 -40" fill="none" stroke="#2a2d31" stroke-width="19"/>
+    <!-- кисти -->
+    <circle cx="40" cy="-108" r="15" fill="#16171a"/>
+    <circle cx="42" cy="-42" r="15" fill="#16171a"/>
+    <!-- шлем с прибором -->
+    <circle cx="-4" cy="-4" r="52" fill="url(#helm)"/>
+    <ellipse cx="-22" cy="-24" rx="18" ry="11" fill="#9aa3ab" opacity="0.4" stroke="none"/>
+    <!-- ПНВ: крепление и две трубки с подсвеченными линзами -->
+    <rect x="-12" y="-62" width="16" height="16" rx="3" fill="#2a2c27" stroke-width="5"/>
+    <rect x="-36" y="-92" width="64" height="34" rx="10" fill="#232521" stroke-width="6"/>
+    <circle cx="-19" cy="-80" r="12" fill="#1a1c18" stroke-width="5"/>
+    <circle cx="11" cy="-80" r="12" fill="#1a1c18" stroke-width="5"/>
+    <circle cx="-19" cy="-80" r="11" fill="#ff2020" opacity="0.35" stroke="none"/>
+    <circle cx="11" cy="-80" r="11" fill="#ff2020" opacity="0.35" stroke="none"/>
+    <circle cx="-19" cy="-80" r="7" fill="#ff3a30" stroke="none"/>
+    <circle cx="11" cy="-80" r="7" fill="#ff3a30" stroke="none"/>
+    <circle cx="-21" cy="-83" r="2.5" fill="#ffe2dc" stroke="none"/>
+    <circle cx="9" cy="-83" r="2.5" fill="#ffe2dc" stroke="none"/>
+  </g>
+
+  <rect width="512" height="512" fill="url(#vig)"/>
+</svg>

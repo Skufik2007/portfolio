@@ -1,0 +1,99 @@
+.world-hud { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+
+.clock {
+    position: absolute;
+    top: 16px;
+    align-self: center;
+    background-color: rgba(14, 20, 28, 0.84);
+    border-color: rgba(255, 255, 255, 0.1);
+    border-width: 1px;
+    border-radius: 4px;
+    padding: 8px 22px;
+    align-items: center;
+    min-width: 280px;
+}
+.clock-phase { font-size: 24px; -unity-font-style: bold; color: rgb(232, 238, 242); -unity-text-align: middle-center; }
+.clock-sub { font-size: 15px; color: rgb(159, 178, 192); -unity-text-align: middle-center; }
+.core-row { flex-direction: row; align-items: center; margin-top: 6px; width: 240px; }
+.core-label { font-size: 14px; color: rgb(255, 178, 77); width: 52px; }
+.core-bar { flex-grow: 1; height: 8px; background-color: rgb(42, 52, 64); border-radius: 2px; }
+.core-fill { height: 8px; width: 100%; border-radius: 2px; background-color: rgb(255, 138, 31); }
+
+.feed { position: absolute; right: 20px; top: 110px; width: 360px; }
+.notice {
+    font-size: 16px;
+    color: rgb(232, 238, 242);
+    background-color: rgba(14, 20, 28, 0.82);
+    border-left-width: 4px;
+    border-left-color: rgb(159, 178, 192);
+    border-radius: 3px;
+    padding: 6px 10px;
+    margin-bottom: 6px;
+    white-space: normal;
+}
+.notice-good { border-left-color: rgb(134, 181, 82); }
+.notice-warning { border-left-color: rgb(217, 180, 74); }
+.notice-danger { border-left-color: rgb(200, 69, 59); background-color: rgba(70, 20, 16, 0.88); }
+
+.wave-mark {
+    position: absolute;
+    font-size: 18px;
+    -unity-font-style: bold;
+    color: rgb(255, 235, 230);
+    background-color: rgba(150, 40, 30, 0.9);
+    border-radius: 3px;
+    padding: 6px 12px;
+    display: none;
+}
+.wave-north { top: 154px; align-self: center; }
+.wave-south { bottom: 120px; align-self: center; }
+.wave-east { right: 20px; top: 48%; }
+.wave-west { left: 20px; top: 48%; }
+
+.end-overlay {
+    position: absolute; left: 0; top: 0; right: 0; bottom: 0;
+    background-color: rgba(5, 10, 18, 0.72);
+    align-items: center; justify-content: center;
+    display: none;
+}
+.end-panel {
+    background-color: rgba(14, 20, 28, 0.95);
+    border-color: rgba(255, 255, 255, 0.12);
+    border-width: 1px;
+    border-radius: 4px;
+    padding: 28px 40px;
+    min-width: 440px;
+    align-items: stretch;
+}
+.end-title { font-size: 44px; -unity-font-style: bold; -unity-text-align: middle-center; color: rgb(232, 238, 242); }
+.end-defeat { color: rgb(230, 110, 95); }
+.end-victory { color: rgb(150, 210, 110); }
+.end-reason { font-size: 18px; color: rgb(185, 199, 209); -unity-text-align: middle-center; margin: 6px 0 4px 0; white-space: normal; }
+.end-stats { font-size: 16px; color: rgb(159, 178, 192); -unity-text-align: middle-center; margin-bottom: 18px; }
+
+.event-mark {
+    position: absolute; translate: -50% -50%; font-size: 15px; -unity-font-style: bold; color: rgb(255, 225, 160);
+    background-color: rgba(14, 20, 28, 0.82); border-radius: 4px; padding: 2px 8px;
+    border-width: 1px; border-color: rgb(255, 178, 77);
+}
+.event-mark-urgent { color: rgb(255, 200, 190); border-color: rgb(220, 80, 64); }
+
+/* ---------- first-day hints: under the clock and the north wave mark, never takes clicks ---------- */
+.hint-card {
+    position: absolute; top: 198px; align-self: center; width: 540px; display: none;
+    background-color: rgba(14, 20, 28, 0.88); border-radius: 4px; padding: 8px 16px 10px 16px;
+    border-width: 1px; border-color: rgba(255, 255, 255, 0.1); border-left-width: 4px; border-left-color: rgb(255, 138, 31);
+}
+.hint-head { flex-direction: row; justify-content: space-between; margin-bottom: 2px; }
+.hint-topic { font-size: 14px; -unity-font-style: bold; color: rgb(255, 178, 77); }
+.hint-hide { font-size: 14px; color: rgb(159, 178, 192); }
+.hint-text { font-size: 17px; color: rgb(232, 238, 242); white-space: normal; }
+
+/* ---------- the demo's last screen ---------- */
+.demo-panel { width: 680px; }
+.demo-text { margin: 10px 0 16px 0; }
+.demo-stats { border-top-width: 1px; border-bottom-width: 1px; border-color: rgba(255, 255, 255, 0.12); padding: 10px 0; }
+.demo-row { flex-direction: row; margin: 3px 0; }
+.demo-name { width: 200px; flex-shrink: 0; font-size: 17px; color: rgb(159, 178, 192); }
+.demo-value { flex-grow: 1; flex-shrink: 1; font-size: 17px; color: rgb(232, 238, 242); white-space: normal; }
+.demo-thanks { font-size: 18px; color: rgb(255, 178, 77); -unity-text-align: middle-center; margin: 16px 0 10px 0; }
